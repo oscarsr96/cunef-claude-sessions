@@ -22,6 +22,7 @@
         --ink-mute: #7c80a6;
         --paper: #ffffff;
         --paper-warm: #f0ebdd;
+        --paper-deep: #101340;
         --accent: #ff5700;
         --accent-deep: #c8410f;
         --gold: #fe961f;
@@ -286,9 +287,257 @@
           justify-content: flex-start;
         }
       }
+
+      /* ============================================================
+         INTRO SPLASH — "El encuentro CUNEF × Claude"
+         ============================================================ */
+      html.intro-lock,
+      html.intro-lock body {
+        overflow: hidden;
+      }
+
+      .intro {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: var(--paper-deep);
+        background-image:
+          radial-gradient(
+            ellipse at 22% 18%,
+            rgba(255, 87, 0, 0.16) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 82% 84%,
+            rgba(110, 120, 220, 0.18) 0%,
+            transparent 58%
+          );
+        cursor: pointer;
+        /* el panel sube como telón */
+        transform: translateY(0);
+        transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+        will-change: transform;
+      }
+      /* filo naranja que lidera el telón al subir */
+      .intro::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.5s ease 0.05s;
+      }
+      .intro.lift {
+        transform: translateY(-100%);
+      }
+      .intro.lift::after {
+        transform: scaleX(1);
+      }
+
+      .intro-lockup {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 3vw, 30px);
+        padding: 0 24px;
+      }
+      .intro.lift .intro-lockup {
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      .intro-cunef {
+        font-family: var(--sans);
+        font-weight: 700;
+        font-size: clamp(34px, 8vw, 86px);
+        letter-spacing: 0.06em;
+        color: #fff;
+        opacity: 0;
+        transform: translateX(-46px);
+        animation: introInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s
+          forwards;
+      }
+      .intro-claude {
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(38px, 9vw, 96px);
+        letter-spacing: -0.01em;
+        color: var(--paper-warm);
+        opacity: 0;
+        transform: translateX(46px);
+        animation: introInRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s
+          forwards;
+      }
+      .intro-x {
+        font-family: var(--serif);
+        font-size: clamp(26px, 5vw, 56px);
+        line-height: 1;
+        color: var(--accent);
+        opacity: 0;
+        transform: scale(0) rotate(-90deg);
+        animation: introPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.62s
+          forwards;
+      }
+      .intro-rule {
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        bottom: -18px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent) 18%,
+          var(--gold) 82%,
+          transparent
+        );
+        transform: scaleX(0);
+        transform-origin: center;
+        animation: introSweep 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.85s forwards;
+      }
+
+      @keyframes introInLeft {
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes introInRight {
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes introPop {
+        to {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+        }
+      }
+      @keyframes introSweep {
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .intro-skip {
+        position: absolute;
+        bottom: 34px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(240, 235, 221, 0.45);
+        opacity: 0;
+        animation: introHint 0.6s ease 1.3s forwards;
+      }
+      @keyframes introHint {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* entrada del hero al levantarse el telón */
+      .head {
+        opacity: 1;
+        transform: none;
+      }
+      body.intro-armed .head {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      body.intro-reveal .head {
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+          opacity 0.7s ease 0.15s,
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .intro {
+          display: none;
+        }
+        body.intro-armed .head {
+          opacity: 1;
+          transform: none;
+        }
+      }
     </style>
+    <noscript>
+      <style>
+        .intro {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
+    <!-- INTRO SPLASH -->
+    <div class="intro" id="introSplash" role="presentation">
+      <div class="intro-lockup">
+        <span class="intro-cunef">CUNEF</span>
+        <span class="intro-x" aria-hidden="true">×</span>
+        <span class="intro-claude">Claude</span>
+        <span class="intro-rule" aria-hidden="true"></span>
+      </div>
+      <span class="intro-skip">Pulsa para entrar</span>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var overlay = document.getElementById("introSplash");
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        var played = false;
+        try {
+          played = sessionStorage.getItem("cunefIntro") === "1";
+        } catch (e) {}
+
+        // Si ya se vio en esta sesión o se prefiere menos movimiento: sin intro.
+        if (played || reduce) {
+          if (overlay && overlay.parentNode)
+            overlay.parentNode.removeChild(overlay);
+          return;
+        }
+
+        root.classList.add("intro-lock");
+        document.body.classList.add("intro-armed");
+
+        var lifted = false;
+        function lift() {
+          if (lifted) return;
+          lifted = true;
+          clearTimeout(timer);
+          overlay.classList.add("lift");
+          root.classList.remove("intro-lock");
+          document.body.classList.add("intro-reveal");
+          try {
+            sessionStorage.setItem("cunefIntro", "1");
+          } catch (e) {}
+          overlay.addEventListener("transitionend", function (ev) {
+            if (ev.propertyName === "transform" && overlay.parentNode)
+              overlay.parentNode.removeChild(overlay);
+          });
+        }
+
+        var timer = setTimeout(lift, 2000);
+        overlay.addEventListener("click", lift);
+        window.addEventListener("keydown", lift, { once: true });
+      })();
+    </script>
+
     <header class="bar">
       <img
         class="bar-logo"
