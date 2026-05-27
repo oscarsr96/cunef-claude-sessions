@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CUNEF Universidad · Claude como colaborador académico</title>
+    <meta
+      name="description"
+      content="Taller intermedio de Claude para docencia e investigación — CUNEF Universidad. Prompting avanzado, proyectos a fondo y Artifacts. 2 horas."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- BARRA DE PROGRESO Y NAV -->
+    <div class="topbar">
+      <a class="brand" href="./index.html" title="Volver al inicio">
+        <img class="brand-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
+        <span class="brand-sep">·</span>
+        <span class="brand-text">Claude como colaborador académico</span>
+      </a>
+      <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="counter">
+        <span id="slideNum">1</span><span class="counter-sep">/</span
+        ><span id="slideTotal">0</span>
+      </div>
+    </div>
+
+    <main id="deck">
+      <!-- ============================================================== -->
+      <!-- 00 — PORTADA -->
+      <!-- ============================================================== -->
+      <section class="slide slide-cover" data-title="Portada">
+        <div class="cover-grid">
+          <div class="cover-meta">
+            <div class="meta-block">
+              <span class="meta-label">Taller</span>
+              <span class="meta-val">Nivel intermedio</span>
+            </div>
+            <div class="meta-block">
+              <span class="meta-label">Duración</span>
+              <span class="meta-val">2 horas</span>
+            </div>
+            <div class="meta-block">
+              <span class="meta-label">Para</span>
+              <span class="meta-val">Quien ya usa Claude</span>
+            </div>
+          </div>
+          <h1 class="cover-title">
+            Claude como<br />
+            <em>colaborador</em><br />
+            académico.
+          </h1>
+          <p class="cover-sub">
+            El salto del chat suelto al trabajo con método: prompting que rinde,
+            proyectos como espacio permanente y un cuestionario autocorregible
+            construido y listo para tus alumnos al salir.
+          </p>
+          <div class="cover-foot">
+            <span>→ Usa las flechas del teclado para avanzar</span>
+            <span class="cover-foot-dot">·</span>
+            <span>Pulsa <kbd>?</kbd> para ayuda</span>
+          </div>
+        </div>
+        <div class="cover-ornament" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <circle
+              cx="200"
+              cy="200"
+              r="180"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.5"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="140"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.5"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="100"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.5"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="60"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.5"
+            />
+            <path
+              d="M 200 20 L 200 380 M 20 200 L 380 200"
+              stroke="currentColor"
+              stroke-width="0.3"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 01 — AGENDA -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Agenda">
+        <div class="slide-inner">
+          <span class="kicker">Agenda · 2&nbsp;h</span>
+          <h2 class="h2">Lo que vamos a hacer.</h2>
+          <ol class="agenda">
+            <li>
+              <span class="agenda-num">01</span>
+              <span class="agenda-time">13&prime;</span>
+              <div>
+                <span class="agenda-title">Prompting que de verdad rinde</span>
+                <span class="agenda-desc"
+                  >Ejemplos (few-shot), darle un rol y pedirle que piense de
+                  forma estructurada.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="agenda-num">02</span>
+              <span class="agenda-time">15&prime;</span>
+              <div>
+                <span class="agenda-title">Proyectos a fondo</span>
+                <span class="agenda-desc"
+                  >Instrucciones, base de conocimiento y cuándo conviene crear
+                  uno nuevo.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="agenda-num">03</span>
+              <span class="agenda-time">22&prime;</span>
+              <div>
+                <span class="agenda-title"
+                  >Artifacts para material docente</span
+                >
+                <span class="agenda-desc"
+                  >El bloque estrella: un cuestionario autocorregible en HTML,
+                  construido en directo.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="agenda-num">04</span>
+              <span class="agenda-time">60&prime;</span>
+              <div>
+                <span class="agenda-title">Práctica: tu cuestionario</span>
+                <span class="agenda-desc"
+                  >Cada profesor sale con un Artifact autocorregible de su
+                  asignatura.</span
+                >
+              </div>
+            </li>
+          </ol>
+          <p class="note">
+            Sesión autocontenida: arrancamos montando un proyecto base en cinco
+            minutos. No hace falta venir del nivel básico.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 02 — DIVIDER BLOQUE 1 -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 1">
+        <div class="divider-inner">
+          <span class="divider-num">01</span>
+          <h2 class="divider-title">Prompting<br />que rinde.</h2>
+          <p class="divider-sub">
+            Más allá de contexto, tarea, formato y tono: tres técnicas que
+            cambian la calidad de la respuesta.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 03 — FEW-SHOT -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Few-shot">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">01 · Técnica A</span>
+            <h2 class="h2">Enséñale con<br /><em>ejemplos</em>.</h2>
+            <p class="lead">
+              Es lo que llamamos <em>few-shot</em>: en vez de describir lo que
+              quieres, se lo enseñas. Le das una o dos muestras del resultado
+              ideal y Claude calca el patrón en todo lo demás.
+            </p>
+            <ul class="tips">
+              <li>
+                Con un buen ejemplo aciertas más que con un párrafo de
+                instrucciones.
+              </li>
+              <li>
+                Sirve para preguntas, fichas, correos, rúbricas, feedback…
+              </li>
+              <li>
+                El ejemplo fija el formato, el nivel y el tono de una vez.
+              </li>
+            </ul>
+          </div>
+          <div class="prompt-box prompt-mini">
+            <div class="prompt-head">
+              <span class="prompt-dot prompt-dot-good"></span
+              ><span class="prompt-label">Plantilla</span>
+            </div>
+            <p class="prompt-text-mono">
+              Te doy un ejemplo del tipo de pregunta que quiero: «<em
+                >Pregunta: ¿Qué diferencia un coste fijo de uno variable? —
+                Respuesta modelo (2 frases): …</em
+              >». Genera 10 preguntas más sobre el material adjunto siguiendo
+              exactamente ese formato y ese nivel de dificultad.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 04 — ASIGNAR UN ROL -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Asignar un rol">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">01 · Técnica B</span>
+            <h2 class="h2">Dale un<br /><em>papel</em>.</h2>
+            <p class="lead">
+              Decirle desde qué punto de vista debe trabajar reordena la
+              respuesta: cambia el criterio, el vocabulario y lo que da por
+              importante. No es un truco; es darle el rol que tú tendrías en
+              mente.
+            </p>
+            <ul class="tips">
+              <li>«Eres diseñador de evaluación de esta asignatura.»</li>
+              <li>«Actúa como revisor exigente de una revista del campo.»</li>
+              <li>
+                El rol se escribe una vez y vale para toda la conversación.
+              </li>
+            </ul>
+          </div>
+          <div class="prompt-box prompt-mini">
+            <div class="prompt-head">
+              <span class="prompt-dot prompt-dot-good"></span
+              ><span class="prompt-label">Plantilla</span>
+            </div>
+            <p class="prompt-text-mono">
+              Eres diseñador de evaluación de una asignatura de
+              <em>[asignatura, nivel]</em>. Tu trabajo es crear pruebas que
+              midan comprensión real, no memorización. Con ese criterio, propón
+              un banco de preguntas a partir del tema adjunto y justifica qué
+              competencia mide cada una.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 05 — PENSAR ESTRUCTURADO -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Pensar estructurado">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">01 · Técnica C</span>
+            <h2 class="h2">Que piense<br /><em>antes</em> de responder.</h2>
+            <p class="lead">
+              En tareas con varios pasos, pídele que ordene el trabajo antes de
+              entregarlo: primero analiza, después produce. La respuesta sale
+              más sólida y, de paso, ves su razonamiento y puedes corregirlo.
+            </p>
+            <ul class="tips">
+              <li>«Primero identifica los conceptos clave; luego genera…»</li>
+              <li>
+                Útil para evaluar, comparar o estructurar contenidos largos.
+              </li>
+              <li>Si el primer paso falla, lo enmiendas sin rehacerlo todo.</li>
+            </ul>
+          </div>
+          <div class="prompt-box prompt-mini">
+            <div class="prompt-head">
+              <span class="prompt-dot prompt-dot-good"></span
+              ><span class="prompt-label">Plantilla</span>
+            </div>
+            <p class="prompt-text-mono">
+              Vamos por partes. Paso 1: lee el texto adjunto y lístame los 6
+              conceptos clave que un alumno debe dominar. Espera mi visto bueno.
+              Paso 2: con esos conceptos, redacta una pregunta de aplicación
+              para cada uno. No te saltes el paso 1.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 06 — COMPARATIVA SIN / CON -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Sin y con técnica">
+        <div class="slide-inner">
+          <span class="kicker">01 · El antes y el después</span>
+          <h2 class="h2">El mismo encargo, otra liga.</h2>
+          <div class="compare">
+            <div class="compare-col">
+              <h3 class="compare-h">Sin técnica</h3>
+              <p class="compare-p">«Hazme preguntas sobre este tema.»</p>
+              <ul class="compare-list">
+                <li>Preguntas genéricas, todas del mismo tipo.</li>
+                <li>Nivel impredecible, a veces trivial.</li>
+                <li>Formato que no encaja con lo que necesitas.</li>
+                <li>Toca rehacer y reescribir varias veces.</li>
+              </ul>
+            </div>
+            <div class="compare-divider" aria-hidden="true"></div>
+            <div class="compare-col">
+              <h3 class="compare-h">Con rol + ejemplo + pasos</h3>
+              <p class="compare-p">
+                Rol de evaluador, un ejemplo del formato y trabajo por fases.
+              </p>
+              <ul class="compare-list">
+                <li>Preguntas con la dificultad que pediste.</li>
+                <li>Mezcla de niveles cognitivos, con criterio.</li>
+                <li>Formato listo para usar sin retoques.</li>
+                <li>Acierta a la primera o casi.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="note">
+            Las tres técnicas se combinan: rol para fijar el criterio, ejemplo
+            para fijar la forma, pasos para las tareas complejas.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 07 — DIVIDER BLOQUE 2 -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 2">
+        <div class="divider-inner">
+          <span class="divider-num">02</span>
+          <h2 class="divider-title">Proyectos<br />a fondo.</h2>
+          <p class="divider-sub">
+            Ya sabes que existen. Ahora, sacarles partido: instrucciones, base
+            de conocimiento y cuándo abrir uno nuevo.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 08 — INSTRUCCIONES DEL PROYECTO -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Instrucciones del proyecto">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">02 · Instrucciones</span>
+            <h2 class="h2">Las instrucciones<br />son la constitución.</h2>
+            <p class="lead">
+              Lo que escribes en las instrucciones del proyecto se aplica a
+              <em>todas</em> las conversaciones que abras dentro. Es donde fijas
+              el rol, el tono, las reglas y los límites de una vez por todas.
+            </p>
+            <ul class="proj-list">
+              <li><strong>Quién es Claude aquí</strong> y para qué le usas.</li>
+              <li>
+                <strong>Cómo debe hablarte</strong>: tono, idioma, longitud.
+              </li>
+              <li>
+                <strong>Qué no debe hacer</strong>: inventar citas, suavizar
+                errores.
+              </li>
+            </ul>
+          </div>
+          <div class="proj-diag">
+            <div class="proj-box">
+              <div class="proj-box-h">Instrucciones · «Microeconomía 2.º»</div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Rol</span>
+                <p>
+                  «Eres mi ayudante de evaluación en Microeconomía de segundo.
+                  Diseñas pruebas que miden comprensión, no memoria.»
+                </p>
+              </div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Tono</span>
+                <p>
+                  «Directo y preciso. Vocabulario de grado, sin paternalismo.
+                  Español de España.»
+                </p>
+              </div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Reglas</span>
+                <p>
+                  «Cita siempre el material del proyecto. Si un dato no está,
+                  dilo. Nunca te inventes una referencia.»
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 09 — BASE DE CONOCIMIENTO -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Base de conocimiento">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">02 · Base de conocimiento</span>
+            <h2 class="h2">Sube una vez,<br />úsalo siempre.</h2>
+            <p class="lead">
+              Los archivos del proyecto son su base de conocimiento: Claude los
+              tiene a mano en cada conversación, sin que tengas que volver a
+              pegarlos. Ahí va lo estable de la asignatura.
+            </p>
+            <ul class="tips">
+              <li>Guía docente, bibliografía, rúbricas, glosario del campo.</li>
+              <li>Pídele que cite de qué archivo y página saca cada idea.</li>
+              <li>Actualiza un archivo y todas las conversaciones lo notan.</li>
+            </ul>
+          </div>
+          <div class="proj-diag">
+            <div class="proj-box">
+              <div class="proj-box-h">Base de conocimiento</div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Archivos</span>
+                <ul>
+                  <li>Guía docente.pdf</li>
+                  <li>Bibliografía obligatoria.pdf</li>
+                  <li>Rúbrica de evaluación.docx</li>
+                  <li>Glosario de términos.md</li>
+                </ul>
+              </div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Resultado</span>
+                <p>
+                  Cualquier conversación nueva ya sabe qué asignatura es, qué
+                  bibliografía manejáis y cómo evalúas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 10 — ¿PROYECTO NUEVO O NO? -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="¿Proyecto nuevo?">
+        <div class="slide-inner">
+          <span class="kicker">02 · Higiene de proyectos</span>
+          <h2 class="h2">¿Sigo aquí<br />o abro uno nuevo?</h2>
+          <div class="limit-grid">
+            <article class="limit-card">
+              <span class="limit-num">①</span>
+              <h3>Sigue en el mismo</h3>
+              <p>
+                Si el trabajo comparte contexto: la misma asignatura, la misma
+                bibliografía, el mismo tono. Cuanto más sepa de tu mundo, mejor
+                responde.
+              </p>
+              <p class="limit-fix">
+                <strong>Ejemplo:</strong> preparar el examen, las prácticas y
+                los seminarios de una asignatura viven juntos.
+              </p>
+            </article>
+            <article class="limit-card">
+              <span class="limit-num">②</span>
+              <h3>Abre uno nuevo</h3>
+              <p>
+                Cuando cambian el contexto o las reglas: otra asignatura, otro
+                idioma, otro rol. Mezclar mundos confunde a Claude y ensucia las
+                respuestas.
+              </p>
+              <p class="limit-fix">
+                <strong>Ejemplo:</strong> tu investigación y tu docencia merecen
+                proyectos separados.
+              </p>
+            </article>
+          </div>
+          <blockquote class="callout">
+            Un proyecto es barato de crear. Ante la duda, sepáralo: es más fácil
+            mantener dos limpios que uno revuelto.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 11 — DIVIDER BLOQUE 3 -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 3">
+        <div class="divider-inner">
+          <span class="divider-num">03</span>
+          <h2 class="divider-title">
+            Artifacts.<br />Material que<br />se usa.
+          </h2>
+          <p class="divider-sub">
+            El bloque estrella. Construimos en directo un cuestionario
+            autocorregible que tus alumnos pueden abrir esta misma semana.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 12 — QUÉ ES UN ARTIFACT -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Qué es un Artifact">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">03 · Concepto</span>
+            <h2 class="h2">
+              Un <em>Artifact</em><br />no es texto en el chat.
+            </h2>
+            <p class="lead">
+              Cuando le pides algo que es, en realidad, un documento o una
+              aplicación —una página HTML, un cuestionario, un código— Claude lo
+              abre en un panel aparte, vivo, que puedes ver, probar e iterar sin
+              perder la conversación.
+            </p>
+          </div>
+          <div class="vs-grid">
+            <div class="vs-card vs-is">
+              <span class="vs-tag">Sí es</span>
+              <ul>
+                <li>Un lienzo aparte que se actualiza al pedir cambios.</li>
+                <li>HTML, documentos, tablas, código… algo <em>usable</em>.</li>
+                <li>Probable en el momento: lo ves funcionar.</li>
+                <li>Exportable y compartible con tus alumnos.</li>
+              </ul>
+            </div>
+            <div class="vs-card vs-isnt">
+              <span class="vs-tag">No es</span>
+              <ul>
+                <li>Una respuesta de chat que hay que copiar a mano.</li>
+                <li>Algo definitivo: se itera hasta que queda bien.</li>
+                <li>Magia: a veces el primer intento sale roto.</li>
+                <li>Solo para programadores: tú lo describes en español.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 13 — PEDIR UN ARTIFACT BIEN -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Pedir un Artifact">
+        <div class="slide-inner">
+          <span class="kicker">03 · El encargo</span>
+          <h2 class="h2">Cómo se pide un cuestionario<br />autocorregible.</h2>
+          <div class="prompt-box prompt-good">
+            <div class="prompt-head">
+              <span class="prompt-dot prompt-dot-good"></span>
+              <span class="prompt-label">Prompt — el encargo del Artifact</span>
+            </div>
+            <p class="prompt-text">
+              <span class="pt-c"
+                >Soy profesor de Microeconomía de segundo de Grado y quiero un
+                cuestionario para que mis alumnos repasen el tema de
+                elasticidad.</span
+              >
+              <span class="pt-t"
+                >Crea un cuestionario autocorregible con 8 preguntas tipo test;
+                al responder, que marque correcta o incorrecta y explique el
+                porqué de cada opción.</span
+              >
+              <span class="pt-f"
+                >Hazlo como una página HTML autónoma, con barra de progreso y
+                nota final, lista para abrir en el navegador o proyectar.</span
+              >
+              <span class="pt-tone"
+                >Visual y limpio, en español, pensado para que el alumno lo use
+                solo sin instrucciones.</span
+              >
+            </p>
+            <div class="prompt-legend">
+              <span class="lg lg-c">Contexto</span>
+              <span class="lg lg-t">Tarea</span>
+              <span class="lg lg-f">Formato</span>
+              <span class="lg lg-tone">Tono</span>
+            </div>
+          </div>
+          <p class="note">
+            La misma receta del nivel básico, pero pidiendo algo que se
+            <em>usa</em>, no que se lee.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 14 — ITERAR SOBRE EL ARTIFACT -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Iterar el Artifact">
+        <div class="slide-inner">
+          <span class="kicker">03 · Iterar</span>
+          <h2 class="h2">El primer Artifact<br />casi nunca es el bueno.</h2>
+          <p class="lead">
+            Lo normal es que el primer intento salga a medias. No se rehace: se
+            corrige hablando. Le dices qué falla y él reescribe el panel. Estas
+            frases resuelven la mayoría de los casos.
+          </p>
+          <div class="files-grid">
+            <div class="file-card">
+              <span class="file-ico">FEEDBACK</span>
+              <h3>Más pedagógico</h3>
+              <p>
+                «Cuando fallen, explica por qué las otras opciones son
+                incorrectas.»
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">VISUAL</span>
+              <h3>Más cuidado</h3>
+              <p>
+                «Hazlo más visual: colores de acierto y error, y más espacio.»
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">MÉTRICA</span>
+              <h3>Que puntúe</h3>
+              <p>«Añade barra de progreso y muestra la nota final sobre 10.»</p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">MEZCLA</span>
+              <h3>Otra mecánica</h3>
+              <p>«Mézclalo: 5 tipo test y 3 de emparejar conceptos.»</p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">ARREGLA</span>
+              <h3>Corrige el fallo</h3>
+              <p>«El botón de reiniciar no funciona; arréglalo.»</p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">EXPORTA</span>
+              <h3>Llévatelo</h3>
+              <p>«Dámelo como archivo descargable para subirlo al campus.»</p>
+            </div>
+          </div>
+          <p class="note">
+            Truco: si va por buen camino pero no del todo, pide el cambio
+            concreto; no vuelvas a empezar de cero.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 15 — DIVIDER PRÁCTICA -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 4">
+        <div class="divider-inner">
+          <span class="divider-num">04</span>
+          <h2 class="divider-title">Tu turno.<br />Una hora.</h2>
+          <p class="divider-sub">
+            Trabajamos en parejas. Sales con un cuestionario autocorregible de
+            tu asignatura, listo para tus alumnos.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 16 — EJERCICIO 1: PREPARAR EL TERRENO -->
+      <!-- ============================================================== -->
+      <section class="slide slide-exercise" data-title="Ejercicio · preparar">
+        <div class="slide-inner">
+          <span class="kicker kicker-ex">Ejercicio · 25 minutos</span>
+          <h2 class="h2 h2-ex">Primero,<br />prepara el terreno.</h2>
+          <div class="proj-steps">
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">1</span>
+                <h3>Monta el proyecto base</h3>
+              </div>
+              <p>
+                Crea un proyecto para una asignatura tuya y sube un archivo
+                real: el tema que quieras evaluar. Cinco minutos, sin
+                perfeccionismo.
+              </p>
+            </div>
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">2</span>
+                <h3>Escribe las instrucciones con rol</h3>
+              </div>
+              <p>
+                «Eres diseñador de evaluación de esta asignatura.» Añade tono,
+                idioma y la regla de no inventarse nada.
+              </p>
+            </div>
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">3</span>
+                <h3>Genera el banco con few-shot</h3>
+              </div>
+              <p>
+                Dale una o dos preguntas de ejemplo con su formato y pídele que
+                produzca el resto a partir del material del proyecto.
+              </p>
+            </div>
+          </div>
+          <p class="note note-ex">
+            Al acabar este bloque ya tienes el contenido. Ahora le damos forma.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 17 — EJERCICIO 2: CONSTRUIR Y PROBAR -->
+      <!-- ============================================================== -->
+      <section class="slide slide-exercise" data-title="Ejercicio · construir">
+        <div class="slide-inner">
+          <span class="kicker kicker-ex">Ejercicio final · 35 minutos</span>
+          <h2 class="h2 h2-ex">Sales con el<br />cuestionario hecho.</h2>
+          <div class="proj-steps">
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">1</span>
+                <h3>Pide el Artifact</h3>
+              </div>
+              <p>
+                Con tu banco de preguntas, encarga el cuestionario
+                autocorregible en HTML aplicando contexto, tarea, formato y
+                tono.
+              </p>
+            </div>
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">2</span>
+                <h3>Itera hasta que quede bien</h3>
+              </div>
+              <p>
+                Feedback al fallar, nota final, más visual, arregla lo que se
+                rompa. Dos o tres vueltas de conversación.
+              </p>
+            </div>
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">3</span>
+                <h3>Pruébalo como un alumno</h3>
+              </div>
+              <p>
+                Respóndelo entero, falla a propósito y comprueba que la
+                explicación ayuda. Ajusta lo que chirríe.
+              </p>
+            </div>
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">4</span>
+                <h3>Guárdalo o expórtalo</h3>
+              </div>
+              <p>
+                Descárgalo para subirlo al campus o guárdalo en el proyecto para
+                seguir mejorándolo más adelante.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 18 — PRIVACIDAD Y CRITERIO -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Privacidad y criterio">
+        <div class="slide-inner">
+          <span class="kicker">Antes de cerrar</span>
+          <h2 class="h2">Dos cautelas<br />que no se negocian.</h2>
+          <div class="limit-grid">
+            <article class="limit-card">
+              <span class="limit-num">①</span>
+              <h3>Datos de alumnos</h3>
+              <p>
+                Para generar y corregir cuestionarios no hace falta subir datos
+                personales de alumnos. Trabaja con el material de la asignatura,
+                no con sus identidades.
+              </p>
+              <p class="limit-fix">
+                <strong>Regla:</strong> si no lo enviarías por correo a un
+                tercero, no se lo des a la IA.
+              </p>
+            </article>
+            <article class="limit-card">
+              <span class="limit-num">②</span>
+              <h3>El criterio es tuyo</h3>
+              <p>
+                Claude propone las preguntas y la corrección automática; tú
+                validas que miden lo que quieres y que las respuestas correctas
+                lo son de verdad.
+              </p>
+              <p class="limit-fix">
+                <strong>Regla:</strong> la IA construye y propone; tú decides y
+                respondes.
+              </p>
+            </article>
+          </div>
+          <blockquote class="callout">
+            Bien usado, un Artifact te <em>devuelve tiempo</em>: el que antes se
+            iba en maquetar, ahora va a pensar mejores preguntas.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 19 — CIERRE -->
+      <!-- ============================================================== -->
+      <section class="slide slide-close" data-title="Cierre">
+        <div class="slide-inner">
+          <span class="kicker">Cierre</span>
+          <h2 class="h2-close">Te llevas tres cosas.</h2>
+          <div class="close-grid">
+            <div class="close-item">
+              <span class="close-num">01</span>
+              <h3>Prompting que rinde</h3>
+              <p>
+                Ejemplos, rol y pensar por pasos.<br />Para encargos que
+                aciertan a la primera.
+              </p>
+            </div>
+            <div class="close-item">
+              <span class="close-num">02</span>
+              <h3>Proyectos con criterio</h3>
+              <p>
+                Instrucciones, base de conocimiento<br />y cuándo abrir uno
+                nuevo.
+              </p>
+            </div>
+            <div class="close-item">
+              <span class="close-num">03</span>
+              <h3>Un cuestionario hecho</h3>
+              <p>
+                Autocorregible, en HTML, de tu asignatura.<br />Listo para tus
+                alumnos.
+              </p>
+            </div>
+          </div>
+          <p class="close-next">
+            <span>Próxima sesión →</span>
+            Nivel avanzado: personalizar Claude con skills propias y usarlo como
+            interlocutor crítico para pensar.
+          </p>
+          <a class="close-cta" href="./index.html">
+            <span class="close-cta-eyebrow">Seguir explorando</span>
+            <span class="close-cta-title"
+              >Volver al menú de la formación
+              <span class="close-cta-arrow">→</span></span
+            >
+            <span class="close-cta-note"
+              >Elige otra sesión o repasa el nivel básico</span
+            >
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- CONTROLES FLOTANTES -->
+    <div class="controls" aria-label="Controles de navegación">
+      <button class="ctrl ctrl-prev" id="prevBtn" aria-label="Anterior">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M15 6l-6 6 6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <button class="ctrl ctrl-next" id="nextBtn" aria-label="Siguiente">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M9 6l6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- AYUDA -->
+    <div class="help" id="help" hidden>
+      <div class="help-inner">
+        <h3>Atajos</h3>
+        <ul>
+          <li><kbd>→</kbd> <kbd>Espacio</kbd> Siguiente</li>
+          <li><kbd>←</kbd> Anterior</li>
+          <li><kbd>Inicio</kbd> Al principio</li>
+          <li><kbd>Fin</kbd> Al final</li>
+          <li><kbd>?</kbd> Mostrar / ocultar esta ayuda</li>
+        </ul>
+        <button id="helpClose">Cerrar</button>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

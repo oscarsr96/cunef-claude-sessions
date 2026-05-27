@@ -89,11 +89,11 @@
         padding: 24px 28px 72px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
       }
 
       .head {
-        margin-bottom: 48px;
+        margin-bottom: 10px;
       }
       .kicker {
         display: inline-block;
@@ -232,6 +232,43 @@
         background: linear-gradient(160deg, #fbfaf6 0%, #f4f1e7 100%);
       }
 
+      /* ---------- BANDA DE NIVEL ---------- */
+      .level-band {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 52px 0 14px;
+      }
+      .level-band .level-name {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        white-space: nowrap;
+      }
+      .level-band .level-rule {
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+      .level-title {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(28px, 4.2vw, 46px);
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+        margin: 0 0 26px;
+      }
+      .level-title em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .card-intermedio {
+        background: linear-gradient(160deg, #fbfaf6 0%, #eef0f6 100%);
+      }
+
       footer {
         text-align: center;
         padding: 0 28px 28px;
@@ -263,14 +300,21 @@
 
     <main>
       <div class="head">
-        <span class="kicker">Sesión 1 · Nivel básico</span>
-        <h1>Empezar a<br /><em>hablar</em> con Claude.</h1>
+        <span class="kicker">CUNEF Universidad</span>
+        <h1>Aprende a trabajar<br />con <em>Claude</em>.</h1>
         <p>
-          Taller práctico de Claude para docencia e investigación. Elige por
-          dónde quieres entrar: recorre la sesión completa o pon a prueba lo
-          aprendido con el repaso interactivo.
+          Formación práctica de Claude para docencia e investigación, organizada
+          por niveles. En cada sesión puedes recorrer la presentación completa o
+          ponerte a prueba con el repaso interactivo.
         </p>
       </div>
+
+      <!-- ===== NIVEL BÁSICO ===== -->
+      <div class="level-band">
+        <span class="level-name">Sesión 1 · Nivel básico</span>
+        <span class="level-rule" aria-hidden="true"></span>
+      </div>
+      <h2 class="level-title">Empezar a hablar con <em>Claude</em>.</h2>
 
       <div class="picker">
         <!-- LA SESIÓN -->
@@ -304,7 +348,7 @@
             </svg>
           </div>
           <span class="card-tag">La sesión</span>
-          <h2>Empezar a hablar con <em>Claude</em></h2>
+          <h2>De cero a tu primer <em>Proyecto</em></h2>
           <p>
             Qué es Claude y qué no, la receta del prompt, nueve casos de uso
             para docencia, subir archivos y montar tu primer Proyecto.
@@ -343,6 +387,98 @@
             <span>10 retos</span>
             <span class="sep">·</span>
             <span>~3 minutos</span>
+          </div>
+          <span class="card-go"
+            >Ponerme a prueba <span class="arrow">→</span></span
+          >
+        </a>
+      </div>
+
+      <!-- ===== NIVEL INTERMEDIO ===== -->
+      <div class="level-band">
+        <span class="level-name">Sesión 2 · Nivel intermedio</span>
+        <span class="level-rule" aria-hidden="true"></span>
+      </div>
+      <h2 class="level-title">Claude como colaborador <em>académico</em>.</h2>
+
+      <div class="picker">
+        <a class="card card-intermedio" href="./sesion2.html">
+          <div class="card-orn" aria-hidden="true">
+            <svg viewBox="0 0 400 400">
+              <rect
+                x="70"
+                y="70"
+                width="260"
+                height="260"
+                rx="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <rect
+                x="120"
+                y="120"
+                width="160"
+                height="160"
+                rx="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <rect
+                x="170"
+                y="170"
+                width="60"
+                height="60"
+                rx="8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+          <span class="card-tag">La sesión</span>
+          <h2>Prompting, Proyectos y <em>Artifacts</em></h2>
+          <p>
+            Para quien ya usa Claude: prompting que rinde (ejemplos, rol y
+            pensar por pasos), proyectos a fondo y los Artifacts. Sales con un
+            cuestionario autocorregible de tu asignatura.
+          </p>
+          <div class="card-meta">
+            <span>20 diapositivas</span>
+            <span class="sep">·</span>
+            <span>taller de 2 h</span>
+          </div>
+          <span class="card-go"
+            >Entrar a la sesión <span class="arrow">→</span></span
+          >
+        </a>
+
+        <!-- EL REPASO INTERMEDIO -->
+        <a class="card card-repaso" href="./repaso2.html">
+          <div class="card-orn" aria-hidden="true">
+            <svg viewBox="0 0 400 400">
+              <path
+                d="M120 150 a80 80 0 1 1 80 110 v30"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="18"
+                stroke-linecap="round"
+              />
+              <circle cx="200" cy="330" r="14" fill="currentColor" />
+            </svg>
+          </div>
+          <span class="card-tag">El repaso</span>
+          <h2>¿Le sacas partido a <em>Claude</em>?</h2>
+          <p>
+            Once retos interactivos sobre el nivel intermedio: prompting que
+            rinde, proyectos a fondo y Artifacts, con explicación en cada
+            respuesta.
+          </p>
+          <div class="card-meta">
+            <span>11 retos</span>
+            <span class="sep">·</span>
+            <span>~4 minutos</span>
           </div>
           <span class="card-go"
             >Ponerme a prueba <span class="arrow">→</span></span
