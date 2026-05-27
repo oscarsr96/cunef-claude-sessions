@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CUNEF Universidad · Claude para docencia</title>
+    <meta
+      name="description"
+      content="Taller básico de Claude para docencia e investigación — CUNEF Universidad. Elige la sesión o el repaso interactivo."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1f6c;
+        --ink-soft: #3b4080;
+        --ink-mute: #7c80a6;
+        --paper: #ffffff;
+        --paper-warm: #f0ebdd;
+        --accent: #ff5700;
+        --accent-deep: #c8410f;
+        --gold: #fe961f;
+        --line: #e2ded0;
+        --ok: #0796a3;
+        --serif: "Taviraj", Georgia, serif;
+        --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+        --mono: "JetBrains Mono", Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scrollbar-gutter: stable;
+      }
+
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        background-image:
+          radial-gradient(
+            ellipse at 16% 10%,
+            rgba(26, 31, 108, 0.06) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 88% 92%,
+            rgba(255, 87, 0, 0.05) 0%,
+            transparent 55%
+          );
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- TOPBAR ---------- */
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 20px 32px;
+        font-size: 13px;
+      }
+      .bar-logo {
+        height: 30px;
+        width: auto;
+        display: block;
+      }
+      .bar-sub {
+        color: var(--ink-mute);
+      }
+
+      /* ---------- HERO ---------- */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 24px 28px 72px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .head {
+        margin-bottom: 48px;
+      }
+      .kicker {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 22px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--accent);
+      }
+      .head h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(40px, 6.5vw, 84px);
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        margin-bottom: 22px;
+      }
+      .head h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .head p {
+        font-size: clamp(16px, 1.7vw, 20px);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 56ch;
+      }
+
+      /* ---------- CARDS ---------- */
+      .picker {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 36px 34px 30px;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        background: #fbfaf6;
+        text-decoration: none;
+        color: inherit;
+        overflow: hidden;
+        transition:
+          transform 0.22s ease,
+          border-color 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 18px 46px rgba(26, 31, 108, 0.12);
+      }
+      .card-tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+      }
+      .card h2 {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(26px, 3.2vw, 36px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+      .card h2 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .card p {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        flex: 1;
+      }
+      .card-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-mute);
+        letter-spacing: 0.03em;
+        margin-top: 4px;
+      }
+      .card-meta .sep {
+        color: var(--line);
+      }
+      .card-go {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .card-go .arrow {
+        color: var(--accent);
+        transition: transform 0.22s ease;
+      }
+      .card:hover .card-go .arrow {
+        transform: translateX(6px);
+      }
+
+      /* Ornamento decorativo por tarjeta */
+      .card-orn {
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 160px;
+        height: 160px;
+        color: var(--accent);
+        opacity: 0.08;
+        pointer-events: none;
+        transition: opacity 0.22s ease;
+      }
+      .card:hover .card-orn {
+        opacity: 0.16;
+      }
+      .card-orn svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .card-repaso {
+        background: linear-gradient(160deg, #fbfaf6 0%, #f4f1e7 100%);
+      }
+
+      footer {
+        text-align: center;
+        padding: 0 28px 28px;
+        font-size: 12px;
+        color: var(--ink-mute);
+        font-family: var(--mono);
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 720px) {
+        .picker {
+          grid-template-columns: 1fr;
+        }
+        main {
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <img
+        class="bar-logo"
+        src="./assets/cunef-logo.png"
+        alt="CUNEF Universidad"
+      />
+      <span class="bar-sub">· Claude para docencia</span>
+    </header>
+
+    <main>
+      <div class="head">
+        <span class="kicker">Sesión 1 · Nivel básico</span>
+        <h1>Empezar a<br /><em>hablar</em> con Claude.</h1>
+        <p>
+          Taller práctico de Claude para docencia e investigación. Elige por
+          dónde quieres entrar: recorre la sesión completa o pon a prueba lo
+          aprendido con el repaso interactivo.
+        </p>
+      </div>
+
+      <div class="picker">
+        <!-- LA SESIÓN -->
+        <a class="card" href="./sesion.html">
+          <div class="card-orn" aria-hidden="true">
+            <svg viewBox="0 0 400 400">
+              <circle
+                cx="200"
+                cy="200"
+                r="180"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle
+                cx="200"
+                cy="200"
+                r="130"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle
+                cx="200"
+                cy="200"
+                r="80"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+          <span class="card-tag">La sesión</span>
+          <h2>Empezar a hablar con <em>Claude</em></h2>
+          <p>
+            Qué es Claude y qué no, la receta del prompt, nueve casos de uso
+            para docencia, subir archivos y montar tu primer Proyecto.
+          </p>
+          <div class="card-meta">
+            <span>28 diapositivas</span>
+            <span class="sep">·</span>
+            <span>taller de 2 h</span>
+          </div>
+          <span class="card-go"
+            >Entrar a la sesión <span class="arrow">→</span></span
+          >
+        </a>
+
+        <!-- EL REPASO -->
+        <a class="card card-repaso" href="./repaso.html">
+          <div class="card-orn" aria-hidden="true">
+            <svg viewBox="0 0 400 400">
+              <path
+                d="M120 150 a80 80 0 1 1 80 110 v30"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="18"
+                stroke-linecap="round"
+              />
+              <circle cx="200" cy="330" r="14" fill="currentColor" />
+            </svg>
+          </div>
+          <span class="card-tag">El repaso</span>
+          <h2>¿Hablas ya con <em>Claude</em>?</h2>
+          <p>
+            Diez retos interactivos para comprobar lo que te llevas: opción
+            múltiple, clasificar y emparejar, con explicación en cada respuesta.
+          </p>
+          <div class="card-meta">
+            <span>10 retos</span>
+            <span class="sep">·</span>
+            <span>~3 minutos</span>
+          </div>
+          <span class="card-go"
+            >Ponerme a prueba <span class="arrow">→</span></span
+          >
+        </a>
+      </div>
+    </main>
+
+    <footer>CUNEF Universidad · cunef.edu</footer>
+  </body>
+</html>
