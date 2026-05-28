@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CUNEF Universidad · Personalizar y pensar con Claude</title>
+    <meta
+      name="description"
+      content="Taller avanzado de Claude para docencia e investigación — CUNEF Universidad. Skills propias, interlocutor crítico y flujos con ética integrada. 2 horas."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- BARRA DE PROGRESO Y NAV -->
+    <div class="topbar">
+      <a class="brand" href="./index.html" title="Volver al inicio">
+        <img class="brand-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
+        <span class="brand-sep">·</span>
+        <span class="brand-text">Personalizar y pensar con Claude</span>
+      </a>
+      <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="counter">
+        <span id="slideNum">1</span><span class="counter-sep">/</span
+        ><span id="slideTotal">0</span>
+      </div>
+    </div>
+
+    <main id="deck">
+      <!-- ============================================================== -->
+      <!-- 00 — PORTADA -->
+      <!-- ============================================================== -->
+      <section class="slide slide-cover" data-title="Portada">
+        <div class="cover-grid">
+          <div class="cover-meta">
+            <div class="meta-block">
+              <span class="meta-label">Taller</span>
+              <span class="meta-val">Nivel avanzado</span>
+            </div>
+            <div class="meta-block">
+              <span class="meta-label">Duración</span>
+              <span class="meta-val">2 horas</span>
+            </div>
+            <div class="meta-block">
+              <span class="meta-label">Para</span>
+              <span class="meta-val">Quien ya construye con Claude</span>
+            </div>
+          </div>
+          <h1 class="cover-title">
+            Personalizar<br />
+            y <em>pensar</em><br />
+            con Claude.
+          </h1>
+          <p class="cover-sub">
+            Dos verbos para esta sesión: personalizar el comportamiento de
+            Claude con skills propias y pensar mejor usándolo como interlocutor
+            crítico. Sales con una skill funcionando y un flujo diseñado para tu
+            asignatura.
+          </p>
+          <div class="cover-foot">
+            <span>→ Usa las flechas del teclado para avanzar</span>
+            <span class="cover-foot-dot">·</span>
+            <span>Pulsa <kbd>?</kbd> para ayuda</span>
+          </div>
+        </div>
+        <div class="cover-ornament" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <circle
+              cx="200"
+              cy="200"
+              r="180"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.5"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="140"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.5"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="100"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.5"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="60"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.5"
+            />
+            <path
+              d="M 200 20 L 200 380 M 20 200 L 380 200"
+              stroke="currentColor"
+              stroke-width="0.3"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 01 — AGENDA -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Agenda">
+        <div class="slide-inner">
+          <span class="kicker">Agenda · 2&nbsp;h</span>
+          <h2 class="h2">Lo que vamos a hacer.</h2>
+          <ol class="agenda">
+            <li>
+              <span class="agenda-num">01</span>
+              <span class="agenda-time">18&prime;</span>
+              <div>
+                <span class="agenda-title">Skills personalizadas</span>
+                <span class="agenda-desc"
+                  >Qué es una skill, cómo se instala en Claude Desktop y una
+                  demo en vivo de corrección según rúbrica.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="agenda-num">02</span>
+              <span class="agenda-time">15&prime;</span>
+              <div>
+                <span class="agenda-title"
+                  >Claude como interlocutor crítico</span
+                >
+                <span class="agenda-desc"
+                  >Abogado del diablo, tribunal de tesis simulado y contrastar
+                  argumentos para pensar mejor.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="agenda-num">03</span>
+              <span class="agenda-time">17&prime;</span>
+              <div>
+                <span class="agenda-title">Flujo con ética integrada</span>
+                <span class="agenda-desc"
+                  >Combinar proyecto y skill, y diseñar tareas evaluativas que
+                  la IA no tumba sola.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="agenda-num">04</span>
+              <span class="agenda-time">60&prime;</span>
+              <div>
+                <span class="agenda-title">Práctica: tu skill propia</span>
+                <span class="agenda-desc"
+                  >Cada profesor sale con una skill de la casa adaptada a su
+                  asignatura y un flujo trimestral diseñado.</span
+                >
+              </div>
+            </li>
+          </ol>
+          <p class="note">
+            Sesión avanzada, todo en Claude Desktop. Lo que toca terminal
+            (Claude Code, agentes, MCP, API) queda para una sesión futura
+            específica.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 02 — DIVIDER BLOQUE 1 -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 1">
+        <div class="divider-inner">
+          <span class="divider-num">01</span>
+          <h2 class="divider-title">Skills<br />propias.</h2>
+          <p class="divider-sub">
+            Hasta ahora le explicabas a Claude lo que tenía que hacer en cada
+            chat. Una skill se lo enseña una vez y le sirve para siempre.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 03 — QUÉ ES UNA SKILL -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Qué es una skill">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">01 · Concepto</span>
+            <h2 class="h2">Una skill<br />es un <em>manual</em>.</h2>
+            <p class="lead">
+              Un archivo de texto que le enseña a Claude a hacer una tarea
+              concreta siempre igual: la corrección según tu rúbrica, el
+              feedback en el formato que usas, las normas de citación de tu
+              facultad. Lo escribes una vez; se ejecuta cuando lo invocas.
+            </p>
+            <ul class="tips">
+              <li>
+                No es un prompt largo: es una capacidad persistente que se
+                activa sola cuando la tarea encaja.
+              </li>
+              <li>
+                Sirve para todo lo que repites igual: corregir, dar feedback,
+                generar fichas, formatear citas.
+              </li>
+              <li>
+                Lo que aprendes hoy con una skill manual sienta las bases para
+                automatizar mañana.
+              </li>
+            </ul>
+          </div>
+          <div class="proj-diag">
+            <div class="proj-box">
+              <div class="proj-box-h">Sin skill vs. con skill</div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Sin skill</span>
+                <p>
+                  Cada vez que quieres corregir, pegas la rúbrica, recuerdas tu
+                  tono, repites el formato. El resultado depende del día.
+                </p>
+              </div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Con skill</span>
+                <p>
+                  «Corrige este trabajo.» La skill ya sabe la rúbrica, el tono y
+                  el formato. Mismo criterio en cada corrección, sin pegar nada.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 04 — INSTALACIÓN Y REQUISITOS -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Cómo se instala">
+        <div class="slide-inner">
+          <span class="kicker">01 · Logística</span>
+          <h2 class="h2">Antes de empezar,<br />tres requisitos.</h2>
+          <div class="proj-steps">
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">1</span>
+                <h3>Activa la capacidad de skills</h3>
+              </div>
+              <p>
+                En Ajustes → Capacidades, enciende
+                <strong>ejecución de código y creación de archivos</strong>. Sin
+                eso, el apartado de Skills ni siquiera aparece.
+              </p>
+            </div>
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">2</span>
+                <h3>Sube la skill como .zip</h3>
+              </div>
+              <p>
+                Ajustes → Capacidades → Skills → Añadir. Se entrega siempre
+                comprimida (la carpeta entera, no el <code>.md</code> suelto).
+                Una vez subida, ya está disponible en cualquier conversación.
+              </p>
+            </div>
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">3</span>
+                <h3>Es privada y por dispositivo</h3>
+              </div>
+              <p>
+                En Pro, cada profesor instala las skills en su cuenta; no se
+                comparten con la facultad de oficio. Y no se sincronizan entre
+                dispositivos: instálala en el Desktop donde la vayas a usar.
+              </p>
+            </div>
+          </div>
+          <p class="note">
+            Si el menú de Skills no te aparece, no es un fallo: te falta activar
+            la capacidad del paso 1.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 05 — ANATOMÍA DEL SKILL.md -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Anatomía de una skill">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">01 · Anatomía</span>
+            <h2 class="h2">Tres partes<br />y poco más.</h2>
+            <p class="lead">
+              Una skill mínima son un par de líneas de cabecera y un cuerpo en
+              lenguaje natural. Le dices a Claude cuándo usarla y qué hacer. El
+              resto del trabajo es escribirlo claro, como si formaras a un
+              becario nuevo.
+            </p>
+            <ul class="tips">
+              <li>
+                <strong>Cabecera (frontmatter):</strong> el nombre y, sobre
+                todo, cuándo debe activarse.
+              </li>
+              <li>
+                <strong>Instrucciones:</strong> los pasos a seguir, en bloques
+                cortos y enumerados.
+              </li>
+              <li>
+                <strong>Ejemplos:</strong> opcionales, pero fijan el formato y
+                el nivel mejor que cualquier explicación.
+              </li>
+            </ul>
+          </div>
+          <div class="proj-diag">
+            <div class="proj-box">
+              <div class="proj-box-h">SKILL.md · ejemplo mínimo</div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Cabecera</span>
+                <p>
+                  <code>name:</code> corregir-por-rubrica<br />
+                  <code>description:</code> Corrige un trabajo aplicando la
+                  rúbrica de la facultad y devuelve nivel por criterio, nota y
+                  feedback.
+                </p>
+              </div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Instrucciones</span>
+                <p>
+                  1. Lee el trabajo y la rúbrica adjunta.<br />
+                  2. Por cada criterio, indica nivel y cita una frase del texto
+                  que lo justifique.<br />
+                  3. Propón una nota global y tres comentarios de feedback.
+                </p>
+              </div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Ejemplo</span>
+                <p>
+                  Un caso resuelto al final fija el formato exacto que esperas
+                  ver en cada corrección.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 06 — DEMO: SKILL DE LA CASA -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Demo · skill de la casa">
+        <div class="slide-inner">
+          <span class="kicker">01 · Demo en vivo</span>
+          <h2 class="h2">Una skill<br />de la casa.</h2>
+          <p class="lead">
+            La instalamos en directo: una skill que corrige un trabajo según la
+            rúbrica de tu facultad. Le pasas el texto del alumno, la skill se
+            activa sola y devuelve la corrección con el formato que tú esperas.
+          </p>
+          <div class="vs-grid">
+            <div class="vs-card vs-is">
+              <span class="vs-tag">Lo que le das</span>
+              <ul>
+                <li>El trabajo del alumno (anonimizado).</li>
+                <li>La rúbrica de la asignatura como archivo.</li>
+                <li>«Corrige este trabajo.» Eso es todo.</li>
+              </ul>
+            </div>
+            <div class="vs-card vs-isnt">
+              <span class="vs-tag">Lo que devuelve</span>
+              <ul>
+                <li>Nivel alcanzado en cada criterio de la rúbrica.</li>
+                <li>Frase del propio trabajo que justifica cada nivel.</li>
+                <li>Nota global propuesta y feedback en tres puntos.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="note">
+            Lo que antes te tomaba veinte minutos por trabajo, sale en uno. La
+            decisión final sigue siendo tuya: la skill propone, tú firmas.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 07 — DIVIDER BLOQUE 2 -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 2">
+        <div class="divider-inner">
+          <span class="divider-num">02</span>
+          <h2 class="divider-title">Interlocutor<br />crítico.</h2>
+          <p class="divider-sub">
+            Hasta aquí Claude te ayudaba a producir. Ahora le pedimos algo más
+            difícil: que te haga pensar mejor poniéndose en contra.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 08 — ABOGADO DEL DIABLO -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Abogado del diablo">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">02 · Técnica A</span>
+            <h2 class="h2">Que ataque<br /><em>tu propio</em> texto.</h2>
+            <p class="lead">
+              Lo natural al revisar lo tuyo es defenderlo. Claude no tiene ese
+              sesgo. Pídele explícitamente que asuma la postura contraria y
+              demuela tu artículo, tu memoria o tu propuesta con los mejores
+              argumentos posibles.
+            </p>
+            <ul class="tips">
+              <li>
+                Funciona en papers, propuestas de TFG, informes y memorias de
+                cátedra.
+              </li>
+              <li>
+                Pide que te dé el argumento contrario más fuerte, no diez
+                flojos.
+              </li>
+              <li>
+                Después, revisa tu texto sabiendo dónde puede pegar el lector
+                crítico.
+              </li>
+            </ul>
+          </div>
+          <div class="prompt-box prompt-mini">
+            <div class="prompt-head">
+              <span class="prompt-dot prompt-dot-good"></span
+              ><span class="prompt-label">Plantilla</span>
+            </div>
+            <p class="prompt-text-mono">
+              Te paso un texto mío sobre <em>[tema]</em> dirigido a
+              <em>[audiencia]</em>. Olvida que lo he escrito yo y actúa como un
+              revisor exigente que está en contra. Dame:<br />
+              1. Las tres objeciones más fuertes a la tesis, ordenadas por
+              gravedad.<br />
+              2. Para cada una, el contraargumento concreto que usarías.<br />
+              3. Dónde del texto se ve más débil y cómo lo reforzarías.<br />
+              Sé duro: prefiero una crítica afilada a una validación cómoda.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 09 — TRIBUNAL DE TESIS SIMULADO -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Tribunal simulado">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">02 · Técnica B</span>
+            <h2 class="h2">El tribunal<br /><em>antes</em> del tribunal.</h2>
+            <p class="lead">
+              Para defensas de TFG, TFM, tesis o cualquier presentación
+              evaluada: pídele que simule las preguntas duras que te hará el
+              tribunal real. Mejor pasar por la incomodidad ahora, en privado,
+              que en el momento.
+            </p>
+            <ul class="tips">
+              <li>
+                Define quién es el tribunal: un metodólogo, un crítico del
+                campo, un práctico.
+              </li>
+              <li>
+                Pide preguntas, no comentarios: que te obligue a responder en
+                voz alta.
+              </li>
+              <li>
+                Itera: cuando esquives una, pídele la versión más afilada.
+              </li>
+            </ul>
+          </div>
+          <div class="prompt-box prompt-mini">
+            <div class="prompt-head">
+              <span class="prompt-dot prompt-dot-good"></span
+              ><span class="prompt-label">Plantilla</span>
+            </div>
+            <p class="prompt-text-mono">
+              Te adjunto la memoria de mi <em>[TFG / TFM / tesis]</em> sobre
+              <em>[tema]</em>. Vas a simular un tribunal de tres miembros:<br />
+              · Un metodólogo estricto que mira el diseño y la muestra.<br />
+              · Un especialista del campo que mira el estado del arte.<br />
+              · Un revisor práctico que mira la utilidad y los límites.<br />
+              Hazme la pregunta más incómoda de cada uno, una por una, y espera
+              mi respuesta antes de pasar a la siguiente.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 10 — CONTRASTAR ARGUMENTOS -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Contrastar argumentos">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">02 · Técnica C</span>
+            <h2 class="h2">Dos posturas,<br />cara a cara.</h2>
+            <p class="lead">
+              Para preparar clase, mesas redondas o cualquier tema con dos
+              lecturas legítimas: pide que defienda ambas con el mejor argumento
+              de cada lado, sin diluirlas en un consenso tibio. Tú te quedas con
+              los matices.
+            </p>
+            <ul class="tips">
+              <li>
+                Útil para autores en disputa, enfoques metodológicos rivales,
+                debates de política pública.
+              </li>
+              <li>
+                Pide cierre con los puntos donde ambas coinciden y dónde es
+                irreconciliable.
+              </li>
+              <li>
+                Lo que sale es material directo para introducir el debate en
+                clase.
+              </li>
+            </ul>
+          </div>
+          <div class="prompt-box prompt-mini">
+            <div class="prompt-head">
+              <span class="prompt-dot prompt-dot-good"></span
+              ><span class="prompt-label">Plantilla</span>
+            </div>
+            <p class="prompt-text-mono">
+              Sobre la cuestión de <em>[tema en disputa]</em>, presenta las dos
+              posturas principales en el campo, defendiendo cada una con su
+              mejor argumento.<br />
+              1. Postura A: tesis, mejor argumento, evidencia que invoca.<br />
+              2. Postura B: tesis, mejor argumento, evidencia que invoca.<br />
+              3. En qué coinciden y en qué es genuinamente irreconciliable.<br />
+              No diluyas las diferencias en un consenso tibio.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 11 — DIVIDER BLOQUE 3 -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 3">
+        <div class="divider-inner">
+          <span class="divider-num">03</span>
+          <h2 class="divider-title">Tu flujo<br />con ética.</h2>
+          <p class="divider-sub">
+            Las piezas sueltas son útiles. La ventaja de verdad llega cuando
+            proyecto, skill y evaluación trabajan en el mismo flujo.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 12 — PROYECTO + SKILL -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Proyecto + skill">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker">03 · La pareja</span>
+            <h2 class="h2">Proyecto + skill:<br />la <em>pareja</em>.</h2>
+            <p class="lead">
+              El proyecto guarda lo estable de la asignatura: rúbrica, guía,
+              bibliografía. La skill aporta la habilidad concreta que ejecutas
+              encima. Juntos forman un puesto de trabajo, no un chat.
+            </p>
+            <ul class="proj-list">
+              <li>
+                <strong>Proyecto =</strong> el contexto. Cambia poco a lo largo
+                del curso.
+              </li>
+              <li>
+                <strong>Skill =</strong> el verbo. Lo que haces una y otra vez
+                con ese contexto.
+              </li>
+              <li>
+                <strong>Conversación =</strong> el caso de hoy. Trabajo concreto
+                que pasa por las dos.
+              </li>
+            </ul>
+          </div>
+          <div class="proj-diag">
+            <div class="proj-box">
+              <div class="proj-box-h">Ejemplo · Microeconomía 2.º</div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Proyecto</span>
+                <p>
+                  Guía docente, bibliografía, rúbrica de prácticas, glosario.
+                  Instrucciones con rol y tono.
+                </p>
+              </div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Skill activa</span>
+                <p>
+                  <code>corregir-por-rubrica</code>: aplica la rúbrica del
+                  proyecto y devuelve niveles, nota y feedback en el formato de
+                  la asignatura.
+                </p>
+              </div>
+              <div class="proj-box-section">
+                <span class="proj-box-label">Caso del día</span>
+                <p>
+                  «Corrige estas cuatro prácticas.» Las cuatro salen con el
+                  mismo criterio, en el mismo formato, en cinco minutos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 13 — TAREAS RESISTENTES A IA -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Tareas resistentes a IA">
+        <div class="slide-inner">
+          <span class="kicker">03 · Evaluación</span>
+          <h2 class="h2">Tareas que la IA<br />no tumba sola.</h2>
+          <p class="lead">
+            Si toda la evaluación es un texto entregado en casa, la IA aprueba
+            la asignatura. La salida no es prohibirla; es rediseñar la
+            evaluación para que la parte que cuenta no se pueda externalizar.
+          </p>
+          <div class="files-grid">
+            <div class="file-card">
+              <span class="file-ico">ORALIDAD</span>
+              <h3>Defensa en clase</h3>
+              <p>
+                Diez minutos en voz alta sobre lo entregado. La IA no se sienta
+                a la mesa.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">PROCESO</span>
+              <h3>Borradores visibles</h3>
+              <p>
+                Evalúa la cadena de versiones y decisiones, no solo el producto
+                final.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">DATOS</span>
+              <h3>Material del aula</h3>
+              <p>
+                Trabaja con datos generados en clase o casos locales que la IA
+                no conoce.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">CRÍTICA</span>
+              <h3>Criticar una IA</h3>
+              <p>
+                Pídele al alumno que demuela un texto generado por Claude.
+                Aprende metiéndole mano.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">DECISIÓN</span>
+              <h3>Justificar elecciones</h3>
+              <p>
+                «¿Por qué este método y no aquel?» En voz alta, sin papel
+                delante.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">REFORMULA</span>
+              <h3>Reformular en vivo</h3>
+              <p>
+                Cambia un parámetro del enunciado en el momento. El alumno
+                rehace en clase.
+              </p>
+            </div>
+          </div>
+          <p class="note">
+            Regla útil: si la entrega se puede generar entera pidiéndoselo a
+            Claude, falta una pieza que la IA no pueda hacer por el alumno.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 14 — TU FLUJO DEL TRIMESTRE -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Tu flujo del trimestre">
+        <div class="slide-inner">
+          <span class="kicker">03 · Plantilla</span>
+          <h2 class="h2">Tu flujo de<br />un trimestre.</h2>
+          <div class="close-grid">
+            <div class="close-item">
+              <span class="close-num">01</span>
+              <h3>Una asignatura</h3>
+              <p>
+                Un proyecto con la guía, la bibliografía y la rúbrica.<br />Es
+                el sitio donde vive la asignatura.
+              </p>
+            </div>
+            <div class="close-item">
+              <span class="close-num">02</span>
+              <h3>Una tarea recurrente</h3>
+              <p>
+                Una skill para lo que repites igual:<br />corregir, dar
+                feedback, formatear citas.
+              </p>
+            </div>
+            <div class="close-item">
+              <span class="close-num">03</span>
+              <h3>Una evaluación</h3>
+              <p>
+                Una pieza que la IA no resuelve sola:<br />oral, proceso o datos
+                del aula.
+              </p>
+            </div>
+          </div>
+          <blockquote class="callout">
+            Con este trío montado, la mecánica la lleva Claude. Tú te quedas con
+            lo que solo tú puedes hacer: decidir y firmar.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 15 — DIVIDER PRÁCTICA -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 4">
+        <div class="divider-inner">
+          <span class="divider-num">04</span>
+          <h2 class="divider-title">Tu turno.<br />Una hora.</h2>
+          <p class="divider-sub">
+            Sales con una skill propia funcionando, un flujo trimestral diseñado
+            y la cabeza despejada sobre cómo evaluar sin que la IA te corra el
+            examen.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 16 — EJERCICIO 1: TU SKILL PROPIA -->
+      <!-- ============================================================== -->
+      <section class="slide slide-exercise" data-title="Ejercicio · skill">
+        <div class="slide-inner">
+          <span class="kicker kicker-ex">Ejercicio · 40 minutos</span>
+          <h2 class="h2 h2-ex">Sales con una<br />skill propia.</h2>
+          <div class="proj-steps">
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">1</span>
+                <h3>Instala la skill de la casa · 5&prime;</h3>
+              </div>
+              <p>
+                Descarga el <code>.zip</code> que repartimos y súbelo en Ajustes
+                → Capacidades → Skills. Verifica que aparece activada en un chat
+                nuevo.
+              </p>
+            </div>
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">2</span>
+                <h3>Modifícala a tu asignatura · 20&prime;</h3>
+              </div>
+              <p>
+                Cambia lo que tenga sentido para ti: los criterios de la
+                rúbrica, la escala de notas, el tono del feedback, las normas de
+                citación de tu área. Reinstala el <code>.zip</code> con tus
+                cambios.
+              </p>
+            </div>
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">3</span>
+                <h3>Pruébala con un trabajo real · 15&prime;</h3>
+              </div>
+              <p>
+                Coge un trabajo de ejemplo (anonimizado) y pásalo por la skill.
+                ¿Te corrige como tú? ¿El feedback es útil tal cual sale? Ajusta
+                lo que chirríe y vuelve a probar.
+              </p>
+            </div>
+          </div>
+          <p class="note note-ex">
+            Al acabar este bloque, tienes una skill viva que corrige con tu
+            criterio. Ya no es la de la casa: es la tuya.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 17 — EJERCICIO 2: PENSAR + FLUJO -->
+      <!-- ============================================================== -->
+      <section class="slide slide-exercise" data-title="Ejercicio · flujo">
+        <div class="slide-inner">
+          <span class="kicker kicker-ex">Ejercicio final · 20 minutos</span>
+          <h2 class="h2 h2-ex">Pensar mejor<br />y dejarlo montado.</h2>
+          <div class="proj-steps">
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">1</span>
+                <h3>Abogado del diablo sobre tu texto · 10&prime;</h3>
+              </div>
+              <p>
+                Coge un texto propio reciente —un artículo, una memoria de
+                cátedra, una propuesta de proyecto— y pídele a Claude que lo
+                ataque con la plantilla que vimos. Quédate con la crítica más
+                afilada.
+              </p>
+            </div>
+            <div class="proj-step">
+              <div class="proj-step-head">
+                <span class="proj-step-num">2</span>
+                <h3>Diseña tu flujo del trimestre · 10&prime;</h3>
+              </div>
+              <p>
+                En una hoja: qué proyecto, qué skill y qué tarea evaluativa
+                resistente a IA vas a llevar a una de tus asignaturas el próximo
+                trimestre. Concreto, una sola asignatura, listo para empezar.
+              </p>
+            </div>
+          </div>
+          <p class="note note-ex">
+            No tiene que ser perfecto. Tiene que ser concreto y empezable la
+            semana que viene.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 18 — CAUTELAS DEL NIVEL AVANZADO -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Cautelas">
+        <div class="slide-inner">
+          <span class="kicker">Antes de cerrar</span>
+          <h2 class="h2">Dos cautelas<br />del nivel avanzado.</h2>
+          <div class="limit-grid">
+            <article class="limit-card">
+              <span class="limit-num">①</span>
+              <h3>La skill no es un examinador</h3>
+              <p>
+                Una skill de corrección propone niveles y nota; tú validas.
+                Sobre todo si la usas para evaluación real, revisa la primera
+                tanda a mano y compara con tu criterio.
+              </p>
+              <p class="limit-fix">
+                <strong>Regla:</strong> la skill agiliza la mecánica; la nota la
+                firmas tú.
+              </p>
+            </article>
+            <article class="limit-card">
+              <span class="limit-num">②</span>
+              <h3>Lo que sube, sube</h3>
+              <p>
+                Datos sensibles, exámenes activos, identidades de alumnos:
+                fuera. Las skills procesan lo que les das; si lo evitarías por
+                correo a un tercero, evítalo aquí también.
+              </p>
+              <p class="limit-fix">
+                <strong>Regla:</strong> anonimiza antes de subir y mira la
+                política de tu facultad.
+              </p>
+            </article>
+          </div>
+          <blockquote class="callout">
+            Una skill bien diseñada te <em>devuelve tiempo</em>: el que antes se
+            iba en la parte mecánica, ahora va a lo que sí merece tu criterio.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 19 — CIERRE -->
+      <!-- ============================================================== -->
+      <section class="slide slide-close" data-title="Cierre">
+        <div class="slide-inner">
+          <span class="kicker">Cierre</span>
+          <h2 class="h2-close">Te llevas tres cosas.</h2>
+          <div class="close-grid">
+            <div class="close-item">
+              <span class="close-num">01</span>
+              <h3>Una skill propia</h3>
+              <p>Adaptada a tu asignatura,<br />funcionando en tu Desktop.</p>
+            </div>
+            <div class="close-item">
+              <span class="close-num">02</span>
+              <h3>Un interlocutor crítico</h3>
+              <p>
+                Para papers, defensas y clase:<br />Claude poniéndose en contra.
+              </p>
+            </div>
+            <div class="close-item">
+              <span class="close-num">03</span>
+              <h3>Un flujo con ética</h3>
+              <p>
+                Proyecto, skill y evaluación<br />resistente a IA, encajados.
+              </p>
+            </div>
+          </div>
+          <p class="close-next">
+            <span>Lo que queda fuera →</span>
+            Claude en terminal: Claude Code, agentes, subagentes, MCP y API.
+            Para quien quiera automatizar y construir herramientas, en una
+            sesión futura específica.
+          </p>
+          <a class="close-cta" href="./index.html">
+            <span class="close-cta-eyebrow">Seguir explorando</span>
+            <span class="close-cta-title"
+              >Volver al menú de la formación
+              <span class="close-cta-arrow">→</span></span
+            >
+            <span class="close-cta-note"
+              >Elige otra sesión o repasa los niveles previos</span
+            >
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- CONTROLES FLOTANTES -->
+    <div class="controls" aria-label="Controles de navegación">
+      <button class="ctrl ctrl-prev" id="prevBtn" aria-label="Anterior">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M15 6l-6 6 6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <button class="ctrl ctrl-next" id="nextBtn" aria-label="Siguiente">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M9 6l6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- AYUDA -->
+    <div class="help" id="help" hidden>
+      <div class="help-inner">
+        <h3>Atajos</h3>
+        <ul>
+          <li><kbd>→</kbd> <kbd>Espacio</kbd> Siguiente</li>
+          <li><kbd>←</kbd> Anterior</li>
+          <li><kbd>Inicio</kbd> Al principio</li>
+          <li><kbd>Fin</kbd> Al final</li>
+          <li><kbd>?</kbd> Mostrar / ocultar esta ayuda</li>
+        </ul>
+        <button id="helpClose">Cerrar</button>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

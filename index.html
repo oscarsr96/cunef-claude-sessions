@@ -6,7 +6,7 @@
     <title>CUNEF Universidad · Claude para docencia</title>
     <meta
       name="description"
-      content="Taller básico de Claude para docencia e investigación — CUNEF Universidad. Elige la sesión o el repaso interactivo."
+      content="Formación de Claude para docencia e investigación — CUNEF Universidad. Tres niveles: básico, intermedio y avanzado, con repaso interactivo."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -268,6 +268,39 @@
       }
       .card-intermedio {
         background: linear-gradient(160deg, #fbfaf6 0%, #eef0f6 100%);
+      }
+      .card-avanzado {
+        background: linear-gradient(160deg, #fbfaf6 0%, #f4e8e2 100%);
+      }
+
+      /* Tarjeta "próximamente" — desactivada */
+      .card-soon {
+        background: repeating-linear-gradient(
+          135deg,
+          #fbfaf6 0,
+          #fbfaf6 14px,
+          #f5f1e7 14px,
+          #f5f1e7 28px
+        );
+        cursor: default;
+        opacity: 0.85;
+      }
+      .card-soon:hover {
+        transform: none;
+        border-color: var(--line);
+        box-shadow: none;
+      }
+      .card-soon:hover .card-orn {
+        opacity: 0.08;
+      }
+      .card-soon .card-go {
+        color: var(--ink-mute);
+      }
+      .card-soon .card-go .arrow {
+        color: var(--ink-mute);
+      }
+      .card-soon:hover .card-go .arrow {
+        transform: none;
       }
 
       footer {
@@ -733,6 +766,74 @@
             >Ponerme a prueba <span class="arrow">→</span></span
           >
         </a>
+      </div>
+
+      <!-- ===== NIVEL AVANZADO ===== -->
+      <div class="level-band">
+        <span class="level-name">Sesión 3 · Nivel avanzado</span>
+        <span class="level-rule" aria-hidden="true"></span>
+      </div>
+      <h2 class="level-title">Personalizar y <em>pensar</em> con Claude.</h2>
+
+      <div class="picker">
+        <a class="card card-avanzado" href="./sesion3.html">
+          <div class="card-orn" aria-hidden="true">
+            <svg viewBox="0 0 400 400">
+              <path
+                d="M120 80 L120 320 M280 80 L280 320 M120 80 L280 80 M120 200 L280 200 M120 320 L280 320"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle cx="200" cy="140" r="14" fill="currentColor" />
+              <circle cx="200" cy="260" r="14" fill="currentColor" />
+            </svg>
+          </div>
+          <span class="card-tag">La sesión</span>
+          <h2>Skills propias y <em>flujo</em> con ética</h2>
+          <p>
+            Para quien ya construye con Claude: skills personalizadas en
+            Desktop, Claude como interlocutor crítico (abogado del diablo,
+            tribunal simulado) y diseño de evaluación resistente a IA.
+          </p>
+          <div class="card-meta">
+            <span>20 diapositivas</span>
+            <span class="sep">·</span>
+            <span>taller de 2 h</span>
+          </div>
+          <span class="card-go"
+            >Entrar a la sesión <span class="arrow">→</span></span
+          >
+        </a>
+
+        <!-- EL REPASO AVANZADO — próximamente -->
+        <div class="card card-soon" aria-disabled="true">
+          <div class="card-orn" aria-hidden="true">
+            <svg viewBox="0 0 400 400">
+              <path
+                d="M120 150 a80 80 0 1 1 80 110 v30"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="18"
+                stroke-linecap="round"
+              />
+              <circle cx="200" cy="330" r="14" fill="currentColor" />
+            </svg>
+          </div>
+          <span class="card-tag">El repaso</span>
+          <h2>¿Pensaste con <em>Claude</em>?</h2>
+          <p>
+            El cuestionario interactivo del nivel avanzado está en preparación.
+            Llegará después del primer pase de la sesión, con preguntas sobre
+            skills, interlocutor crítico y flujos con ética.
+          </p>
+          <div class="card-meta">
+            <span>Próximamente</span>
+          </div>
+          <span class="card-go"
+            >Aún no disponible <span class="arrow">→</span></span
+          >
+        </div>
       </div>
     </main>
 
