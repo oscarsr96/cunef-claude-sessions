@@ -104,6 +104,62 @@ if (pdfBtn) {
   pdfBtn.addEventListener("click", () => window.print());
 }
 
+// Recalcula la escala de cada slide para que quepa en su hoja A4.
+// Usa matchMedia('print') porque beforeprint se dispara ANTES de
+// que el CSS de impresión se aplique, así que sus medidas vendrían
+// del layout de pantalla (mucho más ancho).
+function fitForPrint(slide) {
+  const box = slide.querySelector(".slide-inner, .divider-inner, .cover-grid");
+  if (!box) return;
+  box.style.transform = "none";
+  void slide.offsetHeight;
+  const cs = getComputedStyle(slide);
+  const avail =
+    slide.clientHeight -
+    parseFloat(cs.paddingTop) -
+    parseFloat(cs.paddingBottom);
+  const need = box.scrollHeight;
+  if (need > avail && avail > 0) {
+    box.style.transform = "scale(" + (avail / need).toFixed(4) + ")";
+  }
+}
+
+function restoreFromPrint() {
+  slides.forEach((s, i) => {
+    if (i === current) return;
+    const box = s.querySelector(".slide-inner, .divider-inner, .cover-grid");
+    if (box) box.style.transform = "";
+  });
+  fitSlide(slides[current]);
+}
+
+const printMql = window.matchMedia("print");
+function onPrintChange(e) {
+  if (e.matches) {
+    slides.forEach(fitForPrint);
+  } else {
+    restoreFromPrint();
+  }
+}
+if (typeof printMql.addEventListener === "function") {
+  printMql.addEventListener("change", onPrintChange);
+} else if (typeof printMql.addListener === "function") {
+  printMql.addListener(onPrintChange); // Safari < 14
+}
+
+// Fallback adicional: algunos navegadores (Safari) no disparan el
+// change de matchMedia para print, pero sí beforeprint/afterprint.
+// Usamos requestAnimationFrame para esperar a que el CSS de print esté aplicado.
+window.addEventListener("beforeprint", () => {
+  // Doble rAF: tras el primer frame el browser ya ha aplicado print media
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => slides.forEach(fitForPrint)),
+  );
+});
+window.addEventListener("afterprint", () => {
+  requestAnimationFrame(() => restoreFromPrint());
+});
+
 helpCloseBtn.addEventListener("click", () => {
   helpEl.hidden = true;
 });
