@@ -1693,9 +1693,13 @@ body::before {
   }
 
   /* Una slide por página, ocupando la hoja entera.
-     El padding superior se relaja: sin topbar, no hace falta reserva. */
+     El padding superior se relaja: sin topbar, no hace falta reserva.
+     align-items/justify-content replican .slide.active para centrar el
+     contenido verticalmente — sin esto las slides ligeras quedan arriba. */
   .slide {
     display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     width: 100%;
     height: 100vh;
     max-height: 100vh;
