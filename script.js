@@ -11,6 +11,7 @@ const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
 const helpEl = document.getElementById("help");
 const helpCloseBtn = document.getElementById("helpClose");
+const pdfBtn = document.getElementById("pdfBtn");
 
 let current = 0;
 
@@ -91,10 +92,17 @@ document.addEventListener("keydown", (e) => {
   } else if (e.key === "?" || e.key === "h" || e.key === "H") {
     e.preventDefault();
     helpEl.hidden = !helpEl.hidden;
+  } else if (e.key === "p" || e.key === "P") {
+    e.preventDefault();
+    window.print();
   } else if (e.key === "Escape") {
     helpEl.hidden = true;
   }
 });
+
+if (pdfBtn) {
+  pdfBtn.addEventListener("click", () => window.print());
+}
 
 helpCloseBtn.addEventListener("click", () => {
   helpEl.hidden = true;

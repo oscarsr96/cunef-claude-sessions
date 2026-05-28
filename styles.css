@@ -171,6 +171,38 @@ body::before {
   opacity: 0.5;
 }
 
+.topbar-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+.topbar-pdf:hover,
+.topbar-pdf:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(255, 87, 0, 0.05);
+  outline: none;
+}
+.topbar-pdf svg {
+  width: 12px;
+  height: 12px;
+}
+
 /* =========================================================
    SLIDES
    ========================================================= */
@@ -1639,24 +1671,58 @@ body::before {
 }
 
 @media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: white !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  body::before {
+    display: none !important;
+  }
+
   .topbar,
   .controls,
   .help {
-    display: none;
+    display: none !important;
   }
+
+  /* Una slide por página, ocupando la hoja entera */
   .slide {
     display: flex !important;
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
     page-break-after: always;
+    page-break-inside: avoid;
+    break-after: page;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Cancelar el scale que script.js aplicaba para la pantalla */
   .slide-inner,
   .divider-inner,
   .cover-grid {
     transform: none !important;
   }
-  body::before {
-    display: none;
+
+  /* Mantener fondos oscuros (portada, dividers, cierre) al imprimir */
+  .slide-cover,
+  .slide-divider,
+  .slide-close {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
