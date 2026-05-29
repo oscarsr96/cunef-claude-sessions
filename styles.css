@@ -1444,6 +1444,21 @@ body::before {
     background 0.2s ease;
 }
 
+.close-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.close-cta-grid .close-cta {
+  margin-top: 0;
+}
+@media (max-width: 720px) {
+  .close-cta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .close-cta:hover {
   transform: translateY(-3px);
   background: rgba(255, 87, 0, 0.04);

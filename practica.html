@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CUNEF · Práctica — Llévatelo a casa</title>
+    <meta
+      name="description"
+      content="Cuatro mini-ejercicios para hacer en casa tras el taller básico de Claude. CUNEF Universidad."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1f6c;
+        --ink-soft: #3b4080;
+        --ink-mute: #7c80a6;
+        --paper: #ffffff;
+        --paper-warm: #f0ebdd;
+        --paper-deep: #101340;
+        --accent: #ff5700;
+        --accent-deep: #c8410f;
+        --gold: #fe961f;
+        --line: #e2ded0;
+        --ok: #0796a3;
+        --serif: "Taviraj", Georgia, serif;
+        --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+        --mono: "JetBrains Mono", Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scrollbar-gutter: stable;
+      }
+
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        background-image:
+          radial-gradient(
+            ellipse at 18% 12%,
+            rgba(26, 31, 108, 0.05) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 85% 88%,
+            rgba(255, 87, 0, 0.045) 0%,
+            transparent 55%
+          );
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- TOPBAR ---------- */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 28px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .bar a.bar-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .bar-logo {
+        height: 26px;
+        width: auto;
+        display: block;
+      }
+      .bar-sep {
+        color: var(--ink-mute);
+        opacity: 0.5;
+      }
+      .bar-context {
+        color: var(--ink-soft);
+      }
+      .bar-spacer {
+        flex: 1;
+      }
+      .bar-back {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        text-decoration: none;
+        padding: 6px 11px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          background 0.2s ease;
+      }
+      .bar-back:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: rgba(255, 87, 0, 0.05);
+      }
+
+      /* ---------- HERO ---------- */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 60px 28px 80px;
+      }
+
+      .kicker {
+        display: inline-block;
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 22px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--accent);
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(38px, 6vw, 76px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin-bottom: 22px;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .intro {
+        font-size: clamp(16px, 1.7vw, 19px);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 60ch;
+        margin-bottom: 12px;
+      }
+
+      .meta-row {
+        display: flex;
+        gap: 18px;
+        margin: 22px 0 56px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-mute);
+        letter-spacing: 0.05em;
+      }
+      .meta-row .sep {
+        color: var(--line);
+      }
+
+      /* ---------- CARDS ---------- */
+      .exercises {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .ex {
+        position: relative;
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 28px;
+        padding: 34px 36px;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        background: #fbfaf6;
+        transition:
+          border-color 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+      .ex:hover {
+        border-color: var(--accent);
+        box-shadow: 0 14px 36px rgba(26, 31, 108, 0.08);
+      }
+
+      .ex-num {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 64px;
+        line-height: 0.85;
+        color: var(--accent);
+        letter-spacing: -0.02em;
+      }
+
+      .ex-body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .ex-head {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .ex-title {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(22px, 2.6vw, 30px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .ex-title em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .ex-time {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+        background: rgba(255, 87, 0, 0.08);
+        padding: 4px 10px;
+        border-radius: 3px;
+      }
+
+      .ex-why {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 64ch;
+      }
+      .ex-why em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .ex-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .ex-step {
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 14.5px;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+      .ex-step-num {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+      .ex-step strong {
+        font-weight: 600;
+      }
+
+      .ex-prompt {
+        margin-top: 6px;
+        padding: 18px 20px;
+        background: rgba(26, 31, 108, 0.04);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 4px 4px 0;
+      }
+      .ex-prompt-label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        margin-bottom: 8px;
+      }
+      .ex-prompt-text {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+      .ex-prompt-text em {
+        font-style: italic;
+        color: var(--accent);
+        background: rgba(255, 87, 0, 0.08);
+        padding: 1px 4px;
+        border-radius: 2px;
+      }
+
+      /* ---------- CLOSE ---------- */
+      .close {
+        margin-top: 64px;
+        padding: 28px 32px;
+        border: 1px dashed var(--accent);
+        border-radius: 10px;
+        background: rgba(255, 87, 0, 0.04);
+      }
+      .close-eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+        display: block;
+      }
+      .close-text {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 19px;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+
+      footer {
+        text-align: center;
+        padding: 0 28px 32px;
+        font-size: 12px;
+        color: var(--ink-mute);
+        font-family: var(--mono);
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 720px) {
+        .ex {
+          grid-template-columns: 1fr;
+          gap: 14px;
+          padding: 28px 22px;
+        }
+        .ex-num {
+          font-size: 48px;
+        }
+        main {
+          padding: 36px 22px 64px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="bar-brand" href="./index.html" title="Volver al inicio">
+        <img class="bar-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
+        <span class="bar-sep">·</span>
+        <span class="bar-context">Práctica · nivel básico</span>
+      </a>
+      <div class="bar-spacer"></div>
+      <a class="bar-back" href="./index.html">Volver al menú</a>
+    </header>
+
+    <main>
+      <span class="kicker">CUNEF Universidad · Sesión 1</span>
+      <h1>
+        Llévatelo<br />
+        <em>a casa</em>.
+      </h1>
+      <p class="intro">
+        Cuatro mini-ejercicios para hacer solo, durante la semana posterior al
+        taller. Cada uno está pensado para fijar una pieza concreta de lo que
+        vimos en clase y para que vayas con algo terminado al día siguiente.
+      </p>
+      <div class="meta-row">
+        <span>4 ejercicios</span>
+        <span class="sep">·</span>
+        <span>~45 minutos en total</span>
+        <span class="sep">·</span>
+        <span>solo necesitas tu cuenta de Claude</span>
+      </div>
+
+      <div class="exercises">
+        <!-- 01 -->
+        <article class="ex">
+          <div class="ex-num">01</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title">Tu primer resumen<br />de un artículo.</h2>
+              <span class="ex-time">10 min</span>
+            </div>
+            <p class="ex-why">
+              Fija la pieza más útil del primer día: pedir un resumen
+              estructurado que cite la página de cada idea. Sales con un guion
+              listo para una clase o una reunión.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span
+                  >Coge un PDF que ya tengas a mano: un artículo, un capítulo o
+                  un informe.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span
+                  >Súbelo a Claude (botón del clip). No hace falta proyecto
+                  todavía.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span
+                  >Pega la plantilla de abajo. Cambia <em>[campo]</em> y
+                  <em>[nivel]</em> por los tuyos.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span
+                  >Verifica una o dos páginas: ¿lo que dice está realmente
+                  ahí?</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label">Plantilla para empezar</span>
+              <p class="ex-prompt-text">
+                Te paso un artículo de <em>[campo]</em> que voy a usar en una
+                clase de <em>[nivel]</em>. Hazme un resumen estructurado con:
+                tesis principal, tres argumentos clave con la página donde
+                aparecen, limitaciones que el autor reconoce y dos preguntas que
+                podríamos discutir en clase. Si algo no está en el texto, dilo
+                en vez de inventarlo.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="ex">
+          <div class="ex-num">02</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title">
+                Tres versiones<br />de la misma <em>explicación</em>.
+              </h2>
+              <span class="ex-time">10 min</span>
+            </div>
+            <p class="ex-why">
+              Para fijar la receta de <em>contexto + tarea + formato + tono</em>
+              y para acabar con tres versiones reales del mismo concepto: una
+              para abrir clase, una para profundizar y una para colegas.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span
+                  >Elige un concepto que tengas que explicar pronto en
+                  clase.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span
+                  >Pídele las tres versiones con la plantilla. Marca los niveles
+                  que más te interesen.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span
+                  >Si la versión más sencilla suena floja, pídele un ejemplo
+                  cotidiano para reforzarla.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span
+                  >Guarda la versión que más te sirva en tus notas: ya tienes
+                  algo escrito para mañana.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label">Plantilla para empezar</span>
+              <p class="ex-prompt-text">
+                Explícame el concepto de <em>[concepto]</em> en tres versiones:
+                una para un alumno de bachillerato con una analogía cotidiana,
+                una para un estudiante de grado en <em>[disciplina]</em>, y una
+                para un colega de departamento que conoce el campo. Cada
+                versión, máximo 120 palabras. Al final, señala qué matiz se
+                pierde al simplificar.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="ex">
+          <div class="ex-num">03</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title">
+                Itera un prompt malo<br />hasta que <em>rinda</em>.
+              </h2>
+              <span class="ex-time">10 min</span>
+            </div>
+            <p class="ex-why">
+              Para fijar el reflejo de no rendirte al primer intento: el primer
+              prompt casi nunca es el bueno. Practicas también la lectura
+              crítica de la respuesta.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span
+                  >Empieza con un prompt vago a propósito: «hazme preguntas
+                  sobre este tema».</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span
+                  >Mira la respuesta con ojo crítico: ¿nivel adecuado? ¿hay
+                  citas inventadas? ¿el formato te sirve?</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span
+                  >Reescribe el prompt con las cuatro piezas: contexto, tarea,
+                  formato, tono.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span
+                  >Itera con una de las frases del taller: «más a fondo», «otro
+                  registro», «céntrate en…».</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label">Cuatro frases para iterar</span>
+              <p class="ex-prompt-text">
+                «Resúmelo a la mitad y quédate con lo esencial.»<br />
+                «Amplía el segundo punto con un ejemplo concreto.»<br />
+                «Reescríbelo más directo, para alumnos de primero.»<br />
+                «¿De dónde sacas esto? Cítame el fragmento exacto.»
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="ex">
+          <div class="ex-num">04</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title">
+                Crea tu primer Proyecto<br />y guarda tres <em>prompts</em>.
+              </h2>
+              <span class="ex-time">15 min</span>
+            </div>
+            <p class="ex-why">
+              Para terminar lo que empezamos en el taller: un Proyecto vivo para
+              una asignatura, con sus archivos y tus prompts favoritos dentro.
+              Mañana ya entras a un espacio que te conoce.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span
+                  >Crea un proyecto nuevo. Nómbralo con la asignatura y el
+                  curso.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span
+                  >Sube tres archivos estables: guía docente, bibliografía y
+                  rúbrica si la tienes.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span
+                  >Escribe unas instrucciones cortas: para qué le usas, qué tono
+                  quieres, qué no debe hacer.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span
+                  >Abre tres chats dentro y deja en cada uno un prompt
+                  reutilizable: resumir, generar preguntas, traducir.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label"
+                >Instrucciones de proyecto · ejemplo</span
+              >
+              <p class="ex-prompt-text">
+                Eres mi ayudante en
+                <em>[asignatura, curso]</em>. Diseñamos preguntas que miden
+                comprensión, no memoria. Tono directo, sin paternalismo, español
+                de España. Cita siempre el material del proyecto y, si un dato
+                no está, dilo en vez de inventarlo.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="close">
+        <span class="close-eyebrow">Al acabar los cuatro</span>
+        <p class="close-text">
+          Si has llegado hasta aquí, ya tienes un proyecto vivo, tres prompts de
+          repuesto y la cabeza puesta en pedir bien. La siguiente sesión —si te
+          apuntas— empieza justo donde lo dejas hoy.
+        </p>
+      </div>
+    </main>
+
+    <footer>CUNEF Universidad · cunef.edu</footer>
+  </body>
+</html>
