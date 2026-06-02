@@ -9,9 +9,16 @@
       );
     </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CUNEF · Repaso interactivo — ¿Hablas ya con Claude?</title>
+    <title
+      data-en="CUNEF · Interactive review — Do you speak Claude yet?"
+      data-es="CUNEF · Repaso interactivo — ¿Hablas ya con Claude?"
+    >
+      CUNEF · Repaso interactivo — ¿Hablas ya con Claude?
+    </title>
     <meta
       name="description"
+      data-en="Interactive review of the basic Claude workshop. 10 challenges to test what you learned. CUNEF Universidad."
+      data-es="Repaso interactivo del taller básico de Claude. 10 retos para comprobar lo aprendido. CUNEF Universidad."
       content="Repaso interactivo del taller básico de Claude. 10 retos para comprobar lo aprendido. CUNEF Universidad."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -663,10 +670,17 @@
         <a href="./index.html" title="Volver al inicio">
           <img class="bar-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
         </a>
-        <span class="bar-sub">· Repaso interactivo</span>
+        <span class="bar-sub"
+          ><span class="lx" lang="en">· Interactive review</span
+          ><span class="lx" lang="es">· Repaso interactivo</span></span
+        >
       </span>
       <div class="bar-progress"><div class="bar-fill" id="barFill"></div></div>
-      <span class="bar-score">Aciertos <b id="scoreNum">0</b>/10</span>
+      <span class="bar-score"
+        ><span class="lx" lang="en">Correct</span
+        ><span class="lx" lang="es">Aciertos</span>
+        <b id="scoreNum">0</b>/10</span
+      >
       <div
         class="lang-toggle"
         id="langToggle"
@@ -682,20 +696,48 @@
       <!-- INTRO -->
       <section class="screen" id="introScreen">
         <div class="hero">
-          <span class="hero-kicker">Sesión 1 · Repaso</span>
-          <h1>¿Hablas ya<br />con <em>Claude</em>?</h1>
-          <p>
+          <span class="hero-kicker"
+            ><span class="lx" lang="en">Session 1 · Review</span
+            ><span class="lx" lang="es">Sesión 1 · Repaso</span></span
+          >
+          <h1 class="lx" lang="en">Do you speak<br /><em>Claude</em> yet?</h1>
+          <h1 class="lx" lang="es">¿Hablas ya<br />con <em>Claude</em>?</h1>
+          <p class="lx" lang="en">
+            Ten quick challenges to test what you take away from the session:
+            what Claude is, the prompt recipe, use cases, files, projects and
+            judgment. With an explanation for every answer.
+          </p>
+          <p class="lx" lang="es">
             Diez retos rápidos para comprobar lo que te llevas de la sesión: qué
             es Claude, la receta del prompt, los casos de uso, los archivos, los
             proyectos y el criterio. Con explicación en cada respuesta.
           </p>
           <div class="hero-meta">
-            <div><span class="n">10</span><span class="l">Retos</span></div>
-            <div><span class="n">~3′</span><span class="l">Minutos</span></div>
-            <div><span class="n">0</span><span class="l">Riesgo</span></div>
+            <div>
+              <span class="n">10</span
+              ><span class="l"
+                ><span class="lx" lang="en">Challenges</span
+                ><span class="lx" lang="es">Retos</span></span
+              >
+            </div>
+            <div>
+              <span class="n">~3′</span
+              ><span class="l"
+                ><span class="lx" lang="en">Minutes</span
+                ><span class="lx" lang="es">Minutos</span></span
+              >
+            </div>
+            <div>
+              <span class="n">0</span
+              ><span class="l"
+                ><span class="lx" lang="en">Risk</span
+                ><span class="lx" lang="es">Riesgo</span></span
+              >
+            </div>
           </div>
           <button class="btn btn-primary btn-lg" id="startBtn">
-            Empezar el repaso →
+            <span class="lx" lang="en">Start the review →</span
+            ><span class="lx" lang="es">Empezar el repaso →</span>
           </button>
         </div>
       </section>
@@ -704,8 +746,8 @@
       <section class="screen" id="quizScreen" hidden>
         <div class="card">
           <div class="qmeta">
-            <span id="qCounter">Reto 1 / 10</span>
-            <span class="tag" id="qType">Opción única</span>
+            <span id="qCounter"></span>
+            <span class="tag" id="qType"></span>
           </div>
           <h2 class="qtext" id="qText"></h2>
           <p class="qhint" id="qHint"></p>
@@ -717,9 +759,10 @@
         </div>
         <div class="actions">
           <button class="btn btn-primary" id="checkBtn" disabled>
-            Comprobar
+            <span class="lx" lang="en">Check</span
+            ><span class="lx" lang="es">Comprobar</span>
           </button>
-          <button class="btn btn-ink" id="nextBtn" hidden>Siguiente →</button>
+          <button class="btn btn-ink" id="nextBtn" hidden></button>
         </div>
       </section>
 
@@ -736,10 +779,17 @@
           <p id="resMsg"></p>
           <div class="results-actions">
             <button class="btn btn-primary" id="replayBtn">
-              Repetir el repaso
+              <span class="lx" lang="en">Repeat the review</span
+              ><span class="lx" lang="es">Repetir el repaso</span>
             </button>
-            <a class="btn btn-ghost" href="./sesion.html">Ver la sesión</a>
-            <a class="btn btn-ghost" href="./index.html">← Inicio</a>
+            <a class="btn btn-ghost" href="./sesion.html"
+              ><span class="lx" lang="en">View the session</span
+              ><span class="lx" lang="es">Ver la sesión</span></a
+            >
+            <a class="btn btn-ghost" href="./index.html"
+              >← <span class="lx" lang="en">Home</span
+              ><span class="lx" lang="es">Inicio</span></a
+            >
           </div>
         </div>
       </section>
@@ -750,164 +800,356 @@
       // =====================================================
       // Repaso interactivo — motor de preguntas
       // =====================================================
+
+      // ---- i18n helper ----
+      function L(en, es) {
+        return (document.documentElement.dataset.lang || "en") === "es"
+          ? es
+          : en;
+      }
+
       const TYPE_LABEL = {
-        choice: "Opción única",
-        multi: "Opción múltiple",
-        classify: "Clasifica",
+        choice: { en: "Single choice", es: "Opción única" },
+        multi: { en: "Multiple choice", es: "Opción múltiple" },
+        classify: { en: "Classify", es: "Clasifica" },
       };
 
       const QUESTIONS = [
         {
           type: "choice",
-          q: "Antes que nada: ¿qué es Claude?",
+          q: {
+            en: "First of all: what is Claude?",
+            es: "Antes que nada: ¿qué es Claude?",
+          },
           options: [
-            "Un buscador que rastrea internet en tiempo real",
-            "Un modelo de lenguaje con el que conversas",
-            "Una base de datos de hechos verificados",
-            "Un corrector ortográfico avanzado",
+            {
+              en: "A search engine that crawls the internet in real time",
+              es: "Un buscador que rastrea internet en tiempo real",
+            },
+            {
+              en: "A language model you have a conversation with",
+              es: "Un modelo de lenguaje con el que conversas",
+            },
+            {
+              en: "A database of verified facts",
+              es: "Una base de datos de hechos verificados",
+            },
+            {
+              en: "An advanced spell-checker",
+              es: "Un corrector ortográfico avanzado",
+            },
           ],
           correct: 1,
-          explain:
-            "Claude predice y trabaja texto: redacta, resume, traduce y razona. No es un buscador ni una base de datos verificada de hechos.",
+          explain: {
+            en: "Claude predicts and works with text: it drafts, summarises, translates and reasons. It is not a search engine nor a verified fact database.",
+            es: "Claude predice y trabaja texto: redacta, resume, traduce y razona. No es un buscador ni una base de datos verificada de hechos.",
+          },
         },
         {
           type: "classify",
-          q: "¿Buscador o Claude? Coloca cada tarea donde toca.",
-          buckets: ["Buscador", "Claude"],
-          items: [
-            { text: "Saber qué pasó en las noticias de ayer", bucket: 0 },
-            {
-              text: "Convertir 30 páginas en 10 preguntas de examen",
-              bucket: 1,
-            },
-            { text: "Conseguir una lista de enlaces para leer tú", bucket: 0 },
-            { text: "Redactar un resumen a la medida de tu clase", bucket: 1 },
+          q: {
+            en: "Search engine or Claude? Place each task where it belongs.",
+            es: "¿Buscador o Claude? Coloca cada tarea donde toca.",
+          },
+          buckets: [
+            { en: "Search engine", es: "Buscador" },
+            { en: "Claude", es: "Claude" },
           ],
-          explain:
-            "El buscador da enlaces y tiempo real; Claude transforma y redacta partiendo de tu contexto. Si necesitas la noticia de ayer, buscador.",
-        },
-        {
-          type: "multi",
-          q: "¿Cuáles son limitaciones reales de Claude?",
-          hint: "Marca todas las que apliquen.",
-          options: [
-            "Tiene una fecha de corte de conocimiento",
-            "Puede inventar citas o datos con total seguridad",
-            "No entiende idiomas distintos del inglés",
-            "A veces conviene darle tú la fuente buena",
-          ],
-          correct: [0, 1, 3],
-          explain:
-            "Fecha de corte y alucinaciones son reales: por eso le das tú la fuente y verificas lo crítico. Lo de los idiomas no: traduce con soltura.",
-        },
-        {
-          type: "classify",
-          q: "La receta del prompt. Etiqueta cada fragmento.",
-          buckets: ["Contexto", "Tarea", "Formato", "Tono"],
           items: [
             {
-              text: "«Soy profesora de Historia y es para 3.º de Grado»",
+              text: {
+                en: "Find out what happened in yesterday's news",
+                es: "Saber qué pasó en las noticias de ayer",
+              },
               bucket: 0,
             },
-            { text: "«Resume la tesis y las pruebas principales»", bucket: 1 },
             {
-              text: "«En 250 palabras, tres párrafos, sin viñetas»",
-              bucket: 2,
+              text: {
+                en: "Turn 30 pages into 10 exam questions",
+                es: "Convertir 30 páginas en 10 preguntas de examen",
+              },
+              bucket: 1,
             },
             {
-              text: "«Académico pero accesible, sin jerga para iniciados»",
-              bucket: 3,
+              text: {
+                en: "Get a list of links to read yourself",
+                es: "Conseguir una lista de enlaces para leer tú",
+              },
+              bucket: 0,
+            },
+            {
+              text: {
+                en: "Write a tailor-made summary for your class",
+                es: "Redactar un resumen a la medida de tu clase",
+              },
+              bucket: 1,
             },
           ],
-          explain:
-            "Contexto + Tarea + Formato + Tono. En ese orden le quitas margen para inventar y le dices exactamente qué esperas.",
+          explain: {
+            en: "A search engine gives links and real-time info; Claude transforms and drafts from your context. If you need yesterday's news, use a search engine.",
+            es: "El buscador da enlaces y tiempo real; Claude transforma y redacta partiendo de tu contexto. Si necesitas la noticia de ayer, buscador.",
+          },
         },
         {
-          type: "choice",
-          q: "Dos versiones del mismo encargo. ¿Cuál funciona mejor?",
+          type: "multi",
+          q: {
+            en: "Which are real limitations of Claude?",
+            es: "¿Cuáles son limitaciones reales de Claude?",
+          },
+          hint: {
+            en: "Select all that apply.",
+            es: "Marca todas las que apliquen.",
+          },
           options: [
-            "«resume este paper»",
-            "«Soy profe de 3.º; resúmeme la tesis y tres pruebas en 250 palabras, tono accesible»",
+            {
+              en: "It has a knowledge cut-off date",
+              es: "Tiene una fecha de corte de conocimiento",
+            },
+            {
+              en: "It can make up quotes or data with complete confidence",
+              es: "Puede inventar citas o datos con total seguridad",
+            },
+            {
+              en: "It only understands English",
+              es: "No entiende idiomas distintos del inglés",
+            },
+            {
+              en: "Sometimes it's better if you supply a good source yourself",
+              es: "A veces conviene darle tú la fuente buena",
+            },
           ],
-          correct: 1,
-          explain:
-            "El segundo tiene contexto, una tarea concreta, formato y tono. El primero lo deja todo a la imaginación del modelo.",
-        },
-        {
-          type: "choice",
-          q: "La primera respuesta no te convence del todo. ¿Qué haces?",
-          options: [
-            "Empiezo una conversación nueva desde cero",
-            "Le doy una instrucción más para reencauzar: «más corto», «céntrate en X», «cambia el tono»",
-          ],
-          correct: 1,
-          explain:
-            "Conversar es justo la ventaja sobre un buscador: corrige e itera sobre lo que ya hay. No vuelvas a empezar de cero.",
+          correct: [0, 1, 3],
+          explain: {
+            en: "Cut-off date and hallucinations are real: that's why you supply the source and verify critical facts. The language limitation is false: it translates fluently.",
+            es: "Fecha de corte y alucinaciones son reales: por eso le das tú la fuente y verificas lo crítico. Lo de los idiomas no: traduce con soltura.",
+          },
         },
         {
           type: "classify",
-          q: "Empareja cada necesidad con su caso de uso.",
+          q: {
+            en: "The prompt recipe. Label each fragment.",
+            es: "La receta del prompt. Etiqueta cada fragmento.",
+          },
           buckets: [
-            "Preguntas",
-            "Caso práctico",
-            "Explicar a niveles",
-            "Traducir",
+            { en: "Context", es: "Contexto" },
+            { en: "Task", es: "Tarea" },
+            { en: "Format", es: "Formato" },
+            { en: "Tone", es: "Tono" },
           ],
           items: [
-            { text: "10 preguntas de comprensión de un capítulo", bucket: 0 },
-            { text: "Un enunciado con su rúbrica para corregir", bucket: 1 },
             {
-              text: "El mismo concepto para bachillerato, grado y máster",
+              text: {
+                en: "«I am a History teacher and this is for 3rd-year undergrads»",
+                es: "«Soy profesora de Historia y es para 3.º de Grado»",
+              },
+              bucket: 0,
+            },
+            {
+              text: {
+                en: "«Summarise the thesis and the main evidence»",
+                es: "«Resume la tesis y las pruebas principales»",
+              },
+              bucket: 1,
+            },
+            {
+              text: {
+                en: "«In 250 words, three paragraphs, no bullet points»",
+                es: "«En 250 palabras, tres párrafos, sin viñetas»",
+              },
               bucket: 2,
             },
             {
-              text: "Un paper en inglés respetando la jerga del campo",
+              text: {
+                en: "«Academic but accessible, no jargon for insiders»",
+                es: "«Académico pero accesible, sin jerga para iniciados»",
+              },
               bucket: 3,
             },
           ],
-          explain:
-            "Cada caso tiene su prompt-plantilla en la sesión: generar preguntas, diseñar casos prácticos, explicar a tres niveles y traducir bibliografía.",
-        },
-        {
-          type: "multi",
-          q: "¿Qué puedes darle a Claude para trabajar?",
-          hint: "Marca todo lo válido.",
-          options: [
-            "Un PDF de un paper o un capítulo",
-            "Tus apuntes en Word o una hoja de cálculo / CSV",
-            "Una imagen, una captura o un diagrama",
-            "Acceso a tu cuenta de correo para que lea tus emails",
-          ],
-          correct: [0, 1, 2],
-          explain:
-            "PDF, documentos, datos e imágenes, sí: tú eliges qué subir. No le das acceso a tus cuentas; le entregas archivos concretos.",
+          explain: {
+            en: "Context + Task + Format + Tone. In that order you remove room for invention and tell it exactly what you expect.",
+            es: "Contexto + Tarea + Formato + Tono. En ese orden le quitas margen para inventar y le dices exactamente qué esperas.",
+          },
         },
         {
           type: "choice",
-          q: "¿Qué es un Proyecto en Claude?",
+          q: {
+            en: "Two versions of the same request. Which works better?",
+            es: "Dos versiones del mismo encargo. ¿Cuál funciona mejor?",
+          },
           options: [
-            "Una conversación simplemente más larga",
-            "Un contenedor con archivos, instrucciones y conversaciones que persiste",
-            "Un plan de pago premium",
-            "Una carpeta en tu ordenador",
+            { en: "«summarise this paper»", es: "«resume este paper»" },
+            {
+              en: "«I'm a 3rd-year teacher; summarise the thesis and three pieces of evidence in 250 words, accessible tone»",
+              es: "«Soy profe de 3.º; resúmeme la tesis y tres pruebas en 250 palabras, tono accesible»",
+            },
           ],
           correct: 1,
-          explain:
-            "El Proyecto recuerda tu contexto: archivos siempre a mano, instrucciones fijas y tus conversaciones organizadas. No repites el contexto cada vez.",
+          explain: {
+            en: "The second has context, a concrete task, format and tone. The first leaves everything to the model's imagination.",
+            es: "El segundo tiene contexto, una tarea concreta, formato y tono. El primero lo deja todo a la imaginación del modelo.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "The first response doesn't quite convince you. What do you do?",
+            es: "La primera respuesta no te convence del todo. ¿Qué haces?",
+          },
+          options: [
+            {
+              en: "I start a new conversation from scratch",
+              es: "Empiezo una conversación nueva desde cero",
+            },
+            {
+              en: "I give it one more instruction to steer it: «shorter», «focus on X», «change the tone»",
+              es: "Le doy una instrucción más para reencauzar: «más corto», «céntrate en X», «cambia el tono»",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "Conversing is precisely the advantage over a search engine: correct and iterate on what's already there. Don't start from scratch.",
+            es: "Conversar es justo la ventaja sobre un buscador: corrige e itera sobre lo que ya hay. No vuelvas a empezar de cero.",
+          },
+        },
+        {
+          type: "classify",
+          q: {
+            en: "Match each need to its use case.",
+            es: "Empareja cada necesidad con su caso de uso.",
+          },
+          buckets: [
+            { en: "Questions", es: "Preguntas" },
+            { en: "Case study", es: "Caso práctico" },
+            { en: "Explain at levels", es: "Explicar a niveles" },
+            { en: "Translate", es: "Traducir" },
+          ],
+          items: [
+            {
+              text: {
+                en: "10 comprehension questions from a chapter",
+                es: "10 preguntas de comprensión de un capítulo",
+              },
+              bucket: 0,
+            },
+            {
+              text: {
+                en: "A scenario with its rubric for grading",
+                es: "Un enunciado con su rúbrica para corregir",
+              },
+              bucket: 1,
+            },
+            {
+              text: {
+                en: "The same concept for A-level, undergrad and masters",
+                es: "El mismo concepto para bachillerato, grado y máster",
+              },
+              bucket: 2,
+            },
+            {
+              text: {
+                en: "A paper in English respecting the field's jargon",
+                es: "Un paper en inglés respetando la jerga del campo",
+              },
+              bucket: 3,
+            },
+          ],
+          explain: {
+            en: "Each case has its prompt-template in the session: generating questions, designing case studies, explaining at three levels and translating bibliography.",
+            es: "Cada caso tiene su prompt-plantilla en la sesión: generar preguntas, diseñar casos prácticos, explicar a tres niveles y traducir bibliografía.",
+          },
         },
         {
           type: "multi",
-          q: "Privacidad y criterio: ¿qué deberías evitar?",
-          hint: "Marca todo lo que NO conviene hacer.",
+          q: {
+            en: "What can you give Claude to work with?",
+            es: "¿Qué puedes darle a Claude para trabajar?",
+          },
+          hint: { en: "Select everything valid.", es: "Marca todo lo válido." },
           options: [
-            "Subir exámenes con el nombre del alumno sin anonimizar",
-            "Dejar que la IA ponga la nota final sin que tú la revises",
-            "Usarla para un primer borrador de corrección",
-            "Verificar los datos críticos antes de fiarte",
+            {
+              en: "A PDF of a paper or a chapter",
+              es: "Un PDF de un paper o un capítulo",
+            },
+            {
+              en: "Your notes in Word or a spreadsheet / CSV",
+              es: "Tus apuntes en Word o una hoja de cálculo / CSV",
+            },
+            {
+              en: "An image, a screenshot or a diagram",
+              es: "Una imagen, una captura o un diagrama",
+            },
+            {
+              en: "Access to your email account so it can read your emails",
+              es: "Acceso a tu cuenta de correo para que lea tus emails",
+            },
+          ],
+          correct: [0, 1, 2],
+          explain: {
+            en: "PDF, documents, data and images, yes: you choose what to upload. You don't give it access to your accounts; you hand it specific files.",
+            es: "PDF, documentos, datos e imágenes, sí: tú eliges qué subir. No le das acceso a tus cuentas; le entregas archivos concretos.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "What is a Project in Claude?",
+            es: "¿Qué es un Proyecto en Claude?",
+          },
+          options: [
+            {
+              en: "Simply a longer conversation",
+              es: "Una conversación simplemente más larga",
+            },
+            {
+              en: "A container with files, instructions and conversations that persists",
+              es: "Un contenedor con archivos, instrucciones y conversaciones que persiste",
+            },
+            { en: "A premium paid plan", es: "Un plan de pago premium" },
+            {
+              en: "A folder on your computer",
+              es: "Una carpeta en tu ordenador",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "The Project remembers your context: files always at hand, fixed instructions and your conversations organised. You don't repeat the context each time.",
+            es: "El Proyecto recuerda tu contexto: archivos siempre a mano, instrucciones fijas y tus conversaciones organizadas. No repites el contexto cada vez.",
+          },
+        },
+        {
+          type: "multi",
+          q: {
+            en: "Privacy and judgment: what should you avoid?",
+            es: "Privacidad y criterio: ¿qué deberías evitar?",
+          },
+          hint: {
+            en: "Select everything you should NOT do.",
+            es: "Marca todo lo que NO conviene hacer.",
+          },
+          options: [
+            {
+              en: "Uploading exams with the student's name without anonymising",
+              es: "Subir exámenes con el nombre del alumno sin anonimizar",
+            },
+            {
+              en: "Letting the AI give the final grade without you reviewing it",
+              es: "Dejar que la IA ponga la nota final sin que tú la revises",
+            },
+            {
+              en: "Using it for a first draft correction",
+              es: "Usarla para un primer borrador de corrección",
+            },
+            {
+              en: "Verifying critical data before trusting it",
+              es: "Verificar los datos críticos antes de fiarte",
+            },
           ],
           correct: [0, 1],
-          explain:
-            "Anonimiza los datos de alumnos y quédate con el criterio: la nota final no se delega. Usarla de borrador y verificar, en cambio, es justo lo correcto.",
+          explain: {
+            en: "Anonymise student data and keep the judgment: the final grade is not delegated. Using it as a draft and verifying, on the other hand, is exactly right.",
+            es: "Anonimiza los datos de alumnos y quédate con el criterio: la nota final no se delega. Usarla de borrador y verificar, en cambio, es justo lo correcto.",
+          },
         },
       ];
 
@@ -954,13 +1196,19 @@
         checkBtn.hidden = false;
         checkBtn.disabled = true;
         nextBtn.textContent =
-          idx === TOTAL - 1 ? "Ver resultados →" : "Siguiente →";
+          idx === TOTAL - 1
+            ? L("See results →", "Ver resultados →")
+            : L("Next →", "Siguiente →");
 
-        $("qCounter").textContent = `Reto ${idx + 1} / ${TOTAL}`;
-        $("qType").textContent = TYPE_LABEL[item.type];
-        $("qText").textContent = item.q;
-        $("qHint").textContent = item.hint || "";
-        $("qHint").style.display = item.hint ? "block" : "none";
+        $("qCounter").textContent = L(
+          `Challenge ${idx + 1} / ${TOTAL}`,
+          `Reto ${idx + 1} / ${TOTAL}`,
+        );
+        $("qType").textContent = TYPE_LABEL[item.type][L("en", "es")];
+        $("qText").textContent = item.q[L("en", "es")];
+        const hint = item.hint ? item.hint[L("en", "es")] : "";
+        $("qHint").textContent = hint;
+        $("qHint").style.display = hint ? "block" : "none";
 
         qBody.innerHTML = "";
         if (item.type === "choice") renderChoice(item);
@@ -981,8 +1229,8 @@
         sel = null;
         const wrap = document.createElement("div");
         wrap.className = "opts";
-        item.options.forEach((text, i) => {
-          const b = optEl(text, false);
+        item.options.forEach((opt, i) => {
+          const b = optEl(opt[L("en", "es")], false);
           b.addEventListener("click", () => {
             if (answered) return;
             sel = i;
@@ -1005,8 +1253,8 @@
         sel = new Set();
         const wrap = document.createElement("div");
         wrap.className = "opts";
-        item.options.forEach((text, i) => {
-          const b = optEl(text, true);
+        item.options.forEach((opt, i) => {
+          const b = optEl(opt[L("en", "es")], true);
           b.addEventListener("click", () => {
             if (answered) return;
             if (sel.has(i)) {
@@ -1035,14 +1283,14 @@
           row.dataset.i = i;
           const t = document.createElement("div");
           t.className = "citem-text";
-          t.textContent = it.text;
+          t.textContent = it.text[L("en", "es")];
           row.appendChild(t);
           const bks = document.createElement("div");
           bks.className = "buckets";
-          item.buckets.forEach((name, b) => {
+          item.buckets.forEach((bucket, b) => {
             const btn = document.createElement("button");
             btn.className = "bkt";
-            btn.textContent = name;
+            btn.textContent = bucket[L("en", "es")];
             btn.addEventListener("click", () => {
               if (answered) return;
               sel[i] = b;
@@ -1105,7 +1353,9 @@
             });
             const badge = document.createElement("span");
             badge.className = "res " + (good ? "ok" : "no");
-            badge.textContent = good ? "BIEN" : item.buckets[it.bucket];
+            badge.textContent = good
+              ? L("CORRECT", "BIEN")
+              : item.buckets[it.bucket][L("en", "es")];
             row.querySelector(".citem-text").appendChild(badge);
           });
         }
@@ -1115,8 +1365,10 @@
 
         feedback.hidden = false;
         feedback.className = "feedback " + (ok ? "good" : "bad");
-        $("fbHead").textContent = ok ? "¡Correcto!" : "Casi";
-        $("fbText").textContent = item.explain;
+        $("fbHead").textContent = ok
+          ? L("Correct!", "¡Correcto!")
+          : L("Almost", "Casi");
+        $("fbText").textContent = item.explain[L("en", "es")];
 
         checkBtn.hidden = true;
         nextBtn.hidden = false;
@@ -1147,21 +1399,38 @@
 
         let title, msg;
         if (pct >= 90) {
-          title = "Dominas a <em>Claude</em>.";
-          msg =
-            "Tienes la receta interiorizada y los casos claros. Ya puedes montar tu Proyecto y empezar a ahorrar tiempo de verdad.";
+          title = L(
+            "You master <em>Claude</em>.",
+            "Dominas a <em>Claude</em>.",
+          );
+          msg = L(
+            "You have the recipe internalised and the use cases clear. You can now set up your Project and start saving real time.",
+            "Tienes la receta interiorizada y los casos claros. Ya puedes montar tu Proyecto y empezar a ahorrar tiempo de verdad.",
+          );
         } else if (pct >= 70) {
-          title = "Muy <em>bien</em> encaminado.";
-          msg =
-            "Lo esencial lo tienes. Un repaso a los fallos y estarás listo para llevarlo a tus asignaturas mañana mismo.";
+          title = L(
+            "Very well <em>on track</em>.",
+            "Muy <em>bien</em> encaminado.",
+          );
+          msg = L(
+            "You have the essentials. A review of the mistakes and you'll be ready to bring it into your subjects tomorrow.",
+            "Lo esencial lo tienes. Un repaso a los fallos y estarás listo para llevarlo a tus asignaturas mañana mismo.",
+          );
         } else if (pct >= 50) {
-          title = "Vas por <em>buen camino</em>.";
-          msg =
-            "Repasa la receta Contexto · Tarea · Formato · Tono y los casos de uso: ahí está la mayor parte de la magia.";
+          title = L(
+            "You're on the <em>right track</em>.",
+            "Vas por <em>buen camino</em>.",
+          );
+          msg = L(
+            "Review the Context · Task · Format · Tone recipe and the use cases: that's where most of the magic is.",
+            "Repasa la receta Contexto · Tarea · Formato · Tono y los casos de uso: ahí está la mayor parte de la magia.",
+          );
         } else {
-          title = "Toca <em>repasar</em>.";
-          msg =
-            "Sin prisa: vuelve a la sesión, fíjate en la anatomía del prompt y prueba un caso real. Después, repite este repaso.";
+          title = L("Time to <em>review</em>.", "Toca <em>repasar</em>.");
+          msg = L(
+            "No rush: go back to the session, focus on the anatomy of the prompt and try a real case. Then repeat this review.",
+            "Sin prisa: vuelve a la sesión, fíjate en la anatomía del prompt y prueba un caso real. Después, repite este repaso.",
+          );
         }
         $("resTitle").innerHTML = title;
         $("resMsg").textContent = msg;
@@ -1205,6 +1474,71 @@
         if (e.key === "Enter") {
           if (!quizScreen.hidden && !nextBtn.hidden) next();
           else if (!quizScreen.hidden && !checkBtn.disabled) check();
+        }
+      });
+
+      // ---- re-localise on language change ----
+      document.addEventListener("langchange", function () {
+        // Re-render whichever screen is active
+        if (!quizScreen.hidden) {
+          // Preserve answered state: if already answered, re-render then re-check display
+          const wasAnswered = answered;
+          if (!wasAnswered) {
+            // Not yet answered: safe to fully re-render question
+            renderQuestion();
+          } else {
+            // Question already answered: update texts without re-grading
+            const item = QUESTIONS[idx];
+            $("qCounter").textContent = L(
+              `Challenge ${idx + 1} / ${TOTAL}`,
+              `Reto ${idx + 1} / ${TOTAL}`,
+            );
+            $("qType").textContent = TYPE_LABEL[item.type][L("en", "es")];
+            $("qText").textContent = item.q[L("en", "es")];
+            const hint = item.hint ? item.hint[L("en", "es")] : "";
+            $("qHint").textContent = hint;
+            $("qHint").style.display = hint ? "block" : "none";
+            nextBtn.textContent =
+              idx === TOTAL - 1
+                ? L("See results →", "Ver resultados →")
+                : L("Next →", "Siguiente →");
+            // Update feedback head/text
+            $("fbHead").textContent = feedback.classList.contains("good")
+              ? L("Correct!", "¡Correcto!")
+              : L("Almost", "Casi");
+            $("fbText").textContent = item.explain[L("en", "es")];
+            // Update option texts and classify item texts / bucket labels
+            if (item.type === "choice" || item.type === "multi") {
+              qBody.querySelectorAll(".otext").forEach((span, i) => {
+                span.textContent = item.options[i][L("en", "es")];
+              });
+            } else if (item.type === "classify") {
+              qBody.querySelectorAll(".citem").forEach((row, i) => {
+                const it = item.items[i];
+                // Update item text (first text node of .citem-text, before the badge)
+                const ct = row.querySelector(".citem-text");
+                // The first child is a text node or there's only the badge appended
+                // Replace text content keeping the badge child
+                const badge = ct.querySelector(".res");
+                ct.textContent = it.text[L("en", "es")];
+                if (badge) {
+                  // Update badge text too
+                  const good = badge.classList.contains("ok");
+                  badge.textContent = good
+                    ? L("CORRECT", "BIEN")
+                    : item.buckets[it.bucket][L("en", "es")];
+                  ct.appendChild(badge);
+                }
+                // Update bucket button labels
+                row.querySelectorAll(".bkt").forEach((btn, b) => {
+                  // Preserve classes; just update text
+                  btn.textContent = item.buckets[b][L("en", "es")];
+                });
+              });
+            }
+          }
+        } else if (!resultScreen.hidden) {
+          showResults();
         }
       });
     </script>
