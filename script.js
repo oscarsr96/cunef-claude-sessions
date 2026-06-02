@@ -172,6 +172,10 @@ window.addEventListener("afterprint", () => {
 helpCloseBtn.addEventListener("click", () => {
   helpEl.hidden = true;
 });
+
+// Reajustar la slide visible al cambiar de idioma (el texto cambia de altura)
+document.addEventListener("langchange", () => fitSlide(slides[current]));
+
 helpEl.addEventListener("click", (e) => {
   if (e.target === helpEl) helpEl.hidden = true;
 });

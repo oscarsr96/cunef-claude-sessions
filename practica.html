@@ -2,10 +2,23 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-lang",
+        localStorage.getItem("cunef-lang") || "en",
+      );
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CUNEF · Práctica — Llévatelo a casa</title>
+    <title
+      data-en="CUNEF · Practice — Take it home"
+      data-es="CUNEF · Práctica — Llévatelo a casa"
+    >
+      CUNEF · Práctica — Llévatelo a casa
+    </title>
     <meta
       name="description"
+      data-en="Four mini-exercises to complete at home after the basic Claude workshop. CUNEF Universidad."
+      data-es="Cuatro mini-ejercicios para hacer en casa tras el taller básico de Claude. CUNEF Universidad."
       content="Cuatro mini-ejercicios para hacer en casa tras el taller básico de Claude. CUNEF Universidad."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -367,36 +380,109 @@
           padding: 36px 22px 64px;
         }
       }
+
+      /* ---------- i18n: ocultar idioma inactivo ---------- */
+      html[data-lang="en"] .lx[lang="es"] {
+        display: none !important;
+      }
+      html[data-lang="es"] .lx[lang="en"] {
+        display: none !important;
+      }
+
+      /* ---------- Selector de idioma ---------- */
+      .lang-toggle {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1px solid var(--line, #d8d8d8);
+        border-radius: 999px;
+        overflow: hidden;
+        font-family: var(--sans, system-ui, sans-serif);
+      }
+      .lang-toggle button {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-mute, #777);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 5px 12px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .lang-toggle button.is-active {
+        background: var(--accent, #ff5700);
+        color: #fff;
+      }
+      @media print {
+        .lang-toggle {
+          display: none !important;
+        }
+      }
     </style>
   </head>
   <body>
     <header class="bar">
-      <a class="bar-brand" href="./index.html" title="Volver al inicio">
+      <a
+        class="bar-brand"
+        href="./index.html"
+        data-en-title="Back to home"
+        data-es-title="Volver al inicio"
+        title="Volver al inicio"
+      >
         <img class="bar-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
         <span class="bar-sep">·</span>
-        <span class="bar-context">Práctica · nivel básico</span>
+        <span class="bar-context lx" lang="en">Practice · basic level</span
+        ><span class="bar-context lx" lang="es">Práctica · nivel básico</span>
       </a>
       <div class="bar-spacer"></div>
-      <a class="bar-back" href="./index.html">Volver al menú</a>
+      <a class="bar-back" href="./index.html"
+        ><span class="lx" lang="en">Back to menu</span
+        ><span class="lx" lang="es">Volver al menú</span></a
+      >
+      <div
+        class="lang-toggle"
+        id="langToggle"
+        role="group"
+        aria-label="Language / Idioma"
+      >
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
     </header>
 
     <main>
-      <span class="kicker">CUNEF Universidad · Sesión 1</span>
-      <h1>
+      <span class="kicker lx" lang="en">CUNEF Universidad · Session 1</span
+      ><span class="kicker lx" lang="es">CUNEF Universidad · Sesión 1</span>
+      <h1 class="lx" lang="en">
+        Take it<br />
+        <em>home</em>.
+      </h1>
+      <h1 class="lx" lang="es">
         Llévatelo<br />
         <em>a casa</em>.
       </h1>
-      <p class="intro">
+      <p class="intro lx" lang="en">
+        Four mini-exercises to complete on your own during the week after the
+        workshop. Each one is designed to consolidate a specific concept from
+        class so you arrive the next day with something finished.
+      </p>
+      <p class="intro lx" lang="es">
         Cuatro mini-ejercicios para hacer solo, durante la semana posterior al
         taller. Cada uno está pensado para fijar una pieza concreta de lo que
         vimos en clase y para que vayas con algo terminado al día siguiente.
       </p>
       <div class="meta-row">
-        <span>4 ejercicios</span>
+        <span class="lx" lang="en">4 exercises</span
+        ><span class="lx" lang="es">4 ejercicios</span>
         <span class="sep">·</span>
-        <span>~45 minutos en total</span>
+        <span class="lx" lang="en">~45 minutes total</span
+        ><span class="lx" lang="es">~45 minutos en total</span>
         <span class="sep">·</span>
-        <span>solo necesitas tu cuenta de Claude</span>
+        <span class="lx" lang="en">all you need is your Claude account</span
+        ><span class="lx" lang="es">solo necesitas tu cuenta de Claude</span>
       </div>
 
       <div class="exercises">
@@ -405,10 +491,20 @@
           <div class="ex-num">01</div>
           <div class="ex-body">
             <div class="ex-head">
-              <h2 class="ex-title">Tu primer resumen<br />de un artículo.</h2>
+              <h2 class="ex-title lx" lang="en">
+                Your first summary<br />of an article.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Tu primer resumen<br />de un artículo.
+              </h2>
               <span class="ex-time">10 min</span>
             </div>
-            <p class="ex-why">
+            <p class="ex-why lx" lang="en">
+              Consolidates the most useful skill from day one: requesting a
+              structured summary that cites the page for each idea. You finish
+              with a ready-made outline for a class or a meeting.
+            </p>
+            <p class="ex-why lx" lang="es">
               Fija la pieza más útil del primer día: pedir un resumen
               estructurado que cite la página de cada idea. Sales con un guion
               listo para una clase o una reunión.
@@ -416,35 +512,50 @@
             <div class="ex-steps">
               <div class="ex-step">
                 <span class="ex-step-num">01</span>
-                <span
+                <span class="lx" lang="en"
+                  >Grab a PDF you already have: an article, a chapter, or a
+                  report.</span
+                ><span class="lx" lang="es"
                   >Coge un PDF que ya tengas a mano: un artículo, un capítulo o
                   un informe.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">02</span>
-                <span
+                <span class="lx" lang="en"
+                  >Upload it to Claude (paperclip button). No project needed
+                  yet.</span
+                ><span class="lx" lang="es"
                   >Súbelo a Claude (botón del clip). No hace falta proyecto
                   todavía.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">03</span>
-                <span
+                <span class="lx" lang="en"
+                  >Paste the template below. Replace <em>[field]</em> and
+                  <em>[level]</em> with your own.</span
+                ><span class="lx" lang="es"
                   >Pega la plantilla de abajo. Cambia <em>[campo]</em> y
                   <em>[nivel]</em> por los tuyos.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">04</span>
-                <span
+                <span class="lx" lang="en"
+                  >Verify one or two pages: is what it says actually
+                  there?</span
+                ><span class="lx" lang="es"
                   >Verifica una o dos páginas: ¿lo que dice está realmente
                   ahí?</span
                 >
               </div>
             </div>
             <div class="ex-prompt">
-              <span class="ex-prompt-label">Plantilla para empezar</span>
+              <span class="ex-prompt-label lx" lang="en">Starter template</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Plantilla para empezar</span
+              >
               <p class="ex-prompt-text">
                 Te paso un artículo de <em>[campo]</em> que voy a usar en una
                 clase de <em>[nivel]</em>. Hazme un resumen estructurado con:
@@ -462,12 +573,20 @@
           <div class="ex-num">02</div>
           <div class="ex-body">
             <div class="ex-head">
-              <h2 class="ex-title">
+              <h2 class="ex-title lx" lang="en">
+                Three versions<br />of the same <em>explanation</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
                 Tres versiones<br />de la misma <em>explicación</em>.
               </h2>
               <span class="ex-time">10 min</span>
             </div>
-            <p class="ex-why">
+            <p class="ex-why lx" lang="en">
+              Reinforces the recipe of <em>context + task + format + tone</em>
+              and gives you three real versions of the same concept: one to open
+              class, one to go deeper, and one for colleagues.
+            </p>
+            <p class="ex-why lx" lang="es">
               Para fijar la receta de <em>contexto + tarea + formato + tono</em>
               y para acabar con tres versiones reales del mismo concepto: una
               para abrir clase, una para profundizar y una para colegas.
@@ -475,35 +594,49 @@
             <div class="ex-steps">
               <div class="ex-step">
                 <span class="ex-step-num">01</span>
-                <span
+                <span class="lx" lang="en"
+                  >Choose a concept you need to explain soon in class.</span
+                ><span class="lx" lang="es"
                   >Elige un concepto que tengas que explicar pronto en
                   clase.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">02</span>
-                <span
+                <span class="lx" lang="en"
+                  >Request the three versions using the template. Mark the
+                  levels that interest you most.</span
+                ><span class="lx" lang="es"
                   >Pídele las tres versiones con la plantilla. Marca los niveles
                   que más te interesen.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">03</span>
-                <span
+                <span class="lx" lang="en"
+                  >If the simplest version sounds weak, ask for an everyday
+                  analogy to strengthen it.</span
+                ><span class="lx" lang="es"
                   >Si la versión más sencilla suena floja, pídele un ejemplo
                   cotidiano para reforzarla.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">04</span>
-                <span
+                <span class="lx" lang="en"
+                  >Save the version that works best in your notes: you already
+                  have something written for tomorrow.</span
+                ><span class="lx" lang="es"
                   >Guarda la versión que más te sirva en tus notas: ya tienes
                   algo escrito para mañana.</span
                 >
               </div>
             </div>
             <div class="ex-prompt">
-              <span class="ex-prompt-label">Plantilla para empezar</span>
+              <span class="ex-prompt-label lx" lang="en">Starter template</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Plantilla para empezar</span
+              >
               <p class="ex-prompt-text">
                 Explícame el concepto de <em>[concepto]</em> en tres versiones:
                 una para un alumno de bachillerato con una analogía cotidiana,
@@ -521,12 +654,20 @@
           <div class="ex-num">03</div>
           <div class="ex-body">
             <div class="ex-head">
-              <h2 class="ex-title">
+              <h2 class="ex-title lx" lang="en">
+                Iterate a bad prompt<br />until it <em>delivers</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
                 Itera un prompt malo<br />hasta que <em>rinda</em>.
               </h2>
               <span class="ex-time">10 min</span>
             </div>
-            <p class="ex-why">
+            <p class="ex-why lx" lang="en">
+              Builds the habit of not giving up on the first attempt: the first
+              prompt is almost never the right one. You also practise reading
+              responses critically.
+            </p>
+            <p class="ex-why lx" lang="es">
               Para fijar el reflejo de no rendirte al primer intento: el primer
               prompt casi nunca es el bueno. Practicas también la lectura
               crítica de la respuesta.
@@ -534,35 +675,51 @@
             <div class="ex-steps">
               <div class="ex-step">
                 <span class="ex-step-num">01</span>
-                <span
+                <span class="lx" lang="en"
+                  >Start with a vague prompt on purpose: "give me questions
+                  about this topic".</span
+                ><span class="lx" lang="es"
                   >Empieza con un prompt vago a propósito: «hazme preguntas
                   sobre este tema».</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">02</span>
-                <span
+                <span class="lx" lang="en"
+                  >Review the response critically: right level? any invented
+                  citations? does the format work?</span
+                ><span class="lx" lang="es"
                   >Mira la respuesta con ojo crítico: ¿nivel adecuado? ¿hay
                   citas inventadas? ¿el formato te sirve?</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">03</span>
-                <span
+                <span class="lx" lang="en"
+                  >Rewrite the prompt with the four elements: context, task,
+                  format, tone.</span
+                ><span class="lx" lang="es"
                   >Reescribe el prompt con las cuatro piezas: contexto, tarea,
                   formato, tono.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">04</span>
-                <span
+                <span class="lx" lang="en"
+                  >Iterate using one of the workshop phrases: "go deeper", "a
+                  different register", "focus on…".</span
+                ><span class="lx" lang="es"
                   >Itera con una de las frases del taller: «más a fondo», «otro
                   registro», «céntrate en…».</span
                 >
               </div>
             </div>
             <div class="ex-prompt">
-              <span class="ex-prompt-label">Cuatro frases para iterar</span>
+              <span class="ex-prompt-label lx" lang="en"
+                >Four phrases for iterating</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Cuatro frases para iterar</span
+              >
               <p class="ex-prompt-text">
                 «Resúmelo a la mitad y quédate con lo esencial.»<br />
                 «Amplía el segundo punto con un ejemplo concreto.»<br />
@@ -578,12 +735,20 @@
           <div class="ex-num">04</div>
           <div class="ex-body">
             <div class="ex-head">
-              <h2 class="ex-title">
+              <h2 class="ex-title lx" lang="en">
+                Create your first Project<br />and save three <em>prompts</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
                 Crea tu primer Proyecto<br />y guarda tres <em>prompts</em>.
               </h2>
               <span class="ex-time">15 min</span>
             </div>
-            <p class="ex-why">
+            <p class="ex-why lx" lang="en">
+              Finishes what we started in the workshop: a living Project for a
+              course, with its files and your favourite prompts inside. Tomorrow
+              you open a workspace that already knows you.
+            </p>
+            <p class="ex-why lx" lang="es">
               Para terminar lo que empezamos en el taller: un Proyecto vivo para
               una asignatura, con sus archivos y tus prompts favoritos dentro.
               Mañana ya entras a un espacio que te conoce.
@@ -591,35 +756,48 @@
             <div class="ex-steps">
               <div class="ex-step">
                 <span class="ex-step-num">01</span>
-                <span
+                <span class="lx" lang="en"
+                  >Create a new project. Name it with the course and year.</span
+                ><span class="lx" lang="es"
                   >Crea un proyecto nuevo. Nómbralo con la asignatura y el
                   curso.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">02</span>
-                <span
+                <span class="lx" lang="en"
+                  >Upload three stable files: syllabus, bibliography, and rubric
+                  if you have one.</span
+                ><span class="lx" lang="es"
                   >Sube tres archivos estables: guía docente, bibliografía y
                   rúbrica si la tienes.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">03</span>
-                <span
+                <span class="lx" lang="en"
+                  >Write brief instructions: what you use it for, what tone you
+                  want, what it should not do.</span
+                ><span class="lx" lang="es"
                   >Escribe unas instrucciones cortas: para qué le usas, qué tono
                   quieres, qué no debe hacer.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">04</span>
-                <span
+                <span class="lx" lang="en"
+                  >Open three chats inside and leave a reusable prompt in each:
+                  summarise, generate questions, translate.</span
+                ><span class="lx" lang="es"
                   >Abre tres chats dentro y deja en cada uno un prompt
                   reutilizable: resumir, generar preguntas, traducir.</span
                 >
               </div>
             </div>
             <div class="ex-prompt">
-              <span class="ex-prompt-label"
+              <span class="ex-prompt-label lx" lang="en"
+                >Project instructions · example</span
+              ><span class="ex-prompt-label lx" lang="es"
                 >Instrucciones de proyecto · ejemplo</span
               >
               <p class="ex-prompt-text">
@@ -635,8 +813,14 @@
       </div>
 
       <div class="close">
-        <span class="close-eyebrow">Al acabar los cuatro</span>
-        <p class="close-text">
+        <span class="close-eyebrow lx" lang="en">Once you finish all four</span
+        ><span class="close-eyebrow lx" lang="es">Al acabar los cuatro</span>
+        <p class="close-text lx" lang="en">
+          If you have made it this far, you now have a living project, three
+          spare prompts, and a mindset set on asking well. The next session —if
+          you sign up— picks up exactly where you leave off today.
+        </p>
+        <p class="close-text lx" lang="es">
           Si has llegado hasta aquí, ya tienes un proyecto vivo, tres prompts de
           repuesto y la cabeza puesta en pedir bien. La siguiente sesión —si te
           apuntas— empieza justo donde lo dejas hoy.
@@ -645,5 +829,6 @@
     </main>
 
     <footer>CUNEF Universidad · cunef.edu</footer>
+    <script src="./i18n.js" defer></script>
   </body>
 </html>

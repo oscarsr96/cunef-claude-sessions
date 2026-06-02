@@ -2,10 +2,23 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-lang",
+        localStorage.getItem("cunef-lang") || "en",
+      );
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CUNEF · Repaso intermedio — ¿Le sacas partido a Claude?</title>
+    <title
+      data-en="CUNEF · Intermediate review — Are you getting the most out of Claude?"
+      data-es="CUNEF · Repaso intermedio — ¿Le sacas partido a Claude?"
+    >
+      CUNEF · Repaso intermedio — ¿Le sacas partido a Claude?
+    </title>
     <meta
       name="description"
+      data-en="Interactive review of the intermediate Claude workshop: high-performance prompting, projects and Artifacts. 11 challenges to test what you learned. CUNEF Universidad."
+      data-es="Repaso interactivo del taller intermedio de Claude: prompting que rinde, proyectos y Artifacts. 11 retos para comprobar lo aprendido. CUNEF Universidad."
       content="Repaso interactivo del taller intermedio de Claude: prompting que rinde, proyectos y Artifacts. 11 retos para comprobar lo aprendido. CUNEF Universidad."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -607,6 +620,47 @@
           width: 100%;
         }
       }
+
+      /* ---------- i18n: ocultar idioma inactivo ---------- */
+      html[data-lang="en"] .lx[lang="es"] {
+        display: none !important;
+      }
+      html[data-lang="es"] .lx[lang="en"] {
+        display: none !important;
+      }
+
+      /* ---------- Selector de idioma ---------- */
+      .lang-toggle {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1px solid var(--line, #d8d8d8);
+        border-radius: 999px;
+        overflow: hidden;
+        font-family: var(--sans, system-ui, sans-serif);
+      }
+      .lang-toggle button {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-mute, #777);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 5px 12px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .lang-toggle button.is-active {
+        background: var(--accent, #ff5700);
+        color: #fff;
+      }
+      @media print {
+        .lang-toggle {
+          display: none !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -616,30 +670,78 @@
         <a href="./index.html" title="Volver al inicio">
           <img class="bar-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
         </a>
-        <span class="bar-sub">· Repaso intermedio</span>
+        <span class="bar-sub"
+          ><span class="lx" lang="en">· Intermediate review</span
+          ><span class="lx" lang="es">· Repaso intermedio</span></span
+        >
       </span>
       <div class="bar-progress"><div class="bar-fill" id="barFill"></div></div>
-      <span class="bar-score">Aciertos <b id="scoreNum">0</b>/11</span>
+      <span class="bar-score"
+        ><span class="lx" lang="en">Correct</span
+        ><span class="lx" lang="es">Aciertos</span>
+        <b id="scoreNum">0</b>/11</span
+      >
+      <div
+        class="lang-toggle"
+        id="langToggle"
+        role="group"
+        aria-label="Language / Idioma"
+      >
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
     </header>
 
     <main>
       <!-- INTRO -->
       <section class="screen" id="introScreen">
         <div class="hero">
-          <span class="hero-kicker">Sesión 2 · Repaso</span>
-          <h1>¿Le sacas<br />partido a <em>Claude</em>?</h1>
-          <p>
+          <span class="hero-kicker"
+            ><span class="lx" lang="en">Session 2 · Review</span
+            ><span class="lx" lang="es">Sesión 2 · Repaso</span></span
+          >
+          <h1 class="lx" lang="en">
+            Are you getting<br />the most out of <em>Claude</em>?
+          </h1>
+          <h1 class="lx" lang="es">
+            ¿Le sacas<br />partido a <em>Claude</em>?
+          </h1>
+          <p class="lx" lang="en">
+            Eleven quick challenges on the intermediate level: high-performance
+            prompting (examples, role and step-by-step thinking), projects in
+            depth, and Artifacts. With an explanation for every answer.
+          </p>
+          <p class="lx" lang="es">
             Once retos rápidos sobre el nivel intermedio: prompting que rinde
             (ejemplos, rol y pensar por pasos), proyectos a fondo y los
             Artifacts. Con explicación en cada respuesta.
           </p>
           <div class="hero-meta">
-            <div><span class="n">11</span><span class="l">Retos</span></div>
-            <div><span class="n">~4′</span><span class="l">Minutos</span></div>
-            <div><span class="n">0</span><span class="l">Riesgo</span></div>
+            <div>
+              <span class="n">11</span
+              ><span class="l"
+                ><span class="lx" lang="en">Challenges</span
+                ><span class="lx" lang="es">Retos</span></span
+              >
+            </div>
+            <div>
+              <span class="n">~4′</span
+              ><span class="l"
+                ><span class="lx" lang="en">Minutes</span
+                ><span class="lx" lang="es">Minutos</span></span
+              >
+            </div>
+            <div>
+              <span class="n">0</span
+              ><span class="l"
+                ><span class="lx" lang="en">Risk</span
+                ><span class="lx" lang="es">Riesgo</span></span
+              >
+            </div>
           </div>
           <button class="btn btn-primary btn-lg" id="startBtn">
-            Empezar el repaso →
+            <span class="lx" lang="en">Start the review →</span
+            ><span class="lx" lang="es">Empezar el repaso →</span>
           </button>
         </div>
       </section>
@@ -648,8 +750,8 @@
       <section class="screen" id="quizScreen" hidden>
         <div class="card">
           <div class="qmeta">
-            <span id="qCounter">Reto 1 / 11</span>
-            <span class="tag" id="qType">Opción única</span>
+            <span id="qCounter"></span>
+            <span class="tag" id="qType"></span>
           </div>
           <h2 class="qtext" id="qText"></h2>
           <p class="qhint" id="qHint"></p>
@@ -661,9 +763,10 @@
         </div>
         <div class="actions">
           <button class="btn btn-primary" id="checkBtn" disabled>
-            Comprobar
+            <span class="lx" lang="en">Check</span
+            ><span class="lx" lang="es">Comprobar</span>
           </button>
-          <button class="btn btn-ink" id="nextBtn" hidden>Siguiente →</button>
+          <button class="btn btn-ink" id="nextBtn" hidden></button>
         </div>
       </section>
 
@@ -680,198 +783,431 @@
           <p id="resMsg"></p>
           <div class="results-actions">
             <button class="btn btn-primary" id="replayBtn">
-              Repetir el repaso
+              <span class="lx" lang="en">Repeat the review</span
+              ><span class="lx" lang="es">Repetir el repaso</span>
             </button>
-            <a class="btn btn-ghost" href="./sesion2.html">Ver la sesión</a>
-            <a class="btn btn-ghost" href="./index.html">← Inicio</a>
+            <a class="btn btn-ghost" href="./sesion2.html"
+              ><span class="lx" lang="en">View the session</span
+              ><span class="lx" lang="es">Ver la sesión</span></a
+            >
+            <a class="btn btn-ghost" href="./index.html"
+              >← <span class="lx" lang="en">Home</span
+              ><span class="lx" lang="es">Inicio</span></a
+            >
           </div>
         </div>
       </section>
     </main>
 
+    <script src="./i18n.js" defer></script>
     <script>
       // =====================================================
       // Repaso interactivo — motor de preguntas
       // =====================================================
+
+      // ---- i18n helper ----
+      function L(en, es) {
+        return (document.documentElement.dataset.lang || "en") === "es"
+          ? es
+          : en;
+      }
+
       const TYPE_LABEL = {
-        choice: "Opción única",
-        multi: "Opción múltiple",
-        classify: "Clasifica",
+        choice: { en: "Single choice", es: "Opción única" },
+        multi: { en: "Multiple choice", es: "Opción múltiple" },
+        classify: { en: "Classify", es: "Clasifica" },
       };
 
       const QUESTIONS = [
         {
           type: "choice",
-          q: "¿En qué consiste enseñarle con ejemplos (few-shot)?",
+          q: {
+            en: "What does teaching Claude with examples (few-shot) consist of?",
+            es: "¿En qué consiste enseñarle con ejemplos (few-shot)?",
+          },
           options: [
-            "Describirle con todo lujo de detalle lo que quieres",
-            "Darle una o dos muestras del resultado ideal para que calque el patrón",
-            "Pedirle que se invente sus propios ejemplos primero",
-            "Subir muchos archivos para que tenga más contexto",
+            {
+              en: "Describing in exhaustive detail exactly what you want",
+              es: "Describirle con todo lujo de detalle lo que quieres",
+            },
+            {
+              en: "Giving it one or two samples of the ideal output so it replicates the pattern",
+              es: "Darle una o dos muestras del resultado ideal para que calque el patrón",
+            },
+            {
+              en: "Asking it to invent its own examples first",
+              es: "Pedirle que se invente sus propios ejemplos primero",
+            },
+            {
+              en: "Uploading many files so it has more context",
+              es: "Subir muchos archivos para que tenga más contexto",
+            },
           ],
           correct: 1,
-          explain:
-            "Few-shot es enseñar, no describir: con una o dos muestras del resultado ideal, Claude fija de una vez el formato, el nivel y el tono y lo replica en el resto.",
+          explain: {
+            en: "Few-shot means teaching, not describing: with one or two samples of the ideal output, Claude locks in the format, level and tone at once and replicates it throughout.",
+            es: "Few-shot es enseñar, no describir: con una o dos muestras del resultado ideal, Claude fija de una vez el formato, el nivel y el tono y lo replica en el resto.",
+          },
         },
         {
           type: "classify",
-          q: "Las tres técnicas de prompting. ¿A cuál pertenece cada frase?",
-          buckets: ["Dar ejemplos", "Asignar rol", "Pensar por pasos"],
+          q: {
+            en: "The three prompting techniques. Which one does each phrase belong to?",
+            es: "Las tres técnicas de prompting. ¿A cuál pertenece cada frase?",
+          },
+          buckets: [
+            { en: "Give examples", es: "Dar ejemplos" },
+            { en: "Assign a role", es: "Asignar rol" },
+            { en: "Think step by step", es: "Pensar por pasos" },
+          ],
           items: [
             {
-              text: "«Te doy una pregunta modelo; genera 10 más con ese formato»",
+              text: {
+                en: "«I give you a model question; generate 10 more with that format»",
+                es: "«Te doy una pregunta modelo; genera 10 más con ese formato»",
+              },
               bucket: 0,
             },
             {
-              text: "«Eres diseñador de evaluación de esta asignatura»",
+              text: {
+                en: "«You are an assessment designer for this course»",
+                es: "«Eres diseñador de evaluación de esta asignatura»",
+              },
               bucket: 1,
             },
             {
-              text: "«Paso 1: lista los conceptos clave. Espera mi visto bueno»",
+              text: {
+                en: "«Step 1: list the key concepts. Wait for my approval»",
+                es: "«Paso 1: lista los conceptos clave. Espera mi visto bueno»",
+              },
               bucket: 2,
             },
             {
-              text: "«Actúa como revisor exigente de una revista del campo»",
+              text: {
+                en: "«Act as a demanding reviewer for a journal in the field»",
+                es: "«Actúa como revisor exigente de una revista del campo»",
+              },
               bucket: 1,
             },
           ],
-          explain:
-            "Ejemplo para fijar la forma, rol para fijar el criterio, pasos para las tareas complejas. Las tres se combinan en un mismo encargo.",
+          explain: {
+            en: "Examples to lock in form, role to lock in criteria, steps for complex tasks. All three can be combined in a single request.",
+            es: "Ejemplo para fijar la forma, rol para fijar el criterio, pasos para las tareas complejas. Las tres se combinan en un mismo encargo.",
+          },
         },
         {
           type: "choice",
-          q: "Asignar un rol a Claude sirve, sobre todo, para…",
+          q: {
+            en: "Assigning a role to Claude is mainly useful for…",
+            es: "Asignar un rol a Claude sirve, sobre todo, para…",
+          },
           options: [
-            "Que la respuesta sea más larga",
-            "Reordenar criterio, vocabulario y lo que da por importante",
-            "Que tenga acceso a más información actualizada",
-            "Saltarse la fecha de corte de conocimiento",
+            {
+              en: "Making the response longer",
+              es: "Que la respuesta sea más larga",
+            },
+            {
+              en: "Reshaping its criteria, vocabulary and what it treats as important",
+              es: "Reordenar criterio, vocabulario y lo que da por importante",
+            },
+            {
+              en: "Giving it access to more up-to-date information",
+              es: "Que tenga acceso a más información actualizada",
+            },
+            {
+              en: "Bypassing the knowledge cut-off date",
+              es: "Saltarse la fecha de corte de conocimiento",
+            },
           ],
           correct: 1,
-          explain:
-            "Decirle desde qué punto de vista trabaja cambia el criterio, el vocabulario y las prioridades. El rol se escribe una vez y vale para toda la conversación.",
+          explain: {
+            en: "Telling it which perspective to work from shifts its criteria, vocabulary and priorities. The role is written once and applies to the whole conversation.",
+            es: "Decirle desde qué punto de vista trabaja cambia el criterio, el vocabulario y las prioridades. El rol se escribe una vez y vale para toda la conversación.",
+          },
         },
         {
           type: "choice",
-          q: "«Que piense antes de responder». ¿Qué le estás pidiendo?",
+          q: {
+            en: "«Think before you answer». What are you actually asking it to do?",
+            es: "«Que piense antes de responder». ¿Qué le estás pidiendo?",
+          },
           options: [
-            "Que tarde más para dar una respuesta mejor",
-            "Que primero analice y ordene el trabajo, y después produzca",
-            "Que no responda hasta que tú se lo confirmes tres veces",
-            "Que use un modelo más potente",
+            {
+              en: "To take longer in order to give a better answer",
+              es: "Que tarde más para dar una respuesta mejor",
+            },
+            {
+              en: "To first analyse and structure the work, then produce the output",
+              es: "Que primero analice y ordene el trabajo, y después produzca",
+            },
+            {
+              en: "Not to respond until you confirm three times",
+              es: "Que no responda hasta que tú se lo confirmes tres veces",
+            },
+            {
+              en: "To use a more powerful model",
+              es: "Que use un modelo más potente",
+            },
           ],
           correct: 1,
-          explain:
-            "En tareas de varios pasos, pedirle que primero analice y luego produzca da respuestas más sólidas y, de paso, ves su razonamiento y puedes corregir un paso sin rehacerlo todo.",
+          explain: {
+            en: "For multi-step tasks, asking it to analyse first and produce second gives more solid answers, and you can also see its reasoning and correct one step without redoing everything.",
+            es: "En tareas de varios pasos, pedirle que primero analice y luego produzca da respuestas más sólidas y, de paso, ves su razonamiento y puedes corregir un paso sin rehacerlo todo.",
+          },
         },
         {
           type: "choice",
-          q: "¿A qué afectan las instrucciones de un Proyecto?",
+          q: {
+            en: "What do a Project's instructions apply to?",
+            es: "¿A qué afectan las instrucciones de un Proyecto?",
+          },
           options: [
-            "Solo a la primera conversación que abras",
-            "A todas las conversaciones que abras dentro del proyecto",
-            "Únicamente a los archivos que subas",
-            "A nada: son solo una nota para ti",
+            {
+              en: "Only to the first conversation you open",
+              es: "Solo a la primera conversación que abras",
+            },
+            {
+              en: "All conversations you open within the project",
+              es: "A todas las conversaciones que abras dentro del proyecto",
+            },
+            {
+              en: "Only to the files you upload",
+              es: "Únicamente a los archivos que subas",
+            },
+            {
+              en: "Nothing: they are just a note to yourself",
+              es: "A nada: son solo una nota para ti",
+            },
           ],
           correct: 1,
-          explain:
-            "Las instrucciones son «la constitución» del proyecto: se aplican a todas las conversaciones. Ahí fijas de una vez el rol, el tono, las reglas y los límites.",
+          explain: {
+            en: "The instructions are the project's «constitution»: they apply to every conversation. That is where you set the role, tone, rules and boundaries once and for all.",
+            es: "Las instrucciones son «la constitución» del proyecto: se aplican a todas las conversaciones. Ahí fijas de una vez el rol, el tono, las reglas y los límites.",
+          },
         },
         {
           type: "multi",
-          q: "¿Qué tiene sentido subir a la base de conocimiento del proyecto?",
-          hint: "Marca todo lo apropiado.",
+          q: {
+            en: "What makes sense to upload to a project's knowledge base?",
+            es: "¿Qué tiene sentido subir a la base de conocimiento del proyecto?",
+          },
+          hint: {
+            en: "Select everything appropriate.",
+            es: "Marca todo lo apropiado.",
+          },
           options: [
-            "La guía docente y la bibliografía de la asignatura",
-            "La rúbrica de evaluación y el glosario de términos",
-            "El listado de alumnos con sus notas y DNI",
-            "Material estable que usarás en muchas conversaciones",
+            {
+              en: "The course syllabus and bibliography",
+              es: "La guía docente y la bibliografía de la asignatura",
+            },
+            {
+              en: "The grading rubric and glossary of terms",
+              es: "La rúbrica de evaluación y el glosario de términos",
+            },
+            {
+              en: "The list of students with their grades and ID numbers",
+              es: "El listado de alumnos con sus notas y DNI",
+            },
+            {
+              en: "Stable material you will use across many conversations",
+              es: "Material estable que usarás en muchas conversaciones",
+            },
           ],
           correct: [0, 1, 3],
-          explain:
-            "A la base de conocimiento va lo estable de la asignatura: guía, bibliografía, rúbricas, glosario. Los datos personales de los alumnos no: para crear cuestionarios no hacen falta.",
+          explain: {
+            en: "The knowledge base is for stable course material: syllabus, bibliography, rubrics, glossary. Students' personal data does not belong there: it is not needed to create quizzes.",
+            es: "A la base de conocimiento va lo estable de la asignatura: guía, bibliografía, rúbricas, glosario. Los datos personales de los alumnos no: para crear cuestionarios no hacen falta.",
+          },
         },
         {
           type: "classify",
-          q: "¿Sigues en el mismo proyecto o abres uno nuevo?",
-          buckets: ["Mismo proyecto", "Proyecto nuevo"],
+          q: {
+            en: "Do you stay in the same project or open a new one?",
+            es: "¿Sigues en el mismo proyecto o abres uno nuevo?",
+          },
+          buckets: [
+            { en: "Same project", es: "Mismo proyecto" },
+            { en: "New project", es: "Proyecto nuevo" },
+          ],
           items: [
             {
-              text: "Examen, prácticas y seminarios de la misma asignatura",
-              bucket: 0,
-            },
-            { text: "Pasar a preparar otra asignatura distinta", bucket: 1 },
-            { text: "Cambias de idioma y de rol de trabajo", bucket: 1 },
-            { text: "Tu investigación frente a tu docencia", bucket: 1 },
-          ],
-          explain:
-            "Si comparte contexto (misma asignatura, bibliografía, tono), sigue en el mismo. Si cambian el contexto o las reglas, abre uno nuevo: mezclar mundos ensucia las respuestas.",
-        },
-        {
-          type: "multi",
-          q: "¿Qué es cierto sobre un Artifact?",
-          hint: "Marca todas las afirmaciones verdaderas.",
-          options: [
-            "Es un panel aparte, vivo, que se actualiza al pedir cambios",
-            "Puede ser HTML, un cuestionario, una tabla o código: algo usable",
-            "Lo describes en español; no necesitas saber programar",
-            "Es solo para programadores y siempre sale perfecto a la primera",
-          ],
-          correct: [0, 1, 2],
-          explain:
-            "Un Artifact es un lienzo aparte, usable, exportable y que se itera. No es una respuesta de chat que copiar a mano, no es solo para programadores y el primer intento a veces sale roto.",
-        },
-        {
-          type: "classify",
-          q: "El encargo del cuestionario. Etiqueta cada parte de la receta.",
-          buckets: ["Contexto", "Tarea", "Formato", "Tono"],
-          items: [
-            {
-              text: "«Soy profesor de Microeconomía y quiero repasar elasticidad»",
+              text: {
+                en: "Exams, assignments and seminars for the same course",
+                es: "Examen, prácticas y seminarios de la misma asignatura",
+              },
               bucket: 0,
             },
             {
-              text: "«Crea un cuestionario de 8 preguntas que se autocorrija»",
+              text: {
+                en: "Moving on to prepare a different course",
+                es: "Pasar a preparar otra asignatura distinta",
+              },
               bucket: 1,
             },
             {
-              text: "«Como página HTML autónoma, con barra de progreso y nota»",
+              text: {
+                en: "Switching language and working role",
+                es: "Cambias de idioma y de rol de trabajo",
+              },
+              bucket: 1,
+            },
+            {
+              text: {
+                en: "Your research versus your teaching",
+                es: "Tu investigación frente a tu docencia",
+              },
+              bucket: 1,
+            },
+          ],
+          explain: {
+            en: "If it shares context (same course, bibliography, tone), stay in the same project. If the context or rules change, open a new one: mixing worlds muddies the answers.",
+            es: "Si comparte contexto (misma asignatura, bibliografía, tono), sigue en el mismo. Si cambian el contexto o las reglas, abre uno nuevo: mezclar mundos ensucia las respuestas.",
+          },
+        },
+        {
+          type: "multi",
+          q: {
+            en: "What is true about an Artifact?",
+            es: "¿Qué es cierto sobre un Artifact?",
+          },
+          hint: {
+            en: "Select all true statements.",
+            es: "Marca todas las afirmaciones verdaderas.",
+          },
+          options: [
+            {
+              en: "It is a separate, live panel that updates when you request changes",
+              es: "Es un panel aparte, vivo, que se actualiza al pedir cambios",
+            },
+            {
+              en: "It can be HTML, a quiz, a table or code: something usable",
+              es: "Puede ser HTML, un cuestionario, una tabla o código: algo usable",
+            },
+            {
+              en: "You describe it in plain language; no programming knowledge needed",
+              es: "Lo describes en español; no necesitas saber programar",
+            },
+            {
+              en: "It is only for developers and always comes out perfect on the first try",
+              es: "Es solo para programadores y siempre sale perfecto a la primera",
+            },
+          ],
+          correct: [0, 1, 2],
+          explain: {
+            en: "An Artifact is a separate canvas, usable, exportable and iterable. It is not a chat response to copy by hand, it is not just for developers, and the first attempt sometimes comes out broken.",
+            es: "Un Artifact es un lienzo aparte, usable, exportable y que se itera. No es una respuesta de chat que copiar a mano, no es solo para programadores y el primer intento a veces sale roto.",
+          },
+        },
+        {
+          type: "classify",
+          q: {
+            en: "The quiz request. Label each part of the recipe.",
+            es: "El encargo del cuestionario. Etiqueta cada parte de la receta.",
+          },
+          buckets: [
+            { en: "Context", es: "Contexto" },
+            { en: "Task", es: "Tarea" },
+            { en: "Format", es: "Formato" },
+            { en: "Tone", es: "Tono" },
+          ],
+          items: [
+            {
+              text: {
+                en: "«I am a Microeconomics lecturer and I want to review elasticity»",
+                es: "«Soy profesor de Microeconomía y quiero repasar elasticidad»",
+              },
+              bucket: 0,
+            },
+            {
+              text: {
+                en: "«Create a self-correcting quiz with 8 questions»",
+                es: "«Crea un cuestionario de 8 preguntas que se autocorrija»",
+              },
+              bucket: 1,
+            },
+            {
+              text: {
+                en: "«As a standalone HTML page, with a progress bar and final score»",
+                es: "«Como página HTML autónoma, con barra de progreso y nota»",
+              },
               bucket: 2,
             },
             {
-              text: "«Visual y limpio, en español, para que el alumno lo use solo»",
+              text: {
+                en: "«Visual and clean, in Spanish, so the student can use it independently»",
+                es: "«Visual y limpio, en español, para que el alumno lo use solo»",
+              },
               bucket: 3,
             },
           ],
-          explain:
-            "La misma receta del nivel básico —Contexto · Tarea · Formato · Tono— pero pidiendo algo que se usa, no que se lee.",
+          explain: {
+            en: "The same recipe as the basic level — Context · Task · Format · Tone — but requesting something to be used, not just read.",
+            es: "La misma receta del nivel básico —Contexto · Tarea · Formato · Tono— pero pidiendo algo que se usa, no que se lee.",
+          },
         },
         {
           type: "choice",
-          q: "El primer Artifact sale a medias. ¿Qué haces?",
+          q: {
+            en: "The first Artifact comes out half-finished. What do you do?",
+            es: "El primer Artifact sale a medias. ¿Qué haces?",
+          },
           options: [
-            "Empiezo de cero con un prompt nuevo y mejor",
-            "Le digo el cambio concreto que falla y reescribe el panel",
-            "Lo copio al editor y lo arreglo yo a mano",
-            "Lo doy por imposible: la IA no sirve para esto",
+            {
+              en: "I start from scratch with a new and better prompt",
+              es: "Empiezo de cero con un prompt nuevo y mejor",
+            },
+            {
+              en: "I tell it the specific thing that is wrong and it rewrites the panel",
+              es: "Le digo el cambio concreto que falla y reescribe el panel",
+            },
+            {
+              en: "I copy it to the editor and fix it myself",
+              es: "Lo copio al editor y lo arreglo yo a mano",
+            },
+            {
+              en: "I give up: AI is not suitable for this",
+              es: "Lo doy por imposible: la IA no sirve para esto",
+            },
           ],
           correct: 1,
-          explain:
-            "El primer Artifact casi nunca es el bueno: no se rehace, se corrige hablando. Pide el cambio concreto («que puntúe», «más visual», «arregla el botón») y no vuelvas a empezar.",
+          explain: {
+            en: "The first Artifact is almost never the final one: you do not redo it, you correct it by talking. Request the specific change («make it score», «more visual», «fix the button») and do not start over.",
+            es: "El primer Artifact casi nunca es el bueno: no se rehace, se corrige hablando. Pide el cambio concreto («que puntúe», «más visual», «arregla el botón») y no vuelvas a empezar.",
+          },
         },
         {
           type: "multi",
-          q: "Privacidad y criterio con los cuestionarios: ¿qué NO conviene?",
-          hint: "Marca lo que deberías evitar.",
+          q: {
+            en: "Privacy and judgment with quizzes: what should you NOT do?",
+            es: "Privacidad y criterio con los cuestionarios: ¿qué NO conviene?",
+          },
+          hint: {
+            en: "Select what you should avoid.",
+            es: "Marca lo que deberías evitar.",
+          },
           options: [
-            "Subir datos personales de alumnos para generar o corregir",
-            "Dar por buenas las respuestas correctas sin validarlas tú",
-            "Trabajar con el material de la asignatura, no con identidades",
-            "Validar que las preguntas miden lo que tú quieres",
+            {
+              en: "Uploading students' personal data to generate or grade",
+              es: "Subir datos personales de alumnos para generar o corregir",
+            },
+            {
+              en: "Accepting correct answers as valid without checking them yourself",
+              es: "Dar por buenas las respuestas correctas sin validarlas tú",
+            },
+            {
+              en: "Working with course material rather than personal identities",
+              es: "Trabajar con el material de la asignatura, no con identidades",
+            },
+            {
+              en: "Validating that the questions measure what you intend",
+              es: "Validar que las preguntas miden lo que tú quieres",
+            },
           ],
           correct: [0, 1],
-          explain:
-            "Dos cautelas que no se negocian: no hacen falta datos de alumnos, y el criterio es tuyo. La IA construye y propone; tú decides, validas y respondes.",
+          explain: {
+            en: "Two non-negotiable precautions: student data is not needed, and the judgment is yours. The AI builds and proposes; you decide, validate and take responsibility.",
+            es: "Dos cautelas que no se negocian: no hacen falta datos de alumnos, y el criterio es tuyo. La IA construye y propone; tú decides, validas y respondes.",
+          },
         },
       ];
 
@@ -918,13 +1254,19 @@
         checkBtn.hidden = false;
         checkBtn.disabled = true;
         nextBtn.textContent =
-          idx === TOTAL - 1 ? "Ver resultados →" : "Siguiente →";
+          idx === TOTAL - 1
+            ? L("See results →", "Ver resultados →")
+            : L("Next →", "Siguiente →");
 
-        $("qCounter").textContent = `Reto ${idx + 1} / ${TOTAL}`;
-        $("qType").textContent = TYPE_LABEL[item.type];
-        $("qText").textContent = item.q;
-        $("qHint").textContent = item.hint || "";
-        $("qHint").style.display = item.hint ? "block" : "none";
+        $("qCounter").textContent = L(
+          `Challenge ${idx + 1} / ${TOTAL}`,
+          `Reto ${idx + 1} / ${TOTAL}`,
+        );
+        $("qType").textContent = TYPE_LABEL[item.type][L("en", "es")];
+        $("qText").textContent = item.q[L("en", "es")];
+        const hint = item.hint ? item.hint[L("en", "es")] : "";
+        $("qHint").textContent = hint;
+        $("qHint").style.display = hint ? "block" : "none";
 
         qBody.innerHTML = "";
         if (item.type === "choice") renderChoice(item);
@@ -945,8 +1287,8 @@
         sel = null;
         const wrap = document.createElement("div");
         wrap.className = "opts";
-        item.options.forEach((text, i) => {
-          const b = optEl(text, false);
+        item.options.forEach((opt, i) => {
+          const b = optEl(opt[L("en", "es")], false);
           b.addEventListener("click", () => {
             if (answered) return;
             sel = i;
@@ -969,8 +1311,8 @@
         sel = new Set();
         const wrap = document.createElement("div");
         wrap.className = "opts";
-        item.options.forEach((text, i) => {
-          const b = optEl(text, true);
+        item.options.forEach((opt, i) => {
+          const b = optEl(opt[L("en", "es")], true);
           b.addEventListener("click", () => {
             if (answered) return;
             if (sel.has(i)) {
@@ -999,14 +1341,14 @@
           row.dataset.i = i;
           const t = document.createElement("div");
           t.className = "citem-text";
-          t.textContent = it.text;
+          t.textContent = it.text[L("en", "es")];
           row.appendChild(t);
           const bks = document.createElement("div");
           bks.className = "buckets";
-          item.buckets.forEach((name, b) => {
+          item.buckets.forEach((bucket, b) => {
             const btn = document.createElement("button");
             btn.className = "bkt";
-            btn.textContent = name;
+            btn.textContent = bucket[L("en", "es")];
             btn.addEventListener("click", () => {
               if (answered) return;
               sel[i] = b;
@@ -1069,7 +1411,9 @@
             });
             const badge = document.createElement("span");
             badge.className = "res " + (good ? "ok" : "no");
-            badge.textContent = good ? "BIEN" : item.buckets[it.bucket];
+            badge.textContent = good
+              ? L("CORRECT", "BIEN")
+              : item.buckets[it.bucket][L("en", "es")];
             row.querySelector(".citem-text").appendChild(badge);
           });
         }
@@ -1079,8 +1423,10 @@
 
         feedback.hidden = false;
         feedback.className = "feedback " + (ok ? "good" : "bad");
-        $("fbHead").textContent = ok ? "¡Correcto!" : "Casi";
-        $("fbText").textContent = item.explain;
+        $("fbHead").textContent = ok
+          ? L("Correct!", "¡Correcto!")
+          : L("Almost", "Casi");
+        $("fbText").textContent = item.explain[L("en", "es")];
 
         checkBtn.hidden = true;
         nextBtn.hidden = false;
@@ -1111,21 +1457,38 @@
 
         let title, msg;
         if (pct >= 90) {
-          title = "Le sacas <em>todo</em> el partido.";
-          msg =
-            "Dominas el prompting que rinde, los proyectos y los Artifacts. Ya puedes montar tu cuestionario autocorregible y llevarlo al aula esta semana.";
+          title = L(
+            "You're getting <em>everything</em> out of it.",
+            "Le sacas <em>todo</em> el partido.",
+          );
+          msg = L(
+            "You have mastered high-performance prompting, projects and Artifacts. You can now build your self-correcting quiz and bring it to the classroom this week.",
+            "Dominas el prompting que rinde, los proyectos y los Artifacts. Ya puedes montar tu cuestionario autocorregible y llevarlo al aula esta semana.",
+          );
         } else if (pct >= 70) {
-          title = "Muy <em>bien</em> encaminado.";
-          msg =
-            "Tienes lo esencial del nivel intermedio. Un repaso a los fallos y estarás listo para construir material que tus alumnos usen.";
+          title = L(
+            "Very well <em>on track</em>.",
+            "Muy <em>bien</em> encaminado.",
+          );
+          msg = L(
+            "You have the essentials of the intermediate level. Review the mistakes and you will be ready to build material your students can actually use.",
+            "Tienes lo esencial del nivel intermedio. Un repaso a los fallos y estarás listo para construir material que tus alumnos usen.",
+          );
         } else if (pct >= 50) {
-          title = "Vas por <em>buen camino</em>.";
-          msg =
-            "Repasa las tres técnicas (ejemplos, rol y pensar por pasos) y cómo se pide e itera un Artifact: ahí está el salto del nivel intermedio.";
+          title = L(
+            "You're on the <em>right track</em>.",
+            "Vas por <em>buen camino</em>.",
+          );
+          msg = L(
+            "Review the three techniques (examples, role and step-by-step thinking) and how to request and iterate an Artifact: that is where the intermediate-level leap lies.",
+            "Repasa las tres técnicas (ejemplos, rol y pensar por pasos) y cómo se pide e itera un Artifact: ahí está el salto del nivel intermedio.",
+          );
         } else {
-          title = "Toca <em>repasar</em>.";
-          msg =
-            "Sin prisa: vuelve a la sesión 2, fíjate en los proyectos y en la receta del Artifact, y prueba a montar uno. Después, repite este repaso.";
+          title = L("Time to <em>review</em>.", "Toca <em>repasar</em>.");
+          msg = L(
+            "No rush: go back to session 2, focus on projects and the Artifact recipe, and try building one. Then repeat this review.",
+            "Sin prisa: vuelve a la sesión 2, fíjate en los proyectos y en la receta del Artifact, y prueba a montar uno. Después, repite este repaso.",
+          );
         }
         $("resTitle").innerHTML = title;
         $("resMsg").textContent = msg;
@@ -1169,6 +1532,71 @@
         if (e.key === "Enter") {
           if (!quizScreen.hidden && !nextBtn.hidden) next();
           else if (!quizScreen.hidden && !checkBtn.disabled) check();
+        }
+      });
+
+      // ---- re-localise on language change ----
+      document.addEventListener("langchange", function () {
+        // Re-render whichever screen is active
+        if (!quizScreen.hidden) {
+          // Preserve answered state: if already answered, re-render then re-check display
+          const wasAnswered = answered;
+          if (!wasAnswered) {
+            // Not yet answered: safe to fully re-render question
+            renderQuestion();
+          } else {
+            // Question already answered: update texts without re-grading
+            const item = QUESTIONS[idx];
+            $("qCounter").textContent = L(
+              `Challenge ${idx + 1} / ${TOTAL}`,
+              `Reto ${idx + 1} / ${TOTAL}`,
+            );
+            $("qType").textContent = TYPE_LABEL[item.type][L("en", "es")];
+            $("qText").textContent = item.q[L("en", "es")];
+            const hint = item.hint ? item.hint[L("en", "es")] : "";
+            $("qHint").textContent = hint;
+            $("qHint").style.display = hint ? "block" : "none";
+            nextBtn.textContent =
+              idx === TOTAL - 1
+                ? L("See results →", "Ver resultados →")
+                : L("Next →", "Siguiente →");
+            // Update feedback head/text
+            $("fbHead").textContent = feedback.classList.contains("good")
+              ? L("Correct!", "¡Correcto!")
+              : L("Almost", "Casi");
+            $("fbText").textContent = item.explain[L("en", "es")];
+            // Update option texts and classify item texts / bucket labels
+            if (item.type === "choice" || item.type === "multi") {
+              qBody.querySelectorAll(".otext").forEach((span, i) => {
+                span.textContent = item.options[i][L("en", "es")];
+              });
+            } else if (item.type === "classify") {
+              qBody.querySelectorAll(".citem").forEach((row, i) => {
+                const it = item.items[i];
+                // Update item text (first text node of .citem-text, before the badge)
+                const ct = row.querySelector(".citem-text");
+                // The first child is a text node or there's only the badge appended
+                // Replace text content keeping the badge child
+                const badge = ct.querySelector(".res");
+                ct.textContent = it.text[L("en", "es")];
+                if (badge) {
+                  // Update badge text too
+                  const good = badge.classList.contains("ok");
+                  badge.textContent = good
+                    ? L("CORRECT", "BIEN")
+                    : item.buckets[it.bucket][L("en", "es")];
+                  ct.appendChild(badge);
+                }
+                // Update bucket button labels
+                row.querySelectorAll(".bkt").forEach((btn, b) => {
+                  // Preserve classes; just update text
+                  btn.textContent = item.buckets[b][L("en", "es")];
+                });
+              });
+            }
+          }
+        } else if (!resultScreen.hidden) {
+          showResults();
         }
       });
     </script>
