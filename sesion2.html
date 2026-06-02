@@ -9,9 +9,16 @@
       );
     </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CUNEF Universidad · Claude como colaborador académico</title>
+    <title
+      data-en="CUNEF Universidad · Claude as an academic collaborator"
+      data-es="CUNEF Universidad · Claude como colaborador académico"
+    >
+      CUNEF Universidad · Claude como colaborador académico
+    </title>
     <meta
       name="description"
+      data-en="Intermediate Claude workshop for teaching and research — CUNEF Universidad. Advanced prompting, Projects in depth, and Artifacts. 2 hours."
+      data-es="Taller intermedio de Claude para docencia e investigación — CUNEF Universidad. Prompting avanzado, proyectos a fondo y Artifacts. 2 horas."
       content="Taller intermedio de Claude para docencia e investigación — CUNEF Universidad. Prompting avanzado, proyectos a fondo y Artifacts. 2 horas."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -26,10 +33,20 @@
   <body>
     <!-- BARRA DE PROGRESO Y NAV -->
     <div class="topbar">
-      <a class="brand" href="./index.html" title="Volver al inicio">
+      <a
+        class="brand"
+        href="./index.html"
+        data-en-title="Back to home"
+        data-es-title="Volver al inicio"
+        title="Volver al inicio"
+      >
         <img class="brand-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
         <span class="brand-sep">·</span>
-        <span class="brand-text">Claude como colaborador académico</span>
+        <span class="brand-text lx" lang="en"
+          >Claude as an academic collaborator</span
+        ><span class="brand-text lx" lang="es"
+          >Claude como colaborador académico</span
+        >
       </a>
       <div class="progress">
         <div class="progress-fill" id="progressFill"></div>
@@ -51,6 +68,8 @@
         class="topbar-pdf"
         id="pdfBtn"
         type="button"
+        data-en-title="Download as PDF (P)"
+        data-es-title="Descargar como PDF (P)"
         title="Descargar como PDF (P)"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -75,32 +94,52 @@
         <div class="cover-grid">
           <div class="cover-meta">
             <div class="meta-block">
-              <span class="meta-label">Taller</span>
-              <span class="meta-val">Nivel intermedio</span>
+              <span class="meta-label lx" lang="en">Workshop</span
+              ><span class="meta-label lx" lang="es">Taller</span>
+              <span class="meta-val lx" lang="en">Intermediate level</span
+              ><span class="meta-val lx" lang="es">Nivel intermedio</span>
             </div>
             <div class="meta-block">
-              <span class="meta-label">Duración</span>
+              <span class="meta-label lx" lang="en">Duration</span
+              ><span class="meta-label lx" lang="es">Duración</span>
               <span class="meta-val">2 horas</span>
             </div>
             <div class="meta-block">
-              <span class="meta-label">Para</span>
-              <span class="meta-val">Quien ya usa Claude</span>
+              <span class="meta-label lx" lang="en">For</span
+              ><span class="meta-label lx" lang="es">Para</span>
+              <span class="meta-val lx" lang="en"
+                >Those already using Claude</span
+              ><span class="meta-val lx" lang="es">Quien ya usa Claude</span>
             </div>
           </div>
-          <h1 class="cover-title">
+          <h1 class="cover-title lx" lang="en">
+            Claude as<br />
+            an <em>academic</em><br />
+            collaborator.
+          </h1>
+          <h1 class="cover-title lx" lang="es">
             Claude como<br />
             <em>colaborador</em><br />
             académico.
           </h1>
-          <p class="cover-sub">
+          <p class="cover-sub lx" lang="en">
+            Moving from ad-hoc chat to methodical work: prompting that delivers,
+            Projects as a permanent workspace, and a self-marking quiz built and
+            ready for your students before you leave.
+          </p>
+          <p class="cover-sub lx" lang="es">
             El salto del chat suelto al trabajo con método: prompting que rinde,
             proyectos como espacio permanente y un cuestionario autocorregible
             construido y listo para tus alumnos al salir.
           </p>
           <div class="cover-foot">
-            <span>→ Usa las flechas del teclado para avanzar</span>
+            <span class="lx" lang="en">→ Use the arrow keys to navigate</span
+            ><span class="lx" lang="es"
+              >→ Usa las flechas del teclado para avanzar</span
+            >
             <span class="cover-foot-dot">·</span>
-            <span>Pulsa <kbd>?</kbd> para ayuda</span>
+            <span class="lx" lang="en">Press <kbd>?</kbd> for help</span
+            ><span class="lx" lang="es">Pulsa <kbd>?</kbd> para ayuda</span>
           </div>
         </div>
         <div class="cover-ornament" aria-hidden="true">
@@ -151,15 +190,24 @@
       <!-- ============================================================== -->
       <section class="slide" data-title="Agenda">
         <div class="slide-inner">
-          <span class="kicker">Agenda · 2&nbsp;h</span>
-          <h2 class="h2">Lo que vamos a hacer.</h2>
+          <span class="kicker lx" lang="en">Agenda · 2&nbsp;h</span
+          ><span class="kicker lx" lang="es">Agenda · 2&nbsp;h</span>
+          <h2 class="h2 lx" lang="en">What we are going to do.</h2>
+          <h2 class="h2 lx" lang="es">Lo que vamos a hacer.</h2>
           <ol class="agenda">
             <li>
               <span class="agenda-num">01</span>
               <span class="agenda-time">13&prime;</span>
               <div>
-                <span class="agenda-title">Prompting que de verdad rinde</span>
-                <span class="agenda-desc"
+                <span class="agenda-title lx" lang="en"
+                  >Prompting that actually works</span
+                ><span class="agenda-title lx" lang="es"
+                  >Prompting que de verdad rinde</span
+                >
+                <span class="agenda-desc lx" lang="en"
+                  >Examples (few-shot), assigning a role, and asking for
+                  structured thinking.</span
+                ><span class="agenda-desc lx" lang="es"
                   >Ejemplos (few-shot), darle un rol y pedirle que piense de
                   forma estructurada.</span
                 >
@@ -169,8 +217,14 @@
               <span class="agenda-num">02</span>
               <span class="agenda-time">15&prime;</span>
               <div>
-                <span class="agenda-title">Proyectos a fondo</span>
-                <span class="agenda-desc"
+                <span class="agenda-title lx" lang="en">Projects in depth</span
+                ><span class="agenda-title lx" lang="es"
+                  >Proyectos a fondo</span
+                >
+                <span class="agenda-desc lx" lang="en"
+                  >Instructions, knowledge base, and when to create a new
+                  one.</span
+                ><span class="agenda-desc lx" lang="es"
                   >Instrucciones, base de conocimiento y cuándo conviene crear
                   uno nuevo.</span
                 >
@@ -180,10 +234,14 @@
               <span class="agenda-num">03</span>
               <span class="agenda-time">22&prime;</span>
               <div>
-                <span class="agenda-title"
+                <span class="agenda-title lx" lang="en"
+                  >Artifacts for teaching materials</span
+                ><span class="agenda-title lx" lang="es"
                   >Artifacts para material docente</span
                 >
-                <span class="agenda-desc"
+                <span class="agenda-desc lx" lang="en"
+                  >The centrepiece: a self-marking HTML quiz, built live.</span
+                ><span class="agenda-desc lx" lang="es"
                   >El bloque estrella: un cuestionario autocorregible en HTML,
                   construido en directo.</span
                 >
@@ -193,15 +251,26 @@
               <span class="agenda-num">04</span>
               <span class="agenda-time">60&prime;</span>
               <div>
-                <span class="agenda-title">Práctica: tu cuestionario</span>
-                <span class="agenda-desc"
+                <span class="agenda-title lx" lang="en"
+                  >Practice: your quiz</span
+                ><span class="agenda-title lx" lang="es"
+                  >Práctica: tu cuestionario</span
+                >
+                <span class="agenda-desc lx" lang="en"
+                  >Each instructor leaves with a self-marking Artifact for their
+                  course.</span
+                ><span class="agenda-desc lx" lang="es"
                   >Cada profesor sale con un Artifact autocorregible de su
                   asignatura.</span
                 >
               </div>
             </li>
           </ol>
-          <p class="note">
+          <p class="note lx" lang="en">
+            Self-contained session: we start by setting up a base project in
+            five minutes. No prior basic-level session required.
+          </p>
+          <p class="note lx" lang="es">
             Sesión autocontenida: arrancamos montando un proyecto base en cinco
             minutos. No hace falta venir del nivel básico.
           </p>
@@ -214,8 +283,13 @@
       <section class="slide slide-divider" data-title="Bloque 1">
         <div class="divider-inner">
           <span class="divider-num">01</span>
-          <h2 class="divider-title">Prompting<br />que rinde.</h2>
-          <p class="divider-sub">
+          <h2 class="divider-title lx" lang="en">Prompting<br />that works.</h2>
+          <h2 class="divider-title lx" lang="es">Prompting<br />que rinde.</h2>
+          <p class="divider-sub lx" lang="en">
+            Beyond context, task, format and tone: three techniques that change
+            the quality of the response.
+          </p>
+          <p class="divider-sub lx" lang="es">
             Más allá de contexto, tarea, formato y tono: tres técnicas que
             cambian la calidad de la respuesta.
           </p>
@@ -228,22 +302,42 @@
       <section class="slide" data-title="Few-shot">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker">01 · Técnica A</span>
-            <h2 class="h2">Enséñale con<br /><em>ejemplos</em>.</h2>
-            <p class="lead">
+            <span class="kicker lx" lang="en">01 · Technique A</span
+            ><span class="kicker lx" lang="es">01 · Técnica A</span>
+            <h2 class="h2 lx" lang="en">
+              Teach it with<br /><em>examples</em>.
+            </h2>
+            <h2 class="h2 lx" lang="es">
+              Enséñale con<br /><em>ejemplos</em>.
+            </h2>
+            <p class="lead lx" lang="en">
+              This is what we call <em>few-shot</em>: instead of describing what
+              you want, you show it. You give one or two samples of the ideal
+              result and Claude replicates the pattern across everything else.
+            </p>
+            <p class="lead lx" lang="es">
               Es lo que llamamos <em>few-shot</em>: en vez de describir lo que
               quieres, se lo enseñas. Le das una o dos muestras del resultado
               ideal y Claude calca el patrón en todo lo demás.
             </p>
             <ul class="tips">
-              <li>
+              <li class="lx" lang="en">
+                One good example beats a paragraph of instructions.
+              </li>
+              <li class="lx" lang="es">
                 Con un buen ejemplo aciertas más que con un párrafo de
                 instrucciones.
               </li>
-              <li>
+              <li class="lx" lang="en">
+                Works for questions, flashcards, emails, rubrics, feedback…
+              </li>
+              <li class="lx" lang="es">
                 Sirve para preguntas, fichas, correos, rúbricas, feedback…
               </li>
-              <li>
+              <li class="lx" lang="en">
+                The example sets format, level and tone all at once.
+              </li>
+              <li class="lx" lang="es">
                 El ejemplo fija el formato, el nivel y el tono de una vez.
               </li>
             </ul>
@@ -251,7 +345,8 @@
           <div class="prompt-box prompt-mini">
             <div class="prompt-head">
               <span class="prompt-dot prompt-dot-good"></span
-              ><span class="prompt-label">Plantilla</span>
+              ><span class="prompt-label lx" lang="en">Template</span
+              ><span class="prompt-label lx" lang="es">Plantilla</span>
             </div>
             <p class="prompt-text-mono">
               Te doy un ejemplo del tipo de pregunta que quiero: «<em
@@ -270,18 +365,39 @@
       <section class="slide" data-title="Asignar un rol">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker">01 · Técnica B</span>
-            <h2 class="h2">Dale un<br /><em>papel</em>.</h2>
-            <p class="lead">
+            <span class="kicker lx" lang="en">01 · Technique B</span
+            ><span class="kicker lx" lang="es">01 · Técnica B</span>
+            <h2 class="h2 lx" lang="en">Give it a<br /><em>role</em>.</h2>
+            <h2 class="h2 lx" lang="es">Dale un<br /><em>papel</em>.</h2>
+            <p class="lead lx" lang="en">
+              Telling it which perspective to work from reshapes the response:
+              it changes the criteria, the vocabulary and what it considers
+              important. This is not a trick; it is giving it the role you
+              already had in mind.
+            </p>
+            <p class="lead lx" lang="es">
               Decirle desde qué punto de vista debe trabajar reordena la
               respuesta: cambia el criterio, el vocabulario y lo que da por
               importante. No es un truco; es darle el rol que tú tendrías en
               mente.
             </p>
             <ul class="tips">
-              <li>«Eres diseñador de evaluación de esta asignatura.»</li>
-              <li>«Actúa como revisor exigente de una revista del campo.»</li>
-              <li>
+              <li class="lx" lang="en">
+                "You are an assessment designer for this course."
+              </li>
+              <li class="lx" lang="es">
+                «Eres diseñador de evaluación de esta asignatura.»
+              </li>
+              <li class="lx" lang="en">
+                "Act as a rigorous reviewer for a journal in the field."
+              </li>
+              <li class="lx" lang="es">
+                «Actúa como revisor exigente de una revista del campo.»
+              </li>
+              <li class="lx" lang="en">
+                The role is written once and applies to the whole conversation.
+              </li>
+              <li class="lx" lang="es">
                 El rol se escribe una vez y vale para toda la conversación.
               </li>
             </ul>
@@ -289,7 +405,8 @@
           <div class="prompt-box prompt-mini">
             <div class="prompt-head">
               <span class="prompt-dot prompt-dot-good"></span
-              ><span class="prompt-label">Plantilla</span>
+              ><span class="prompt-label lx" lang="en">Template</span
+              ><span class="prompt-label lx" lang="es">Plantilla</span>
             </div>
             <p class="prompt-text-mono">
               Eres diseñador de evaluación de una asignatura de
@@ -308,25 +425,51 @@
       <section class="slide" data-title="Pensar estructurado">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker">01 · Técnica C</span>
-            <h2 class="h2">Que piense<br /><em>antes</em> de responder.</h2>
-            <p class="lead">
+            <span class="kicker lx" lang="en">01 · Technique C</span
+            ><span class="kicker lx" lang="es">01 · Técnica C</span>
+            <h2 class="h2 lx" lang="en">
+              Make it think<br /><em>before</em> answering.
+            </h2>
+            <h2 class="h2 lx" lang="es">
+              Que piense<br /><em>antes</em> de responder.
+            </h2>
+            <p class="lead lx" lang="en">
+              For multi-step tasks, ask it to organise the work before
+              delivering it: analyse first, then produce. The response comes out
+              more solid and, as a bonus, you can see its reasoning and correct
+              it.
+            </p>
+            <p class="lead lx" lang="es">
               En tareas con varios pasos, pídele que ordene el trabajo antes de
               entregarlo: primero analiza, después produce. La respuesta sale
               más sólida y, de paso, ves su razonamiento y puedes corregirlo.
             </p>
             <ul class="tips">
-              <li>«Primero identifica los conceptos clave; luego genera…»</li>
-              <li>
+              <li class="lx" lang="en">
+                "First identify the key concepts; then generate…"
+              </li>
+              <li class="lx" lang="es">
+                «Primero identifica los conceptos clave; luego genera…»
+              </li>
+              <li class="lx" lang="en">
+                Useful for evaluating, comparing or structuring long content.
+              </li>
+              <li class="lx" lang="es">
                 Útil para evaluar, comparar o estructurar contenidos largos.
               </li>
-              <li>Si el primer paso falla, lo enmiendas sin rehacerlo todo.</li>
+              <li class="lx" lang="en">
+                If the first step goes wrong, fix it without redoing everything.
+              </li>
+              <li class="lx" lang="es">
+                Si el primer paso falla, lo enmiendas sin rehacerlo todo.
+              </li>
             </ul>
           </div>
           <div class="prompt-box prompt-mini">
             <div class="prompt-head">
               <span class="prompt-dot prompt-dot-good"></span
-              ><span class="prompt-label">Plantilla</span>
+              ><span class="prompt-label lx" lang="en">Template</span
+              ><span class="prompt-label lx" lang="es">Plantilla</span>
             </div>
             <p class="prompt-text-mono">
               Vamos por partes. Paso 1: lee el texto adjunto y lístame los 6
@@ -343,34 +486,88 @@
       <!-- ============================================================== -->
       <section class="slide" data-title="Sin y con técnica">
         <div class="slide-inner">
-          <span class="kicker">01 · El antes y el después</span>
-          <h2 class="h2">El mismo encargo, otra liga.</h2>
+          <span class="kicker lx" lang="en">01 · Before and after</span
+          ><span class="kicker lx" lang="es">01 · El antes y el después</span>
+          <h2 class="h2 lx" lang="en">Same task, different league.</h2>
+          <h2 class="h2 lx" lang="es">El mismo encargo, otra liga.</h2>
           <div class="compare">
             <div class="compare-col">
-              <h3 class="compare-h">Sin técnica</h3>
-              <p class="compare-p">«Hazme preguntas sobre este tema.»</p>
+              <h3 class="compare-h lx" lang="en">Without technique</h3>
+              <h3 class="compare-h lx" lang="es">Sin técnica</h3>
+              <p class="compare-p lx" lang="en">
+                "Write me questions about this topic."
+              </p>
+              <p class="compare-p lx" lang="es">
+                «Hazme preguntas sobre este tema.»
+              </p>
               <ul class="compare-list">
-                <li>Preguntas genéricas, todas del mismo tipo.</li>
-                <li>Nivel impredecible, a veces trivial.</li>
-                <li>Formato que no encaja con lo que necesitas.</li>
-                <li>Toca rehacer y reescribir varias veces.</li>
+                <li class="lx" lang="en">
+                  Generic questions, all the same type.
+                </li>
+                <li class="lx" lang="es">
+                  Preguntas genéricas, todas del mismo tipo.
+                </li>
+                <li class="lx" lang="en">
+                  Unpredictable level, sometimes trivial.
+                </li>
+                <li class="lx" lang="es">
+                  Nivel impredecible, a veces trivial.
+                </li>
+                <li class="lx" lang="en">
+                  Format that does not match what you need.
+                </li>
+                <li class="lx" lang="es">
+                  Formato que no encaja con lo que necesitas.
+                </li>
+                <li class="lx" lang="en">
+                  Requires reworking and rewriting several times.
+                </li>
+                <li class="lx" lang="es">
+                  Toca rehacer y reescribir varias veces.
+                </li>
               </ul>
             </div>
             <div class="compare-divider" aria-hidden="true"></div>
             <div class="compare-col">
-              <h3 class="compare-h">Con rol + ejemplo + pasos</h3>
-              <p class="compare-p">
+              <h3 class="compare-h lx" lang="en">
+                With role + example + steps
+              </h3>
+              <h3 class="compare-h lx" lang="es">Con rol + ejemplo + pasos</h3>
+              <p class="compare-p lx" lang="en">
+                Assessor role, a format example and phased work.
+              </p>
+              <p class="compare-p lx" lang="es">
                 Rol de evaluador, un ejemplo del formato y trabajo por fases.
               </p>
               <ul class="compare-list">
-                <li>Preguntas con la dificultad que pediste.</li>
-                <li>Mezcla de niveles cognitivos, con criterio.</li>
-                <li>Formato listo para usar sin retoques.</li>
-                <li>Acierta a la primera o casi.</li>
+                <li class="lx" lang="en">
+                  Questions at exactly the difficulty you asked for.
+                </li>
+                <li class="lx" lang="es">
+                  Preguntas con la dificultad que pediste.
+                </li>
+                <li class="lx" lang="en">
+                  Mix of cognitive levels, with clear criteria.
+                </li>
+                <li class="lx" lang="es">
+                  Mezcla de niveles cognitivos, con criterio.
+                </li>
+                <li class="lx" lang="en">
+                  Format ready to use without any editing.
+                </li>
+                <li class="lx" lang="es">
+                  Formato listo para usar sin retoques.
+                </li>
+                <li class="lx" lang="en">Right first time, or nearly so.</li>
+                <li class="lx" lang="es">Acierta a la primera o casi.</li>
               </ul>
             </div>
           </div>
-          <p class="note">
+          <p class="note lx" lang="en">
+            The three techniques combine: role to set the criteria, example to
+            set the form, steps for complex tasks.
+          </p>
+          <p class="note lx" lang="es">
             Las tres técnicas se combinan: rol para fijar el criterio, ejemplo
             para fijar la forma, pasos para las tareas complejas.
           </p>
@@ -383,8 +580,13 @@
       <section class="slide slide-divider" data-title="Bloque 2">
         <div class="divider-inner">
           <span class="divider-num">02</span>
-          <h2 class="divider-title">Proyectos<br />a fondo.</h2>
-          <p class="divider-sub">
+          <h2 class="divider-title lx" lang="en">Projects<br />in depth.</h2>
+          <h2 class="divider-title lx" lang="es">Proyectos<br />a fondo.</h2>
+          <p class="divider-sub lx" lang="en">
+            You already know they exist. Now get the most out of them:
+            instructions, knowledge base and when to open a new one.
+          </p>
+          <p class="divider-sub lx" lang="es">
             Ya sabes que existen. Ahora, sacarles partido: instrucciones, base
             de conocimiento y cuándo abrir uno nuevo.
           </p>
@@ -397,43 +599,87 @@
       <section class="slide" data-title="Instrucciones del proyecto">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker">02 · Instrucciones</span>
-            <h2 class="h2">Las instrucciones<br />son la constitución.</h2>
-            <p class="lead">
+            <span class="kicker lx" lang="en">02 · Instructions</span
+            ><span class="kicker lx" lang="es">02 · Instrucciones</span>
+            <h2 class="h2 lx" lang="en">
+              Instructions are<br />the constitution.
+            </h2>
+            <h2 class="h2 lx" lang="es">
+              Las instrucciones<br />son la constitución.
+            </h2>
+            <p class="lead lx" lang="en">
+              What you write in the project instructions applies to
+              <em>every</em> conversation you open within it. This is where you
+              fix the role, tone, rules and constraints once and for all.
+            </p>
+            <p class="lead lx" lang="es">
               Lo que escribes en las instrucciones del proyecto se aplica a
               <em>todas</em> las conversaciones que abras dentro. Es donde fijas
               el rol, el tono, las reglas y los límites de una vez por todas.
             </p>
             <ul class="proj-list">
-              <li><strong>Quién es Claude aquí</strong> y para qué le usas.</li>
               <li>
-                <strong>Cómo debe hablarte</strong>: tono, idioma, longitud.
+                <p>
+                  <span class="lx" lang="en"
+                    ><strong>Who Claude is here</strong> and what you use it
+                    for.</span
+                  ><span class="lx" lang="es"
+                    ><strong>Quién es Claude aquí</strong> y para qué le
+                    usas.</span
+                  >
+                </p>
               </li>
               <li>
-                <strong>Qué no debe hacer</strong>: inventar citas, suavizar
-                errores.
+                <p>
+                  <span class="lx" lang="en"
+                    ><strong>How it should address you</strong>: tone, language,
+                    length.</span
+                  ><span class="lx" lang="es"
+                    ><strong>Cómo debe hablarte</strong>: tono, idioma,
+                    longitud.</span
+                  >
+                </p>
+              </li>
+              <li>
+                <p>
+                  <span class="lx" lang="en"
+                    ><strong>What it must not do</strong>: invent citations,
+                    soften errors.</span
+                  ><span class="lx" lang="es"
+                    ><strong>Qué no debe hacer</strong>: inventar citas,
+                    suavizar errores.</span
+                  >
+                </p>
               </li>
             </ul>
           </div>
           <div class="proj-diag">
             <div class="proj-box">
-              <div class="proj-box-h">Instrucciones · «Microeconomía 2.º»</div>
+              <div class="proj-box-h lx" lang="en">
+                Instructions · "Microeconomics 2nd Year"
+              </div>
+              <div class="proj-box-h lx" lang="es">
+                Instrucciones · «Microeconomía 2.º»
+              </div>
               <div class="proj-box-section">
-                <span class="proj-box-label">Rol</span>
+                <span class="proj-box-label lx" lang="en">Role</span
+                ><span class="proj-box-label lx" lang="es">Rol</span>
                 <p>
                   «Eres mi ayudante de evaluación en Microeconomía de segundo.
                   Diseñas pruebas que miden comprensión, no memoria.»
                 </p>
               </div>
               <div class="proj-box-section">
-                <span class="proj-box-label">Tono</span>
+                <span class="proj-box-label lx" lang="en">Tone</span
+                ><span class="proj-box-label lx" lang="es">Tono</span>
                 <p>
                   «Directo y preciso. Vocabulario de grado, sin paternalismo.
                   Español de España.»
                 </p>
               </div>
               <div class="proj-box-section">
-                <span class="proj-box-label">Reglas</span>
+                <span class="proj-box-label lx" lang="en">Rules</span
+                ><span class="proj-box-label lx" lang="es">Reglas</span>
                 <p>
                   «Cita siempre el material del proyecto. Si un dato no está,
                   dilo. Nunca te inventes una referencia.»
@@ -450,24 +696,48 @@
       <section class="slide" data-title="Base de conocimiento">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker">02 · Base de conocimiento</span>
-            <h2 class="h2">Sube una vez,<br />úsalo siempre.</h2>
-            <p class="lead">
+            <span class="kicker lx" lang="en">02 · Knowledge base</span
+            ><span class="kicker lx" lang="es">02 · Base de conocimiento</span>
+            <h2 class="h2 lx" lang="en">Upload once,<br />use always.</h2>
+            <h2 class="h2 lx" lang="es">Sube una vez,<br />úsalo siempre.</h2>
+            <p class="lead lx" lang="en">
+              The project's files are its knowledge base: Claude has them to
+              hand in every conversation, without you having to paste them
+              again. This is where the stable content of your course goes.
+            </p>
+            <p class="lead lx" lang="es">
               Los archivos del proyecto son su base de conocimiento: Claude los
               tiene a mano en cada conversación, sin que tengas que volver a
               pegarlos. Ahí va lo estable de la asignatura.
             </p>
             <ul class="tips">
-              <li>Guía docente, bibliografía, rúbricas, glosario del campo.</li>
-              <li>Pídele que cite de qué archivo y página saca cada idea.</li>
-              <li>Actualiza un archivo y todas las conversaciones lo notan.</li>
+              <li class="lx" lang="en">
+                Course syllabus, bibliography, rubrics, field glossary.
+              </li>
+              <li class="lx" lang="es">
+                Guía docente, bibliografía, rúbricas, glosario del campo.
+              </li>
+              <li class="lx" lang="en">
+                Ask it to cite which file and page each idea comes from.
+              </li>
+              <li class="lx" lang="es">
+                Pídele que cite de qué archivo y página saca cada idea.
+              </li>
+              <li class="lx" lang="en">
+                Update one file and all conversations pick it up.
+              </li>
+              <li class="lx" lang="es">
+                Actualiza un archivo y todas las conversaciones lo notan.
+              </li>
             </ul>
           </div>
           <div class="proj-diag">
             <div class="proj-box">
-              <div class="proj-box-h">Base de conocimiento</div>
+              <div class="proj-box-h lx" lang="en">Knowledge base</div>
+              <div class="proj-box-h lx" lang="es">Base de conocimiento</div>
               <div class="proj-box-section">
-                <span class="proj-box-label">Archivos</span>
+                <span class="proj-box-label lx" lang="en">Files</span
+                ><span class="proj-box-label lx" lang="es">Archivos</span>
                 <ul>
                   <li>Guía docente.pdf</li>
                   <li>Bibliografía obligatoria.pdf</li>
@@ -476,8 +746,13 @@
                 </ul>
               </div>
               <div class="proj-box-section">
-                <span class="proj-box-label">Resultado</span>
-                <p>
+                <span class="proj-box-label lx" lang="en">Result</span
+                ><span class="proj-box-label lx" lang="es">Resultado</span>
+                <p class="lx" lang="en">
+                  Any new conversation already knows which course it is, which
+                  bibliography you use and how you assess.
+                </p>
+                <p class="lx" lang="es">
                   Cualquier conversación nueva ya sabe qué asignatura es, qué
                   bibliografía manejáis y cómo evalúas.
                 </p>
@@ -492,37 +767,63 @@
       <!-- ============================================================== -->
       <section class="slide" data-title="¿Proyecto nuevo?">
         <div class="slide-inner">
-          <span class="kicker">02 · Higiene de proyectos</span>
-          <h2 class="h2">¿Sigo aquí<br />o abro uno nuevo?</h2>
+          <span class="kicker lx" lang="en">02 · Project hygiene</span
+          ><span class="kicker lx" lang="es">02 · Higiene de proyectos</span>
+          <h2 class="h2 lx" lang="en">Stay here<br />or open a new one?</h2>
+          <h2 class="h2 lx" lang="es">¿Sigo aquí<br />o abro uno nuevo?</h2>
           <div class="limit-grid">
             <article class="limit-card">
               <span class="limit-num">①</span>
-              <h3>Sigue en el mismo</h3>
-              <p>
+              <h3 class="lx" lang="en">Stay in the same one</h3>
+              <h3 class="lx" lang="es">Sigue en el mismo</h3>
+              <p class="lx" lang="en">
+                If the work shares context: the same course, the same
+                bibliography, the same tone. The more it knows about your world,
+                the better it responds.
+              </p>
+              <p class="lx" lang="es">
                 Si el trabajo comparte contexto: la misma asignatura, la misma
                 bibliografía, el mismo tono. Cuanto más sepa de tu mundo, mejor
                 responde.
               </p>
-              <p class="limit-fix">
+              <p class="limit-fix lx" lang="en">
+                <strong>Example:</strong> preparing the exam, the practicals and
+                the seminars for one course all live together.
+              </p>
+              <p class="limit-fix lx" lang="es">
                 <strong>Ejemplo:</strong> preparar el examen, las prácticas y
                 los seminarios de una asignatura viven juntos.
               </p>
             </article>
             <article class="limit-card">
               <span class="limit-num">②</span>
-              <h3>Abre uno nuevo</h3>
-              <p>
+              <h3 class="lx" lang="en">Open a new one</h3>
+              <h3 class="lx" lang="es">Abre uno nuevo</h3>
+              <p class="lx" lang="en">
+                When the context or the rules change: a different course, a
+                different language, a different role. Mixing worlds confuses
+                Claude and muddies the responses.
+              </p>
+              <p class="lx" lang="es">
                 Cuando cambian el contexto o las reglas: otra asignatura, otro
                 idioma, otro rol. Mezclar mundos confunde a Claude y ensucia las
                 respuestas.
               </p>
-              <p class="limit-fix">
+              <p class="limit-fix lx" lang="en">
+                <strong>Example:</strong> your research and your teaching
+                deserve separate projects.
+              </p>
+              <p class="limit-fix lx" lang="es">
                 <strong>Ejemplo:</strong> tu investigación y tu docencia merecen
                 proyectos separados.
               </p>
             </article>
           </div>
-          <blockquote class="callout">
+          <blockquote class="callout lx" lang="en">
+            A project is cheap to create. When in doubt, separate it: two clean
+            projects are easier to maintain than one messy one.
+          </blockquote>
+          <blockquote class="callout lx" lang="es">
             Un proyecto es barato de crear. Ante la duda, sepáralo: es más fácil
             mantener dos limpios que uno revuelto.
           </blockquote>
@@ -535,10 +836,17 @@
       <section class="slide slide-divider" data-title="Bloque 3">
         <div class="divider-inner">
           <span class="divider-num">03</span>
-          <h2 class="divider-title">
+          <h2 class="divider-title lx" lang="en">
+            Artifacts.<br />Material that<br />gets used.
+          </h2>
+          <h2 class="divider-title lx" lang="es">
             Artifacts.<br />Material que<br />se usa.
           </h2>
-          <p class="divider-sub">
+          <p class="divider-sub lx" lang="en">
+            The centrepiece. We build live a self-marking quiz your students can
+            open this very week.
+          </p>
+          <p class="divider-sub lx" lang="es">
             El bloque estrella. Construimos en directo un cuestionario
             autocorregible que tus alumnos pueden abrir esta misma semana.
           </p>
@@ -551,11 +859,21 @@
       <section class="slide" data-title="Qué es un Artifact">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker">03 · Concepto</span>
-            <h2 class="h2">
+            <span class="kicker lx" lang="en">03 · Concept</span
+            ><span class="kicker lx" lang="es">03 · Concepto</span>
+            <h2 class="h2 lx" lang="en">
+              An <em>Artifact</em><br />is not chat text.
+            </h2>
+            <h2 class="h2 lx" lang="es">
               Un <em>Artifact</em><br />no es texto en el chat.
             </h2>
-            <p class="lead">
+            <p class="lead lx" lang="en">
+              When you ask for something that is really a document or an
+              application — an HTML page, a quiz, a piece of code — Claude opens
+              it in a separate live panel that you can view, try out and iterate
+              without losing the conversation.
+            </p>
+            <p class="lead lx" lang="es">
               Cuando le pides algo que es, en realidad, un documento o una
               aplicación —una página HTML, un cuestionario, un código— Claude lo
               abre en un panel aparte, vivo, que puedes ver, probar e iterar sin
@@ -564,21 +882,63 @@
           </div>
           <div class="vs-grid">
             <div class="vs-card vs-is">
-              <span class="vs-tag">Sí es</span>
+              <span class="vs-tag lx" lang="en">It is</span
+              ><span class="vs-tag lx" lang="es">Sí es</span>
               <ul>
-                <li>Un lienzo aparte que se actualiza al pedir cambios.</li>
-                <li>HTML, documentos, tablas, código… algo <em>usable</em>.</li>
-                <li>Probable en el momento: lo ves funcionar.</li>
-                <li>Exportable y compartible con tus alumnos.</li>
+                <li class="lx" lang="en">
+                  A separate canvas that updates when you request changes.
+                </li>
+                <li class="lx" lang="es">
+                  Un lienzo aparte que se actualiza al pedir cambios.
+                </li>
+                <li class="lx" lang="en">
+                  HTML, documents, tables, code… something <em>usable</em>.
+                </li>
+                <li class="lx" lang="es">
+                  HTML, documentos, tablas, código… algo <em>usable</em>.
+                </li>
+                <li class="lx" lang="en">
+                  Testable on the spot: you see it working.
+                </li>
+                <li class="lx" lang="es">
+                  Probable en el momento: lo ves funcionar.
+                </li>
+                <li class="lx" lang="en">
+                  Exportable and shareable with your students.
+                </li>
+                <li class="lx" lang="es">
+                  Exportable y compartible con tus alumnos.
+                </li>
               </ul>
             </div>
             <div class="vs-card vs-isnt">
-              <span class="vs-tag">No es</span>
+              <span class="vs-tag lx" lang="en">It is not</span
+              ><span class="vs-tag lx" lang="es">No es</span>
               <ul>
-                <li>Una respuesta de chat que hay que copiar a mano.</li>
-                <li>Algo definitivo: se itera hasta que queda bien.</li>
-                <li>Magia: a veces el primer intento sale roto.</li>
-                <li>Solo para programadores: tú lo describes en español.</li>
+                <li class="lx" lang="en">
+                  A chat reply you have to copy by hand.
+                </li>
+                <li class="lx" lang="es">
+                  Una respuesta de chat que hay que copiar a mano.
+                </li>
+                <li class="lx" lang="en">
+                  Something final: you iterate until it looks right.
+                </li>
+                <li class="lx" lang="es">
+                  Algo definitivo: se itera hasta que queda bien.
+                </li>
+                <li class="lx" lang="en">
+                  Magic: sometimes the first attempt comes out broken.
+                </li>
+                <li class="lx" lang="es">
+                  Magia: a veces el primer intento sale roto.
+                </li>
+                <li class="lx" lang="en">
+                  For developers only: you describe it in your own language.
+                </li>
+                <li class="lx" lang="es">
+                  Solo para programadores: tú lo describes en español.
+                </li>
               </ul>
             </div>
           </div>
@@ -590,12 +950,20 @@
       <!-- ============================================================== -->
       <section class="slide" data-title="Pedir un Artifact">
         <div class="slide-inner">
-          <span class="kicker">03 · El encargo</span>
-          <h2 class="h2">Cómo se pide un cuestionario<br />autocorregible.</h2>
+          <span class="kicker lx" lang="en">03 · The brief</span
+          ><span class="kicker lx" lang="es">03 · El encargo</span>
+          <h2 class="h2 lx" lang="en">How to request a self-marking quiz.</h2>
+          <h2 class="h2 lx" lang="es">
+            Cómo se pide un cuestionario<br />autocorregible.
+          </h2>
           <div class="prompt-box prompt-good">
             <div class="prompt-head">
               <span class="prompt-dot prompt-dot-good"></span>
-              <span class="prompt-label">Prompt — el encargo del Artifact</span>
+              <span class="prompt-label lx" lang="en"
+                >Prompt — the Artifact brief</span
+              ><span class="prompt-label lx" lang="es"
+                >Prompt — el encargo del Artifact</span
+              >
             </div>
             <p class="prompt-text">
               <span class="pt-c"
@@ -618,13 +986,21 @@
               >
             </p>
             <div class="prompt-legend">
-              <span class="lg lg-c">Contexto</span>
-              <span class="lg lg-t">Tarea</span>
-              <span class="lg lg-f">Formato</span>
-              <span class="lg lg-tone">Tono</span>
+              <span class="lg lg-c lx" lang="en">Context</span
+              ><span class="lg lg-c lx" lang="es">Contexto</span>
+              <span class="lg lg-t lx" lang="en">Task</span
+              ><span class="lg lg-t lx" lang="es">Tarea</span>
+              <span class="lg lg-f lx" lang="en">Format</span
+              ><span class="lg lg-f lx" lang="es">Formato</span>
+              <span class="lg lg-tone lx" lang="en">Tone</span
+              ><span class="lg lg-tone lx" lang="es">Tono</span>
             </div>
           </div>
-          <p class="note">
+          <p class="note lx" lang="en">
+            The same recipe from the basic level, but asking for something you
+            <em>use</em>, not just read.
+          </p>
+          <p class="note lx" lang="es">
             La misma receta del nivel básico, pero pidiendo algo que se
             <em>usa</em>, no que se lee.
           </p>
@@ -636,9 +1012,20 @@
       <!-- ============================================================== -->
       <section class="slide" data-title="Iterar el Artifact">
         <div class="slide-inner">
-          <span class="kicker">03 · Iterar</span>
-          <h2 class="h2">El primer Artifact<br />casi nunca es el bueno.</h2>
-          <p class="lead">
+          <span class="kicker lx" lang="en">03 · Iterate</span
+          ><span class="kicker lx" lang="es">03 · Iterar</span>
+          <h2 class="h2 lx" lang="en">
+            The first Artifact<br />is almost never the final one.
+          </h2>
+          <h2 class="h2 lx" lang="es">
+            El primer Artifact<br />casi nunca es el bueno.
+          </h2>
+          <p class="lead lx" lang="en">
+            It is normal for the first attempt to come out halfway. You do not
+            redo it: you correct it in conversation. Tell it what is wrong and
+            it rewrites the panel. These phrases resolve most cases.
+          </p>
+          <p class="lead lx" lang="es">
             Lo normal es que el primer intento salga a medias. No se rehace: se
             corrige hablando. Le dices qué falla y él reescribe el panel. Estas
             frases resuelven la mayoría de los casos.
@@ -646,41 +1033,79 @@
           <div class="files-grid">
             <div class="file-card">
               <span class="file-ico">FEEDBACK</span>
-              <h3>Más pedagógico</h3>
-              <p>
+              <h3 class="lx" lang="en">More pedagogical</h3>
+              <h3 class="lx" lang="es">Más pedagógico</h3>
+              <p class="lx" lang="en">
+                "When they get it wrong, explain why the other options are
+                incorrect."
+              </p>
+              <p class="lx" lang="es">
                 «Cuando fallen, explica por qué las otras opciones son
                 incorrectas.»
               </p>
             </div>
             <div class="file-card">
               <span class="file-ico">VISUAL</span>
-              <h3>Más cuidado</h3>
-              <p>
+              <h3 class="lx" lang="en">More polished</h3>
+              <h3 class="lx" lang="es">Más cuidado</h3>
+              <p class="lx" lang="en">
+                "Make it more visual: colours for correct and incorrect, and
+                more spacing."
+              </p>
+              <p class="lx" lang="es">
                 «Hazlo más visual: colores de acierto y error, y más espacio.»
               </p>
             </div>
             <div class="file-card">
               <span class="file-ico">MÉTRICA</span>
-              <h3>Que puntúe</h3>
-              <p>«Añade barra de progreso y muestra la nota final sobre 10.»</p>
+              <h3 class="lx" lang="en">Add scoring</h3>
+              <h3 class="lx" lang="es">Que puntúe</h3>
+              <p class="lx" lang="en">
+                "Add a progress bar and show the final grade out of 10."
+              </p>
+              <p class="lx" lang="es">
+                «Añade barra de progreso y muestra la nota final sobre 10.»
+              </p>
             </div>
             <div class="file-card">
               <span class="file-ico">MEZCLA</span>
-              <h3>Otra mecánica</h3>
-              <p>«Mézclalo: 5 tipo test y 3 de emparejar conceptos.»</p>
+              <h3 class="lx" lang="en">Different mechanics</h3>
+              <h3 class="lx" lang="es">Otra mecánica</h3>
+              <p class="lx" lang="en">
+                "Mix it up: 5 multiple-choice and 3 matching questions."
+              </p>
+              <p class="lx" lang="es">
+                «Mézclalo: 5 tipo test y 3 de emparejar conceptos.»
+              </p>
             </div>
             <div class="file-card">
               <span class="file-ico">ARREGLA</span>
-              <h3>Corrige el fallo</h3>
-              <p>«El botón de reiniciar no funciona; arréglalo.»</p>
+              <h3 class="lx" lang="en">Fix the bug</h3>
+              <h3 class="lx" lang="es">Corrige el fallo</h3>
+              <p class="lx" lang="en">
+                "The reset button is not working; fix it."
+              </p>
+              <p class="lx" lang="es">
+                «El botón de reiniciar no funciona; arréglalo.»
+              </p>
             </div>
             <div class="file-card">
               <span class="file-ico">EXPORTA</span>
-              <h3>Llévatelo</h3>
-              <p>«Dámelo como archivo descargable para subirlo al campus.»</p>
+              <h3 class="lx" lang="en">Take it with you</h3>
+              <h3 class="lx" lang="es">Llévatelo</h3>
+              <p class="lx" lang="en">
+                "Give it to me as a downloadable file to upload to the campus."
+              </p>
+              <p class="lx" lang="es">
+                «Dámelo como archivo descargable para subirlo al campus.»
+              </p>
             </div>
           </div>
-          <p class="note">
+          <p class="note lx" lang="en">
+            Tip: if it is heading in the right direction but not quite there,
+            ask for the specific change; do not start from scratch.
+          </p>
+          <p class="note lx" lang="es">
             Truco: si va por buen camino pero no del todo, pide el cambio
             concreto; no vuelvas a empezar de cero.
           </p>
@@ -693,8 +1118,13 @@
       <section class="slide slide-divider" data-title="Bloque 4">
         <div class="divider-inner">
           <span class="divider-num">04</span>
-          <h2 class="divider-title">Tu turno.<br />Una hora.</h2>
-          <p class="divider-sub">
+          <h2 class="divider-title lx" lang="en">Your turn.<br />One hour.</h2>
+          <h2 class="divider-title lx" lang="es">Tu turno.<br />Una hora.</h2>
+          <p class="divider-sub lx" lang="en">
+            We work in pairs. You leave with a self-marking quiz for your
+            course, ready for your students.
+          </p>
+          <p class="divider-sub lx" lang="es">
             Trabajamos en parejas. Sales con un cuestionario autocorregible de
             tu asignatura, listo para tus alumnos.
           </p>
@@ -706,15 +1136,27 @@
       <!-- ============================================================== -->
       <section class="slide slide-exercise" data-title="Ejercicio · preparar">
         <div class="slide-inner">
-          <span class="kicker kicker-ex">Ejercicio · 25 minutos</span>
-          <h2 class="h2 h2-ex">Primero,<br />prepara el terreno.</h2>
+          <span class="kicker kicker-ex lx" lang="en"
+            >Exercise · 25 minutes</span
+          ><span class="kicker kicker-ex lx" lang="es"
+            >Ejercicio · 25 minutos</span
+          >
+          <h2 class="h2 h2-ex lx" lang="en">First,<br />lay the groundwork.</h2>
+          <h2 class="h2 h2-ex lx" lang="es">
+            Primero,<br />prepara el terreno.
+          </h2>
           <div class="proj-steps">
             <div class="proj-step">
               <div class="proj-step-head">
                 <span class="proj-step-num">1</span>
-                <h3>Monta el proyecto base</h3>
+                <h3 class="lx" lang="en">Set up the base project</h3>
+                <h3 class="lx" lang="es">Monta el proyecto base</h3>
               </div>
-              <p>
+              <p class="lx" lang="en">
+                Create a project for one of your courses and upload a real file:
+                the topic you want to assess. Five minutes, no perfectionism.
+              </p>
+              <p class="lx" lang="es">
                 Crea un proyecto para una asignatura tuya y sube un archivo
                 real: el tema que quieras evaluar. Cinco minutos, sin
                 perfeccionismo.
@@ -723,9 +1165,14 @@
             <div class="proj-step">
               <div class="proj-step-head">
                 <span class="proj-step-num">2</span>
-                <h3>Escribe las instrucciones con rol</h3>
+                <h3 class="lx" lang="en">Write the instructions with a role</h3>
+                <h3 class="lx" lang="es">Escribe las instrucciones con rol</h3>
               </div>
-              <p>
+              <p class="lx" lang="en">
+                "You are an assessment designer for this course." Add tone,
+                language and the rule not to invent anything.
+              </p>
+              <p class="lx" lang="es">
                 «Eres diseñador de evaluación de esta asignatura.» Añade tono,
                 idioma y la regla de no inventarse nada.
               </p>
@@ -733,15 +1180,23 @@
             <div class="proj-step">
               <div class="proj-step-head">
                 <span class="proj-step-num">3</span>
-                <h3>Genera el banco con few-shot</h3>
+                <h3 class="lx" lang="en">Generate the bank with few-shot</h3>
+                <h3 class="lx" lang="es">Genera el banco con few-shot</h3>
               </div>
-              <p>
+              <p class="lx" lang="en">
+                Give it one or two example questions with their format and ask
+                it to produce the rest from the project material.
+              </p>
+              <p class="lx" lang="es">
                 Dale una o dos preguntas de ejemplo con su formato y pídele que
                 produzca el resto a partir del material del proyecto.
               </p>
             </div>
           </div>
-          <p class="note note-ex">
+          <p class="note note-ex lx" lang="en">
+            By the end of this block you have the content. Now we give it shape.
+          </p>
+          <p class="note note-ex lx" lang="es">
             Al acabar este bloque ya tienes el contenido. Ahora le damos forma.
           </p>
         </div>
@@ -752,15 +1207,29 @@
       <!-- ============================================================== -->
       <section class="slide slide-exercise" data-title="Ejercicio · construir">
         <div class="slide-inner">
-          <span class="kicker kicker-ex">Ejercicio final · 35 minutos</span>
-          <h2 class="h2 h2-ex">Sales con el<br />cuestionario hecho.</h2>
+          <span class="kicker kicker-ex lx" lang="en"
+            >Final exercise · 35 minutes</span
+          ><span class="kicker kicker-ex lx" lang="es"
+            >Ejercicio final · 35 minutos</span
+          >
+          <h2 class="h2 h2-ex lx" lang="en">
+            You leave with<br />the quiz done.
+          </h2>
+          <h2 class="h2 h2-ex lx" lang="es">
+            Sales con el<br />cuestionario hecho.
+          </h2>
           <div class="proj-steps">
             <div class="proj-step">
               <div class="proj-step-head">
                 <span class="proj-step-num">1</span>
-                <h3>Pide el Artifact</h3>
+                <h3 class="lx" lang="en">Request the Artifact</h3>
+                <h3 class="lx" lang="es">Pide el Artifact</h3>
               </div>
-              <p>
+              <p class="lx" lang="en">
+                With your question bank, commission the self-marking HTML quiz
+                applying context, task, format and tone.
+              </p>
+              <p class="lx" lang="es">
                 Con tu banco de preguntas, encarga el cuestionario
                 autocorregible en HTML aplicando contexto, tarea, formato y
                 tono.
@@ -769,9 +1238,14 @@
             <div class="proj-step">
               <div class="proj-step-head">
                 <span class="proj-step-num">2</span>
-                <h3>Itera hasta que quede bien</h3>
+                <h3 class="lx" lang="en">Iterate until it looks right</h3>
+                <h3 class="lx" lang="es">Itera hasta que quede bien</h3>
               </div>
-              <p>
+              <p class="lx" lang="en">
+                Feedback on wrong answers, final grade, more visual, fix
+                whatever breaks. Two or three rounds of conversation.
+              </p>
+              <p class="lx" lang="es">
                 Feedback al fallar, nota final, más visual, arregla lo que se
                 rompa. Dos o tres vueltas de conversación.
               </p>
@@ -779,9 +1253,15 @@
             <div class="proj-step">
               <div class="proj-step-head">
                 <span class="proj-step-num">3</span>
-                <h3>Pruébalo como un alumno</h3>
+                <h3 class="lx" lang="en">Try it as a student</h3>
+                <h3 class="lx" lang="es">Pruébalo como un alumno</h3>
               </div>
-              <p>
+              <p class="lx" lang="en">
+                Answer it all the way through, deliberately get things wrong and
+                check that the explanation helps. Adjust anything that feels
+                off.
+              </p>
+              <p class="lx" lang="es">
                 Respóndelo entero, falla a propósito y comprueba que la
                 explicación ayuda. Ajusta lo que chirríe.
               </p>
@@ -789,9 +1269,14 @@
             <div class="proj-step">
               <div class="proj-step-head">
                 <span class="proj-step-num">4</span>
-                <h3>Guárdalo o expórtalo</h3>
+                <h3 class="lx" lang="en">Save or export it</h3>
+                <h3 class="lx" lang="es">Guárdalo o expórtalo</h3>
               </div>
-              <p>
+              <p class="lx" lang="en">
+                Download it to upload to the campus, or save it in the project
+                to keep improving it later.
+              </p>
+              <p class="lx" lang="es">
                 Descárgalo para subirlo al campus o guárdalo en el proyecto para
                 seguir mejorándolo más adelante.
               </p>
@@ -805,37 +1290,65 @@
       <!-- ============================================================== -->
       <section class="slide" data-title="Privacidad y criterio">
         <div class="slide-inner">
-          <span class="kicker">Antes de cerrar</span>
-          <h2 class="h2">Dos cautelas<br />que no se negocian.</h2>
+          <span class="kicker lx" lang="en">Before we close</span
+          ><span class="kicker lx" lang="es">Antes de cerrar</span>
+          <h2 class="h2 lx" lang="en">
+            Two cautions<br />that are non-negotiable.
+          </h2>
+          <h2 class="h2 lx" lang="es">Dos cautelas<br />que no se negocian.</h2>
           <div class="limit-grid">
             <article class="limit-card">
               <span class="limit-num">①</span>
-              <h3>Datos de alumnos</h3>
-              <p>
+              <h3 class="lx" lang="en">Student data</h3>
+              <h3 class="lx" lang="es">Datos de alumnos</h3>
+              <p class="lx" lang="en">
+                To generate and mark quizzes, there is no need to upload
+                students' personal data. Work with the course material, not with
+                their identities.
+              </p>
+              <p class="lx" lang="es">
                 Para generar y corregir cuestionarios no hace falta subir datos
                 personales de alumnos. Trabaja con el material de la asignatura,
                 no con sus identidades.
               </p>
-              <p class="limit-fix">
+              <p class="limit-fix lx" lang="en">
+                <strong>Rule:</strong> if you would not send it by email to a
+                third party, do not give it to the AI.
+              </p>
+              <p class="limit-fix lx" lang="es">
                 <strong>Regla:</strong> si no lo enviarías por correo a un
                 tercero, no se lo des a la IA.
               </p>
             </article>
             <article class="limit-card">
               <span class="limit-num">②</span>
-              <h3>El criterio es tuyo</h3>
-              <p>
+              <h3 class="lx" lang="en">The judgement is yours</h3>
+              <h3 class="lx" lang="es">El criterio es tuyo</h3>
+              <p class="lx" lang="en">
+                Claude proposes the questions and the automatic marking; you
+                validate that they measure what you want and that the correct
+                answers really are correct.
+              </p>
+              <p class="lx" lang="es">
                 Claude propone las preguntas y la corrección automática; tú
                 validas que miden lo que quieres y que las respuestas correctas
                 lo son de verdad.
               </p>
-              <p class="limit-fix">
+              <p class="limit-fix lx" lang="en">
+                <strong>Rule:</strong> the AI builds and proposes; you decide
+                and take responsibility.
+              </p>
+              <p class="limit-fix lx" lang="es">
                 <strong>Regla:</strong> la IA construye y propone; tú decides y
                 respondes.
               </p>
             </article>
           </div>
-          <blockquote class="callout">
+          <blockquote class="callout lx" lang="en">
+            Used well, an Artifact <em>gives you time back</em>: what used to go
+            on formatting now goes on writing better questions.
+          </blockquote>
+          <blockquote class="callout lx" lang="es">
             Bien usado, un Artifact te <em>devuelve tiempo</em>: el que antes se
             iba en maquetar, ahora va a pensar mejores preguntas.
           </blockquote>
@@ -847,46 +1360,76 @@
       <!-- ============================================================== -->
       <section class="slide slide-close" data-title="Cierre">
         <div class="slide-inner">
-          <span class="kicker">Cierre</span>
-          <h2 class="h2-close">Te llevas tres cosas.</h2>
+          <span class="kicker lx" lang="en">Closing</span
+          ><span class="kicker lx" lang="es">Cierre</span>
+          <h2 class="h2-close lx" lang="en">You leave with three things.</h2>
+          <h2 class="h2-close lx" lang="es">Te llevas tres cosas.</h2>
           <div class="close-grid">
             <div class="close-item">
               <span class="close-num">01</span>
-              <h3>Prompting que rinde</h3>
-              <p>
+              <h3 class="lx" lang="en">Prompting that works</h3>
+              <h3 class="lx" lang="es">Prompting que rinde</h3>
+              <p class="lx" lang="en">
+                Examples, role and step-by-step thinking.<br />For briefs that
+                hit the mark first time.
+              </p>
+              <p class="lx" lang="es">
                 Ejemplos, rol y pensar por pasos.<br />Para encargos que
                 aciertan a la primera.
               </p>
             </div>
             <div class="close-item">
               <span class="close-num">02</span>
-              <h3>Proyectos con criterio</h3>
-              <p>
+              <h3 class="lx" lang="en">Projects with clear criteria</h3>
+              <h3 class="lx" lang="es">Proyectos con criterio</h3>
+              <p class="lx" lang="en">
+                Instructions, knowledge base<br />and when to open a new one.
+              </p>
+              <p class="lx" lang="es">
                 Instrucciones, base de conocimiento<br />y cuándo abrir uno
                 nuevo.
               </p>
             </div>
             <div class="close-item">
               <span class="close-num">03</span>
-              <h3>Un cuestionario hecho</h3>
-              <p>
+              <h3 class="lx" lang="en">A quiz, made</h3>
+              <h3 class="lx" lang="es">Un cuestionario hecho</h3>
+              <p class="lx" lang="en">
+                Self-marking, in HTML, for your course.<br />Ready for your
+                students.
+              </p>
+              <p class="lx" lang="es">
                 Autocorregible, en HTML, de tu asignatura.<br />Listo para tus
                 alumnos.
               </p>
             </div>
           </div>
           <p class="close-next">
-            <span>Próxima sesión →</span>
-            Nivel avanzado: personalizar Claude con skills propias y usarlo como
-            interlocutor crítico para pensar.
+            <span class="lx" lang="en">Next session →</span
+            ><span class="lx" lang="es">Próxima sesión →</span>
+            <span class="lx" lang="en"
+              >Advanced level: customise Claude with your own skills and use it
+              as a critical thinking partner.</span
+            ><span class="lx" lang="es"
+              >Nivel avanzado: personalizar Claude con skills propias y usarlo
+              como interlocutor crítico para pensar.</span
+            >
           </p>
           <a class="close-cta" href="./index.html">
-            <span class="close-cta-eyebrow">Seguir explorando</span>
-            <span class="close-cta-title"
+            <span class="close-cta-eyebrow lx" lang="en">Keep exploring</span
+            ><span class="close-cta-eyebrow lx" lang="es"
+              >Seguir explorando</span
+            >
+            <span class="close-cta-title lx" lang="en"
+              >Back to the training menu
+              <span class="close-cta-arrow">→</span></span
+            ><span class="close-cta-title lx" lang="es"
               >Volver al menú de la formación
               <span class="close-cta-arrow">→</span></span
             >
-            <span class="close-cta-note"
+            <span class="close-cta-note lx" lang="en"
+              >Choose another session or review the basic level</span
+            ><span class="close-cta-note lx" lang="es"
               >Elige otra sesión o repasa el nivel básico</span
             >
           </a>
@@ -895,8 +1438,19 @@
     </main>
 
     <!-- CONTROLES FLOTANTES -->
-    <div class="controls" aria-label="Controles de navegación">
-      <button class="ctrl ctrl-prev" id="prevBtn" aria-label="Anterior">
+    <div
+      class="controls"
+      data-en-aria-label="Navigation controls"
+      data-es-aria-label="Controles de navegación"
+      aria-label="Controles de navegación"
+    >
+      <button
+        class="ctrl ctrl-prev"
+        id="prevBtn"
+        data-en-aria-label="Previous"
+        data-es-aria-label="Anterior"
+        aria-label="Anterior"
+      >
         <svg viewBox="0 0 24 24">
           <path
             d="M15 6l-6 6 6 6"
@@ -908,7 +1462,13 @@
           />
         </svg>
       </button>
-      <button class="ctrl ctrl-next" id="nextBtn" aria-label="Siguiente">
+      <button
+        class="ctrl ctrl-next"
+        id="nextBtn"
+        data-en-aria-label="Next"
+        data-es-aria-label="Siguiente"
+        aria-label="Siguiente"
+      >
         <svg viewBox="0 0 24 24">
           <path
             d="M9 6l6 6-6 6"
@@ -925,16 +1485,43 @@
     <!-- AYUDA -->
     <div class="help" id="help" hidden>
       <div class="help-inner">
-        <h3>Atajos</h3>
+        <h3 class="lx" lang="en">Shortcuts</h3>
+        <h3 class="lx" lang="es">Atajos</h3>
         <ul>
-          <li><kbd>→</kbd> <kbd>Espacio</kbd> Siguiente</li>
-          <li><kbd>←</kbd> Anterior</li>
-          <li><kbd>Inicio</kbd> Al principio</li>
-          <li><kbd>Fin</kbd> Al final</li>
-          <li><kbd>P</kbd> Descargar como PDF</li>
-          <li><kbd>?</kbd> Mostrar / ocultar esta ayuda</li>
+          <li>
+            <kbd>→</kbd> <kbd>Space</kbd> <span class="lx" lang="en">Next</span
+            ><span class="lx" lang="es">Siguiente</span>
+          </li>
+          <li>
+            <kbd>←</kbd>
+            <span class="lx" lang="en">Previous</span
+            ><span class="lx" lang="es">Anterior</span>
+          </li>
+          <li>
+            <kbd>Home</kbd>
+            <span class="lx" lang="en">To the beginning</span
+            ><span class="lx" lang="es">Al principio</span>
+          </li>
+          <li>
+            <kbd>End</kbd>
+            <span class="lx" lang="en">To the end</span
+            ><span class="lx" lang="es">Al final</span>
+          </li>
+          <li>
+            <kbd>P</kbd>
+            <span class="lx" lang="en">Download as PDF</span
+            ><span class="lx" lang="es">Descargar como PDF</span>
+          </li>
+          <li>
+            <kbd>?</kbd>
+            <span class="lx" lang="en">Show / hide this help</span
+            ><span class="lx" lang="es">Mostrar / ocultar esta ayuda</span>
+          </li>
         </ul>
-        <button id="helpClose">Cerrar</button>
+        <button id="helpClose">
+          <span class="lx" lang="en">Close</span
+          ><span class="lx" lang="es">Cerrar</span>
+        </button>
       </div>
     </div>
 
