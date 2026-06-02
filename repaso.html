@@ -2,6 +2,12 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-lang",
+        localStorage.getItem("cunef-lang") || "en",
+      );
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>CUNEF · Repaso interactivo — ¿Hablas ya con Claude?</title>
     <meta
@@ -607,6 +613,47 @@
           width: 100%;
         }
       }
+
+      /* ---------- i18n: ocultar idioma inactivo ---------- */
+      html[data-lang="en"] .lx[lang="es"] {
+        display: none !important;
+      }
+      html[data-lang="es"] .lx[lang="en"] {
+        display: none !important;
+      }
+
+      /* ---------- Selector de idioma ---------- */
+      .lang-toggle {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1px solid var(--line, #d8d8d8);
+        border-radius: 999px;
+        overflow: hidden;
+        font-family: var(--sans, system-ui, sans-serif);
+      }
+      .lang-toggle button {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-mute, #777);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 5px 12px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .lang-toggle button.is-active {
+        background: var(--accent, #ff5700);
+        color: #fff;
+      }
+      @media print {
+        .lang-toggle {
+          display: none !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -620,6 +667,15 @@
       </span>
       <div class="bar-progress"><div class="bar-fill" id="barFill"></div></div>
       <span class="bar-score">Aciertos <b id="scoreNum">0</b>/10</span>
+      <div
+        class="lang-toggle"
+        id="langToggle"
+        role="group"
+        aria-label="Language / Idioma"
+      >
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
     </header>
 
     <main>
@@ -689,6 +745,7 @@
       </section>
     </main>
 
+    <script src="./i18n.js" defer></script>
     <script>
       // =====================================================
       // Repaso interactivo — motor de preguntas

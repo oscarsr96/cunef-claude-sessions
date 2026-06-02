@@ -2,6 +2,12 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-lang",
+        localStorage.getItem("cunef-lang") || "en",
+      );
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>CUNEF Universidad · Empezar a hablar con Claude</title>
     <meta
@@ -31,6 +37,15 @@
       <div class="counter">
         <span id="slideNum">1</span><span class="counter-sep">/</span
         ><span id="slideTotal">0</span>
+      </div>
+      <div
+        class="lang-toggle"
+        id="langToggle"
+        role="group"
+        aria-label="Language / Idioma"
+      >
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
       </div>
       <button
         class="topbar-pdf"
@@ -1439,6 +1454,7 @@
       </div>
     </div>
 
+    <script src="./i18n.js" defer></script>
     <script src="./script.js"></script>
   </body>
 </html>
