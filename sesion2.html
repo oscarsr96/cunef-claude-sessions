@@ -348,7 +348,14 @@
               ><span class="prompt-label lx" lang="en">Template</span
               ><span class="prompt-label lx" lang="es">Plantilla</span>
             </div>
-            <p class="prompt-text-mono">
+            <p class="prompt-text-mono lx" lang="en">
+              Here's an example of the kind of question I want: «<em
+                >Question: What's the difference between a fixed cost and a
+                variable cost? — Model answer (2 sentences): …</em
+              >». Generate 10 more questions on the attached material following
+              exactly that format and that level of difficulty.
+            </p>
+            <p class="prompt-text-mono lx" lang="es">
               Te doy un ejemplo del tipo de pregunta que quiero: «<em
                 >Pregunta: ¿Qué diferencia un coste fijo de uno variable? —
                 Respuesta modelo (2 frases): …</em
@@ -408,7 +415,14 @@
               ><span class="prompt-label lx" lang="en">Template</span
               ><span class="prompt-label lx" lang="es">Plantilla</span>
             </div>
-            <p class="prompt-text-mono">
+            <p class="prompt-text-mono lx" lang="en">
+              You are an assessment designer for a
+              <em>[subject, level]</em> course. Your job is to create tests that
+              measure real understanding, not memorisation. With that in mind,
+              propose a question bank from the attached topic and justify which
+              competency each one measures.
+            </p>
+            <p class="prompt-text-mono lx" lang="es">
               Eres diseñador de evaluación de una asignatura de
               <em>[asignatura, nivel]</em>. Tu trabajo es crear pruebas que
               midan comprensión real, no memorización. Con ese criterio, propón
@@ -471,7 +485,13 @@
               ><span class="prompt-label lx" lang="en">Template</span
               ><span class="prompt-label lx" lang="es">Plantilla</span>
             </div>
-            <p class="prompt-text-mono">
+            <p class="prompt-text-mono lx" lang="en">
+              Let's go step by step. Step 1: read the attached text and list the
+              6 key concepts a student must master. Wait for my approval. Step
+              2: with those concepts, write an application question for each
+              one. Don't skip step 1.
+            </p>
+            <p class="prompt-text-mono lx" lang="es">
               Vamos por partes. Paso 1: lee el texto adjunto y lístame los 6
               conceptos clave que un alumno debe dominar. Espera mi visto bueno.
               Paso 2: con esos conceptos, redacta una pregunta de aplicación
@@ -664,7 +684,12 @@
               <div class="proj-box-section">
                 <span class="proj-box-label lx" lang="en">Role</span
                 ><span class="proj-box-label lx" lang="es">Rol</span>
-                <p>
+                <p class="lx" lang="en">
+                  «You are my assessment assistant in second-year
+                  Microeconomics. You design tests that measure understanding,
+                  not memory.»
+                </p>
+                <p class="lx" lang="es">
                   «Eres mi ayudante de evaluación en Microeconomía de segundo.
                   Diseñas pruebas que miden comprensión, no memoria.»
                 </p>
@@ -672,7 +697,11 @@
               <div class="proj-box-section">
                 <span class="proj-box-label lx" lang="en">Tone</span
                 ><span class="proj-box-label lx" lang="es">Tono</span>
-                <p>
+                <p class="lx" lang="en">
+                  «Direct and precise. Undergraduate vocabulary, no
+                  condescension. European Spanish.»
+                </p>
+                <p class="lx" lang="es">
                   «Directo y preciso. Vocabulario de grado, sin paternalismo.
                   Español de España.»
                 </p>
@@ -680,7 +709,11 @@
               <div class="proj-box-section">
                 <span class="proj-box-label lx" lang="en">Rules</span
                 ><span class="proj-box-label lx" lang="es">Reglas</span>
-                <p>
+                <p class="lx" lang="en">
+                  «Always cite the project material. If a fact isn't there, say
+                  so. Never make up a reference.»
+                </p>
+                <p class="lx" lang="es">
                   «Cita siempre el material del proyecto. Si un dato no está,
                   dilo. Nunca te inventes una referencia.»
                 </p>
@@ -739,10 +772,14 @@
                 <span class="proj-box-label lx" lang="en">Files</span
                 ><span class="proj-box-label lx" lang="es">Archivos</span>
                 <ul>
-                  <li>Guía docente.pdf</li>
-                  <li>Bibliografía obligatoria.pdf</li>
-                  <li>Rúbrica de evaluación.docx</li>
-                  <li>Glosario de términos.md</li>
+                  <li class="lx" lang="en">Course guide.pdf</li>
+                  <li class="lx" lang="es">Guía docente.pdf</li>
+                  <li class="lx" lang="en">Required reading.pdf</li>
+                  <li class="lx" lang="es">Bibliografía obligatoria.pdf</li>
+                  <li class="lx" lang="en">Grading rubric.docx</li>
+                  <li class="lx" lang="es">Rúbrica de evaluación.docx</li>
+                  <li class="lx" lang="en">Glossary of terms.md</li>
+                  <li class="lx" lang="es">Glosario de términos.md</li>
                 </ul>
               </div>
               <div class="proj-box-section">
@@ -965,7 +1002,26 @@
                 >Prompt — el encargo del Artifact</span
               >
             </div>
-            <p class="prompt-text">
+            <p class="prompt-text lx" lang="en">
+              <span class="pt-c"
+                >I teach second-year undergraduate Microeconomics and I want a
+                quiz for my students to review the topic of elasticity.</span
+              >
+              <span class="pt-t"
+                >Create a self-marking quiz with 8 multiple-choice questions;
+                when answered, have it mark each as correct or incorrect and
+                explain the reason for each option.</span
+              >
+              <span class="pt-f"
+                >Make it a standalone HTML page, with a progress bar and final
+                score, ready to open in the browser or project.</span
+              >
+              <span class="pt-tone"
+                >Visual and clean, in Spanish, designed so the student can use
+                it alone without instructions.</span
+              >
+            </p>
+            <p class="prompt-text lx" lang="es">
               <span class="pt-c"
                 >Soy profesor de Microeconomía de segundo de Grado y quiero un
                 cuestionario para que mis alumnos repasen el tema de
@@ -1057,7 +1113,8 @@
               </p>
             </div>
             <div class="file-card">
-              <span class="file-ico">MÉTRICA</span>
+              <span class="file-ico lx" lang="en">METRIC</span
+              ><span class="file-ico lx" lang="es">MÉTRICA</span>
               <h3 class="lx" lang="en">Add scoring</h3>
               <h3 class="lx" lang="es">Que puntúe</h3>
               <p class="lx" lang="en">
