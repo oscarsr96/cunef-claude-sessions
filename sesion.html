@@ -375,6 +375,132 @@
       </section>
 
       <!-- ============================================================== -->
+      <!-- 02b — CÓMO FUNCIONA UN LLM -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Cómo funciona">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">01 · Concepts</span
+            ><span class="kicker lx" lang="es">01 · Conceptos</span>
+            <h2 class="h2 lx" lang="en">
+              Underneath, it predicts<br />the next word.
+            </h2>
+            <h2 class="h2 lx" lang="es">
+              Por debajo, predice<br />la siguiente palabra.
+            </h2>
+            <p class="lead lx" lang="en">
+              Claude doesn't <em>look things up</em>. Word by word, it predicts
+              the most likely continuation given everything it read while
+              training and everything you've written. Think of autocomplete —
+              trained on an enormous amount of text and able to hold the whole
+              conversation in mind.
+            </p>
+            <p class="lead lx" lang="es">
+              Claude no <em>consulta</em> nada. Palabra a palabra, predice la
+              continuación más probable según todo lo que leyó al entrenarse y
+              todo lo que tú le escribes. Piensa en el autocompletar — entrenado
+              con una cantidad enorme de texto y capaz de tener toda la
+              conversación en la cabeza.
+            </p>
+          </div>
+          <div class="vs-grid">
+            <div class="vs-card vs-is">
+              <span class="vs-tag lx" lang="en">Why it matters</span
+              ><span class="vs-tag lx" lang="es">Por qué importa</span>
+              <ul>
+                <li class="lx" lang="en">
+                  That's why it's so fluent and flexible: it learned
+                  <em>patterns</em> of language, not a fixed table of facts.
+                </li>
+                <li class="lx" lang="es">
+                  Por eso es tan fluido y flexible: aprendió <em>patrones</em>
+                  del lenguaje, no una tabla fija de datos.
+                </li>
+                <li class="lx" lang="en">
+                  That's why it sounds just as confident when it's wrong: it
+                  always writes the <em>most likely</em> text, it doesn't check
+                  whether it's true.
+                </li>
+                <li class="lx" lang="es">
+                  Por eso suena igual de seguro cuando se equivoca: siempre
+                  escribe el texto <em>más probable</em>, no comprueba si es
+                  verdad.
+                </li>
+                <li class="lx" lang="en">
+                  That's why <em>how</em> you write changes what you get: your
+                  words steer the prediction.
+                </li>
+                <li class="lx" lang="es">
+                  Por eso <em>cómo</em> escribes cambia lo que obtienes: tus
+                  palabras guían la predicción.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 02c — VENTANA DE CONTEXTO Y MEMORIA -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Contexto y memoria">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">01 · Concepts</span
+            ><span class="kicker lx" lang="es">01 · Conceptos</span>
+            <h2 class="h2 lx" lang="en">
+              Its memory is a whiteboard,<br />not a filing cabinet.
+            </h2>
+            <h2 class="h2 lx" lang="es">
+              Su memoria es una pizarra,<br />no un archivador.
+            </h2>
+            <p class="lead lx" lang="en">
+              Claude only knows what's inside <em>this</em> conversation — what
+              you wrote and what it answered. It has no memory of yesterday's
+              chat, and in a very long thread the earliest details start to
+              fade. Its whole world is the window you give it.
+            </p>
+            <p class="lead lx" lang="es">
+              Claude solo sabe lo que hay dentro de <em>esta</em> conversación —
+              lo que escribiste y lo que respondió. No recuerda el chat de ayer,
+              y en una conversación muy larga los primeros detalles empiezan a
+              difuminarse. Todo su mundo es la ventana que le das.
+            </p>
+          </div>
+          <div class="vs-grid">
+            <div class="vs-card vs-is">
+              <span class="vs-tag lx" lang="en">Good habits</span
+              ><span class="vs-tag lx" lang="es">Buenos hábitos</span>
+              <ul>
+                <li class="lx" lang="en">
+                  Paste what matters into the chat (or attach the file) — don't
+                  assume it remembers.
+                </li>
+                <li class="lx" lang="es">
+                  Pega lo importante en el chat (o adjunta el archivo) — no des
+                  por hecho que lo recuerda.
+                </li>
+                <li class="lx" lang="en">
+                  New topic? Start a fresh chat so old context doesn't bleed in.
+                </li>
+                <li class="lx" lang="es">
+                  ¿Tema nuevo? Abre un chat nuevo para que no se cuele el
+                  contexto viejo.
+                </li>
+                <li class="lx" lang="en">
+                  Thread getting long? Ask for a summary, then continue from it.
+                </li>
+                <li class="lx" lang="es">
+                  ¿La conversación se alarga? Pídele un resumen y sigue a partir
+                  de él.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
       <!-- 03 — BUSCADOR VS CLAUDE -->
       <!-- ============================================================== -->
       <section class="slide" data-title="Buscador vs Claude">
@@ -507,6 +633,137 @@
               pides, menos margen le dejas para inventar.</span
             >
           </blockquote>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 04b — DETECTAR Y VERIFICAR UNA ALUCINACIÓN -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Detectar y verificar">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">01 · In practice</span
+          ><span class="kicker lx" lang="es">01 · En la práctica</span>
+          <h2 class="h2 lx" lang="en">When should a little alarm go off?</h2>
+          <h2 class="h2 lx" lang="es">¿Cuándo debe saltarte una alarma?</h2>
+          <div class="two-col">
+            <div class="vs-card vs-isnt">
+              <span class="vs-tag lx" lang="en">Red flags</span
+              ><span class="vs-tag lx" lang="es">Señales de alarma</span>
+              <ul>
+                <li class="lx" lang="en">
+                  Exact quotes, page numbers or references that look
+                  <em>too</em> precise.
+                </li>
+                <li class="lx" lang="es">
+                  Citas exactas, números de página o referencias que parecen
+                  <em>demasiado</em> precisas.
+                </li>
+                <li class="lx" lang="en">
+                  A named author, study or law you can't place.
+                </li>
+                <li class="lx" lang="es">
+                  Un autor, estudio o ley con nombre que no logras situar.
+                </li>
+                <li class="lx" lang="en">
+                  Anything about recent events or current figures.
+                </li>
+                <li class="lx" lang="es">
+                  Cualquier cosa sobre hechos recientes o cifras actuales.
+                </li>
+                <li class="lx" lang="en">
+                  Suspiciously specific numbers with no source.
+                </li>
+                <li class="lx" lang="es">
+                  Números sospechosamente concretos sin fuente.
+                </li>
+              </ul>
+            </div>
+            <div class="vs-card vs-is">
+              <span class="vs-tag lx" lang="en">Verify in 3 steps</span
+              ><span class="vs-tag lx" lang="es">Verifica en 3 pasos</span>
+              <ul>
+                <li class="lx" lang="en">
+                  Ask it to quote the <em>exact</em> passage or name its source.
+                </li>
+                <li class="lx" lang="es">
+                  Pídele que cite el fragmento <em>exacto</em> o que nombre su
+                  fuente.
+                </li>
+                <li class="lx" lang="en">
+                  Check it against the original — your PDF, the official page.
+                </li>
+                <li class="lx" lang="es">
+                  Contrástalo con el original — tu PDF, la página oficial.
+                </li>
+                <li class="lx" lang="en">
+                  Cross-check anything critical somewhere else before using it.
+                </li>
+                <li class="lx" lang="es">
+                  Verifica lo crítico en otro sitio antes de usarlo.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 04c — MINI-EJERCICIO: PUEDE / NO PUEDE -->
+      <!-- ============================================================== -->
+      <section
+        class="slide slide-exercise"
+        data-title="Ejercicio · puede / no puede"
+      >
+        <div class="slide-inner">
+          <span class="kicker kicker-ex lx" lang="en">Exercise · 5 minutes</span
+          ><span class="kicker kicker-ex lx" lang="es"
+            >Ejercicio · 5 minutos</span
+          >
+          <h2 class="h2 h2-ex lx" lang="en">See it for yourself.</h2>
+          <h2 class="h2 h2-ex lx" lang="es">Compruébalo tú mismo.</h2>
+          <div class="ex-steps">
+            <div class="ex-step">
+              <span class="ex-step-num">1</span>
+              <p class="lx" lang="en">
+                Ask Claude something it <em>can't</em> know: this week's news, a
+                live price, a very recent result. Watch how confidently it
+                answers anyway.
+              </p>
+              <p class="lx" lang="es">
+                Pregúntale a Claude algo que <em>no</em> puede saber: la noticia
+                de esta semana, un precio en directo, un resultado muy reciente.
+                Fíjate en lo seguro que responde igualmente.
+              </p>
+            </div>
+            <div class="ex-step">
+              <span class="ex-step-num">2</span>
+              <p class="lx" lang="en">
+                Now ask it something it <em>does</em> do well: explain a
+                concept, rewrite a paragraph, compare two ideas.
+              </p>
+              <p class="lx" lang="es">
+                Ahora pídele algo que <em>sí</em> hace bien: explicar un
+                concepto, reescribir un párrafo, comparar dos ideas.
+              </p>
+            </div>
+            <div class="ex-step">
+              <span class="ex-step-num">3</span>
+              <p class="lx" lang="en">
+                Go back to the first question and fix it: paste the real data,
+                or turn on web search. Same question — now reliable.
+              </p>
+              <p class="lx" lang="es">
+                Vuelve a la primera pregunta y arréglala: pega el dato real, o
+                activa la búsqueda web. La misma pregunta — ahora fiable.
+              </p>
+            </div>
+          </div>
+          <p class="note note-ex lx" lang="en">
+            We'll compare what failed and what worked.
+          </p>
+          <p class="note note-ex lx" lang="es">
+            Comparamos qué ha fallado y qué ha funcionado.
+          </p>
         </div>
       </section>
 
