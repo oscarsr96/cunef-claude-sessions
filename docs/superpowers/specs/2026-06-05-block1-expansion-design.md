@@ -40,13 +40,15 @@ Insert **4 new slides** into Block 1, interleaved with the 3 existing slides so 
 
 ### Slide 3 — Context window & memory
 
+> **Revised 2026-06-05:** original copy claimed "It has no memory of yesterday's chat," which is now false. Claude.ai has a Memory feature (auto chat summaries across conversations, all plans; "search past chats" on paid plans; Projects kept separate; user-controllable in Settings → Capabilities). Corrected to distinguish the stateless model (context window) from the product Memory layered on top.
+
 - **Layout:** `two-col`. Left = kicker `01 · Concepts` / `01 · Conceptos`, h2, lead. Right = `vs-grid` > one `vs-card vs-is` with `vs-tag` "Good habits" / "Buenos hábitos" and a 3-item `ul`.
-- **h2:** EN "Its memory is a whiteboard,<br />not a filing cabinet." / ES "Su memoria es una pizarra,<br />no un archivador."
-- **lead:** EN "Claude only knows what's inside _this_ conversation — what you wrote and what it answered. It has no memory of yesterday's chat, and in a very long thread the earliest details start to fade. Its whole world is the window you give it." / ES "Claude solo sabe lo que hay dentro de _esta_ conversación — lo que escribiste y lo que respondió. No recuerda el chat de ayer, y en una conversación muy larga los primeros detalles empiezan a difuminarse. Todo su mundo es la ventana que le das."
+- **h2:** EN "It can remember now —<br />but you're in control." / ES "Ahora sí recuerda —<br />pero tú mandas."
+- **lead:** EN "Under the hood, Claude still only acts on what's in front of it — the current _context window_. But Claude.ai now adds a _Memory_: it automatically summarises your past chats and carries that synthesis into new ones, with citations to the original. It's available on every plan, you can switch it off or edit it in Settings, and chats inside a Project stay separate." / ES "Por debajo, Claude sigue actuando solo sobre lo que tiene delante — la _ventana de contexto_ actual. Pero Claude.ai añade ahora una _Memoria_: resume automáticamente tus chats anteriores y lleva esa síntesis a los nuevos, con citas al original. Está en todos los planes, puedes desactivarla o editarla en Ajustes, y los chats dentro de un Proyecto van aparte."
 - **ul (3):**
-  1. EN "Paste what matters into the chat (or attach the file) — don't assume it remembers." / ES "Pega lo importante en el chat (o adjunta el archivo) — no des por hecho que lo recuerda."
-  2. EN "New topic? Start a fresh chat so old context doesn't bleed in." / ES "¿Tema nuevo? Abre un chat nuevo para que no se cuele el contexto viejo."
-  3. EN "Thread getting long? Ask for a summary, then continue from it." / ES "¿La conversación se alarga? Pídele un resumen y sigue a partir de él."
+  1. EN "Still paste or attach what's critical — Memory keeps a _summary_, not the exact text." / ES "Aun así, pega o adjunta lo crítico — la Memoria guarda un _resumen_, no el texto exacto."
+  2. EN "Want a clean slate or a private topic? Turn Memory off in Settings → Capabilities." / ES "¿Quieres empezar de cero o un tema privado? Desactiva la Memoria en Ajustes → Capacidades."
+  3. EN "In one very long chat, details still fade — ask for a summary and continue." / ES "En un mismo chat muy largo, los detalles aún se difuminan — pide un resumen y sigue."
 
 ### Slide 6 — Spot & verify a hallucination
 
