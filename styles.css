@@ -1408,18 +1408,19 @@ body::before {
 
 .close-next {
   margin-top: 40px;
-  padding: 24px;
+  padding: 28px 32px;
   background: var(--ink);
   color: var(--paper);
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.5;
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
   align-items: baseline;
 }
 
-.close-next span {
+.close-next .close-next-tag {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--gold);
@@ -1427,6 +1428,12 @@ body::before {
   text-transform: uppercase;
   flex-shrink: 0;
   font-weight: 600;
+}
+
+/* body text: readable serif that wraps inside the box */
+.close-next .lx:not(.close-next-tag) {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 /* CTA al repaso interactivo */
