@@ -1,0 +1,1619 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-lang",
+        localStorage.getItem("cunef-lang") || "en",
+      );
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title
+      data-en="CUNEF · Advanced review — Did you think with Claude?"
+      data-es="CUNEF · Repaso avanzado — ¿Pensaste con Claude?"
+    >
+      CUNEF · Repaso avanzado — ¿Pensaste con Claude?
+    </title>
+    <meta
+      name="description"
+      data-en="Interactive review of the advanced Claude workshop: custom skills, critical interlocutor and ethical workflows. 11 challenges to test what you learned. CUNEF Universidad."
+      data-es="Repaso interactivo del taller avanzado de Claude: skills propias, interlocutor crítico y flujos con ética. 11 retos para comprobar lo aprendido. CUNEF Universidad."
+      content="Repaso interactivo del taller avanzado de Claude: skills propias, interlocutor crítico y flujos con ética. 11 retos para comprobar lo aprendido. CUNEF Universidad."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1f6c;
+        --ink-soft: #3b4080;
+        --ink-mute: #7c80a6;
+        --paper: #ffffff;
+        --paper-warm: #f0ebdd;
+        --paper-deep: #101340;
+        --accent: #ff5700;
+        --accent-deep: #c8410f;
+        --gold: #fe961f;
+        --line: #e2ded0;
+        --ok: #0796a3;
+        --bad: #d6452e;
+        --serif: "Taviraj", Georgia, serif;
+        --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+        --mono: "JetBrains Mono", Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scrollbar-gutter: stable;
+        overflow-y: scroll;
+      }
+
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        background-image:
+          radial-gradient(
+            ellipse at 18% 12%,
+            rgba(26, 31, 108, 0.05) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 85% 88%,
+            rgba(255, 87, 0, 0.045) 0%,
+            transparent 55%
+          );
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- TOPBAR ---------- */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 14px 28px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .bar-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .bar-brand a {
+        display: flex;
+        align-items: center;
+      }
+      .bar-logo {
+        height: 26px;
+        width: auto;
+        display: block;
+        flex-shrink: 0;
+      }
+      .bar-sub {
+        color: var(--ink-mute);
+        display: none;
+      }
+      .bar-progress {
+        flex: 1;
+        height: 3px;
+        background: var(--line);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        border-radius: 2px;
+        transition: width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+      }
+      .bar-score {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink);
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+      .bar-score b {
+        color: var(--accent);
+      }
+      @media (min-width: 720px) {
+        .bar-sub {
+          display: inline;
+        }
+      }
+
+      /* ---------- LAYOUT ---------- */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+        display: flex;
+        align-items: center;
+      }
+      .screen {
+        width: 100%;
+        animation: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .screen[hidden] {
+        display: none;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ---------- INTRO ---------- */
+      .hero {
+        text-align: center;
+        padding: 24px 0;
+      }
+      .hero-kicker {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: inline-block;
+        margin-bottom: 22px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--accent);
+      }
+      .hero h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(40px, 8vw, 76px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin-bottom: 26px;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .hero p {
+        font-size: clamp(16px, 2vw, 19px);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 48ch;
+        margin: 0 auto 16px;
+      }
+      .hero-meta {
+        display: flex;
+        gap: 26px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 28px 0 36px;
+      }
+      .hero-meta div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .hero-meta .n {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 34px;
+        color: var(--ink);
+        line-height: 1;
+      }
+      .hero-meta .l {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        font-weight: 600;
+      }
+
+      /* ---------- CARD ---------- */
+      .card {
+        background: #fbfaf6;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 34px 32px;
+        box-shadow: 0 14px 40px rgba(26, 31, 108, 0.06);
+      }
+      .qmeta {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        margin-bottom: 14px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .qmeta .tag {
+        background: rgba(255, 87, 0, 0.1);
+        color: var(--accent-deep);
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-weight: 600;
+      }
+      .qtext {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(23px, 3.2vw, 31px);
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        margin-bottom: 8px;
+      }
+      .qhint {
+        font-size: 13.5px;
+        color: var(--ink-mute);
+        margin-bottom: 22px;
+      }
+
+      /* ---------- OPTIONS ---------- */
+      .opts {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .opt {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-align: left;
+        width: 100%;
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        padding: 15px 18px;
+        font-family: var(--sans);
+        font-size: 15.5px;
+        line-height: 1.4;
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          border-color 0.18s ease,
+          background 0.18s ease,
+          transform 0.12s ease;
+      }
+      .opt:hover:not(:disabled) {
+        border-color: var(--ink-mute);
+        transform: translateX(2px);
+      }
+      .opt .mark {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        transition: all 0.18s ease;
+      }
+      .opt.multi .mark {
+        border-radius: 7px;
+      }
+      .opt.sel {
+        border-color: var(--accent);
+        background: rgba(255, 87, 0, 0.05);
+      }
+      .opt.sel .mark {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .opt:disabled {
+        cursor: default;
+      }
+      .opt.correct {
+        border-color: var(--ok);
+        background: rgba(7, 150, 163, 0.08);
+      }
+      .opt.correct .mark {
+        background: var(--ok);
+        border-color: var(--ok);
+      }
+      .opt.wrong {
+        border-color: var(--bad);
+        background: rgba(214, 69, 46, 0.07);
+      }
+      .opt.wrong .mark {
+        background: var(--bad);
+        border-color: var(--bad);
+      }
+
+      /* ---------- CLASSIFY ---------- */
+      .citems {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .citem {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .citem-text {
+        font-size: 15px;
+        line-height: 1.4;
+        margin-bottom: 11px;
+        color: var(--ink);
+      }
+      .citem-text .res {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        margin-left: 6px;
+        padding: 2px 7px;
+        border-radius: 12px;
+      }
+      .res.ok {
+        background: rgba(7, 150, 163, 0.13);
+        color: var(--ok);
+      }
+      .res.no {
+        background: rgba(214, 69, 46, 0.13);
+        color: var(--bad);
+      }
+      .buckets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .bkt {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 20px;
+        padding: 7px 15px;
+        font-family: var(--sans);
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--ink-soft);
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .bkt:hover:not(:disabled) {
+        border-color: var(--ink-mute);
+      }
+      .bkt.sel {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .bkt:disabled {
+        cursor: default;
+      }
+      .bkt.correct {
+        background: var(--ok);
+        border-color: var(--ok);
+        color: #fff;
+      }
+      .bkt.wrong {
+        background: var(--bad);
+        border-color: var(--bad);
+        color: #fff;
+      }
+      .bkt.reveal {
+        border-color: var(--ok);
+        color: var(--ok);
+        border-style: dashed;
+      }
+
+      /* ---------- FEEDBACK ---------- */
+      .feedback {
+        margin-top: 22px;
+        border-radius: 8px;
+        padding: 16px 18px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        border-left: 4px solid var(--ink-mute);
+        background: rgba(26, 31, 108, 0.04);
+      }
+      .feedback[hidden] {
+        display: none;
+      }
+      .feedback.good {
+        border-left-color: var(--ok);
+        background: rgba(7, 150, 163, 0.07);
+      }
+      .feedback.bad {
+        border-left-color: var(--bad);
+        background: rgba(214, 69, 46, 0.06);
+      }
+      .feedback .fh {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 4px;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .feedback.good .fh {
+        color: var(--ok);
+      }
+      .feedback.bad .fh {
+        color: var(--bad);
+      }
+      .feedback p {
+        color: var(--ink-soft);
+      }
+
+      /* ---------- ACTIONS ---------- */
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 26px;
+      }
+      .btn {
+        font-family: var(--sans);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        border: none;
+        border-radius: 8px;
+        padding: 13px 28px;
+        cursor: pointer;
+        transition:
+          transform 0.12s ease,
+          background 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(255, 87, 0, 0.28);
+      }
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(255, 87, 0, 0.34);
+      }
+      .btn-primary:disabled {
+        background: var(--line);
+        color: var(--ink-mute);
+        box-shadow: none;
+        cursor: not-allowed;
+      }
+      .btn-ink {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn-ink:hover {
+        transform: translateY(-2px);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+      }
+      .btn-ghost:hover {
+        border-color: var(--ink);
+      }
+      .btn-lg {
+        padding: 16px 40px;
+        font-size: 16px;
+      }
+
+      /* ---------- RESULTS ---------- */
+      .results {
+        text-align: center;
+        padding: 16px 0;
+      }
+      .ring {
+        --pct: 0;
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        margin: 8px auto 26px;
+        display: grid;
+        place-items: center;
+        background: conic-gradient(
+          var(--accent) calc(var(--pct) * 1%),
+          var(--line) 0
+        );
+        position: relative;
+        transition: --pct 1s ease;
+      }
+      .ring::before {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border-radius: 50%;
+        background: #fbfaf6;
+      }
+      .ring-inner {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+      .ring-pct {
+        font-family: var(--serif);
+        font-size: 52px;
+        line-height: 1;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .ring-sub {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-mute);
+        letter-spacing: 0.05em;
+        margin-top: 4px;
+      }
+      .results h2 {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(28px, 5vw, 42px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 14px;
+      }
+      .results h2 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .results p {
+        font-size: 16px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 46ch;
+        margin: 0 auto 30px;
+      }
+      .results-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* ---------- CONFETTI ---------- */
+      .confetti {
+        position: fixed;
+        top: -24px;
+        z-index: 999;
+        border-radius: 2px;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0.85;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .card {
+          padding: 26px 20px;
+        }
+        .actions {
+          flex-direction: column-reverse;
+        }
+        .btn {
+          width: 100%;
+        }
+      }
+
+      /* ---------- i18n: ocultar idioma inactivo ---------- */
+      html[data-lang="en"] .lx[lang="es"] {
+        display: none !important;
+      }
+      html[data-lang="es"] .lx[lang="en"] {
+        display: none !important;
+      }
+
+      /* ---------- Selector de idioma ---------- */
+      .lang-toggle {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1px solid var(--line, #d8d8d8);
+        border-radius: 999px;
+        overflow: hidden;
+        font-family: var(--sans, system-ui, sans-serif);
+      }
+      .lang-toggle button {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-mute, #777);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 5px 12px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .lang-toggle button.is-active {
+        background: var(--accent, #ff5700);
+        color: #fff;
+      }
+      @media print {
+        .lang-toggle {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BARRA -->
+    <header class="bar">
+      <span class="bar-brand">
+        <a href="./index.html" title="Volver al inicio">
+          <img class="bar-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
+        </a>
+        <span class="bar-sub"
+          ><span class="lx" lang="en">· Advanced review</span
+          ><span class="lx" lang="es">· Repaso avanzado</span></span
+        >
+      </span>
+      <div class="bar-progress"><div class="bar-fill" id="barFill"></div></div>
+      <span class="bar-score"
+        ><span class="lx" lang="en">Correct</span
+        ><span class="lx" lang="es">Aciertos</span>
+        <b id="scoreNum">0</b>/11</span
+      >
+      <div
+        class="lang-toggle"
+        id="langToggle"
+        role="group"
+        aria-label="Language / Idioma"
+      >
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- INTRO -->
+      <section class="screen" id="introScreen">
+        <div class="hero">
+          <span class="hero-kicker"
+            ><span class="lx" lang="en">Session 3 · Review</span
+            ><span class="lx" lang="es">Sesión 3 · Repaso</span></span
+          >
+          <h1 class="lx" lang="en">Did you<br />think with <em>Claude</em>?</h1>
+          <h1 class="lx" lang="es">¿Pensaste<br />con <em>Claude</em>?</h1>
+          <p class="lx" lang="en">
+            Eleven quick challenges on the advanced level: custom skills you
+            build from scratch, Claude as a critical interlocutor, and a
+            teaching flow with ethics. With an explanation for every answer.
+          </p>
+          <p class="lx" lang="es">
+            Once retos rápidos sobre el nivel avanzado: skills propias que
+            construyes desde cero, Claude como interlocutor crítico y un flujo
+            docente con ética. Con explicación en cada respuesta.
+          </p>
+          <div class="hero-meta">
+            <div>
+              <span class="n">11</span
+              ><span class="l"
+                ><span class="lx" lang="en">Challenges</span
+                ><span class="lx" lang="es">Retos</span></span
+              >
+            </div>
+            <div>
+              <span class="n">~4′</span
+              ><span class="l"
+                ><span class="lx" lang="en">Minutes</span
+                ><span class="lx" lang="es">Minutos</span></span
+              >
+            </div>
+            <div>
+              <span class="n">0</span
+              ><span class="l"
+                ><span class="lx" lang="en">Risk</span
+                ><span class="lx" lang="es">Riesgo</span></span
+              >
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" id="startBtn">
+            <span class="lx" lang="en">Start the review →</span
+            ><span class="lx" lang="es">Empezar el repaso →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="screen" id="quizScreen" hidden>
+        <div class="card">
+          <div class="qmeta">
+            <span id="qCounter"></span>
+            <span class="tag" id="qType"></span>
+          </div>
+          <h2 class="qtext" id="qText"></h2>
+          <p class="qhint" id="qHint"></p>
+          <div id="qBody"></div>
+          <div class="feedback" id="feedback" hidden>
+            <span class="fh" id="fbHead"></span>
+            <p id="fbText"></p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="checkBtn" disabled>
+            <span class="lx" lang="en">Check</span
+            ><span class="lx" lang="es">Comprobar</span>
+          </button>
+          <button class="btn btn-ink" id="nextBtn" hidden></button>
+        </div>
+      </section>
+
+      <!-- RESULTADOS -->
+      <section class="screen" id="resultScreen" hidden>
+        <div class="results">
+          <div class="ring" id="ring">
+            <div class="ring-inner">
+              <div class="ring-pct" id="ringPct">0%</div>
+              <div class="ring-sub" id="ringSub">0 / 11</div>
+            </div>
+          </div>
+          <h2 id="resTitle"></h2>
+          <p id="resMsg"></p>
+          <div class="results-actions">
+            <button class="btn btn-primary" id="replayBtn">
+              <span class="lx" lang="en">Repeat the review</span
+              ><span class="lx" lang="es">Repetir el repaso</span>
+            </button>
+            <a class="btn btn-ghost" href="./sesion3.html"
+              ><span class="lx" lang="en">View the session</span
+              ><span class="lx" lang="es">Ver la sesión</span></a
+            >
+            <a class="btn btn-ghost" href="./index.html"
+              >← <span class="lx" lang="en">Home</span
+              ><span class="lx" lang="es">Inicio</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./i18n.js" defer></script>
+    <script>
+      // =====================================================
+      // Repaso interactivo — motor de preguntas
+      // =====================================================
+
+      // ---- i18n helper ----
+      function L(en, es) {
+        return (document.documentElement.dataset.lang || "en") === "es"
+          ? es
+          : en;
+      }
+
+      const TYPE_LABEL = {
+        choice: { en: "Single choice", es: "Opción única" },
+        multi: { en: "Multiple choice", es: "Opción múltiple" },
+        classify: { en: "Classify", es: "Clasifica" },
+      };
+
+      const QUESTIONS = [
+        {
+          type: "choice",
+          q: {
+            en: "What is a custom skill, exactly?",
+            es: "¿Qué es exactamente una skill propia?",
+          },
+          options: [
+            {
+              en: "A very long, very detailed prompt you paste in each chat",
+              es: "Un prompt muy largo y detallado que pegas en cada chat",
+            },
+            {
+              en: "A text file that teaches Claude to do a task the same way, written once and run when you invoke it",
+              es: "Un archivo de texto que enseña a Claude a hacer una tarea siempre igual, escrito una vez y ejecutado al invocarlo",
+            },
+            {
+              en: "A more powerful model you unlock by paying more",
+              es: "Un modelo más potente que desbloqueas pagando más",
+            },
+            {
+              en: "A folder of files Claude reads as background for every chat",
+              es: "Una carpeta de archivos que Claude lee de fondo en cada chat",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "A skill is a manual, not a long prompt: a persistent capability that activates on its own when the task fits. You write it once and it applies forever, with the same criterion every time.",
+            es: "Una skill es un manual, no un prompt largo: una capacidad persistente que se activa sola cuando la tarea encaja. La escribes una vez y le sirve para siempre, con el mismo criterio en cada ejecución.",
+          },
+        },
+        {
+          type: "classify",
+          q: {
+            en: "Prompt, skill or project? Sort each situation into the right tool.",
+            es: "¿Prompt, skill o proyecto? Coloca cada situación en su herramienta.",
+          },
+          buckets: [
+            { en: "Prompt", es: "Prompt" },
+            { en: "Skill", es: "Skill" },
+            { en: "Project", es: "Proyecto" },
+          ],
+          items: [
+            {
+              text: {
+                en: "A one-off request you won't repeat: «summarise this email»",
+                es: "Un encargo puntual que no repetirás: «resume este correo»",
+              },
+              bucket: 0,
+            },
+            {
+              text: {
+                en: "Grading by your rubric, the same way, again and again",
+                es: "Corregir por tu rúbrica, igual, una y otra vez",
+              },
+              bucket: 1,
+            },
+            {
+              text: {
+                en: "The course guide, bibliography and glossary that persist across chats",
+                es: "La guía, bibliografía y glosario que persisten entre chats",
+              },
+              bucket: 2,
+            },
+            {
+              text: {
+                en: "Turning any syllabus into a quiz in your usual format",
+                es: "Convertir cualquier temario en un cuestionario con tu formato",
+              },
+              bucket: 1,
+            },
+          ],
+          explain: {
+            en: "Prompt for the one-off, skill for the procedure you repeat identically, project for the stable context. Best together: the project holds the files, the skill does the work, the prompt kicks it off.",
+            es: "Prompt para lo puntual, skill para el procedimiento que repites igual, proyecto para el contexto estable. Mejor juntos: el proyecto guarda los archivos, la skill hace el trabajo, el prompt lo arranca.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "In a SKILL.md, which part decides WHEN Claude activates the skill on its own?",
+            es: "En un SKILL.md, ¿qué parte decide CUÁNDO se activa la skill sola?",
+          },
+          options: [
+            {
+              en: "The numbered instructions in the body",
+              es: "Las instrucciones numeradas del cuerpo",
+            },
+            {
+              en: "The worked example at the end",
+              es: "El ejemplo resuelto del final",
+            },
+            {
+              en: "The header (frontmatter): the name and, above all, its description",
+              es: "La cabecera (frontmatter): el nombre y, sobre todo, su description",
+            },
+            {
+              en: "Nothing: you have to call it by hand every single time",
+              es: "Nada: hay que llamarla a mano siempre",
+            },
+          ],
+          correct: 2,
+          explain: {
+            en: "A minimal skill has three parts — header, instructions, examples — but it's the header's description that names the situation and lets Claude trigger it on its own. Instructions say what to do; examples fix the format.",
+            es: "Una skill mínima tiene tres partes —cabecera, instrucciones, ejemplos—, pero es la description de la cabecera la que nombra la situación y deja que Claude la dispare sola. Las instrucciones dicen qué hacer; los ejemplos fijan el formato.",
+          },
+        },
+        {
+          type: "multi",
+          q: {
+            en: "Installing your own skill in Claude: what's true?",
+            es: "Instalar tu propia skill en Claude: ¿qué es cierto?",
+          },
+          hint: {
+            en: "Select all true statements.",
+            es: "Marca todas las afirmaciones verdaderas.",
+          },
+          options: [
+            {
+              en: "You first enable code execution and file creation in Settings → Capabilities",
+              es: "Primero activas ejecución de código y creación de archivos en Ajustes → Capacidades",
+            },
+            {
+              en: "You upload the whole folder zipped, not a loose .md file",
+              es: "Subes la carpeta entera comprimida en .zip, no un .md suelto",
+            },
+            {
+              en: "In Pro it's private and per-device: it isn't shared with the faculty automatically",
+              es: "En Pro es privada y por dispositivo: no se comparte con la facultad de oficio",
+            },
+            {
+              en: "Once installed it only works in the chat where you uploaded it",
+              es: "Una vez instalada solo funciona en el chat donde la subiste",
+            },
+          ],
+          correct: [0, 1, 2],
+          explain: {
+            en: "Enable the capability (or the Skills menu won't even appear), upload the whole folder zipped, and remember it's private and per-device. Once uploaded it's available in any conversation, not just one.",
+            es: "Activa la capacidad (si no, el menú de Skills ni aparece), sube la carpeta entera en .zip y recuerda que es privada y por dispositivo. Una vez subida está disponible en cualquier conversación, no solo en una.",
+          },
+        },
+        {
+          type: "classify",
+          q: {
+            en: "Your skill misbehaves. Match each failure to the change that fixes it.",
+            es: "Tu skill no va fina. Une cada fallo con el cambio que lo arregla.",
+          },
+          buckets: [
+            { en: "Sharpen the description", es: "Afina la description" },
+            { en: "Add a worked example", es: "Añade un ejemplo resuelto" },
+            { en: "Number the steps", es: "Numera los pasos" },
+            { en: "Narrow the 'when'", es: "Estrecha el «cuándo»" },
+          ],
+          items: [
+            {
+              text: {
+                en: "It doesn't trigger when it should help",
+                es: "No se activa cuando debería ayudar",
+              },
+              bucket: 0,
+            },
+            {
+              text: {
+                en: "Each run comes out in a different format",
+                es: "Cada ejecución sale en un formato distinto",
+              },
+              bucket: 1,
+            },
+            {
+              text: {
+                en: "It skips parts of the procedure",
+                es: "Se deja partes del procedimiento",
+              },
+              bucket: 2,
+            },
+            {
+              text: {
+                en: "It fires on tasks it shouldn't touch",
+                es: "Salta en tareas que no le tocan",
+              },
+              bucket: 3,
+            },
+          ],
+          explain: {
+            en: "Four common failures, four one-line fixes. A skill rarely lands perfect on the first try: tighten the description, fix the format with one worked example, number the steps, and narrow the «when» to stop over-triggering.",
+            es: "Cuatro fallos típicos, cuatro arreglos de una línea. Una skill rara vez sale perfecta a la primera: aprieta la description, fija el formato con un ejemplo resuelto, numera los pasos y estrecha el «cuándo» para que no se dispare de más.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "What's Claude's biggest blind spot as a thinking partner?",
+            es: "¿Cuál es el mayor punto ciego de Claude como compañero de pensamiento?",
+          },
+          options: [
+            {
+              en: "It refuses to discuss anything controversial",
+              es: "Se niega a hablar de cualquier tema polémico",
+            },
+            {
+              en: "It leans towards agreeing with you, so you must demand pushback on purpose",
+              es: "Tiende a darte la razón, así que hay que pedirle que te rebata a propósito",
+            },
+            {
+              en: "It can only criticise other people's work, never your own",
+              es: "Solo puede criticar el trabajo de otros, nunca el tuyo",
+            },
+            {
+              en: "It always picks the most extreme position to be provocative",
+              es: "Siempre elige la postura más extrema para provocar",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "Claude leans towards agreeing with you. To get real pushback you have to ask for it on purpose, with stakes: «give me the strongest objection», «no hedging — commit», «you're the reviewer who rejects weak work».",
+            es: "Claude tiende a darte la razón. Para que te rebata de verdad hay que pedírselo a propósito y con criterio: «dame la objeción más fuerte», «nada de medias tintas, mójate», «eres el revisor que rechaza lo flojo».",
+          },
+        },
+        {
+          type: "classify",
+          q: {
+            en: "Critical-interlocutor techniques. Which one fits each situation?",
+            es: "Técnicas de interlocutor crítico. ¿Cuál encaja en cada situación?",
+          },
+          buckets: [
+            { en: "Attack your own text", es: "Que ataque tu texto" },
+            { en: "Simulated panel", es: "Tribunal simulado" },
+            {
+              en: "Two positions face to face",
+              es: "Dos posturas enfrentadas",
+            },
+          ],
+          items: [
+            {
+              text: {
+                en: "«Forget I wrote it; give me the three strongest objections to my thesis»",
+                es: "«Olvida que lo escribí yo; dame las tres objeciones más fuertes a mi tesis»",
+              },
+              bucket: 0,
+            },
+            {
+              text: {
+                en: "«Simulate a methodologist, a field specialist and a practitioner asking me hard questions»",
+                es: "«Simula un metodólogo, un especialista y un práctico haciéndome preguntas duras»",
+              },
+              bucket: 1,
+            },
+            {
+              text: {
+                en: "«Defend both readings with their best argument; don't dilute them into consensus»",
+                es: "«Defiende las dos lecturas con su mejor argumento; no las diluyas en un consenso»",
+              },
+              bucket: 2,
+            },
+            {
+              text: {
+                en: "Rehearsing the uncomfortable questions before defending your dissertation",
+                es: "Ensayar las preguntas incómodas antes de defender tu TFM",
+              },
+              bucket: 1,
+            },
+          ],
+          explain: {
+            en: "Attack-your-text to harden a draft, simulated panel to rehearse a defence, two-positions to prep a debate with the nuance intact. Different jobs, same idea: let Claude push instead of applaud.",
+            es: "Que-ataque-tu-texto para endurecer un borrador, tribunal simulado para ensayar una defensa, dos-posturas para preparar un debate con los matices intactos. Trabajos distintos, misma idea: que Claude empuje en vez de aplaudir.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "When you ask Claude to argue two legitimate positions, what must you forbid?",
+            es: "Al pedir a Claude que defienda dos posturas legítimas, ¿qué debes prohibirle?",
+          },
+          options: [
+            {
+              en: "Naming the evidence each side invokes",
+              es: "Que nombre la evidencia que invoca cada lado",
+            },
+            {
+              en: "Diluting the differences into a lukewarm consensus",
+              es: "Diluir las diferencias en un consenso tibio",
+            },
+            {
+              en: "Defending the position you personally disagree with",
+              es: "Defender la postura con la que tú no estás de acuerdo",
+            },
+            {
+              en: "Telling you where the two sides genuinely agree",
+              es: "Decirte en qué coinciden de verdad las dos posturas",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "The value is the nuance, so forbid the lukewarm consensus: each side defended with its best argument and evidence, plus a closing note on where they agree and where it's genuinely irreconcilable. That's ready material for class.",
+            es: "El valor está en el matiz, así que prohíbe el consenso tibio: cada lado con su mejor argumento y evidencia, y un cierre con dónde coinciden y dónde es genuinamente irreconciliable. Eso es material directo para clase.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "In the project + skill pairing, what's the right division of labour?",
+            es: "En la pareja proyecto + skill, ¿cuál es el reparto correcto?",
+          },
+          options: [
+            {
+              en: "The project does the recurring action; the skill stores the files",
+              es: "El proyecto hace la acción recurrente; la skill guarda los archivos",
+            },
+            {
+              en: "The project holds the stable context; the skill is the action you repeat on top of it",
+              es: "El proyecto guarda el contexto estable; la skill es la acción que repites encima",
+            },
+            {
+              en: "Both do the same thing, so you only ever need one of them",
+              es: "Ambos hacen lo mismo, así que solo necesitas uno",
+            },
+            {
+              en: "The skill stores the rubric; the project grades each assignment",
+              es: "La skill guarda la rúbrica; el proyecto corrige cada trabajo",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "Project = the context (rubric, guide, bibliography) that changes little all term. Skill = the verb, what you do again and again with that context. The conversation is today's case passing through both. Together they're a workstation, not a chat.",
+            es: "Proyecto = el contexto (rúbrica, guía, bibliografía) que cambia poco todo el curso. Skill = el verbo, lo que haces una y otra vez con ese contexto. La conversación es el caso de hoy que pasa por las dos. Juntos son un puesto de trabajo, no un chat.",
+          },
+        },
+        {
+          type: "multi",
+          q: {
+            en: "Which assessment designs keep a part AI can't do for the student?",
+            es: "¿Qué diseños de evaluación dejan una parte que la IA no puede hacer por el alumno?",
+          },
+          hint: {
+            en: "Select every AI-resistant design.",
+            es: "Marca todos los diseños resistentes a la IA.",
+          },
+          options: [
+            {
+              en: "A ten-minute in-class oral defence of what was submitted",
+              es: "Una defensa oral en clase de diez minutos sobre lo entregado",
+            },
+            {
+              en: "Working with data generated in class or local cases AI doesn't know",
+              es: "Trabajar con datos generados en clase o casos locales que la IA no conoce",
+            },
+            {
+              en: "A take-home essay graded only on the final text",
+              es: "Un ensayo para casa evaluado solo por el texto final",
+            },
+            {
+              en: "Assessing visible drafts: the chain of versions and decisions, not just the product",
+              es: "Evaluar borradores visibles: la cadena de versiones y decisiones, no solo el producto",
+            },
+          ],
+          correct: [0, 1, 3],
+          explain: {
+            en: "Oral defence, local data and visible process all keep the student's own work in the loop. The take-home essay graded on the final text alone is exactly what AI can produce whole — the useful rule: if Claude can generate the whole submission, a piece is missing.",
+            es: "Defensa oral, datos locales y proceso visible mantienen dentro el trabajo del alumno. El ensayo para casa evaluado solo por el texto final es justo lo que la IA produce entero — la regla útil: si Claude puede generar la entrega completa, falta una pieza.",
+          },
+        },
+        {
+          type: "classify",
+          q: {
+            en: "Your term flow is a trio. Which layer does each piece belong to?",
+            es: "Tu flujo del trimestre es un trío. ¿A qué capa pertenece cada pieza?",
+          },
+          buckets: [
+            { en: "The course (project)", es: "La asignatura (proyecto)" },
+            {
+              en: "The recurring task (skill)",
+              es: "La tarea recurrente (skill)",
+            },
+            {
+              en: "The assessment (AI-resistant)",
+              es: "La evaluación (resiste a la IA)",
+            },
+          ],
+          items: [
+            {
+              text: {
+                en: "The guide, bibliography and rubric, all in one place",
+                es: "La guía, la bibliografía y la rúbrica, todo en un sitio",
+              },
+              bucket: 0,
+            },
+            {
+              text: {
+                en: "Grading or giving feedback the same way every time",
+                es: "Corregir o dar feedback igual cada vez",
+              },
+              bucket: 1,
+            },
+            {
+              text: {
+                en: "An oral, a visible process or classroom data",
+                es: "Un oral, un proceso visible o datos del aula",
+              },
+              bucket: 2,
+            },
+            {
+              text: {
+                en: "quiz-from-syllabus, run again and again on each topic",
+                es: "quiz-desde-temario, ejecutada una y otra vez en cada tema",
+              },
+              bucket: 1,
+            },
+          ],
+          explain: {
+            en: "One course as a project, one recurring task as a skill, one assessment AI can't solve alone. With that trio set up, Claude handles the mechanics and you keep what only you can do: decide and sign off.",
+            es: "Una asignatura como proyecto, una tarea recurrente como skill, una evaluación que la IA no resuelve sola. Con ese trío montado, la mecánica la lleva Claude y tú te quedas con lo que solo tú puedes hacer: decidir y firmar.",
+          },
+        },
+      ];
+
+      const TOTAL = QUESTIONS.length;
+
+      // ---- estado ----
+      let idx = 0;
+      let score = 0;
+      let answered = false;
+      let sel = null; // choice: int | multi: Set | classify: int[]
+
+      // ---- refs ----
+      const $ = (id) => document.getElementById(id);
+      const introScreen = $("introScreen");
+      const quizScreen = $("quizScreen");
+      const resultScreen = $("resultScreen");
+      const qBody = $("qBody");
+      const feedback = $("feedback");
+      const checkBtn = $("checkBtn");
+      const nextBtn = $("nextBtn");
+      const barFill = $("barFill");
+
+      $("scoreNum").parentElement.parentElement; // noop guard
+
+      // ---- helpers ----
+      function setProgress() {
+        const done = answered ? idx + 1 : idx;
+        barFill.style.width = (done / TOTAL) * 100 + "%";
+        $("scoreNum").textContent = score;
+      }
+
+      function arraysEqualSet(a, b) {
+        if (a.size !== b.length) return false;
+        return b.every((x) => a.has(x));
+      }
+
+      // ---- render ----
+      function renderQuestion() {
+        const item = QUESTIONS[idx];
+        answered = false;
+        feedback.hidden = true;
+        feedback.className = "feedback";
+        nextBtn.hidden = true;
+        checkBtn.hidden = false;
+        checkBtn.disabled = true;
+        nextBtn.textContent =
+          idx === TOTAL - 1
+            ? L("See results →", "Ver resultados →")
+            : L("Next →", "Siguiente →");
+
+        $("qCounter").textContent = L(
+          `Challenge ${idx + 1} / ${TOTAL}`,
+          `Reto ${idx + 1} / ${TOTAL}`,
+        );
+        $("qType").textContent = TYPE_LABEL[item.type][L("en", "es")];
+        $("qText").textContent = item.q[L("en", "es")];
+        const hint = item.hint ? item.hint[L("en", "es")] : "";
+        $("qHint").textContent = hint;
+        $("qHint").style.display = hint ? "block" : "none";
+
+        qBody.innerHTML = "";
+        if (item.type === "choice") renderChoice(item);
+        else if (item.type === "multi") renderMulti(item);
+        else if (item.type === "classify") renderClassify(item);
+
+        setProgress();
+      }
+
+      function optEl(text, multi) {
+        const b = document.createElement("button");
+        b.className = "opt" + (multi ? " multi" : "");
+        b.innerHTML = `<span class="mark"></span><span class="otext">${text}</span>`;
+        return b;
+      }
+
+      function renderChoice(item) {
+        sel = null;
+        const wrap = document.createElement("div");
+        wrap.className = "opts";
+        item.options.forEach((opt, i) => {
+          const b = optEl(opt[L("en", "es")], false);
+          b.addEventListener("click", () => {
+            if (answered) return;
+            sel = i;
+            wrap
+              .querySelectorAll(".opt")
+              .forEach((o) => o.classList.remove("sel"));
+            b.classList.add("sel");
+            b.querySelector(".mark").textContent = "✓";
+            wrap.querySelectorAll(".opt").forEach((o) => {
+              if (o !== b) o.querySelector(".mark").textContent = "";
+            });
+            checkBtn.disabled = false;
+          });
+          wrap.appendChild(b);
+        });
+        qBody.appendChild(wrap);
+      }
+
+      function renderMulti(item) {
+        sel = new Set();
+        const wrap = document.createElement("div");
+        wrap.className = "opts";
+        item.options.forEach((opt, i) => {
+          const b = optEl(opt[L("en", "es")], true);
+          b.addEventListener("click", () => {
+            if (answered) return;
+            if (sel.has(i)) {
+              sel.delete(i);
+              b.classList.remove("sel");
+              b.querySelector(".mark").textContent = "";
+            } else {
+              sel.add(i);
+              b.classList.add("sel");
+              b.querySelector(".mark").textContent = "✓";
+            }
+            checkBtn.disabled = sel.size === 0;
+          });
+          wrap.appendChild(b);
+        });
+        qBody.appendChild(wrap);
+      }
+
+      function renderClassify(item) {
+        sel = new Array(item.items.length).fill(-1);
+        const wrap = document.createElement("div");
+        wrap.className = "citems";
+        item.items.forEach((it, i) => {
+          const row = document.createElement("div");
+          row.className = "citem";
+          row.dataset.i = i;
+          const t = document.createElement("div");
+          t.className = "citem-text";
+          t.textContent = it.text[L("en", "es")];
+          row.appendChild(t);
+          const bks = document.createElement("div");
+          bks.className = "buckets";
+          item.buckets.forEach((bucket, b) => {
+            const btn = document.createElement("button");
+            btn.className = "bkt";
+            btn.textContent = bucket[L("en", "es")];
+            btn.addEventListener("click", () => {
+              if (answered) return;
+              sel[i] = b;
+              bks
+                .querySelectorAll(".bkt")
+                .forEach((x) => x.classList.remove("sel"));
+              btn.classList.add("sel");
+              checkBtn.disabled = sel.some((s) => s === -1);
+            });
+            bks.appendChild(btn);
+          });
+          row.appendChild(bks);
+          wrap.appendChild(row);
+        });
+        qBody.appendChild(wrap);
+      }
+
+      // ---- comprobar ----
+      function check() {
+        const item = QUESTIONS[idx];
+        let ok = false;
+        const opts = qBody.querySelectorAll(".opt");
+
+        if (item.type === "choice") {
+          ok = sel === item.correct;
+          opts.forEach((o, i) => {
+            o.disabled = true;
+            if (i === item.correct) {
+              o.classList.add("correct");
+              o.querySelector(".mark").textContent = "✓";
+            } else if (i === sel) {
+              o.classList.add("wrong");
+              o.querySelector(".mark").textContent = "✕";
+            }
+          });
+        } else if (item.type === "multi") {
+          ok = arraysEqualSet(sel, item.correct);
+          opts.forEach((o, i) => {
+            o.disabled = true;
+            const shouldBe = item.correct.includes(i);
+            if (shouldBe) {
+              o.classList.add("correct");
+              o.querySelector(".mark").textContent = "✓";
+            } else if (sel.has(i)) {
+              o.classList.add("wrong");
+              o.querySelector(".mark").textContent = "✕";
+            }
+          });
+        } else if (item.type === "classify") {
+          ok = item.items.every((it, i) => sel[i] === it.bucket);
+          qBody.querySelectorAll(".citem").forEach((row, i) => {
+            const it = item.items[i];
+            const good = sel[i] === it.bucket;
+            const btns = row.querySelectorAll(".bkt");
+            btns.forEach((btn, b) => {
+              btn.disabled = true;
+              btn.classList.remove("sel");
+              if (b === sel[i]) btn.classList.add(good ? "correct" : "wrong");
+              if (!good && b === it.bucket) btn.classList.add("reveal");
+            });
+            const badge = document.createElement("span");
+            badge.className = "res " + (good ? "ok" : "no");
+            badge.textContent = good
+              ? L("CORRECT", "BIEN")
+              : item.buckets[it.bucket][L("en", "es")];
+            row.querySelector(".citem-text").appendChild(badge);
+          });
+        }
+
+        if (ok) score++;
+        answered = true;
+
+        feedback.hidden = false;
+        feedback.className = "feedback " + (ok ? "good" : "bad");
+        $("fbHead").textContent = ok
+          ? L("Correct!", "¡Correcto!")
+          : L("Almost", "Casi");
+        $("fbText").textContent = item.explain[L("en", "es")];
+
+        checkBtn.hidden = true;
+        nextBtn.hidden = false;
+        setProgress();
+      }
+
+      function next() {
+        idx++;
+        if (idx >= TOTAL) showResults();
+        else renderQuestion();
+      }
+
+      // ---- resultados ----
+      function showResults() {
+        quizScreen.hidden = true;
+        resultScreen.hidden = false;
+        barFill.style.width = "100%";
+
+        const pct = Math.round((score / TOTAL) * 100);
+        $("ringPct").textContent = pct + "%";
+        $("ringSub").textContent = `${score} / ${TOTAL}`;
+        // animar el aro
+        const ring = $("ring");
+        ring.style.setProperty("--pct", "0");
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => ring.style.setProperty("--pct", pct)),
+        );
+
+        let title, msg;
+        if (pct >= 90) {
+          title = L("You <em>think</em> with it.", "<em>Piensas</em> con él.");
+          msg = L(
+            "You've mastered custom skills, Claude as a critical interlocutor and the ethical teaching flow. You can now build a skill, set up your project and redesign one assessment AI can't solve alone.",
+            "Dominas las skills propias, a Claude como interlocutor crítico y el flujo docente con ética. Ya puedes montar una skill, preparar tu proyecto y rediseñar una evaluación que la IA no resuelva sola.",
+          );
+        } else if (pct >= 70) {
+          title = L(
+            "Very well <em>on track</em>.",
+            "Muy <em>bien</em> encaminado.",
+          );
+          msg = L(
+            "You have the essentials of the advanced level. Review the mistakes and you'll be ready to put the project + skill + AI-resistant assessment trio to work this term.",
+            "Tienes lo esencial del nivel avanzado. Un repaso a los fallos y estarás listo para poner a trabajar el trío proyecto + skill + evaluación que resiste a la IA este trimestre.",
+          );
+        } else if (pct >= 50) {
+          title = L(
+            "You're on the <em>right track</em>.",
+            "Vas por <em>buen camino</em>.",
+          );
+          msg = L(
+            "Review the anatomy of a SKILL.md (header, instructions, examples), how to make Claude push back, and what makes an assessment AI-resistant: that's where the advanced-level leap lies.",
+            "Repasa la anatomía de un SKILL.md (cabecera, instrucciones, ejemplos), cómo hacer que Claude te rebata y qué hace que una evaluación resista a la IA: ahí está el salto del nivel avanzado.",
+          );
+        } else {
+          title = L("Time to <em>review</em>.", "Toca <em>repasar</em>.");
+          msg = L(
+            "No rush: go back to session 3, focus on building a skill from scratch and the project + skill pairing, and try making one. Then repeat this review.",
+            "Sin prisa: vuelve a la sesión 3, fíjate en construir una skill desde cero y en la pareja proyecto + skill, y prueba a montar una. Después, repite este repaso.",
+          );
+        }
+        $("resTitle").innerHTML = title;
+        $("resMsg").textContent = msg;
+
+        if (pct >= 80) confetti();
+      }
+
+      function confetti() {
+        const colors = ["#1a1f6c", "#ff5700", "#fe961f", "#0796a3"];
+        for (let i = 0; i < 90; i++) {
+          const c = document.createElement("div");
+          c.className = "confetti";
+          c.style.left = Math.random() * 100 + "vw";
+          c.style.background = colors[i % colors.length];
+          c.style.width = 6 + Math.random() * 7 + "px";
+          c.style.height = 8 + Math.random() * 9 + "px";
+          c.style.animationDelay = Math.random() * 0.7 + "s";
+          c.style.animationDuration = 2.4 + Math.random() * 1.8 + "s";
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 4600);
+        }
+      }
+
+      function startQuiz() {
+        idx = 0;
+        score = 0;
+        introScreen.hidden = true;
+        resultScreen.hidden = true;
+        quizScreen.hidden = false;
+        renderQuestion();
+      }
+
+      // ---- eventos ----
+      $("startBtn").addEventListener("click", startQuiz);
+      $("replayBtn").addEventListener("click", startQuiz);
+      checkBtn.addEventListener("click", () => {
+        if (!checkBtn.disabled) check();
+      });
+      nextBtn.addEventListener("click", next);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          if (!quizScreen.hidden && !nextBtn.hidden) next();
+          else if (!quizScreen.hidden && !checkBtn.disabled) check();
+        }
+      });
+
+      // ---- re-localise on language change ----
+      document.addEventListener("langchange", function () {
+        // Re-render whichever screen is active
+        if (!quizScreen.hidden) {
+          // Preserve answered state: if already answered, re-render then re-check display
+          const wasAnswered = answered;
+          if (!wasAnswered) {
+            // Not yet answered: safe to fully re-render question
+            renderQuestion();
+          } else {
+            // Question already answered: update texts without re-grading
+            const item = QUESTIONS[idx];
+            $("qCounter").textContent = L(
+              `Challenge ${idx + 1} / ${TOTAL}`,
+              `Reto ${idx + 1} / ${TOTAL}`,
+            );
+            $("qType").textContent = TYPE_LABEL[item.type][L("en", "es")];
+            $("qText").textContent = item.q[L("en", "es")];
+            const hint = item.hint ? item.hint[L("en", "es")] : "";
+            $("qHint").textContent = hint;
+            $("qHint").style.display = hint ? "block" : "none";
+            nextBtn.textContent =
+              idx === TOTAL - 1
+                ? L("See results →", "Ver resultados →")
+                : L("Next →", "Siguiente →");
+            // Update feedback head/text
+            $("fbHead").textContent = feedback.classList.contains("good")
+              ? L("Correct!", "¡Correcto!")
+              : L("Almost", "Casi");
+            $("fbText").textContent = item.explain[L("en", "es")];
+            // Update option texts and classify item texts / bucket labels
+            if (item.type === "choice" || item.type === "multi") {
+              qBody.querySelectorAll(".otext").forEach((span, i) => {
+                span.textContent = item.options[i][L("en", "es")];
+              });
+            } else if (item.type === "classify") {
+              qBody.querySelectorAll(".citem").forEach((row, i) => {
+                const it = item.items[i];
+                // Update item text (first text node of .citem-text, before the badge)
+                const ct = row.querySelector(".citem-text");
+                // The first child is a text node or there's only the badge appended
+                // Replace text content keeping the badge child
+                const badge = ct.querySelector(".res");
+                ct.textContent = it.text[L("en", "es")];
+                if (badge) {
+                  // Update badge text too
+                  const good = badge.classList.contains("ok");
+                  badge.textContent = good
+                    ? L("CORRECT", "BIEN")
+                    : item.buckets[it.bucket][L("en", "es")];
+                  ct.appendChild(badge);
+                }
+                // Update bucket button labels
+                row.querySelectorAll(".bkt").forEach((btn, b) => {
+                  // Preserve classes; just update text
+                  btn.textContent = item.buckets[b][L("en", "es")];
+                });
+              });
+            }
+          }
+        } else if (!resultScreen.hidden) {
+          showResults();
+        }
+      });
+    </script>
+  </body>
+</html>
