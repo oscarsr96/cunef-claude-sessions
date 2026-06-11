@@ -1511,6 +1511,80 @@ body::before {
   margin-top: 8px;
 }
 
+/* ---- Skill download button ---- */
+.skill-dl {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 16px 22px;
+  background: var(--paper);
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.skill-dl:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 87, 0, 0.04);
+  box-shadow: 0 14px 34px rgba(255, 87, 0, 0.16);
+}
+.skill-dl-ico {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 87, 0, 0.1);
+  color: var(--accent);
+}
+.skill-dl-ico svg {
+  width: 22px;
+  height: 22px;
+}
+.skill-dl-body {
+  flex: 1;
+  min-width: 0;
+}
+.skill-dl-eyebrow {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.skill-dl-title {
+  display: block;
+  font-family: var(--sans);
+  font-size: clamp(15px, 1.8vw, 17px);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.skill-dl-sub {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 2px;
+}
+.skill-dl-arrow {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 20px;
+  transition: transform 0.2s ease;
+}
+.skill-dl:hover .skill-dl-arrow {
+  transform: translateY(3px);
+}
+
 /* =========================================================
    CONTROLES FLOTANTES
    ========================================================= */
