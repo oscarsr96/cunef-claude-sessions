@@ -1790,11 +1790,10 @@ body::before {
 
   .slide {
     height: auto;
+    min-height: 100vh;
     min-height: 100dvh;
-    overflow: visible;
-    overflow-y: auto;
+    overflow: hidden auto;
     padding: 70px 16px 110px;
-    -webkit-overflow-scrolling: touch;
   }
 
   .slide-inner,
