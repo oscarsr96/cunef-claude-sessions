@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Notas del presentador · Sesión 2: Claude as an academic collaborator</title>
+  <style>
+    :root {
+      --ink: #1a1f6c;
+      --accent: #ff5700;
+      --mute: #6b7080;
+      --line: #e3e5ec;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, serif;
+      color: #16181f;
+      background: #f6f6f3;
+      padding: 24px;
+    }
+    .ficha {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 0 auto 20px;
+      max-width: 1100px;
+      page-break-inside: avoid;
+    }
+    .ficha-num {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .thumb {
+      width: 300px;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      position: relative;
+      background: #fff;
+    }
+    .thumb iframe {
+      width: 1280px;
+      height: 800px;
+      border: 0;
+      transform: scale(0.2344); /* 300 / 1280 */
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    .script { font-size: 14px; line-height: 1.55; }
+    .script p { margin-bottom: 8px; }
+    .acot {
+      font-family: system-ui, sans-serif;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: #eef0fb;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0;
+    }
+    .acot strong { color: var(--accent); }
+    .trans {
+      font-style: italic;
+      color: var(--mute);
+      border-top: 1px dashed var(--line);
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .pron {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--mute);
+      margin-top: 6px;
+    }
+    .qa {
+      margin-top: 10px;
+      font-size: 12.5px;
+      background: #fff7f2;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff; padding: 0; }
+      .ficha { border: 1px solid #ccc; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1 style="max-width:1100px;margin:0 auto 16px;font-size:20px;">
+    Notas del presentador · Sesión 2: Claude as an academic collaborator
+  </h1>
+
+  <!-- SLIDE 1: PORTADA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 1 / 32 · PORTADA</div>
+      <div class="thumb"><iframe src="./sesion2.html#1" loading="lazy"></iframe></div>
+      <div class="pron">collaborator /co-LÁ-bo-rei-tor/ · intermediate /in-ter-MÍ-diat/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Good morning. Welcome back. Before we do anything else: scan the QR on this slide. Same as last time, you'll have the whole deck on your phone in both languages."</p>
+        <p>"Today we go one step further. The title says 'academic collaborator', and that's exactly the shift: moving from using Claude as a chat tool to using it as a methodical partner. Less improvisation, more reliable output."</p>
+        <p>"This is an intermediate session. If you weren't at session one, don't worry: we build the base project in the first five minutes and you'll be up to speed. If you were there, you'll see why what we did last time gets much more powerful today."</p>
+        <p>"Let me show you the plan."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Pausa para el QR, unos 20-30 segundos. Señala que la sesión está pensada para quien ya ha tocado Claude al menos una vez: el ritmo será más rápido que la sesión 1. Preséntate en dos frases si hay caras nuevas.</div>
+      <div class="trans">→ "Four blocks, two hours. Let me walk you through what each one delivers."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 2: AGENDA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 2 / 32 · AGENDA</div>
+      <div class="thumb"><iframe src="./sesion2.html#2" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Four blocks. The first thirteen minutes are about prompting: not the basics, but the techniques that push quality from decent to genuinely usable. Examples, roles, structured thinking."</p>
+        <p>"Fifteen minutes on Projects in depth: you've seen them exist, now we get the most out of them. Then twenty-two minutes on Artifacts: the centrepiece of this session. We'll build a self-marking quiz live, on screen, so you see exactly how it's done."</p>
+        <p>"The last sixty minutes are yours. You work in pairs, you build your own quiz, and you leave with it done and ready for your students. That is the goal you're walking out with."</p>
+        <p>"This session is self-contained. If you weren't at session one, step one today is setting up a base project in five minutes: that's built into the first exercise."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Lee los cuatro bloques con sus tiempos: B1 13 min, B2 15 min, B3 22 min, B4 60 min. El bloque 4 es el más largo intencionalmente: es práctica real. Avisa de que habrá trabajo en parejas y que se espera que salgan con algo terminado.</div>
+      <div class="trans">→ "Let's start with block one. Three techniques beyond what you learned last time."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 3: DIVIDER BLOQUE 1 -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 3 / 32 · DIVIDER BLOQUE 1</div>
+      <div class="thumb"><iframe src="./sesion2.html#3" loading="lazy"></iframe></div>
+      <div class="pron">technique /tek-NÍK/ · beyond /bi-ÓND/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Block one. Prompting that works. Thirteen minutes."</p>
+        <p>"You know context, task, format and tone from session one. Those are the foundation. What we add today are three techniques that change the quality of the response when the foundation alone is not enough: examples, roles, and structured thinking. Plus three more that complete the toolkit."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Slide de transición, 20 segundos. Marca el ritmo: este bloque es denso pero corto. No te extiendas aquí.</div>
+      <div class="trans">→ "Technique A: instead of describing what you want, show it."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 4: FEW-SHOT -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 4 / 32 · TÉCNICA A · FEW-SHOT</div>
+      <div class="thumb"><iframe src="./sesion2.html#4" loading="lazy"></iframe></div>
+      <div class="pron">few-shot /FIU-shot/ · replicate /RÉ-pli-keit/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Technique A is called few-shot, but the idea is simple: instead of explaining what you want, you show it. You give Claude one example of the ideal result and ask it to replicate the pattern."</p>
+        <p>"Why does this work so well? Because a good example fixes format, level and tone all at once. You don't have to describe any of those things: the example is the description."</p>
+        <p>"Look at the template on the right. The structure is: 'Here's one example of what I want: the question, the model answer, the format. Now generate ten more from the attached material following exactly this.' That phrase, 'exactly this', is doing a lot of work."</p>
+        <p>"This works for questions, flashcards, rubric rows, feedback comments, email templates. Anywhere you want consistent output."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 1 del bloque 1. Lee el template en voz alta; la audiencia necesita escuchar la estructura, no solo leerla. Si alguien parece escéptico, di: "You have already used few-shot without knowing it every time you sent someone a sample email to match."</div>
+      <div class="trans">→ "Technique B: tell it which perspective to work from."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 5: ASIGNAR UN ROL -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 5 / 32 · TÉCNICA B · DAR UN ROL</div>
+      <div class="thumb"><iframe src="./sesion2.html#5" loading="lazy"></iframe></div>
+      <div class="pron">perspective /per-SPÉK-tiv/ · vocabulary /vo-KÁ-biu-le-ri/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Technique B: assign a role. Telling Claude which perspective to work from reshapes the entire response: it changes the vocabulary, the criteria, what it considers important."</p>
+        <p>"This is not a gimmick. Think of it as giving it the brief you'd give a human collaborator. 'You are an assessment designer for this course.' That one sentence changes whether you get a vague list or something that actually measures what you need."</p>
+        <p>"The key point at the bottom: the role is written once and applies to the whole conversation. You don't repeat it. This is especially powerful inside a Project, where the role goes into the instructions and is inherited by every chat."</p>
+        <p>"Look at the template: 'Your job is to create tests that measure real understanding, not memorisation.' That constraint is the role. Everything else follows from it."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 3 aproximadamente. La audiencia de profesores entiende inmediatamente el concepto de rol: ellos mismos trabajan con roles distintos (investigador, docente, tutor). Conecta con eso. El punto del rol en las instrucciones del proyecto se ampliará en el bloque 2.</div>
+      <div class="trans">→ "Technique C: for complex tasks, make it organise the work before it delivers it."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 6: PENSAR ESTRUCTURADO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 6 / 32 · TÉCNICA C · PENSAR ANTES</div>
+      <div class="thumb"><iframe src="./sesion2.html#6" loading="lazy"></iframe></div>
+      <div class="pron">structured /STRÚK-cherd/ · reasoning /RÍ-so-ning/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Technique C: make it think before answering. For any task with multiple steps, ask it to organise the work before delivering it."</p>
+        <p>"The instruction is: 'Step one: do this. Wait for my approval. Step two: then do that. Don't skip step one.' That last phrase is important: without it, Claude tends to collapse the steps."</p>
+        <p>"Two reasons this produces better output. First, the response is more solid because it's built on an approved foundation. Second, you see its reasoning at step one and can correct it before it builds on a mistake."</p>
+        <p>"[click] The template is the example. Read the last line: 'Don't skip step 1.' Copy that line exactly. It's the difference between a phased output and a collapsed one."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 5 del bloque. El ejemplo del template es muy concreto: léelo en voz alta. Esta técnica es especialmente útil para tareas largas como diseñar un examen completo o un plan de asignatura. Eso conecta directamente con los ejercicios del bloque 4.</div>
+      <div class="trans">→ "Technique D: draw the lines. Tell it what not to do."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 7: RESTRICCIONES -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 7 / 32 · TÉCNICA D · RESTRICCIONES</div>
+      <div class="thumb"><iframe src="./sesion2.html#7" loading="lazy"></iframe></div>
+      <div class="pron">constraints /con-STRÉINTS/ · definition of done /de-fi-NÍ-shon/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Technique D: tell it what not to do. A good prompt also draws the lines. Without constraints, Claude fills, pads and sometimes quietly changes the task."</p>
+        <p>"Two things to add to any high-stakes prompt. First, explicit constraints: 'maximum 60 words', 'no jargon', 'don't add content that isn't in the attached text'. Second, a definition of done: what must be present for you to count it as finished."</p>
+        <p>"Look at the template: 'It's done when a student can answer it in five minutes.' That is a definition of done. It's more useful than 'make it concise' because it's testable."</p>
+        <p>"This technique prevents the two classic failures: output that's too long, and output that's drifted from what you asked for."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 7. La "definición de hecho" es un concepto que algunos reconocerán de metodologías ágiles. Si lo conocen, úsalo. Si no, el ejemplo del template lo hace concreto. Sé breve: 2 minutos máximo por técnica.</div>
+      <div class="trans">→ "Technique E: if you'll reuse the output, fix its shape up front."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 8: FORMATO DE SALIDA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 8 / 32 · TÉCNICA E · FORMATO DE SALIDA</div>
+      <div class="thumb"><iframe src="./sesion2.html#8" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Technique E: ask for the shape, not just the content. If you're going to paste the output into your slides, your campus, or a handout, tell Claude the exact format it needs to arrive in."</p>
+        <p>"The payoff: consistent results you don't have to reformat. Give it a table template once with the column headers you need, and every output arrives in that structure. Compare across topics, paste straight in."</p>
+        <p>"The template: 'For each key concept, give me a row with: concept, one-line definition, classroom example, common mistake. Return it as a markdown table, nothing else.' That 'nothing else' is doing important work: without it you often get preamble and commentary you have to strip out."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 9. Rápido: 90 segundos. Este punto conecta directamente con el mini-ejercicio del slide de comparativa que viene a continuación. No te extiendas.</div>
+      <div class="trans">→ "Technique F: for anything fuzzy or high-stakes, don't let it guess."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 9: QUE PREGUNTE PRIMERO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 9 / 32 · TÉCNICA F · QUE PREGUNTE</div>
+      <div class="thumb"><iframe src="./sesion2.html#9" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Last technique in this block, and it's a mindset shift: for anything where the brief is fuzzy or the stakes are high, don't let Claude guess. Tell it to ask you the questions it needs first."</p>
+        <p>"The instruction is exactly what's in the template: 'Before proposing anything, ask me the three or four questions you need. Wait for my answers, then draft it.' This turns one vague prompt into a short, focused interview."</p>
+        <p>"When is this especially useful? Designing exams, rubrics, course plans, anything where getting the parameters wrong means redoing it. Three minutes of clarifying questions saves thirty minutes of iteration."</p>
+        <p>"This also works as a thinking tool for you: the questions Claude asks often reveal things you hadn't decided yet."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 11. La última técnica del bloque. Pregunta rápida a la sala: "Has anyone already tried asking Claude to ask you questions first?" Si nadie, una frase de incentivo: "Try it this afternoon with something you'd normally just describe." Mantén el ritmo.</div>
+      <div class="trans">→ "All six techniques together: here's the before and after."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 10: COMPARATIVA SIN / CON -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 10 / 32 · ANTES Y DESPUÉS</div>
+      <div class="thumb"><iframe src="./sesion2.html#10" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"The same task: write me questions about this topic. On the left: what you get without technique. Generic questions, all the same type, unpredictable level, format that needs reworking."</p>
+        <p>"On the right: assessor role, one format example, phased work. You get questions at exactly the difficulty you asked for, a mix of cognitive levels, format ready to paste."</p>
+        <p>"The note at the bottom is the key: the three core techniques combine. Role sets the criteria. Example sets the form. Steps handle complexity. Use one for simple tasks. Stack all three for complex ones."</p>
+        <p>"[click] The mini-example at the bottom is worth reading: a Tax Law professor, five almost-identical questions, then role plus example plus steps. Exam-ready, covers the syllabus. That's the real before and after."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Pausa y deja que la audiencia lea las dos columnas. Esta comparativa produce el segundo momento de reconocimiento de la sesión. El mini-ex se revela al hacer clic: úsalo como landing point de la diapositiva. Pregunta: "Which of these six techniques do you think you'll use first?"</div>
+      <div class="trans">→ "Before we move to Projects, one more slide: what a fully-stacked prompt looks like."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 11: TODO JUNTO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 11 / 32 · UN PROMPT · TODAS LAS TÉCNICAS</div>
+      <div class="thumb"><iframe src="./sesion2.html#11" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"This is what a fully-stacked prompt looks like: role, example, structure and limits all in one. Read it with me."</p>
+        <p>"The orange part is the role: assessment designer, second-year Microeconomics. The green part is the example: here's the style I want, with the format shown. The blue part is the structure: list concepts first, wait for my OK, then write questions. The purple part is the limits: max 60 words, no trick wording, numbered list."</p>
+        <p>"That is four techniques in one prompt. The result comes back exam-ready. The note says it well: stacked, they replace ten back-and-forth messages."</p>
+        <p>"This takes about two minutes to write. Compare that to the five or six iterations you'd need without it."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Apunta a cada color al hablar. La leyenda visual del slide hace el trabajo por ti. Fin del bloque 1: minuto ~13. Transición rápida al bloque 2. Avisa: "Projects. This is where the techniques from block one become permanent."</div>
+      <div class="trans">→ "Block two. Projects in depth. Fifteen minutes."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 12: DIVIDER BLOQUE 2 -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 12 / 32 · DIVIDER BLOQUE 2</div>
+      <div class="thumb"><iframe src="./sesion2.html#12" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Block two. Projects in depth. Fifteen minutes."</p>
+        <p>"The subtitle says it: you already know they exist. Now we get the most out of them: how to write instructions that hold, how to build a useful knowledge base, and when to open a new project instead of adding to an existing one."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Slide de transición, 20 segundos. Recuerda a la audiencia que quien no fue a la sesión 1 verá esto por primera vez: está bien, el ejercicio del bloque 4 monta el proyecto desde cero. Arranca sin demora.</div>
+      <div class="trans">→ "Instructions are the constitution. What you write there applies to every conversation you open in that project."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 13: INSTRUCCIONES DEL PROYECTO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 13 / 32 · INSTRUCCIONES DEL PROYECTO</div>
+      <div class="thumb"><iframe src="./sesion2.html#13" loading="lazy"></iframe></div>
+      <div class="pron">constitution /con-sti-TIU-shon/ · inherited /in-HÉ-ri-tid/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"The project instructions are the constitution of the project. Every conversation you open inside it inherits them automatically, without you writing a single word."</p>
+        <p>"Three things go in there. Who Claude is in this project and what you use it for: the role. How it should communicate: tone, language, length. And what it must not do: invent citations, soften errors, change the task."</p>
+        <p>"Look at the diagram: 'Microeconomics 2nd Year.' Role, tone, rules. All written once. Any new conversation already knows the course, the bibliography, how you assess, without you repeating a word."</p>
+        <p>"[click] The mini-example lands this: a Corporate Finance professor writes the instructions once, including the Brealey-Myers terminology and the rule not to invent numerical data. Every chat inherits that. She never types it again."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 14. El mini-ex se revela al hacer clic: úsalo como cierre del slide. La combinación de rol+tono+reglas en las instrucciones es la fusión de las técnicas del bloque 1 con la infraestructura del proyecto. Conecta explícitamente: "Remember technique B, the role? This is where it lives permanently."</div>
+      <div class="trans">→ "The knowledge base: upload once, and every conversation uses it."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "If I update the instructions, does it affect conversations already started?" → "Instructions apply to new conversations opened after the update. Existing open conversations keep the state they had when started. For a clean start with new rules, open a fresh chat inside the project."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 14: BASE DE CONOCIMIENTO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 14 / 32 · BASE DE CONOCIMIENTO</div>
+      <div class="thumb"><iframe src="./sesion2.html#14" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"The knowledge base is the project's permanent library. Claude has those files to hand in every conversation without you pasting them again."</p>
+        <p>"What belongs there: the stable content of the course. Course guide, required bibliography, grading rubric, field glossary. Things that don't change week to week."</p>
+        <p>"Three practical habits. Ask it to cite which file and which page each idea comes from: that's your built-in hallucination check. Keep a 'to upload' note and add files at the start of each term. And ask for citations in the prompt, not just the instructions, because it sometimes needs the reminder."</p>
+        <p>"[click] The auditing professor example is the most concrete: four files, and every chat in that project can generate exercises, check against ISA criteria, and format responses to the rubric. Without pasting a single thing."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 16. El mini-ex de la profesora de auditoría es muy específico: cita las NIA, la rúbrica, el glosario. Si hay alguien de ciencias jurídicas o económicas en la sala, ese ejemplo les llegará directamente. Pregunta: "What four files would you put in the knowledge base for your main course?"</div>
+      <div class="trans">→ "The discipline question: one project per course, not one mega-project."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Do I need to re-upload files for each conversation?" → "No. Files in the project's knowledge base are available in every conversation automatically. You only upload per-conversation when you have something specific to that session, like a particular student paper or a new article you want to work with today."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 15: UN PROYECTO POR ASIGNATURA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 15 / 32 · UN PROYECTO POR ASIGNATURA</div>
+      <div class="thumb"><iframe src="./sesion2.html#15" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"One project per course. Resist the temptation to build one big project for everything. When you mix courses, the instructions and files from one bleed into the other and the responses get muddy."</p>
+        <p>"The rule: switching course equals switching project. Nothing crosses. Name them clearly: 'Microeconomics 2, 2025-26'. That name will save you time in six months when you're looking for it."</p>
+        <p>"One project can contain many chats: one for the exam, one for slides, one for feedback. That's fine. What you're separating is the context, not the tasks within a context."</p>
+        <p>"[click] Keep a sandbox project for throwaway tests. You'll want a place to experiment without contaminating your course projects."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 18. La distinción proyecto-por-asignatura frente a mega-proyecto es intuitiva para profesores que ya gestionan materiales por asignatura. El ejemplo de la investigadora con TFG, docencia e investigación como tres proyectos separados es muy reconocible.</div>
+      <div class="trans">→ "If two of you teach the same course, there's a very useful option."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 16: COMPARTIR Y COLABORAR -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 16 / 32 · COMPARTIR EL PROYECTO</div>
+      <div class="thumb"><iframe src="./sesion2.html#16" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"If two colleagues teach the same course, share the project. Both work from the same instructions and files. Feedback is consistent across groups. Materials don't drift."</p>
+        <p>"What travels with a shared project: the instructions and the knowledge base. What stays private: your own conversations. So you get the benefit of shared standards without anyone reading each other's work."</p>
+        <p>"The maintenance payoff: one person improves the grading rubric, uploads the new version, and the other colleague's next conversation already uses it. No email. No version confusion."</p>
+        <p>"[click] The International Trade Law example: two colleagues, different student groups, one shared project. The WTO case-law summary is updated once and both benefit immediately."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 20. Para grupos que coimparten asignaturas, este punto tiene impacto inmediato. El mini-ex de las NIA actualizado une perfectamente el punto de compartir con el punto de mantenimiento del siguiente slide. Sé breve: 90 segundos.</div>
+      <div class="trans">→ "Five minutes each term. That's all maintenance takes."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 17: BASE AL DÍA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 17 / 32 · MANTENIMIENTO · CINCO MINUTOS</div>
+      <div class="thumb"><iframe src="./sesion2.html#17" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"A project is only as good as its files. The good news: keeping it current takes about five minutes at the start of each term."</p>
+        <p>"Three steps. Swap: replace last year's syllabus and dates with this year's. Add: anything new this term, a reading, a corrected rubric. Remove: anything outdated so it won't be cited."</p>
+        <p>"After the swap, open a new chat and ask: 'What has changed in the course requirements compared to what you had before?' That question is your sanity check: it confirms the project reflects the current term before you generate any material."</p>
+        <p>"[click] The econometrics example at the bottom makes this concrete: five minutes, three actions, then a verification question. That's the whole routine."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 22. Rápido: 90 segundos. El truco de la "pregunta de verificación" al final de la rutina es práctico y fácil de recordar. Apunta al paso 3 con énfasis: quitar lo viejo es tan importante como añadir lo nuevo.</div>
+      <div class="trans">→ "One more decision before we leave Projects: when to open a new one."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 18: ¿PROYECTO NUEVO? -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 18 / 32 · ¿PROYECTO NUEVO O NO?</div>
+      <div class="thumb"><iframe src="./sesion2.html#18" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Simple decision rule: stay in the same project when the work shares context. Same course, same bibliography, same assessment criteria. The more it knows about your world, the better it responds."</p>
+        <p>"Open a new project when the context or the rules change: a different course, a different language, a different role. Mixing worlds confuses Claude and makes the responses less reliable."</p>
+        <p>"The callout says it well: a project is cheap to create. When in doubt, separate it. Two clean projects are far easier to maintain than one messy one."</p>
+        <p>"The practical split: your research and your teaching deserve separate projects. Different vocabulary, different tone, different what-not-to-do rules."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 24. Usa la tecla B para una pregunta rápida antes de avanzar: "Quick show of hands: how many of you have more than one course you'd want to set up a project for?" Calibra cuántos proyectos tiene sentido discutir en el ejercicio del bloque 4. Fin del bloque 2 en el siguiente slide.</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Can I share a project with a student, not just a colleague?" → "Currently, project sharing in Claude.ai is designed for collaboration between account holders, not for distributing access to students. For student access, use Artifacts: you build the tool inside the project and share the exported file or link. The project itself stays with you."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 19: PROYECTO DE EJEMPLO (WALKTHROUGH) -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 19 / 32 · PROYECTO TERMINADO · WALKTHROUGH</div>
+      <div class="thumb"><iframe src="./sesion2.html#19" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"This is what a finished project looks like. Nothing complicated. The diagram on the right shows a Statistics I project: three items in the instructions, three files in the knowledge base, two example chats."</p>
+        <p>"Instructions: role as lab instructor, tone practical with worked examples, one rule: always show the formula before the result. Knowledge base: syllabus, problem sets, grading rubric. Typical chats: generate exercises on a specific topic, grade an answer against the rubric."</p>
+        <p>"Everything you see here is the stable backbone of the course. Nothing is per-conversation. Set it up once and it's there for the whole semester."</p>
+        <p>"That's the promise of block two. Now for the centrepiece of the day: Artifacts."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 27. Cierre del bloque 2. Apunta al diagrama del lado derecho: es la parte más concreta. Conecta con el ejercicio del bloque 4: "In the practice block, step one is setting up exactly this for your course. Five minutes." La transición al bloque 3 debe ser enérgica: es el bloque más espectacular.</div>
+      <div class="trans">→ "Block three. Artifacts. The centrepiece. We build one live."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 20: DIVIDER BLOQUE 3 -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 20 / 32 · DIVIDER BLOQUE 3</div>
+      <div class="thumb"><iframe src="./sesion2.html#20" loading="lazy"></iframe></div>
+      <div class="pron">Artifacts /ÁR-ti-facts/ · centrepiece /SÉN-ter-pís/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Block three. Artifacts. Material that gets used. Twenty-two minutes."</p>
+        <p>"The subtitle says 'material that gets used.' That's the distinction. Not text you read and close. An Artifact is something your students open on their phones and interact with. We build one live on screen, and you'll see it working before I explain anything more."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Slide de transición, 20 segundos. Crea expectativa antes de avanzar: "The next five slides explain the concept. Then I'll build one in front of you. Watch the sequence." No te extiendas aquí.</div>
+      <div class="trans">→ "What is an Artifact? Start with what it is not."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 21: QUÉ ES UN ARTIFACT -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 21 / 32 · QUÉ ES UN ARTIFACT</div>
+      <div class="thumb"><iframe src="./sesion2.html#21" loading="lazy"></iframe></div>
+      <div class="pron">canvas /KÁN-vas/ · exportable /ex-PÓR-ta-bl/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"An Artifact is not chat text. When you ask Claude for something that is really a document or an application, such as an HTML quiz, a piece of code, or an interactive table, it opens in a separate live panel alongside the conversation."</p>
+        <p>"What it is: a separate canvas that updates when you ask for changes. HTML, documents, tables, code: something usable. Testable on the spot, you see it working before you download it. And exportable: you take it with you and share it with students."</p>
+        <p>"What it is not: it is not a chat reply you have to copy by hand. Not something final: you iterate. Not magic: sometimes the first attempt comes out broken and you fix it in conversation. And not for developers only: you describe what you want in plain language."</p>
+        <p>"[click] The mini-example: statistics professor, confidence intervals quiz, live panel, tries wrong answers, spots a misleading explanation, asks Claude to rewrite it, panel updates in seconds, downloads and uploads to the virtual campus."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 28. El mini-ex se revela al hacer clic: úsalo como el punto de aterrizaje del slide. La frase clave es "live panel": muchos en la sala no saben que Claude abre un panel separado. Si tienes acceso a Claude en pantalla en este momento, podrías demostrarlo brevemente. Si no, el siguiente bloque de la demo es el mejor momento.</div>
+      <div class="trans">→ "Not just quizzes. Six things you can build with the same recipe."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 22: TIPOS DE ARTIFACT -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 22 / 32 · TIPOS DE ARTIFACT</div>
+      <div class="thumb"><iframe src="./sesion2.html#22" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"An Artifact is any self-contained interactive page. The same basic recipe gives you very different teaching tools depending on what you ask for."</p>
+        <p>"Six types on the slide: self-marking quiz, flashcard deck, subject-specific calculator, interactive timeline, labelled diagram, simulator. Same method, completely different result."</p>
+        <p>"The simulator example at the bottom is worth pausing on: a macroeconomics professor, IS-LM model, two sliders, government spending and money supply, curves shift on screen, equilibrium values update. Students open it on their phones the night before the lecture. They arrive having already seen the mechanics move."</p>
+        <p>"[click] That last line is the point. 'They arrive having already seen the mechanics move.' That is what changes with Artifacts: students don't just read about the model, they play with it."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 30. El simulador IS-LM es el ejemplo más impactante para economistas. Si hay profesores de Matemáticas, Estadística o Física en la sala, menciona el tipo calculadora. Para humanidades, la cronología interactiva. Adapta al público presente.</div>
+      <div class="trans">→ "The brief for a self-marking quiz. Let's build one."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Does the quiz actually grade itself automatically, with no server needed?" → "Yes. The marking logic is embedded in the HTML file itself: JavaScript checks each answer against the stored correct option, shows feedback, and calculates the score. There is no server, no account, no login. The file works offline once downloaded. That is what 'self-contained' means in this context."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 23: PEDIR UN ARTIFACT -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 23 / 32 · PEDIR UN ARTIFACT · EL ENCARGO</div>
+      <div class="thumb"><iframe src="./sesion2.html#23" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"How to request a self-marking quiz. The prompt on the slide applies the same recipe from block one: context, task, format, tone."</p>
+        <p>"The context: 'I teach second-year undergraduate Microeconomics and I want a quiz for my students to review elasticity.' The task: 'Create a self-marking quiz with 8 multiple-choice questions; when answered, mark each as correct or incorrect and explain why.' The format: 'Standalone HTML page, progress bar, final score, ready to open in a browser.' The tone: 'Visual and clean, in Spanish, usable alone without instructions.'"</p>
+        <p>"Notice the last line of the format: 'ready to open in the browser or project.' That phrase triggers Artifact mode. Without a clear indication that you want something runnable, Claude may give you formatted text instead."</p>
+        <p>"The note at the bottom says it: same recipe from the basic level, but asking for something you use, not just read."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 32. Lee el prompt en voz alta. La audiencia necesita escuchar el ritmo del encargo bien formado. Enfatiza la frase "ready to open in the browser": esa instrucción es lo que hace que Claude abra el panel de Artifact. Si vas a hacer la demo en vivo, este es el momento de abrir Claude.</div>
+      <div class="trans">→ "Let's look at what Claude actually builds: the four parts that make it work."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 24: ANATOMÍA DEL CUESTIONARIO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 24 / 32 · ANATOMÍA DEL CUESTIONARIO</div>
+      <div class="thumb"><iframe src="./sesion2.html#24" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"When Claude builds the quiz, the output is one self-contained HTML file with four working parts. Knowing them helps you iterate: you can ask to change any one of them without rebuilding from scratch."</p>
+        <p>"Part one: the questions and options. The items and their answers are stored inside the page. To change them, ask for more, harder, or differently worded."</p>
+        <p>"Part two: instant feedback. For each answer, the explanation of why it's right or wrong. Ask for more or less detail here. Part three: the progress bar. Shows where the student is. You can add a timer or a question counter. Part four: the final score. A mark at the end. You can ask it to show which topics to review based on which questions the student got wrong."</p>
+        <p>"These four are the levers. You pull them individually in conversation, not all at once."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 34. Este slide prepara la iteración: los profesores necesitan saber que pueden modificar partes, no rehacer todo. Apunta a cada uno de los cuatro cards mientras lo describes. La tecla B es útil aquí si quieres que lean solos por un momento.</div>
+      <div class="trans">→ "The first attempt is almost never the final one. Here's how to fix it."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 25: ITERAR EL ARTIFACT -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 25 / 32 · ITERAR EL ARTIFACT</div>
+      <div class="thumb"><iframe src="./sesion2.html#25" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"The first Artifact is almost never the final one. That is normal. You do not redo it: you correct it in conversation."</p>
+        <p>"Six phrases on the slide, each resolves a different problem. 'When they get it wrong, explain why the other options are incorrect': that's the feedback iteration. 'Make it more visual: colours for correct and incorrect, more spacing': visual polish. 'Add a progress bar and show the final grade out of 10': adding a metric."</p>
+        <p>"The fix-the-bug phrase is important: 'The reset button is not working; fix it.' Sometimes the first Artifact has a bug. Report it in plain language, not in code. Claude fixes it."</p>
+        <p>"The note at the bottom is the rule: if it's heading in the right direction but not quite there, ask for the specific change. Don't start from scratch."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 36. Pausa después de "if it's heading in the right direction, don't start from scratch": esa es la single most useful rule for the practice block. La audiencia tenderá a querer rehacer en lugar de iterar. El bug del botón de reset es un ejemplo realista: normalizar que puede ocurrir reduce la frustración en el ejercicio.</div>
+      <div class="trans">→ "Once it's ready: three ways to get it to your students."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 26: COMPARTIR EL ARTIFACT -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 26 / 32 · COMPARTIR EL ARTIFACT</div>
+      <div class="thumb"><iframe src="./sesion2.html#26" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"An Artifact is not trapped in the chat. Three ways to get it to your students."</p>
+        <p>"Option one: publish. You get a shareable link directly from the Artifact panel. Paste it in the virtual campus, email it, put it in a WhatsApp group. The link always shows the current version: if you update the Artifact, the link updates too."</p>
+        <p>"Option two: download. Save the HTML file to your computer. Upload it to Moodle, embed it in a page, share it on a USB drive. This file works offline, no account needed, no connection. The trade-off: it's a frozen copy, it doesn't update."</p>
+        <p>"Option three: project on screen in class, straight from the chat. The Artifact panel is full-screen-capable. Students participate live."</p>
+        <p>"The note: published links update when you edit; downloaded files are frozen. Choose based on whether you want a live or static version."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 38. La distinción publicar-vs-descargar es importante para el ejercicio del bloque 4: los que quieran subirlo a Moodle deben descargar; los que prefieran un enlace directo deben publicar. Pregunta rápida: "Who uses Moodle for distributing materials?" Eso determina cuál opción enfatizar.</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "If I share the link, can students see my conversation with Claude?" → "No. The published link shows only the Artifact itself, the HTML page, nothing else. The conversation that produced it stays in your Claude account, completely private. Students get the tool, not the kitchen."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 27: EJEMPLO FICHAS -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 27 / 32 · EJEMPLO · FICHAS (FLASHCARDS)</div>
+      <div class="thumb"><iframe src="./sesion2.html#27" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"One more example before the practice block. Same recipe, completely different tool."</p>
+        <p>"A Contemporary History professor wants students to drill key dates and figures before an exam. Context: the course and the purpose. Task: flashcard deck, term on the front, two-line explanation on the back. Format: standalone HTML, click to flip, arrows to move, shuffle button. Tone: clean, distraction-free, usable on a phone."</p>
+        <p>"The note at the bottom: 'Notice it's the same basic recipe. The tool changes; the method doesn't.' That is the message to take into the practice block."</p>
+        <p>"Whatever Artifact you decide to build in block four: context, task, format, tone. Those four are always the frame."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 40. Este es el último slide de contenido antes de la práctica. Cierra el bloque 3 con énfasis en la consistencia del método. La frase "the tool changes, the method doesn't" es la que quieres que se lleven. Pausa después de leerla.</div>
+      <div class="trans">→ "Block four. Your turn. One hour. Let's go."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 28: DIVIDER BLOQUE 4 (PRÁCTICA) -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 28 / 32 · DIVIDER BLOQUE 4 · PRÁCTICA</div>
+      <div class="thumb"><iframe src="./sesion2.html#28" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Block four. Your turn. One hour."</p>
+        <p>"We work in pairs. By the end of this block, each person leaves with a self-marking quiz for their own course, ready for their students. Not a draft, not a template: the actual thing."</p>
+        <p>"Find a partner near you, ideally someone who teaches a different subject. You'll help each other iterate and spot problems you wouldn't see in your own material."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Slide de transición, pero con peso: este es el momento donde el tono cambia de presentación a taller. Pide explícitamente que se pongan en parejas antes de avanzar al siguiente slide. Minuto ~42 de la sesión. La hora de práctica es 60 minutos reales: usa el reloj.</div>
+      <div class="trans">→ "First exercise: twenty-five minutes. Set up the project and generate the question bank."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 29: EJERCICIO 1: PREPARAR EL TERRENO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 29 / 32 · EJERCICIO 1 · PREPARAR EL TERRENO</div>
+      <div class="thumb"><iframe src="./sesion2.html#29" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"First exercise: twenty-five minutes. Three steps."</p>
+        <p>"Step one: create a project for one of your courses. Upload one real file: the topic you want to assess. Five minutes, no perfectionism. Something that exists on your laptop right now."</p>
+        <p>"Step two: write the project instructions with a role. 'You are an assessment designer for this course.' Add tone, language and the rule not to invent anything not in the file. Use the techniques from block one."</p>
+        <p>"Step three: generate the question bank using few-shot. Give it one or two example questions with their format and ask it to produce the rest from the project material. You want ten to fifteen questions at the end of this step: that's your raw material for the second exercise."</p>
+        <p>"At the end of this exercise you have the content. The next exercise gives it shape."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 42. Circula por la sala durante este ejercicio. El paso 1 es donde la mayoría se traba: "What file do I upload?" Diles que cualquier capítulo, tema o artículo que tengan a mano sirve. El paso 2 es donde se quedan en blanco al escribir las instrucciones: di "Start with one sentence: your role and the course. That is enough." Recoge 2-3 ejemplos interesantes del banco de preguntas para mostrar en el debrief. Tecla B mientras trabajan.</div>
+      <div class="trans">→ "Now the second exercise: thirty-five minutes to build the Artifact and leave with it done."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 30: EJERCICIO 2: CONSTRUIR Y PROBAR -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 30 / 32 · EJERCICIO 2 · CONSTRUIR Y PROBAR</div>
+      <div class="thumb"><iframe src="./sesion2.html#30" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Final exercise: thirty-five minutes. Four steps. You leave with the quiz done."</p>
+        <p>"Step one: with your question bank, commission the self-marking HTML quiz. Use the brief from slide 23: context, task, format, tone. The phrase 'standalone HTML page, ready to open in the browser' is what triggers the Artifact panel."</p>
+        <p>"Step two: iterate until it looks right. Feedback on wrong answers, final score, more visual, fix whatever breaks. Two or three rounds of conversation. Do not restart from scratch: ask for the specific change."</p>
+        <p>"Step three, and this is the one that matters: try it as a student. Answer it all the way through. Get things wrong on purpose and check that the explanation actually helps. If something feels off, adjust it."</p>
+        <p>"Step four: save or export. Download to upload to the campus, or share the link directly. Your partner should do the same check: a fresh pair of eyes catches what you miss."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 67. Este es el clímax del taller. Circula activamente. El punto de mayor frustración es step 2 cuando el Artifact tiene un bug visual: normaliza que es común y que se arregla en dos frases. El paso 3 (probar como alumno) es el que la gente tiende a saltarse: insiste en él. Tecla G para el Q&A si hay preguntas mientras trabajan. Minuto ~95 para el debrief: reserva 15 minutos.</div>
+      <div class="trans">→ "Before we close: two non-negotiables."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 31: PRIVACIDAD Y CRITERIO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 31 / 32 · PRIVACIDAD Y CRITERIO</div>
+      <div class="thumb"><iframe src="./sesion2.html#31" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Two things that are non-negotiable regardless of how useful Claude is."</p>
+        <p>"First: student data. To generate and mark quizzes, there is no need to upload personal student data. You work with the course material: the topic, the bibliography, the rubric. Not with names, not with grade sheets, not with identified papers. The rule: if you would not send it by email to a third party, do not give it to the AI."</p>
+        <p>"Second: the judgement is yours. Claude proposes the questions and the automatic marking. You validate that they measure what you want and that the correct answers actually are correct. Read every question and model answer before sharing with students."</p>
+        <p>"[click] The mini-example at the bottom is honest: a Commercial Law professor catches one mislabelled correct answer and one question that implies a rule that doesn't apply in Spanish law. Two corrections, then she shares. That review is non-negotiable."</p>
+        <p>"The callout: well used, an Artifact gives you time back. The time you used to spend on formatting now goes on writing better questions."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto ~102. Trata este slide con peso institucional: no lo apresures. El mini-ex de la profesora de Derecho Privado es muy concreto y hace el punto de la validación de forma más eficaz que cualquier advertencia abstracta. Si alguien pregunta por la política de IA de CUNEF, anótalo para seguimiento posterior. El mini-ex se revela al hacer clic.</div>
+      <div class="trans">→ "Last slide: three things you take with you."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Can a student cheat by viewing the HTML source to find the correct answers?" → "In principle, yes: the answers are stored in the file. For a formative quiz used for self-study and review, this is generally not a concern. For anything that counts toward a grade, use a proper assessment platform with authentication. Artifacts are best for practice and study tools, not for summative evaluation."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 32: CIERRE -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 32 / 32 · CIERRE</div>
+      <div class="thumb"><iframe src="./sesion2.html#32" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Three things you are taking home today."</p>
+        <p>"First: prompting that works. Examples, roles and step-by-step thinking. For briefs that hit the mark the first time, or close to it. Second: Projects with clear criteria. Instructions that hold, a knowledge base that travels with you, and the discipline of one project per course."</p>
+        <p>"Third: a quiz, made. Self-marking, in HTML, for your course. If it's not quite done, you have everything you need to finish it in twenty minutes tonight."</p>
+        <p>"The next session takes this further: customising Claude with your own prompting patterns and using it as a critical thinking partner for research and long-form writing. The resources link on this slide has materials to explore between sessions."</p>
+        <p>"Thank you. Any questions before you go? The floor is open."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Cierre limpio. Lee los tres puntos del takeaway lentamente: son la promesa cumplida de la agenda inicial. Verifica que cada persona tiene su Artifact descargado o el enlace guardado antes de que salgan: ese es el entregable concreto de la sesión. Tecla G durante el Q&A final para localizar cualquier slide que alguien quiera revisar. Minuto ~110-120.</div>
+      <div class="trans">→ (Fin de la sesión 2)</div>
+    </div>
+  </article>
+
+</body>
+</html>
