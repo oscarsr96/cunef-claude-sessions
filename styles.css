@@ -2054,6 +2054,32 @@ body::before {
   }
 }
 
+/* ---- Mini-ejemplo inline ---- */
+.mini-ex {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 87, 0, 0.04);
+  border-radius: 0 6px 6px 0;
+}
+.mini-ex-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.mini-ex p,
+.mini-ex span {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
 /* ---------- i18n: ocultar idioma inactivo ---------- */
 html[data-lang="en"] .lx[lang="es"] {
   display: none !important;
