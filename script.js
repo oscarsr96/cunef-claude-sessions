@@ -146,6 +146,7 @@ function fitSlide(slide) {
   const box = slide.querySelector(".slide-inner, .divider-inner, .cover-grid");
   if (!box) return;
   box.style.transform = "none";
+  if (mobileMql.matches) return; // móvil: sin escalado, scroll natural
   const cs = getComputedStyle(slide);
   const avail =
     slide.clientHeight -
@@ -288,6 +289,7 @@ function restoreFromPrint() {
   fitSlide(slides[current]);
 }
 
+const mobileMql = window.matchMedia("(max-width: 720px)");
 const printMql = window.matchMedia("print");
 function onPrintChange(e) {
   if (e.matches) {
@@ -300,6 +302,15 @@ if (typeof printMql.addEventListener === "function") {
   printMql.addEventListener("change", onPrintChange);
 } else if (typeof printMql.addListener === "function") {
   printMql.addListener(onPrintChange); // Safari < 14
+}
+
+function onMobileChange() {
+  fitSlide(slides[current]);
+}
+if (typeof mobileMql.addEventListener === "function") {
+  mobileMql.addEventListener("change", onMobileChange);
+} else if (typeof mobileMql.addListener === "function") {
+  mobileMql.addListener(onMobileChange); // Safari < 14
 }
 
 // Fallback adicional: algunos navegadores (Safari) no disparan el

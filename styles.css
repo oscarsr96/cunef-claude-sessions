@@ -1777,6 +1777,62 @@ body::before {
   }
 }
 
+@media (max-width: 720px) {
+  html,
+  body {
+    overflow: visible;
+    height: auto;
+  }
+
+  #deck {
+    height: auto;
+  }
+
+  .slide {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    overflow-y: auto;
+    padding: 70px 16px 110px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .slide-inner,
+  .divider-inner,
+  .cover-grid {
+    transform: none !important;
+    max-height: none;
+  }
+
+  .h2,
+  h2.h2 {
+    font-size: clamp(24px, 7vw, 34px);
+  }
+
+  .lead {
+    font-size: clamp(14px, 4.2vw, 17px);
+  }
+
+  .cover-title {
+    font-size: clamp(40px, 13vw, 64px);
+  }
+
+  .controls {
+    bottom: 14px;
+    right: 14px;
+    gap: 8px;
+  }
+
+  .ctrl {
+    width: 48px;
+    height: 48px;
+  }
+
+  .counter {
+    font-size: 11px;
+  }
+}
+
 /* =========================================================
    FRAGMENTOS (revelado progresivo)
    ========================================================= */
