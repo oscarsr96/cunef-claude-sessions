@@ -244,9 +244,14 @@ document.addEventListener("keydown", (e) => {
   } else if (e.key === "b" || e.key === "B") {
     e.preventDefault();
     toggleBlackout();
+  } else if (e.key === "g" || e.key === "G") {
+    e.preventDefault();
+    if (gridIsOpen()) closeGrid();
+    else openGrid();
   } else if (e.key === "Escape") {
-    helpEl.hidden = true;
-    blackout.classList.remove("is-on");
+    if (gridIsOpen()) closeGrid();
+    else if (blackout.classList.contains("is-on")) blackout.classList.remove("is-on");
+    else helpEl.hidden = true;
   }
 });
 
@@ -313,6 +318,66 @@ window.addEventListener("afterprint", () => {
 helpCloseBtn.addEventListener("click", () => {
   helpEl.hidden = true;
 });
+
+// ---- Vista rejilla (G) ----
+let gridEl = null;
+
+function buildGrid() {
+  gridEl = document.createElement("div");
+  gridEl.className = "grid-view";
+  gridEl.hidden = true;
+  const inner = document.createElement("div");
+  inner.className = "grid-view-inner";
+  slides.forEach(function (s, i) {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "grid-item";
+    const thumb = document.createElement("div");
+    thumb.className = "grid-thumb";
+    const clone = s.cloneNode(true);
+    clone.classList.remove("active");
+    clone.classList.add("grid-thumb-slide");
+    clone.querySelectorAll("[id]").forEach(function (n) {
+      n.removeAttribute("id");
+    });
+    thumb.appendChild(clone);
+    const label = document.createElement("span");
+    label.className = "grid-label";
+    label.textContent = i + 1 + " · " + (s.dataset.title || "");
+    item.appendChild(thumb);
+    item.appendChild(label);
+    item.addEventListener("click", function () {
+      closeGrid();
+      showSlide(i);
+    });
+    inner.appendChild(item);
+  });
+  gridEl.appendChild(inner);
+  document.body.appendChild(gridEl);
+}
+
+function fitThumbs() {
+  if (!gridEl) return;
+  gridEl.querySelectorAll(".grid-thumb").forEach(function (t) {
+    t.style.setProperty("--thumb-scale", (t.clientWidth / 1280).toFixed(4));
+  });
+}
+
+function openGrid() {
+  if (!gridEl) buildGrid();
+  gridEl.hidden = false;
+  fitThumbs();
+}
+
+function closeGrid() {
+  if (gridEl) gridEl.hidden = true;
+}
+
+function gridIsOpen() {
+  return gridEl && !gridEl.hidden;
+}
+
+window.addEventListener("resize", fitThumbs);
 
 // Reajustar la slide visible al cambiar de idioma (el texto cambia de altura)
 document.addEventListener("langchange", () => fitSlide(slides[current]));
