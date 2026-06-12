@@ -1808,6 +1808,26 @@ body::before {
   }
 }
 
+/* ---- Pantalla en negro (tecla B) ---- */
+.blackout {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 300;
+}
+.blackout.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media print {
+  .blackout {
+    display: none;
+  }
+}
+
 @media print {
   @page {
     size: A4 landscape;

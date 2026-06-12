@@ -15,6 +15,20 @@ const pdfBtn = document.getElementById("pdfBtn");
 
 let current = 0;
 
+// ---- Pantalla en negro (B) ----
+const blackout = document.createElement("div");
+blackout.className = "blackout";
+blackout.setAttribute("aria-hidden", "true");
+document.body.appendChild(blackout);
+
+function toggleBlackout() {
+  blackout.classList.toggle("is-on");
+}
+
+blackout.addEventListener("click", function () {
+  blackout.classList.remove("is-on");
+});
+
 // ---- Fragmentos (revelado progresivo) ----
 const HEADER_SEL = ".kicker, .kicker-ex, h2, .h2, .h2-ex, .lead";
 
@@ -227,8 +241,12 @@ document.addEventListener("keydown", (e) => {
   } else if (e.key === "p" || e.key === "P") {
     e.preventDefault();
     window.print();
+  } else if (e.key === "b" || e.key === "B") {
+    e.preventDefault();
+    toggleBlackout();
   } else if (e.key === "Escape") {
     helpEl.hidden = true;
+    blackout.classList.remove("is-on");
   }
 });
 
