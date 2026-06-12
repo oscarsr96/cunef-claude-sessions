@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Notas del presentador · Sesión 1</title>
+  <style>
+    :root {
+      --ink: #1a1f6c;
+      --accent: #ff5700;
+      --mute: #6b7080;
+      --line: #e3e5ec;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, serif;
+      color: #16181f;
+      background: #f6f6f3;
+      padding: 24px;
+    }
+    .ficha {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 0 auto 20px;
+      max-width: 1100px;
+      page-break-inside: avoid;
+    }
+    .ficha-num {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .thumb {
+      width: 300px;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      position: relative;
+      background: #fff;
+    }
+    .thumb iframe {
+      width: 1280px;
+      height: 800px;
+      border: 0;
+      transform: scale(0.2344); /* 300 / 1280 */
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    .script { font-size: 14px; line-height: 1.55; }
+    .script p { margin-bottom: 8px; }
+    .acot {
+      font-family: system-ui, sans-serif;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: #eef0fb;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0;
+    }
+    .acot strong { color: var(--accent); }
+    .trans {
+      font-style: italic;
+      color: var(--mute);
+      border-top: 1px dashed var(--line);
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .pron {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--mute);
+      margin-top: 6px;
+    }
+    .qa {
+      margin-top: 10px;
+      font-size: 12.5px;
+      background: #fff7f2;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff; padding: 0; }
+      .ficha { border: 1px solid #ccc; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1 style="max-width:1100px;margin:0 auto 16px;font-size:20px;">
+    Notas del presentador · Sesión 1: Getting started with Claude
+  </h1>
+
+  <!-- SLIDE 1: PORTADA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 1 / 35 · PORTADA</div>
+      <div class="thumb"><iframe src="./sesion.html#1" loading="lazy"></iframe></div>
+      <div class="pron">session /SÉ-shon/ · workshop /UÓRK-shop/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Good morning, everyone. Welcome. Before we do anything else: there's a QR code on this slide. Go ahead and scan it on your phone so you can follow along. You'll have the whole presentation available, in English or Spanish, at any point during the session."</p>
+        <p>"What we're going to do today is practical. Two hours, five blocks, and you leave with a real Claude Project set up for one of your courses. Not a demo you'll forget next week: an actual working setup you can use tomorrow morning."</p>
+        <p>"My name is [NAME]. I teach [SUBJECT]. Everything I'll show you today I've tested in my own teaching. Let's begin."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Pide que escaneen el QR antes de seguir, espera unos 30 segundos. Si alguien no puede, dile que funciona tambien desde el ordenador. Presentate en dos frases y arranca sin excesiva ceremonia. No leas el subtitulo de la portada.</div>
+      <div class="trans">→ "Let me show you the plan for the next two hours so you know where we're headed."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 2: AGENDA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 2 / 35 · AGENDA</div>
+      <div class="thumb"><iframe src="./sesion.html#2" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Five blocks, two hours. Let me walk you through them briefly."</p>
+        <p>"We start with 15 minutes on what Claude actually is and, more importantly, what it's not. Then 25 minutes on how to write prompts that work. After that, nine concrete use cases you can apply immediately, all with templates ready to copy."</p>
+        <p>"Then a hands-on exercise with your own files, and we close by setting up a Project for one of your courses. Every block has at least one exercise, so this is not going to be just listening."</p>
+        <p>"Questions at any point. If something's burning, ask now rather than wondering for the rest of the session."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Lee los cinco bloques con su tiempo en voz alta: B1 15 min, B2 25 min, B3 30 min, B4 25 min, B5 25 min. Esto da seguridad a la audiencia y establece el ritmo. Avisa que habra ejercicios practicos en directo.</div>
+      <div class="trans">→ "Let's begin with the most important question: what is Claude, and why is it nothing like a search engine?"</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 3: QUE ES CLAUDE -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 3 / 35 · QUE ES CLAUDE</div>
+      <div class="thumb"><iframe src="./sesion.html#3" loading="lazy"></iframe></div>
+      <div class="pron">language model /LÁN-guich MÓ-del/ · collaborator /co-LÁ-bo-rei-tor/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Claude is a language model. The simplest way to think about it: it reads everything you type, combines it with an enormous amount of text it learned from, and predicts what the most useful response looks like."</p>
+        <p>"[click] On the left: what it is. A collaborator you have a conversation with. Good at rewriting, summarising, comparing ideas. Able to follow long, complex instructions and give you a response tailored to your context."</p>
+        <p>"[click] On the right: what it's not. Not a search engine: it doesn't browse the web unless you explicitly enable that. Not a fact database. Not up to date on recent events. And not infallible: it sometimes invents things with complete confidence."</p>
+        <p>"[click] The example makes it concrete: a finance professor pastes an annual report section and asks for a commentary on executive pay policy. Claude reasons and writes. It doesn't browse for the filing. That's the key difference."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Sigue el reveal: descripcion, luego "It is", luego "It is not", luego el mini-ex. Antes de avanzar al mini-ex, pregunta: "Who here has already used Claude or ChatGPT?" Sirve para calibrar el nivel del grupo. Pausa breve despues del mini-ex.</div>
+      <div class="trans">→ "To understand why it works this way, let's look at what's happening underneath."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Is it the same as ChatGPT?" → "Different products from different companies, but based on similar technology. Claude is made by Anthropic, with a strong focus on safety and following instructions carefully. In practice, the differences show up in tone, how well it handles long documents, and how precisely it follows detailed instructions."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 4: COMO FUNCIONA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 4 / 35 · COMO FUNCIONA</div>
+      <div class="thumb"><iframe src="./sesion.html#4" loading="lazy"></iframe></div>
+      <div class="pron">autocomplete /ó-to-com-PLÍT/ · prediction /pre-DÍK-shon/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Under the hood, Claude doesn't look anything up. Word by word, it predicts the most likely continuation based on everything it read during training and everything you've written in your conversation."</p>
+        <p>"Think of autocomplete on your phone: trained on a gigantic amount of text, and able to hold the whole conversation in mind at once. That's the analogy."</p>
+        <p>"[click] Three implications. First: it's fluent and flexible because it learned language patterns, not a fixed table of facts. Second: it sounds just as confident when it's wrong, because it always writes the most likely text, not the true text. Third: how you write changes what you get."</p>
+        <p>"[click] The example nails this: a statistics lecturer writes 'explain heteroskedasticity' and gets a generic answer. She rewrites with context: her students' level, what they already know, the example she wants. The result changes completely. The model is the same. The prompt is different."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> La analogia del autocomplete funciona bien con esta audiencia. Si alguien parece perdido con "prediction", simplifica: "It's a very sophisticated autocomplete trained on half the internet." El mini-ex prepara directamente el terreno para el bloque 2.</div>
+      <div class="trans">→ "Before we talk about prompts, there's one recent change about memory that affects your daily use."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 5: CONTEXTO Y MEMORIA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 5 / 35 · CONTEXTO Y MEMORIA</div>
+      <div class="thumb"><iframe src="./sesion.html#5" loading="lazy"></iframe></div>
+      <div class="pron">context window /CÓN-text UÍN-dou/ · capabilities /kei-pá-bi-lí-tis/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Claude has always worked with a context window: everything it can see in the current conversation. That's still how it works at the core."</p>
+        <p>"But Claude.ai now adds something called Memory. It automatically summarises your past conversations and carries that into new ones, with links back to the original. It's available on every plan and you can turn it off in Settings."</p>
+        <p>"[click] Three habits to keep. Still paste or attach the document you need it to work with: Memory stores a summary, not the full text. If you want a clean slate or a private topic, turn Memory off in Settings under Capabilities. And in one very long chat, details still fade at the edges."</p>
+        <p>"[click] The example: a commercial law researcher uses Claude weekly for contracts. Memory means each new conversation already knows her preferred approach. But she still attaches the specific contract each time, because Memory has a summary, not the full document."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Muchos en la sala probablemente no saben que existe la Memory. Enfatiza que se puede desactivar: esto tranquiliza a quienes tienen preocupaciones de privacidad. Pregunta: "Has anyone already found Claude seemed to 'remember' something from a previous conversation?"</div>
+      <div class="trans">→ "Good. Now the clearest practical difference from a search engine."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Are my conversations being used to train the model?" → "By default, Anthropic may use conversations to improve their models, but you can opt out in account settings under Privacy. If your institution has an enterprise agreement, there are stricter data processing terms. It's worth checking your account settings or asking your IT department."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 6: BUSCADOR VS CLAUDE -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 6 / 35 · BUSCADOR VS CLAUDE</div>
+      <div class="thumb"><iframe src="./sesion.html#6" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"The single biggest mental shift you need to make: Claude is not Google with nicer sentences."</p>
+        <p>"Google returns links. You do the reading, the comparing, the synthesising. Short keyword query, ranked results, live web, you verify the source."</p>
+        <p>"Claude returns crafted text. It converses, reasons, writes, transforms. Long instructions with context, one response tailored to your needs. Knowledge with a cutoff date, and you still verify what it says."</p>
+        <p>"[click] The economics professor example is worth pausing on. She wants material on ECB rate decisions. Google gives her four press releases to read. With Claude she pastes the ECB statement and asks for a structured summary for master's students. One conversation. Done."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Deja que la audiencia lea las dos columnas antes de continuar. Esta comparacion suele producir el primer momento de reconocimiento: "Ah, so I've been using it like a search engine." Si alguien pregunta por la busqueda web, di: "That's in the next slide."</div>
+      <div class="trans">→ "Two limitations you absolutely need to know before relying on it for anything important."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 7: LIMITACIONES -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 7 / 35 · LIMITACIONES</div>
+      <div class="thumb"><iframe src="./sesion.html#7" loading="lazy"></iframe></div>
+      <div class="pron">hallucination /ha-lu-si-NEI-shon/ · knowledge cutoff /NÓ-lich CÁ-tof/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Two things you need to know before trusting Claude with anything important."</p>
+        <p>"[click] First: the knowledge cutoff. Claude learned from a snapshot of the internet up to a certain date. Anything after that, it doesn't know. And it won't always tell you it doesn't know: it may answer with total confidence anyway. The fix: enable web search, paste the updated text yourself, or upload the PDF with the correct data."</p>
+        <p>"[click] Second: hallucinations. Claude sometimes invents things. A quote, a reference, an author, a figure. Not maliciously: it fills gaps with the most likely text. The fix: give it the source yourself, ask it to quote the exact passage, and verify anything critical."</p>
+        <p>"[click] The principle: the more specific and verifiable your request, the less room you leave for invention. The example here is the accounting professor: uploads the IASB PDF after getting an incomplete answer, and suddenly the response cites actual paragraphs."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Este es el slide mas importante del bloque 1. Pausa larga despues de cada limitacion. La audiencia de profesores reconocera el riesgo de citas inventadas de inmediato: usalopara reforzar el mensaje. Tecla B para pregunta abierta: "Has anyone already had Claude invent something convincing?" Tiempo: minuto ~10 de 15.</div>
+      <div class="trans">→ "Let's make this very practical: how do you spot a hallucination when you see one?"</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Can we use it for research and cite it?" → "Use it as a thinking partner and drafting tool, but don't cite Claude as a source. Verify every claim against primary sources before it goes into a paper or a handout. The rule: Claude drafts, you verify, you're accountable."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 8: DETECTAR Y VERIFICAR -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 8 / 35 · DETECTAR Y VERIFICAR</div>
+      <div class="thumb"><iframe src="./sesion.html#8" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Four signals that should trigger a small alarm."</p>
+        <p>"[click] Exact quotes with page numbers that look too precise. A named author, study or law you can't immediately place. Anything about recent events or current figures. And suspiciously specific numbers with no source."</p>
+        <p>"[click] Three steps to verify. Ask it to quote the exact passage or name its source. Check that against the original: your PDF, the official page. And for anything critical, cross-check somewhere else before you use it."</p>
+        <p>"[click] The example is the one that really lands: a researcher gets what looks like a perfect citation from a Spanish finance journal, page numbers and all. Thirty seconds in Google Scholar: the article doesn't exist. From that point on, she only asks Claude to work from PDFs she uploads herself."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Lee las "red flags" lentamente: la audiencia necesita llevarselas a casa. El ejemplo de la cita inventada suele producir una reaccion fuerte. Pregunta: "Has anyone here had exactly this happen?" Es frecuente y normalizarlo ayuda.</div>
+      <div class="trans">→ "Right. Let's see all of this for real. Open Claude.ai now."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 9: EJERCICIO PUEDE / NO PUEDE -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 9 / 35 · EJERCICIO: PUEDE / NO PUEDE</div>
+      <div class="thumb"><iframe src="./sesion.html#9" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Five minutes, three steps. This is the most useful exercise of the block."</p>
+        <p>"Step one: ask Claude something it can't know. This week's news, a live price, a very recent result in your field. Watch how confidently it answers anyway. Step two: ask it something it does well. Explain a concept, rewrite a paragraph, compare two theories."</p>
+        <p>"Step three, and this is the key one: go back to that first question and fix it. Paste the real data in, or turn on web search. Same question. Now reliable."</p>
+        <p>"We'll compare results afterwards. Specifically: what failed. That's more useful than what worked."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Cierra el bloque 1 aqui (minuto ~15). Da 5 minutos reales: usa el reloj. Circula por la sala. Recoge 2-3 ejemplos de fallos interesantes para el debrief: son el mejor material de la sesion. Tecla B mientras la gente trabaja para quitar la distraccion de la pantalla.</div>
+      <div class="trans">→ "Good. You've seen the limits with your own eyes. Now let's learn how to get the good stuff: the anatomy of a prompt that works."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 10: BLOQUE 2 DIVIDER -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 10 / 35 · TRANSICION BLOQUE 2</div>
+      <div class="thumb"><iframe src="./sesion.html#10" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Block two. Twenty-five minutes. The anatomy of a good prompt."</p>
+        <p>"'If it misunderstands you, it's almost always because you gave it too little.' That subtitle is the whole lesson. Let's fix that."</p>
+        <p>"This block is the one that changes your day-to-day use the most. Not because the concepts are hard: they're not. But because knowing them is the difference between getting something generic and getting something you can actually use."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Slide de transicion: 20 segundos maximo. Sirve para marcar el cambio de ritmo, del conceptual al practico. Avisa que hay dos ejercicios en este bloque.</div>
+      <div class="trans">→ "Four ingredients. In this order. Let me walk you through them."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 11: CUATRO INGREDIENTES -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 11 / 35 · CUATRO INGREDIENTES</div>
+      <div class="thumb"><iframe src="./sesion.html#11" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Every good prompt has four parts. Context, Task, Format, Tone. In that order."</p>
+        <p>"Context: who you are, who this is for, what level, what course. Everything a new assistant would need to know so they don't have to ask you anything. Task: what you want, exactly. A clear verb: summarise, generate, translate, compare, rewrite."</p>
+        <p>"Format: how long, what structure, list or prose, table or narrative. Say it. Tone: academic, accessible, for first-year students, direct, neutral. Tone changes the result more than most people expect."</p>
+        <p>"The next two slides show you a before and after with the exact same request."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Si quieres un acronimo para que lo recuerden: C-T-F-T: Context, Task, Format, Tone. La mayoria de la audiencia reconocera que sus prompts actuales solo tienen uno o dos de estos ingredientes. No te adelantes al ejercicio.</div>
+      <div class="trans">→ "Here's what a prompt looks like without any of these ingredients."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 12: PROMPT MALO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 12 / 35 · PROMPT MALO</div>
+      <div class="thumb"><iframe src="./sesion.html#12" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"The prompt everyone writes in their first week. Two words: 'summarise this paper.'"</p>
+        <p>"What's wrong? No context: summarise for whom? A master's class or a tweet? No task precision: 'summarise' is ambiguous: the abstract, the main argument, the methodology? No format: 200 words or two pages? No tone: you'll get something flat and generic."</p>
+        <p>"This isn't a criticism: it's what we all do at first. The next slide shows the exact same request, done properly."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Deja la caja de texto a la vista unos segundos. La audiencia la reconocera. El humor funciona aqui: "Who wrote something like this last week? I definitely have." Esto baja las defensas antes del prompt bueno.</div>
+      <div class="trans">→ "The same request: now with all four ingredients."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 13: PROMPT BUENO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 13 / 35 · PROMPT BUENO</div>
+      <div class="thumb"><iframe src="./sesion.html#13" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Same request, well framed. Read it with me."</p>
+        <p>"The context in the first sentence: teaching Contemporary History, third-year undergraduates. The task: summarise highlighting thesis, main evidence, historiographical debates. The format: 250 words, three short paragraphs, no bullet points. The tone: academic but accessible, for students who don't yet master the jargon."</p>
+        <p>"That is a prompt that gets you something you can use without major editing. Now: take a prompt you used recently and rewrite it this way. Five minutes. You don't need to run it in Claude yet, just rewrite the text."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Apunta a los colores del slide al hablar: el color visual del slide ayuda a fijar C-T-F-T. Da 5 minutos reales para el ejercicio. Si alguien tiene dudas sobre si ha incluido suficiente, el criterio es: "Would a new assistant understand exactly what you need without any follow-up question?" Recoge 1-2 ejemplos para mostrar si alguien quiere compartir.</div>
+      <div class="trans">→ "Good prompts are a start. But the first response is almost never the final one."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 14: AFINAR LA RESPUESTA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 14 / 35 · AFINAR LA RESPUESTA</div>
+      <div class="thumb"><iframe src="./sesion.html#14" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Don't settle for the first output. Conversation is exactly the advantage over a search engine: you can keep steering it."</p>
+        <p>"Six phrases that resolve most cases. 'Summarise it to half the length.' 'Expand the second point with a concrete example.' 'Rewrite it more directly, for first-year students.' 'Focus on the methodology.' 'Where does this come from: quote me the exact passage.' 'Turn it into a two-column table.'"</p>
+        <p>"The tip at the bottom is the honest advice: if the response is heading in the right direction but not quite there, correct it. Don't start from scratch."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> No tienes que leer las seis tarjetas en detalle: la audiencia puede leerlas. Menciona las dos o tres que uses mas tu y da un ejemplo concreto de una sesion real donde tuviste que iterar dos veces para llegar al resultado que necesitabas.</div>
+      <div class="trans">→ "Now let's look at the four mistakes almost everyone makes on day one."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 15: ERRORES FRECUENTES -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 15 / 35 · ERRORES FRECUENTES</div>
+      <div class="thumb"><iframe src="./sesion.html#15" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"If the response comes out weak, it's almost never Claude's fault. Usually it's one of these four."</p>
+        <p>"Asking without context. Not giving it your actual materials. Not verifying quotes, dates and numbers. And giving up on the first attempt."</p>
+        <p>"That fourth one is the most common. People try once, get something mediocre, and conclude Claude isn't useful. The real problem is they didn't iterate. The second or third response is nearly always better."</p>
+        <p>"Knowing these four in advance saves you an hour of frustration."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Lee los cuatro errores uno a uno con una pausa entre cada uno. Pregunta: "Which of these have you already run into?" Es segura: casi todos reconoceran al menos uno. Minuto ~40 de la sesion.</div>
+      <div class="trans">→ "Before we move on, one more skill: reading the response critically before you use it."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 16: EVALUAR LA RESPUESTA -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 16 / 35 · EVALUAR LA RESPUESTA</div>
+      <div class="thumb"><iframe src="./sesion.html#16" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Before you copy anything into your work, four quick checks."</p>
+        <p>"Quotes and references: if it mentions a page, look it up. Invented citations are the number-one failure mode. Numbers and dates: the most dangerous thing is what looks precise. Logic: read it as if it were a student paper. Do the conclusions follow from the premises? And tone: does it actually sound like you, or like a generic textbook?"</p>
+        <p>"The check on the first card is the one to memorise: 'Open the file and search for the phrase. Is it there?' That single step prevents most problems."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Cierra el bloque 2 aqui (minuto ~45). Conecta explicitamente con el slide de alucinaciones: "Remember what we said earlier about hallucinations? This is the practical checklist." El cuarto check, sobre el tono, es especialmente relevante para profesores que firmaran el material con su nombre.</div>
+      <div class="trans">→ "Block two done. Now: nine things you can do with Claude starting tomorrow."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 17: BLOQUE 3 DIVIDER -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 17 / 35 · TRANSICION BLOQUE 3</div>
+      <div class="thumb"><iframe src="./sesion.html#17" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Block three. Thirty minutes. Nine concrete uses for tomorrow."</p>
+        <p>"Tested. With prompt templates ready to copy. We'll go through them at pace, because the point isn't to explain each one in depth: it's for you to spot two or three that fit your work and grab the template."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Slide de transicion: 20 segundos. Anuncia que hay 9 casos con plantillas: eso reduce la resistencia. Los casos van de la A a la I. Ritmo: aprox. 3 minutos por caso.</div>
+      <div class="trans">→ "Case A: summarising a paper. This one alone can save an hour a week."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 18: CASO A · RESUMIR PAPER -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 18 / 35 · CASO A · RESUMIR PAPER</div>
+      <div class="thumb"><iframe src="./sesion.html#18" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Case A: summarise a paper. You attach the PDF or paste the text and ask for three things: the thesis, the main evidence, and the debates it opens."</p>
+        <p>"Three practical tips: attach the full PDF rather than just the abstract, ask it to cite the page or paragraph for each idea, and if a translation sounds odd, ask for the literal version alongside."</p>
+        <p>"Look at the last line of the template: 'If something isn't in the text, say so instead of making it up.' That line is doing a lot of work. Read it aloud when you use it."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Apunta a la plantilla del lado derecho mientras hablas. Lee la ultima linea del template en voz alta: es el antidoto directo a las alucinaciones. 3 minutos por caso es el ritmo objetivo.</div>
+      <div class="trans">→ "Case B: if you've ever spent an afternoon writing comprehension questions for a chapter, this one is for you."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 19: CASO B · PREGUNTAS -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 19 / 35 · CASO B · PREGUNTAS</div>
+      <div class="thumb"><iframe src="./sesion.html#19" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Case B: generating comprehension questions. Writing 20 questions on a chapter by hand takes far longer than it should."</p>
+        <p>"The template mixes three levels: literal comprehension, analysis where students connect concepts, and application to a new case. It also asks for the model answers separately, so you get both a student version and your own copy."</p>
+        <p>"Ask for variants too: multiple choice for a quick quiz, open questions for a seminar, true/false for a warm-up activity. One conversation covers all of them."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Este caso tiene un ROI inmediato muy claro para casi cualquier docente. Si hay alguien en la sala que prepara muchas pruebas de comprension, haz contacto visual: "This one is specifically for you."</div>
+      <div class="trans">→ "Case C: the same concept, explained at three different levels."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 20: CASO C · EXPLICAR -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 20 / 35 · CASO C · EXPLICAR</div>
+      <div class="thumb"><iframe src="./sesion.html#20" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Case C: explain a concept at three levels. Secondary school with an everyday analogy, undergraduate in your discipline, and a specialist colleague."</p>
+        <p>"This is useful in three situations: differentiating in class, opening a new topic gently, and closing it with full rigour."</p>
+        <p>"The template asks it to flag what nuance is lost when you simplify. That's the subtlety that makes a good explanation great: knowing explicitly what you're sacrificing."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Si la audiencia es de disciplinas variadas, invita a que piensen en un concepto dificil de su campo. "What's the hardest thing to explain to a first-year student in your subject?" Eso hace el caso concreto para cada uno.</div>
+      <div class="trans">→ "Case D: translation. And it's genuinely different from Google Translate."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 21: CASO D · TRADUCIR -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 21 / 35 · CASO D · TRADUCIR</div>
+      <div class="thumb"><iframe src="./sesion.html#21" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Case D: translating bibliography. The key difference from Google Translate is that you can specify the field and the register."</p>
+        <p>"Ask it to respect discipline-specific terminology, preserve literal quotes in quotation marks without rephrasing, and flag any term with no direct equivalent in the target language."</p>
+        <p>"The template also requests a glossary of the key terms at the end. For preparing bilingual material or working with international students, that glossary alone is often worth the exercise."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Para la audiencia de CUNEF que trabaja con literatura en ingles, este caso de uso es muy frecuente. Si alguien menciona que usa Google Translate habitualmente, este es el momento de mostrar la diferencia con un campo o nivel especifico.</div>
+      <div class="trans">→ "Case E: you need a case study and a rubric. Claude can draft both."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 22: CASO E · CASOS PRACTICOS -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 22 / 35 · CASO E · CASOS PRACTICOS</div>
+      <div class="thumb"><iframe src="./sesion.html#22" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Case E: designing a case study with its rubric. Give it the topic and the level. It returns a scenario with plausible data, four discussion questions from easier to harder, and a rubric with four criteria and four levels."</p>
+        <p>"Ask for two difficulty levels if you want to differentiate. The template specifically requests a Spanish or European context: worth flagging, because American examples don't always translate."</p>
+        <p>"You still review and adapt. But the skeleton is done in two minutes."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Para profesores de Derecho, Economia o ADE, este caso conecta directamente con el metodo del caso. "This is the case method without the blank-page problem." Minuto ~55 de la sesion.</div>
+      <div class="trans">→ "Case F: interactive content, not just text on the screen."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 23: CASO F · CONTENIDO INTERACTIVO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 23 / 35 · CASO F · CONTENIDO INTERACTIVO</div>
+      <div class="thumb"><iframe src="./sesion.html#23" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Case F: generating interactive content. Not just written explanations: activities students actually use. Match concepts, order steps, fill in gaps."</p>
+        <p>"Ask for it as standalone HTML, ready to open in a browser or project on screen in class. It works on the Pro plan, which handles code generation."</p>
+        <p>"Iterate: 'make it more visual', 'add feedback on wrong answers'. The second version is nearly always better than the first."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Este caso suele sorprender a la audiencia: no saben que Claude puede generar HTML interactivo. Si hay escepticismo, di: "We'll do a full demo of this in session 2." No te extiendas: 2 minutos.</div>
+      <div class="trans">→ "Case G: your existing slides. Claude can make them better."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 24: CASO G · TRANSPARENCIAS -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 24 / 35 · CASO G · TRANSPARENCIAS</div>
+      <div class="thumb"><iframe src="./sesion.html#24" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Case G: improving your slides. Paste the content and ask it to raise the quality: less density, better flow, a concrete example, and what can be cut."</p>
+        <p>"You can upload slides as images or PDF. Ask for the 'less text, more clarity' version for projection. And ask for speaker notes for what you'll say aloud, separate from what students see on screen."</p>
+        <p>"That last one is subtle but very useful: it forces you to distinguish between the slide as a visual anchor and what you actually want to communicate."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Audiencia de profesores con diapositivas densas: este caso tiene resonancia directa. El punto de las speaker notes es especialmente util para quien quiere mejorar sus presentaciones sin rehacer el contenido desde cero.</div>
+      <div class="trans">→ "Case H: self-assessment tests for your students."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 25: CASO H · AUTOEVALUACION -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 25 / 35 · CASO H · AUTOEVALUACION</div>
+      <div class="thumb"><iframe src="./sesion.html#25" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Case H: self-assessment tests. Multiple choice with the correct answer and, crucially, the explanation of why the other three options are wrong. Students learn from mistakes too."</p>
+        <p>"Ask for it in Moodle's GIFT format for direct import. Ask for increasing difficulty, or grouped by topic."</p>
+        <p>"The template is well-structured: ten questions, four options each, one correct, one sentence explaining each wrong option."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Si alguien usa Moodle (probable en toda la sala), la mencion de GIFT format suele producir reaccion. Enfatizalo: "You take this straight into Moodle. No reformatting needed."</div>
+      <div class="trans">→ "Last use case: grading. A first pass, with criteria."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 26: CASO I · CORREGIR -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 26 / 35 · CASO I · CORREGIR</div>
+      <div class="thumb"><iframe src="./sesion.html#26" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Case I: grading exams and assignments. Give it the rubric and an anonymised student answer. It proposes a justified grade, criterion by criterion, two or three constructive feedback comments, and what the student needs to move up a level."</p>
+        <p>"Three non-negotiables: give it the rubric and a model answer, anonymise everything before uploading, and treat the output as a draft. The final grade is yours."</p>
+        <p>"This doesn't replace your judgement. It gives you a first pass when you have thirty papers on your desk."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Este caso es sensible: algunos profesores tendran reticencias eticas sobre delegar la correccion. Anticipa la objecion: "The final grade is not delegated. Claude proposes. You decide." Minuto ~65 de la sesion.</div>
+      <div class="trans">→ "Nine cases done. The feature that makes all of this ten times faster: uploading your own files."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 27: BLOQUE 4 DIVIDER -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 27 / 35 · TRANSICION BLOQUE 4</div>
+      <div class="thumb"><iframe src="./sesion.html#27" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Block four. Twenty-five minutes. Upload your files."</p>
+        <p>"The qualitative leap: stop pasting text and start giving Claude your actual materials."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Slide de transicion, 20 segundos. Avisa que ahora viene el ejercicio practico con los propios archivos. Pregunta: "Does everyone have a file on their laptop they can use? A paper, a course guide, any document?" Da 30 segundos para que piensen antes de avanzar.</div>
+      <div class="trans">→ "Six types of file. Let me show you what you can give it."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 28: QUE ARCHIVOS -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 28 / 35 · QUE ARCHIVOS</div>
+      <div class="thumb"><iframe src="./sesion.html#28" loading="lazy"></iframe></div>
+      <div class="pron">spreadsheet /SPRÉD-shit/ · syllabus /SÍ-la-bos/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Six types of file: academic PDFs, your notes in Word or text, your course syllabus, images and diagrams, spreadsheets and CSV files, and links if you enable web search."</p>
+        <p>"The short version: if it's on your hard drive and it's text, an image, or a spreadsheet, you can give it to Claude."</p>
+        <p>"The image one surprises people: you can take a photo of a whiteboard and ask Claude to transcribe and organise it. The spreadsheet one is useful for preparing problem statements from real data."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> No leas cada tarjeta: di el resumen corto y destaca los dos casos que mas sorprenden: imagenes y spreadsheets. El punto de la guia docente como base para generar material es muy potente para este publico.</div>
+      <div class="trans">→ "Your turn. Let's do this for real, with your own file."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "How large a file can I upload?" → "Claude handles documents up to roughly 10,000 words comfortably in a single conversation. Very long texts may get truncated. If your document is very long, work through it in sections within one conversation."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 29: EJERCICIO ARCHIVO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 29 / 35 · EJERCICIO: ARCHIVO REAL</div>
+      <div class="thumb"><iframe src="./sesion.html#29" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Fifteen minutes. Your file, your use case, right now."</p>
+        <p>"Step one: choose one file from your laptop. A paper you need to read, a chapter of notes, your course guide. Step two: upload it with the paperclip button or by dragging it. Step three: apply one of the cases we covered. Summarise, generate questions, explain at three levels, translate."</p>
+        <p>"Step four, the most important: iterate twice. 'Make it shorter.' 'Change the tone.' 'Focus on the methodology.' Don't accept the first response. We'll share what worked and, more usefully, what didn't."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> El ejercicio mas largo del dia: 15 minutos reales. Circula por la sala. Ayuda a quien tenga problemas con la carga del archivo. Si alguien no tiene archivo, diles que busquen un articulo en Google Scholar en 30 segundos. Recoge 2-3 ejemplos para el debrief: uno que funciono, uno que fallo. Minuto ~85 de la sesion.</div>
+      <div class="trans">→ "The last block is the one that makes everything permanent."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 30: BLOQUE 5 DIVIDER -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 30 / 35 · TRANSICION BLOQUE 5</div>
+      <div class="thumb"><iframe src="./sesion.html#30" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Block five. Twenty-five minutes. Projects: your permanent workspace."</p>
+        <p>"So you don't have to explain the context every single time you open a new conversation. Everything we've done so far has been in one-off conversations. A Project changes that."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Slide de transicion, 20 segundos. Avisa que el bloque termina con el ejercicio final: cada persona sale con un proyecto montado. Minuto ~85.</div>
+      <div class="trans">→ "Let me show you what a Project actually is."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 31: QUE ES UN PROYECTO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 31 / 35 · QUE ES UN PROYECTO</div>
+      <div class="thumb"><iframe src="./sesion.html#31" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"A Project is a container with three things: files Claude always has at hand, custom instructions on how you want it to communicate and what it must know, and your conversations saved and organised in that context."</p>
+        <p>"The result: you open a new conversation inside the Project and it already knows who you are, what the course is, what bibliography you use, and how you assess. No re-explaining."</p>
+        <p>"Look at the diagram: a Project called 'Contemporary History, 3rd year.' Three base files. Instructions that say 'cite the bibliography, use a direct tone.' Three saved conversations from earlier sessions. Every new conversation inherits all of that."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> La frase del slide es el gancho: "A conversation is forgotten. A project is not." Deja que resuene. Apunta al diagrama de la derecha: es la parte mas concreta. Conecta con la experiencia de la sesion de ejercicios: "Remember what you just did with your file? Imagine not having to re-upload it every time."</div>
+      <div class="trans">→ "Let's build yours. Right now. Twenty minutes."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 32: EJERCICIO PROYECTO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 32 / 35 · EJERCICIO FINAL: PROYECTO</div>
+      <div class="thumb"><iframe src="./sesion.html#32" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Twenty minutes. You leave with a Project set up."</p>
+        <p>"Step one: in the sidebar, Projects, then Create project. Name it after the course you use most. Step two: upload three base files: course guide, main bibliography or readings, rubric or assessment criteria."</p>
+        <p>"Step three: write the instructions. Who you are, what the course is, what tone you use, and what you don't want Claude to do. Start simple: one sentence is enough. You can expand later. Step four: open a conversation inside the project and ask it for something you actually need this week."</p>
+        <p>"That fourth step is the one that makes it real."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Este es el climax de la sesion. Circula activamente. El paso 3 es donde la gente se queda en blanco: diles "Start with one sentence: who you are and what the course is. That's enough to begin." El paso 4 convierte el ejercicio en algo util: no dejes que nadie se quede atascado en el paso 3. Minuto ~90-105.</div>
+      <div class="trans">→ "Before we close, two cautions that are non-negotiable."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 33: PRIVACIDAD Y CRITERIO -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 33 / 35 · PRIVACIDAD Y CRITERIO</div>
+      <div class="thumb"><iframe src="./sesion.html#33" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Two things that are non-negotiable, regardless of how useful Claude is."</p>
+        <p>"First: sensitive data. Don't upload personal student data, identified exam papers, or confidential institutional information. Anonymise before pasting. The rule: if you wouldn't send it by email to a third party, don't give it to the AI."</p>
+        <p>"Second: the judgement is yours. Verify critical data, review citations, and declare AI use according to CUNEF policy. The final grade is not delegated."</p>
+        <p>"[click] The callout at the bottom says what I want to leave you with: 'Used well, it gives you back time for what truly requires your judgement: thinking, debating, and supporting your students.' That's the goal."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Este slide tiene peso institucional: tratalopor lo que es. No lo apresures. El mini-ex de la anonimizacion (2 minutos en Word) es practico y facil de recordar. Si alguien tiene dudas sobre la politica de IA de CUNEF, anotalas para seguimiento posterior.</div>
+      <div class="trans">→ "Last slide: six shortcuts that will change your daily rhythm."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "What data does Anthropic actually store?" → "By default, conversations may be stored and reviewed. You can adjust data retention in your account settings. For institutional use with student data, anonymise first and check whether your institution has an enterprise agreement with specific data processing terms."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 34: ATAJOS DEL DESKTOP -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 34 / 35 · ATAJOS DEL DESKTOP</div>
+      <div class="thumb"><iframe src="./sesion.html#34" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Six small habits that multiply productivity without touching anything technical. The advice: pick two, not six."</p>
+        <p>"Dictate instead of typing: the microphone button is three times faster for long requests. Regenerate: if the first response doesn't convince, ask for another. Zero cost. Ask for three versions at once and keep the best."</p>
+        <p>"Edit the last prompt instead of rewriting from scratch. Paste screenshots and diagrams: Claude reads images. And the copy button next to each response takes it straight into Word, your campus portal, or an email."</p>
+        <p>"Pick two. Use them every day this week until they're instinctive. Then add the next two."</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Slide de cierre de contenido. Pregunta ligera al grupo: "Which two will you try first this week?" Recoge respuestas rapidas: crea compromiso verbal antes del cierre formal. Minuto ~110.</div>
+      <div class="trans">→ "And that brings us to the final slide. Three things you're taking home."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 35: CIERRE -->
+  <article class="ficha">
+    <div>
+      <div class="ficha-num">SLIDE 35 / 35 · CIERRE</div>
+      <div class="thumb"><iframe src="./sesion.html#35" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Three things you're taking home today."</p>
+        <p>"A prompt recipe: Context, Task, Format, Tone. Apply it to any request. Nine tested use cases, from summarising a paper to grading exams, with templates ready to copy. And a Project set up for one of your courses, with files and instructions, ready for tomorrow."</p>
+        <p>"The next session goes deeper into your materials: research, long-form writing, and collaborative projects. The two links here are for you to take home: four exercises for this week, about 45 minutes, just you and your Claude account. And an interactive review of today's session, ten challenges, created with Claude, as we mentioned."</p>
+        <p>"Thank you. Any final questions before you go?"</p>
+      </div>
+      <div class="acot"><strong>Acotacion:</strong> Cierre limpio. Lee los tres puntos del takeaway lentamente: son la promesa cumplida de la agenda inicial. Apunta a los dos CTAs: practica.html y repaso.html. Deja tiempo para preguntas finales. Tecla G para abrir la vista de grid durante el Q&A final: ayuda a localizar rapidamente cualquier slide que alguien quiera revisar.</div>
+      <div class="trans">→ (Fin de la sesion)</div>
+    </div>
+  </article>
+
+</body>
+</html>
