@@ -1868,6 +1868,12 @@ body::before {
   border-color: var(--accent);
   transform: translateY(-2px);
 }
+.grid-item:focus-visible {
+  outline: none;
+}
+.grid-item:focus-visible .grid-thumb {
+  border-color: var(--accent);
+}
 .grid-thumb-slide {
   position: absolute;
   top: 0;

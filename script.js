@@ -337,6 +337,7 @@ function buildGrid() {
     const clone = s.cloneNode(true);
     clone.classList.remove("active");
     clone.classList.add("grid-thumb-slide");
+    clone.setAttribute("aria-hidden", "true");
     clone.querySelectorAll("[id]").forEach(function (n) {
       n.removeAttribute("id");
     });
@@ -363,14 +364,23 @@ function fitThumbs() {
   });
 }
 
+let gridReturnFocus = null;
+
 function openGrid() {
   if (!gridEl) buildGrid();
+  gridReturnFocus = document.activeElement;
   gridEl.hidden = false;
   fitThumbs();
+  const first = gridEl.querySelector(".grid-item");
+  if (first) first.focus();
 }
 
 function closeGrid() {
   if (gridEl) gridEl.hidden = true;
+  if (gridReturnFocus && typeof gridReturnFocus.focus === "function") {
+    gridReturnFocus.focus();
+  }
+  gridReturnFocus = null;
 }
 
 function gridIsOpen() {
@@ -399,6 +409,7 @@ document.addEventListener(
 document.addEventListener(
   "touchend",
   (e) => {
+    if (gridIsOpen()) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
     if (Math.abs(dx) > 60) {
       if (dx < 0) next();
