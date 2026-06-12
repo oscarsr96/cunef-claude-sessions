@@ -1777,6 +1777,37 @@ body::before {
   }
 }
 
+/* =========================================================
+   FRAGMENTOS (revelado progresivo)
+   ========================================================= */
+
+.frag {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+.frag.is-revealed {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frag,
+  .frag.is-revealed {
+    transition: none;
+  }
+}
+
 @media print {
   @page {
     size: A4 landscape;
@@ -1833,6 +1864,12 @@ body::before {
   .slide-close {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  .frag {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
   }
 }
 

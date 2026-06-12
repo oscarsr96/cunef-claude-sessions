@@ -15,6 +15,115 @@ const pdfBtn = document.getElementById("pdfBtn");
 
 let current = 0;
 
+// ---- Fragmentos (revelado progresivo) ----
+const HEADER_SEL = ".kicker, .kicker-ex, h2, .h2, .h2-ex, .lead";
+
+// Agrupa hijos directos; los .lx consecutivos con misma firma e idiomas
+// distintos son un único grupo (par EN+ES que se revela junto).
+function groupChildren(el) {
+  const kids = Array.from(el.children);
+  const groups = [];
+  let i = 0;
+  while (i < kids.length) {
+    const first = kids[i];
+    const group = [first];
+    if (first.classList.contains("lx")) {
+      const langs = new Set([first.getAttribute("lang")]);
+      while (
+        i + 1 < kids.length &&
+        kids[i + 1].classList.contains("lx") &&
+        kids[i + 1].tagName === first.tagName &&
+        kids[i + 1].className === first.className &&
+        !langs.has(kids[i + 1].getAttribute("lang"))
+      ) {
+        i += 1;
+        langs.add(kids[i].getAttribute("lang"));
+        group.push(kids[i]);
+      }
+    }
+    groups.push(group);
+    i += 1;
+  }
+  return groups;
+}
+
+function signature(el) {
+  return el.tagName + "|" + el.className;
+}
+
+function repeatedChildGroups(el) {
+  const groups = groupChildren(el);
+  const counts = {};
+  groups.forEach(function (g) {
+    const s = signature(g[0]);
+    counts[s] = (counts[s] || 0) + 1;
+  });
+  const repeated = groups.filter(function (g) {
+    return counts[signature(g[0])] >= 2;
+  });
+  return repeated.length >= 2 ? repeated : null;
+}
+
+function expandInto(group, out, depth) {
+  const el = group[0];
+  const isWrapper = el.tagName === "DIV" && el.classList.length === 0;
+  if (isWrapper && depth < 3) {
+    groupChildren(el).forEach(function (sub) {
+      if (sub[0].matches(HEADER_SEL)) return;
+      expandInto(sub, out, depth + 1);
+    });
+    return;
+  }
+  if (el.tagName === "UL" || el.tagName === "OL") {
+    const lis = groupChildren(el);
+    if (lis.length >= 2) {
+      lis.forEach(function (g) {
+        out.push(g);
+      });
+      return;
+    }
+  }
+  const rep = repeatedChildGroups(el);
+  if (rep) {
+    rep.forEach(function (g) {
+      out.push(g);
+    });
+    return;
+  }
+  out.push(group);
+}
+
+function computeFragments(slide) {
+  if (slide.matches(".slide-cover, .slide-divider")) return [];
+  const inner = slide.querySelector(".slide-inner");
+  if (!inner) return [];
+  const out = [];
+  groupChildren(inner).forEach(function (g) {
+    if (g[0].matches(HEADER_SEL)) return;
+    expandInto(g, out, 0);
+  });
+  return out.length >= 2 ? out : [];
+}
+
+const slideFrags = slides.map(computeFragments);
+slideFrags.forEach(function (frags) {
+  frags.forEach(function (group) {
+    group.forEach(function (el) {
+      el.classList.add("frag");
+    });
+  });
+});
+
+let revealed = 0;
+
+function applyFrags() {
+  slideFrags[current].forEach(function (group, i) {
+    group.forEach(function (el) {
+      el.classList.toggle("is-revealed", i < revealed);
+    });
+  });
+}
+
 slideTotalEl.textContent = String(total);
 
 // Escala el contenido del slide para que quepa en la pantalla sin scroll
@@ -34,7 +143,7 @@ function fitSlide(slide) {
   }
 }
 
-function showSlide(idx) {
+function showSlide(idx, fragMode) {
   current = Math.max(0, Math.min(total - 1, idx));
   slides.forEach((s, i) => {
     s.classList.toggle("active", i === current);
@@ -47,6 +156,9 @@ function showSlide(idx) {
 
   // Actualiza el hash sin saltar
   history.replaceState(null, "", "#" + (current + 1));
+
+  revealed = fragMode === "start" ? 0 : slideFrags[current].length;
+  applyFrags();
 
   fitSlide(slides[current]);
 }
@@ -64,10 +176,21 @@ if (document.fonts && document.fonts.ready) {
 }
 
 function next() {
-  showSlide(current + 1);
+  if (revealed < slideFrags[current].length) {
+    revealed += 1;
+    applyFrags();
+    return;
+  }
+  if (current < total - 1) showSlide(current + 1, "start");
 }
+
 function prev() {
-  showSlide(current - 1);
+  if (revealed > 0) {
+    revealed -= 1;
+    applyFrags();
+    return;
+  }
+  if (current > 0) showSlide(current - 1, "full");
 }
 
 nextBtn.addEventListener("click", next);
