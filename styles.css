@@ -400,6 +400,33 @@ body::before {
   color: var(--accent);
 }
 
+/* ---- QR de portada ---- */
+.cover-qr {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 92px;
+  margin-top: 8px;
+}
+.cover-qr svg {
+  width: 92px;
+  height: 92px;
+  display: block;
+}
+.cover-qr-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  line-height: 1.4;
+}
+@media (max-width: 720px) {
+  .cover-qr {
+    display: none; /* en el móvil ya estás dentro */
+  }
+}
+
 .cover-ornament {
   position: absolute;
   right: -100px;
