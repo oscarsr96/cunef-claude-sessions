@@ -145,14 +145,6 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 24px;
       }
-      .picker-three {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      @media (max-width: 980px) {
-        .picker-three {
-          grid-template-columns: 1fr;
-        }
-      }
       .card {
         position: relative;
         display: flex;
@@ -689,7 +681,7 @@
         Primeros pasos con <em>Claude</em>.
       </h2>
 
-      <div class="picker picker-three">
+      <div class="picker">
         <!-- LA SESIÓN -->
         <a class="card" href="./sesion.html">
           <div class="card-orn" aria-hidden="true">
@@ -744,58 +736,6 @@
               >Go to the session <span class="arrow">→</span></span
             ><span class="lx" lang="es"
               >Entrar a la sesión <span class="arrow">→</span></span
-            ></span
-          >
-        </a>
-
-        <!-- LA PRÁCTICA -->
-        <a class="card card-practica" href="./practica.html">
-          <div class="card-orn" aria-hidden="true">
-            <svg viewBox="0 0 400 400">
-              <rect
-                x="80"
-                y="80"
-                width="240"
-                height="240"
-                rx="14"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              />
-              <path
-                d="M130 200 L180 250 L290 140"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="14"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </div>
-          <span class="card-tag lx" lang="en">The practice</span
-          ><span class="card-tag lx" lang="es">La práctica</span>
-          <h2 class="lx" lang="en">Take it <em>home</em></h2>
-          <h2 class="lx" lang="es">Llévatelo <em>a casa</em></h2>
-          <p class="lx" lang="en">
-            Four mini-exercises to complete on your own during the week after
-            the workshop. You leave with a live project and three spare prompts.
-          </p>
-          <p class="lx" lang="es">
-            Cuatro mini-ejercicios para hacer solo durante la semana posterior
-            al taller. Sales con un proyecto vivo y tres prompts de repuesto.
-          </p>
-          <div class="card-meta">
-            <span class="lx" lang="en">4 exercises</span
-            ><span class="lx" lang="es">4 ejercicios</span>
-            <span class="sep">·</span>
-            <span class="lx" lang="en">~45 minutes</span
-            ><span class="lx" lang="es">~45 minutos</span>
-          </div>
-          <span class="card-go"
-            ><span class="lx" lang="en"
-              >Start the practice <span class="arrow">→</span></span
-            ><span class="lx" lang="es"
-              >Empezar la práctica <span class="arrow">→</span></span
             ></span
           >
         </a>
