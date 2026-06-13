@@ -30,7 +30,7 @@ blackout.addEventListener("click", function () {
 });
 
 // ---- Fragmentos (revelado progresivo) ----
-const HEADER_SEL = ".kicker, .kicker-ex, h2, .h2, .h2-ex, .lead";
+const HEADER_SEL = ".kicker, .kicker-ex, h2, .h2, .h2-ex, .lead, .diag-h";
 
 // Agrupa hijos directos; los .lx consecutivos con misma firma e idiomas
 // distintos son un único grupo (par EN+ES que se revela junto).
@@ -78,12 +78,37 @@ function repeatedChildGroups(el) {
   return repeated.length >= 2 ? repeated : null;
 }
 
+// Grupos de hijos que son contenido (no encabezados fijos).
+function contentChildGroups(el) {
+  return groupChildren(el).filter(function (g) {
+    return !g[0].matches(HEADER_SEL);
+  });
+}
+
+function isBlockContainer(el) {
+  return (
+    el.tagName === "DIV" || el.tagName === "SECTION" || el.tagName === "ARTICLE"
+  );
+}
+
+// Un contenedor de maquetación es un div/section cuyos hijos de contenido son
+// TODOS bloques (una rejilla o fila de tarjetas/columnas), no un bloque de
+// contenido en sí (que mezcla etiquetas, listas y texto). Se recorre para
+// fragmentar cada hijo por separado.
+function isLayoutContainer(el) {
+  if (!isBlockContainer(el)) return false;
+  const groups = contentChildGroups(el);
+  if (groups.length < 2) return false;
+  return groups.every(function (g) {
+    return isBlockContainer(g[0]);
+  });
+}
+
 function expandInto(group, out, depth) {
   const el = group[0];
-  const isWrapper = el.tagName === "DIV" && el.classList.length === 0;
-  if (isWrapper && depth < 3) {
-    groupChildren(el).forEach(function (sub) {
-      if (sub[0].matches(HEADER_SEL)) return;
+  const bareWrapper = el.tagName === "DIV" && el.classList.length === 0;
+  if ((bareWrapper || isLayoutContainer(el)) && depth < 3) {
+    contentChildGroups(el).forEach(function (sub) {
       expandInto(sub, out, depth + 1);
     });
     return;
@@ -107,16 +132,38 @@ function expandInto(group, out, depth) {
   out.push(group);
 }
 
+// Un fragmento debe revelar algo visible. Los separadores decorativos vacíos
+// (p. ej. .compare-divider) no deben ocupar un paso de revelado.
+function hasContent(group) {
+  return group.some(function (el) {
+    return (
+      (el.textContent || "").trim() !== "" ||
+      el.querySelector("img, svg, canvas, iframe")
+    );
+  });
+}
+
 function computeFragments(slide) {
   if (slide.matches(".slide-cover, .slide-divider")) return [];
   const inner = slide.querySelector(".slide-inner");
   if (!inner) return [];
   const out = [];
-  groupChildren(inner).forEach(function (g) {
-    if (g[0].matches(HEADER_SEL)) return;
+  contentChildGroups(inner).forEach(function (g) {
     expandInto(g, out, 0);
   });
-  return out.length >= 2 ? out : [];
+  const real = out.filter(hasContent);
+  if (real.length >= 2) return real;
+  // Un solo bloque de contenido (p. ej. una caja con una lista dentro): baja
+  // un nivel para revelar sus elementos uno a uno en vez de no animar nada.
+  if (real.length === 1) {
+    const deep = [];
+    contentChildGroups(real[0][0]).forEach(function (g) {
+      expandInto(g, deep, 1);
+    });
+    const realDeep = deep.filter(hasContent);
+    if (realDeep.length >= 2) return realDeep;
+  }
+  return [];
 }
 
 const slideFrags = slides.map(computeFragments);
