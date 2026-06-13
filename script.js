@@ -262,6 +262,18 @@ document.addEventListener("keydown", (e) => {
   // Ignorar si el foco está en un input
   if (e.target.matches("input, textarea")) return;
 
+  // Con la rejilla abierta es un diálogo modal: solo Escape/G (cerrar) y
+  // Tab (trampa de foco). Bloqueamos la navegación de la presentación de fondo.
+  if (
+    gridIsOpen() &&
+    e.key !== "Escape" &&
+    e.key !== "g" &&
+    e.key !== "G" &&
+    e.key !== "Tab"
+  ) {
+    return;
+  }
+
   if (
     e.key === "ArrowRight" ||
     e.key === "ArrowDown" ||
@@ -384,6 +396,16 @@ function buildGrid() {
   gridEl = document.createElement("div");
   gridEl.className = "grid-view";
   gridEl.hidden = true;
+  gridEl.setAttribute("role", "dialog");
+  gridEl.setAttribute("aria-modal", "true");
+  gridEl.setAttribute("data-en-aria-label", "Slide overview");
+  gridEl.setAttribute("data-es-aria-label", "Vista general de diapositivas");
+  gridEl.setAttribute(
+    "aria-label",
+    document.documentElement.getAttribute("data-lang") === "es"
+      ? "Vista general de diapositivas"
+      : "Slide overview",
+  );
   const inner = document.createElement("div");
   inner.className = "grid-view-inner";
   slides.forEach(function (s, i) {
@@ -412,6 +434,25 @@ function buildGrid() {
     inner.appendChild(item);
   });
   gridEl.appendChild(inner);
+  // Cerrar al clicar el fondo (fuera de las miniaturas), como el panel de ayuda
+  gridEl.addEventListener("click", function (e) {
+    if (e.target === gridEl) closeGrid();
+  });
+  // Trampa de foco: Tab cicla entre las miniaturas sin salir del diálogo
+  gridEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    const items = gridEl.querySelectorAll(".grid-item");
+    if (!items.length) return;
+    const firstItem = items[0];
+    const lastItem = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === firstItem) {
+      e.preventDefault();
+      lastItem.focus();
+    } else if (!e.shiftKey && document.activeElement === lastItem) {
+      e.preventDefault();
+      firstItem.focus();
+    }
+  });
   document.body.appendChild(gridEl);
 }
 
