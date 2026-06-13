@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-lang",
+        localStorage.getItem("cunef-lang") || "en",
+      );
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title
+      data-en="CUNEF · Practice · Advanced level"
+      data-es="CUNEF · Práctica · Nivel avanzado"
+    >
+      CUNEF · Práctica · Nivel avanzado
+    </title>
+    <meta
+      name="description"
+      data-en="Four mini-exercises to complete at home after the advanced Claude workshop: skills, critical interlocutor and AI-resistant assessment. CUNEF Universidad."
+      data-es="Cuatro mini-ejercicios para hacer en casa tras el taller avanzado de Claude: skills, interlocutor crítico y evaluación resistente a IA. CUNEF Universidad."
+      content="Cuatro mini-ejercicios para hacer en casa tras el taller avanzado de Claude: skills, interlocutor crítico y evaluación resistente a IA. CUNEF Universidad."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1f6c;
+        --ink-soft: #3b4080;
+        --ink-mute: #7c80a6;
+        --paper: #ffffff;
+        --paper-warm: #f0ebdd;
+        --paper-deep: #101340;
+        --accent: #ff5700;
+        --accent-deep: #c8410f;
+        --gold: #fe961f;
+        --line: #e2ded0;
+        --ok: #0796a3;
+        --serif: "Taviraj", Georgia, serif;
+        --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+        --mono: "JetBrains Mono", Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scrollbar-gutter: stable;
+      }
+
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        background-image:
+          radial-gradient(
+            ellipse at 18% 12%,
+            rgba(26, 31, 108, 0.05) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 85% 88%,
+            rgba(255, 87, 0, 0.045) 0%,
+            transparent 55%
+          );
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- TOPBAR ---------- */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 28px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .bar a.bar-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .bar-logo {
+        height: 26px;
+        width: auto;
+        display: block;
+      }
+      .bar-sep {
+        color: var(--ink-mute);
+        opacity: 0.5;
+      }
+      .bar-context {
+        color: var(--ink-soft);
+      }
+      .bar-spacer {
+        flex: 1;
+      }
+      .bar-back {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        text-decoration: none;
+        padding: 6px 11px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          background 0.2s ease;
+      }
+      .bar-back:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: rgba(255, 87, 0, 0.05);
+      }
+
+      /* ---------- HERO ---------- */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 60px 28px 80px;
+      }
+
+      .kicker {
+        display: inline-block;
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 22px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--accent);
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(38px, 6vw, 76px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin-bottom: 22px;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .intro {
+        font-size: clamp(16px, 1.7vw, 19px);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 60ch;
+        margin-bottom: 12px;
+      }
+
+      .meta-row {
+        display: flex;
+        gap: 18px;
+        margin: 22px 0 56px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-mute);
+        letter-spacing: 0.05em;
+      }
+      .meta-row .sep {
+        color: var(--line);
+      }
+
+      /* ---------- CARDS ---------- */
+      .exercises {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .ex {
+        position: relative;
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 28px;
+        padding: 34px 36px;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        background: #fbfaf6;
+        transition:
+          border-color 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+      .ex:hover {
+        border-color: var(--accent);
+        box-shadow: 0 14px 36px rgba(26, 31, 108, 0.08);
+      }
+
+      .ex-num {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 64px;
+        line-height: 0.85;
+        color: var(--accent);
+        letter-spacing: -0.02em;
+      }
+
+      .ex-body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .ex-head {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .ex-title {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(22px, 2.6vw, 30px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .ex-title em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .ex-time {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+        background: rgba(255, 87, 0, 0.08);
+        padding: 4px 10px;
+        border-radius: 3px;
+      }
+
+      .ex-why {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 64ch;
+      }
+      .ex-why em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .ex-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .ex-step {
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 14.5px;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+      .ex-step-num {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+      .ex-step strong {
+        font-weight: 600;
+      }
+
+      .ex-prompt {
+        margin-top: 6px;
+        padding: 18px 20px;
+        background: rgba(26, 31, 108, 0.04);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 4px 4px 0;
+      }
+      .ex-prompt-label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        margin-bottom: 8px;
+      }
+      .ex-prompt-text {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+      .ex-prompt-text em {
+        font-style: italic;
+        color: var(--accent);
+        background: rgba(255, 87, 0, 0.08);
+        padding: 1px 4px;
+        border-radius: 2px;
+      }
+
+      /* ---------- CLOSE ---------- */
+      .close {
+        margin-top: 64px;
+        padding: 28px 32px;
+        border: 1px dashed var(--accent);
+        border-radius: 10px;
+        background: rgba(255, 87, 0, 0.04);
+      }
+      .close-eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+        display: block;
+      }
+      .close-text {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 19px;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+
+      footer {
+        text-align: center;
+        padding: 0 28px 32px;
+        font-size: 12px;
+        color: var(--ink-mute);
+        font-family: var(--mono);
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 720px) {
+        .ex {
+          grid-template-columns: 1fr;
+          gap: 14px;
+          padding: 28px 22px;
+        }
+        .ex-num {
+          font-size: 48px;
+        }
+        main {
+          padding: 36px 22px 64px;
+        }
+      }
+
+      /* ---------- i18n: ocultar idioma inactivo ---------- */
+      html[data-lang="en"] .lx[lang="es"] {
+        display: none !important;
+      }
+      html[data-lang="es"] .lx[lang="en"] {
+        display: none !important;
+      }
+
+      /* ---------- Selector de idioma ---------- */
+      .lang-toggle {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1px solid var(--line, #d8d8d8);
+        border-radius: 999px;
+        overflow: hidden;
+        font-family: var(--sans, system-ui, sans-serif);
+      }
+      .lang-toggle button {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-mute, #777);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 5px 12px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .lang-toggle button.is-active {
+        background: var(--accent, #ff5700);
+        color: #fff;
+      }
+      @media print {
+        .lang-toggle {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <a
+        class="bar-brand"
+        href="./index.html"
+        data-en-title="Back to home"
+        data-es-title="Volver al inicio"
+        title="Volver al inicio"
+      >
+        <img class="bar-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
+        <span class="bar-sep">·</span>
+        <span class="bar-context lx" lang="en">Practice · advanced level</span
+        ><span class="bar-context lx" lang="es">Práctica · nivel avanzado</span>
+      </a>
+      <div class="bar-spacer"></div>
+      <a class="bar-back" href="./index.html"
+        ><span class="lx" lang="en">Back to menu</span
+        ><span class="lx" lang="es">Volver al menú</span></a
+      >
+      <div
+        class="lang-toggle"
+        id="langToggle"
+        role="group"
+        aria-label="Language / Idioma"
+      >
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </header>
+
+    <main>
+      <span class="kicker lx" lang="en">CUNEF Universidad · Session 3</span
+      ><span class="kicker lx" lang="es">CUNEF Universidad · Sesión 3</span>
+      <h1 class="lx" lang="en">
+        Take it<br />
+        <em>home</em>.
+      </h1>
+      <h1 class="lx" lang="es">
+        Llévatelo<br />
+        <em>a casa</em>.
+      </h1>
+      <p class="intro lx" lang="en">
+        Four mini-exercises to consolidate the advanced session: your own skill,
+        Claude as a critical interlocutor, and an assessment that AI cannot
+        complete alone. You leave with pieces reusable in your teaching and
+        research.
+      </p>
+      <p class="intro lx" lang="es">
+        Cuatro mini-ejercicios para fijar la sesión avanzada: tu primera skill,
+        Claude como interlocutor crítico y una evaluación que la IA no tumba
+        sola. Sales con piezas reutilizables en tu docencia y tu investigación.
+      </p>
+      <div class="meta-row">
+        <span class="lx" lang="en">4 exercises</span
+        ><span class="lx" lang="es">4 ejercicios</span>
+        <span class="sep">·</span>
+        <span class="lx" lang="en">~50 minutes total</span
+        ><span class="lx" lang="es">~50 minutos en total</span>
+        <span class="sep">·</span>
+        <span class="lx" lang="en">Claude Desktop, with skills</span
+        ><span class="lx" lang="es">Claude Desktop, con skills</span>
+      </div>
+
+      <div class="exercises">
+        <!-- 01 -->
+        <article class="ex">
+          <div class="ex-num">01</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                Write your first<br />minimal <em>skill</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Escribe tu primera<br />skill <em>mínima</em>.
+              </h2>
+              <span class="ex-time">15 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Fixes the anatomy of a skill: a header (<em>when</em> it triggers),
+              instructions in steps, and one worked example. You leave with a
+              skill you can install and use.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Fija la anatomía de una skill: cabecera (<em>cuándo</em> se
+              activa), instrucciones en pasos y un ejemplo resuelto. Sales con una
+              skill que puedes instalar y usar.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Pick a task you repeat the same way every time: generating
+                  exercises, formatting minutes, preparing fact sheets.</span
+                ><span class="lx" lang="es"
+                  >Elige una tarea que repites igual cada vez: generar
+                  ejercicios, formatear actas, preparar fichas.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Write the header: name and description with the exact
+                  situation in which it should activate.</span
+                ><span class="lx" lang="es"
+                  >Escribe la cabecera: name y description con la situación exacta
+                  en que debe activarse.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Write the instructions in short, numbered steps.</span
+                ><span class="lx" lang="es"
+                  >Redacta las instrucciones en pasos cortos y numerados.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >Add one worked example at the end that fixes format and
+                  level.</span
+                ><span class="lx" lang="es"
+                  >Añade un ejemplo resuelto al final que fije formato y
+                  nivel.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">SKILL.md · skeleton</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >SKILL.md · esqueleto</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                name: <em>[short-name]</em><br />
+                description: Use it when <em>[exact situation]</em>.<br /><br />
+                1. <em>[step]</em><br />
+                2. <em>[step]</em><br />
+                3. <em>[step]</em><br /><br />
+                Example: <em>[one worked case that fixes format and level]</em>
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                name: <em>[nombre-corto]</em><br />
+                description: Úsala cuando <em>[situación exacta]</em>.<br /><br />
+                1. <em>[paso]</em><br />
+                2. <em>[paso]</em><br />
+                3. <em>[paso]</em><br /><br />
+                Ejemplo: <em>[un caso resuelto que fije formato y nivel]</em>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="ex">
+          <div class="ex-num">02</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                Make Claude<br />argue <em>against</em> you.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Que Claude te<br />lleve la <em>contraria</em>.
+              </h2>
+              <span class="ex-time">10 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Practises Claude as devil's advocate: attacking your argument with
+              the strongest counter, without diluting it. Useful for preparing
+              class, defences and papers.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Practica a Claude como abogado del diablo: que ataque tu argumento
+              con el contraargumento más fuerte, sin diluirlo. Útil para preparar
+              clase, defensas y papers.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Take a thesis of yours: from a paper, a class, a project.</span
+                ><span class="lx" lang="es"
+                  >Coge una tesis tuya: de un paper, una clase, un proyecto.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Ask it to refute it with the strongest argument from the other
+                  side.</span
+                ><span class="lx" lang="es"
+                  >Pídele que la refute con el argumento más fuerte del otro
+                  lado.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Ask for the three objections that hurt most and how a reviewer
+                  would respond.</span
+                ><span class="lx" lang="es"
+                  >Pídele las tres objeciones que más daño hacen y cómo
+                  respondería un revisor.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >Rewrite your argument incorporating whatever survives.</span
+                ><span class="lx" lang="es"
+                  >Reescribe tu argumento incorporando lo que resista.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Starter template</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Plantilla para empezar</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                I'm going to defend this thesis: <em>[thesis]</em>. Play devil's
+                advocate: give me the strongest counter-argument, the three
+                objections that hurt most, and the evidence someone who disagrees
+                would invoke. Don't soften it or look for a lukewarm consensus.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Voy a defender esta tesis: <em>[tesis]</em>. Hazme de abogado del
+                diablo: dame el contraargumento más fuerte, las tres objeciones
+                que más daño hacen y la evidencia que invocaría alguien que no
+                está de acuerdo. No suavices ni busques un consenso tibio.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="ex">
+          <div class="ex-num">03</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                Redesign an<br /><em>AI-resistant</em> assessment.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Rediseña una evaluación<br /><em>resistente</em> a la IA.
+              </h2>
+              <span class="ex-time">10 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Turns a test that AI would pass alone into one that measures what
+              counts: oral defence, visible process, classroom data, or
+              critiquing an AI.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Convierte una prueba que la IA aprobaría sola en una que mide lo que
+              cuenta: defensa oral, proceso visible, datos del aula o crítica a
+              una IA.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Take an assessment of yours that can be submitted from
+                  home.</span
+                ><span class="lx" lang="es"
+                  >Coge una evaluación tuya entregable desde casa.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Ask Claude where an AI would knock it down.</span
+                ><span class="lx" lang="es"
+                  >Pide a Claude que señale por dónde la tumbaría una IA.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Ask for three redesigns that move the part that counts to
+                  something it cannot outsource.</span
+                ><span class="lx" lang="es"
+                  >Pídele tres rediseños que muevan la parte que cuenta a algo no
+                  externalizable.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >Keep one and note down its rubric.</span
+                ><span class="lx" lang="es"
+                  >Quédate con uno y deja anotada la rúbrica.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Starter template</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Plantilla para empezar</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                This is my assessment for <em>[course]</em>:
+                <em>[description]</em>. First, tell me how a student would solve
+                it using only AI. Then propose three redesigns that keep the
+                learning objective but move the assessable part to something AI
+                cannot do alone (oral defence, process, classroom data, critique
+                of a generated text).
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Esta es mi evaluación de <em>[asignatura]</em>:
+                <em>[descripción]</em>. Primero, dime cómo la resolvería un alumno
+                usando solo IA. Luego propón tres rediseños que mantengan el
+                objetivo de aprendizaje pero muevan la parte evaluable a algo que
+                la IA no pueda hacer sola (defensa oral, proceso, datos de clase,
+                crítica a un texto generado).
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="ex">
+          <div class="ex-num">04</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                Debug your skill<br />until it <em>triggers</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Depura tu skill<br />hasta que <em>se active</em>.
+              </h2>
+              <span class="ex-time">10 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Closes the skills block: most do not land perfect first time. Learn
+              to read why it does not trigger, over-triggers, or gives an
+              inconsistent format, and fix it.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Cierra el bloque de skills: la mayoría no salen finas a la primera.
+              Aprende a leer por qué no se activa, se dispara de más o da formato
+              inconsistente, y arréglalo.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Use the skill from exercise 1 on three different
+                  requests.</span
+                ><span class="lx" lang="es"
+                  >Usa la skill del ejercicio 1 en tres encargos distintos.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >If it does not trigger when it should, sharpen the description
+                  with the exact situation.</span
+                ><span class="lx" lang="es"
+                  >Si no se activa cuando debe, afina la description con la
+                  situación exacta.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >If it over-triggers, narrow the «when» in the header.</span
+                ><span class="lx" lang="es"
+                  >Si se dispara de más, estrecha el «cuándo» de la cabecera.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >If the format wobbles, add or improve the worked example.</span
+                ><span class="lx" lang="es"
+                  >Si el formato baila, añade o mejora el ejemplo resuelto.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Debug checklist</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Checklist de depuración</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                Doesn't trigger → name the exact situation in the description.<br />
+                Over-triggers → narrow the «when» in the header.<br />
+                Inconsistent format → add a worked example at the end.<br />
+                Skips steps → number them and make them shorter.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                No se activa → nombra la situación exacta en la description.<br />
+                Se dispara de más → estrecha el «cuándo» en la cabecera.<br />
+                Formato inconsistente → añade un ejemplo resuelto al final.<br />
+                Se salta pasos → numéralos y hazlos más cortos.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="close">
+        <span class="close-eyebrow lx" lang="en">Once you finish all four</span
+        ><span class="close-eyebrow lx" lang="es">Al acabar los cuatro</span>
+        <p class="close-text lx" lang="en">
+          If you have made it this far, you have your own skill working, an
+          interlocutor that pushes back, and an assessment that AI cannot
+          complete alone. That is exactly the term's workflow we closed in class.
+        </p>
+        <p class="close-text lx" lang="es">
+          Si has llegado hasta aquí, tienes una skill propia funcionando, un
+          interlocutor que te lleva la contraria y una evaluación que la IA no
+          tumba sola. Eso es exactamente el flujo del trimestre que cerramos en
+          clase.
+        </p>
+      </div>
+    </main>
+
+    <footer>CUNEF Universidad · cunef.edu</footer>
+    <script src="./i18n.js" defer></script>
+  </body>
+</html>

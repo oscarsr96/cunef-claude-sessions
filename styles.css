@@ -213,7 +213,7 @@ body::before {
 
 .slide {
   height: 100vh;
-  padding: 78px 8vw 40px;
+  padding: 78px 4vw 40px;
   display: none;
   position: relative;
   overflow: hidden;
@@ -234,7 +234,7 @@ body::before {
 
 .slide-inner {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1500px;
   margin: 0 auto;
 }
 
@@ -250,7 +250,7 @@ body::before {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 28px;
+  margin-bottom: 18px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--accent);
 }
@@ -262,7 +262,7 @@ body::before {
   line-height: 1.05;
   letter-spacing: -0.025em;
   color: var(--ink);
-  margin-bottom: 36px;
+  margin-bottom: 22px;
   font-variation-settings:
     "opsz" 120,
     "SOFT" 30;
@@ -278,18 +278,18 @@ body::before {
 }
 
 .lead {
-  font-size: clamp(17px, 1.4vw, 21px);
+  font-size: clamp(19px, 1.6vw, 24px);
   line-height: 1.55;
   color: var(--ink-soft);
-  max-width: 56ch;
-  margin-bottom: 24px;
+  max-width: 80ch;
+  margin-bottom: 18px;
 }
 
 .note {
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 16px;
   color: var(--ink-mute);
-  margin-top: 32px;
+  margin-top: 20px;
   padding-left: 16px;
   border-left: 2px solid var(--accent);
   font-style: italic;
@@ -298,8 +298,16 @@ body::before {
 .two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 64px;
+  gap: 48px;
   align-items: start;
+}
+
+/* Ejemplo a ancho completo bajo las dos columnas (menos altura).
+   Aplica a cualquier mini-ex que sea hijo directo de la rejilla:
+   si no, cae en media columna, deja la otra vacía y se alarga. */
+.two-col > .mini-ex {
+  grid-column: 1 / -1;
+  margin-top: 4px;
 }
 
 /* =========================================================
@@ -462,7 +470,7 @@ body::before {
   grid-template-columns: 80px 80px 1fr;
   gap: 32px;
   align-items: baseline;
-  padding: 24px 0;
+  padding: 16px 0;
   border-top: 1px solid var(--line);
   transition: background 0.3s ease;
 }
@@ -485,7 +493,7 @@ body::before {
 
 .agenda-time {
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--ink-mute);
   font-weight: 500;
 }
@@ -503,7 +511,7 @@ body::before {
 .agenda-desc {
   display: block;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 16px;
   color: var(--ink-mute);
   line-height: 1.5;
 }
@@ -562,7 +570,7 @@ body::before {
 
 .vs-card li {
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.45;
   color: var(--ink);
   padding-left: 22px;
@@ -603,7 +611,7 @@ body::before {
 }
 
 .compare-p {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.5;
   color: var(--ink-soft);
   margin-bottom: 24px;
@@ -617,7 +625,7 @@ body::before {
 .compare-list {
   list-style: none;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 15.5px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -666,23 +674,36 @@ body::before {
 .limit-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  margin-bottom: 32px;
+  gap: 22px;
+  margin-bottom: 22px;
 }
 
 .limit-card {
-  padding: 36px;
+  padding: 26px 28px;
   background: rgba(248, 245, 236, 0.5);
   border: 1px solid var(--line);
   position: relative;
 }
 
+/* Variante de 4 columnas (checklist de una sola fila) */
+.limit-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.limit-grid-4 .limit-card {
+  padding: 22px 20px;
+}
+@media (max-width: 900px) {
+  .limit-grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .limit-num {
   font-family: var(--serif);
-  font-size: 48px;
+  font-size: 40px;
   color: var(--accent);
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   line-height: 1;
 }
 
@@ -691,24 +712,24 @@ body::before {
   font-size: 26px;
   font-weight: 400;
   font-style: italic;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   color: var(--ink);
 }
 
 .limit-card p {
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 18px;
+  line-height: 1.5;
   color: var(--ink-soft);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .limit-fix {
   font-family: var(--sans) !important;
-  font-size: 14px !important;
+  font-size: 15.5px !important;
   background: rgba(7, 150, 163, 0.08);
-  padding: 12px 14px;
+  padding: 10px 14px;
   border-left: 2px solid var(--ok);
-  margin-top: 16px !important;
+  margin-top: 10px !important;
 }
 
 .limit-fix strong {
@@ -723,10 +744,10 @@ body::before {
   line-height: 1.4;
   color: var(--ink);
   text-align: center;
-  padding: 32px;
+  padding: 22px 32px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  max-width: 60ch;
+  max-width: 80ch;
   margin: 0 auto;
 }
 
@@ -813,15 +834,15 @@ body::before {
 .recipe {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  margin-top: 16px;
+  gap: 20px;
+  margin-top: 12px;
 }
 
 .recipe-step {
   display: flex;
   gap: 24px;
   align-items: flex-start;
-  padding: 28px;
+  padding: 22px 24px;
   background: rgba(248, 245, 236, 0.5);
   border: 1px solid var(--line);
   transition: all 0.3s ease;
@@ -854,7 +875,7 @@ body::before {
 }
 
 .recipe-step p {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -913,7 +934,7 @@ body::before {
 
 .prompt-good .prompt-text {
   padding: 28px 24px;
-  font-size: 15.5px;
+  font-size: 17px;
   line-height: 1.75;
   color: var(--ink);
   font-family: var(--mono);
@@ -1000,7 +1021,7 @@ body::before {
 
 .diag-list li {
   font-family: var(--sans);
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--ink-soft);
   padding-left: 22px;
@@ -1023,7 +1044,7 @@ body::before {
 /* Prompts mini (casos) */
 .prompt-mini .prompt-text-mono {
   padding: 24px;
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.7;
   color: var(--ink);
   font-family: var(--mono);
@@ -1045,13 +1066,13 @@ body::before {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   margin-top: 8px;
 }
 
 .tips li {
   font-family: var(--sans);
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--ink-soft);
   padding-left: 24px;
@@ -1079,7 +1100,7 @@ body::before {
 }
 
 .file-card {
-  padding: 28px;
+  padding: 22px 24px;
   background: rgba(248, 245, 236, 0.6);
   border: 1px solid var(--line);
   transition: all 0.3s ease;
@@ -1129,7 +1150,7 @@ body::before {
 
 .file-card p {
   font-family: var(--sans);
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -1186,7 +1207,7 @@ body::before {
 
 .ex-step p {
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -1204,7 +1225,7 @@ body::before {
   border-left: 4px solid var(--gold);
   font-family: var(--sans);
   font-style: normal;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 /* =========================================================
@@ -1220,7 +1241,7 @@ body::before {
 }
 
 .proj-list li {
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.5;
   color: var(--ink-soft);
   padding-left: 22px;
@@ -1251,9 +1272,9 @@ body::before {
   background: var(--ink);
   color: var(--paper);
   border-radius: 6px;
-  padding: 24px;
+  padding: 20px 22px;
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   font-family: var(--sans);
   box-shadow: 0 20px 60px rgba(26, 31, 108, 0.2);
 }
@@ -1263,13 +1284,13 @@ body::before {
   font-size: 18px;
   font-style: italic;
   color: var(--gold);
-  padding-bottom: 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .proj-box-section {
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .proj-box-section:last-child {
@@ -1294,7 +1315,7 @@ body::before {
 }
 
 .proj-box-section li {
-  font-size: 13px;
+  font-size: 14.5px;
   color: rgba(255, 255, 255, 0.85);
   font-family: var(--mono);
   padding-left: 14px;
@@ -1309,7 +1330,7 @@ body::before {
 }
 
 .proj-box-section p {
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.8);
   font-style: italic;
@@ -1361,7 +1382,7 @@ body::before {
 
 .proj-step p {
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -1428,7 +1449,7 @@ body::before {
 
 .close-item p {
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -1439,7 +1460,7 @@ body::before {
   background: var(--ink);
   color: var(--paper);
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.5;
   display: flex;
   flex-wrap: wrap;
@@ -1836,7 +1857,7 @@ body::before {
   }
 
   .lead {
-    font-size: clamp(14px, 4.2vw, 17px);
+    font-size: clamp(16px, 4.6vw, 19px);
   }
 
   .cover-title {
@@ -2056,8 +2077,8 @@ body::before {
 
 /* ---- Mini-ejemplo inline ---- */
 .mini-ex {
-  margin-top: 18px;
-  padding: 14px 18px;
+  margin-top: 14px;
+  padding: 12px 18px;
   border-left: 3px solid var(--accent);
   background: rgba(255, 87, 0, 0.04);
   border-radius: 0 6px 6px 0;
@@ -2075,7 +2096,7 @@ body::before {
 .mini-ex p,
 .mini-ex span {
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--ink);
 }

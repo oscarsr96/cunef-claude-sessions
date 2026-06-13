@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-lang",
+        localStorage.getItem("cunef-lang") || "en",
+      );
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title
+      data-en="CUNEF · Practice · Intermediate level"
+      data-es="CUNEF · Práctica · Nivel intermedio"
+    >
+      CUNEF · Práctica · Nivel intermedio
+    </title>
+    <meta
+      name="description"
+      data-en="Four mini-exercises to complete at home after the intermediate Claude workshop: prompting, projects and Artifacts. CUNEF Universidad."
+      data-es="Cuatro mini-ejercicios para hacer en casa tras el taller intermedio de Claude: prompting, proyectos y Artifacts. CUNEF Universidad."
+      content="Cuatro mini-ejercicios para hacer en casa tras el taller intermedio de Claude: prompting, proyectos y Artifacts. CUNEF Universidad."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1f6c;
+        --ink-soft: #3b4080;
+        --ink-mute: #7c80a6;
+        --paper: #ffffff;
+        --paper-warm: #f0ebdd;
+        --paper-deep: #101340;
+        --accent: #ff5700;
+        --accent-deep: #c8410f;
+        --gold: #fe961f;
+        --line: #e2ded0;
+        --ok: #0796a3;
+        --serif: "Taviraj", Georgia, serif;
+        --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+        --mono: "JetBrains Mono", Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scrollbar-gutter: stable;
+      }
+
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        background-image:
+          radial-gradient(
+            ellipse at 18% 12%,
+            rgba(26, 31, 108, 0.05) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 85% 88%,
+            rgba(255, 87, 0, 0.045) 0%,
+            transparent 55%
+          );
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- TOPBAR ---------- */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 28px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .bar a.bar-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .bar-logo {
+        height: 26px;
+        width: auto;
+        display: block;
+      }
+      .bar-sep {
+        color: var(--ink-mute);
+        opacity: 0.5;
+      }
+      .bar-context {
+        color: var(--ink-soft);
+      }
+      .bar-spacer {
+        flex: 1;
+      }
+      .bar-back {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        text-decoration: none;
+        padding: 6px 11px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          background 0.2s ease;
+      }
+      .bar-back:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: rgba(255, 87, 0, 0.05);
+      }
+
+      /* ---------- HERO ---------- */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 60px 28px 80px;
+      }
+
+      .kicker {
+        display: inline-block;
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 22px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--accent);
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(38px, 6vw, 76px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin-bottom: 22px;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .intro {
+        font-size: clamp(16px, 1.7vw, 19px);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 60ch;
+        margin-bottom: 12px;
+      }
+
+      .meta-row {
+        display: flex;
+        gap: 18px;
+        margin: 22px 0 56px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-mute);
+        letter-spacing: 0.05em;
+      }
+      .meta-row .sep {
+        color: var(--line);
+      }
+
+      /* ---------- CARDS ---------- */
+      .exercises {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .ex {
+        position: relative;
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 28px;
+        padding: 34px 36px;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        background: #fbfaf6;
+        transition:
+          border-color 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+      .ex:hover {
+        border-color: var(--accent);
+        box-shadow: 0 14px 36px rgba(26, 31, 108, 0.08);
+      }
+
+      .ex-num {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 64px;
+        line-height: 0.85;
+        color: var(--accent);
+        letter-spacing: -0.02em;
+      }
+
+      .ex-body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .ex-head {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .ex-title {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(22px, 2.6vw, 30px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .ex-title em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .ex-time {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+        background: rgba(255, 87, 0, 0.08);
+        padding: 4px 10px;
+        border-radius: 3px;
+      }
+
+      .ex-why {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 64ch;
+      }
+      .ex-why em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .ex-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .ex-step {
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 14.5px;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+      .ex-step-num {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+      .ex-step strong {
+        font-weight: 600;
+      }
+
+      .ex-prompt {
+        margin-top: 6px;
+        padding: 18px 20px;
+        background: rgba(26, 31, 108, 0.04);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 4px 4px 0;
+      }
+      .ex-prompt-label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        margin-bottom: 8px;
+      }
+      .ex-prompt-text {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+      .ex-prompt-text em {
+        font-style: italic;
+        color: var(--accent);
+        background: rgba(255, 87, 0, 0.08);
+        padding: 1px 4px;
+        border-radius: 2px;
+      }
+
+      /* ---------- CLOSE ---------- */
+      .close {
+        margin-top: 64px;
+        padding: 28px 32px;
+        border: 1px dashed var(--accent);
+        border-radius: 10px;
+        background: rgba(255, 87, 0, 0.04);
+      }
+      .close-eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+        display: block;
+      }
+      .close-text {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 19px;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+
+      footer {
+        text-align: center;
+        padding: 0 28px 32px;
+        font-size: 12px;
+        color: var(--ink-mute);
+        font-family: var(--mono);
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 720px) {
+        .ex {
+          grid-template-columns: 1fr;
+          gap: 14px;
+          padding: 28px 22px;
+        }
+        .ex-num {
+          font-size: 48px;
+        }
+        main {
+          padding: 36px 22px 64px;
+        }
+      }
+
+      /* ---------- i18n: ocultar idioma inactivo ---------- */
+      html[data-lang="en"] .lx[lang="es"] {
+        display: none !important;
+      }
+      html[data-lang="es"] .lx[lang="en"] {
+        display: none !important;
+      }
+
+      /* ---------- Selector de idioma ---------- */
+      .lang-toggle {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1px solid var(--line, #d8d8d8);
+        border-radius: 999px;
+        overflow: hidden;
+        font-family: var(--sans, system-ui, sans-serif);
+      }
+      .lang-toggle button {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-mute, #777);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 5px 12px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .lang-toggle button.is-active {
+        background: var(--accent, #ff5700);
+        color: #fff;
+      }
+      @media print {
+        .lang-toggle {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <a
+        class="bar-brand"
+        href="./index.html"
+        data-en-title="Back to home"
+        data-es-title="Volver al inicio"
+        title="Volver al inicio"
+      >
+        <img class="bar-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
+        <span class="bar-sep">·</span>
+        <span class="bar-context lx" lang="en">Practice · intermediate level</span
+        ><span class="bar-context lx" lang="es">Práctica · nivel intermedio</span>
+      </a>
+      <div class="bar-spacer"></div>
+      <a class="bar-back" href="./index.html"
+        ><span class="lx" lang="en">Back to menu</span
+        ><span class="lx" lang="es">Volver al menú</span></a
+      >
+      <div
+        class="lang-toggle"
+        id="langToggle"
+        role="group"
+        aria-label="Language / Idioma"
+      >
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </header>
+
+    <main>
+      <span class="kicker lx" lang="en">CUNEF Universidad · Session 2</span
+      ><span class="kicker lx" lang="es">CUNEF Universidad · Sesión 2</span>
+      <h1 class="lx" lang="en">
+        Take it<br />
+        <em>home</em>.
+      </h1>
+      <h1 class="lx" lang="es">
+        Llévatelo<br />
+        <em>a casa</em>.
+      </h1>
+      <p class="intro lx" lang="en">
+        Four mini-exercises to consolidate the intermediate session: prompting
+        that delivers, projects in depth, and teaching material with Artifacts.
+        Each one leaves you with something finished and reusable in your course.
+      </p>
+      <p class="intro lx" lang="es">
+        Cuatro mini-ejercicios para fijar la sesión intermedia: prompting que
+        rinde, proyectos a fondo y material docente con Artifacts. Cada uno te
+        deja algo terminado y reutilizable en tu asignatura.
+      </p>
+      <div class="meta-row">
+        <span class="lx" lang="en">4 exercises</span
+        ><span class="lx" lang="es">4 ejercicios</span>
+        <span class="sep">·</span>
+        <span class="lx" lang="en">~50 minutes total</span
+        ><span class="lx" lang="es">~50 minutos en total</span>
+        <span class="sep">·</span>
+        <span class="lx" lang="en">your Claude account, with Projects</span
+        ><span class="lx" lang="es">tu cuenta de Claude, con Proyectos</span>
+      </div>
+
+      <div class="exercises">
+        <!-- 01 -->
+        <article class="ex">
+          <div class="ex-num">01</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                Rewrite a request<br />with role, examples and <em>steps</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Reescribe un encargo<br />con rol, ejemplos y <em>pasos</em>.
+              </h2>
+              <span class="ex-time">10 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Consolidates the core of the session: a good request carries a
+              <em>role</em>, one or two examples of the output you want, and
+              numbered steps. You finish with a reusable prompt template.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Fija lo nuclear de la sesión: un buen encargo lleva un
+              <em>rol</em>, uno o dos ejemplos del resultado que quieres y pasos
+              numerados. Sales con una plantilla de prompt reutilizable.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Pick a request you repeat often: grading, drafting a case,
+                  preparing a rubric.</span
+                ><span class="lx" lang="es"
+                  >Elige un encargo que repitas: corregir, redactar un caso,
+                  preparar una rúbrica.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Write the prompt giving it an explicit role and your students'
+                  level.</span
+                ><span class="lx" lang="es"
+                  >Escribe el prompt con un rol explícito y el nivel de tus
+                  alumnos.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Paste one or two examples of the exact format you expect
+                  (<em>few-shot</em>).</span
+                ><span class="lx" lang="es"
+                  >Pégale uno o dos ejemplos del formato exacto que esperas
+                  (<em>few-shot</em>).</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >Ask it to think step by step before answering, and compare
+                  with your first attempt.</span
+                ><span class="lx" lang="es"
+                  >Pídele que piense por pasos antes de responder y compara con
+                  tu primer intento.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Starter template</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Plantilla para empezar</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                You are <em>[role: e.g. a grader for 2nd-year Microeconomics
+                exams]</em>. I give you two examples of how I want the feedback:
+                <em>[example A]</em>, <em>[example B]</em>. Before answering, list
+                the criteria you will apply. Then grade the submission I paste
+                using that same format. European Spanish, direct tone.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Eres <em>[rol: p. ej. corrector de exámenes de Microeconomía de
+                2.º]</em>. Te doy dos ejemplos de cómo quiero el feedback:
+                <em>[ejemplo A]</em>, <em>[ejemplo B]</em>. Antes de responder,
+                enumera los criterios que vas a aplicar. Luego corrige con ese
+                mismo formato la entrega que te pego. Español de España, tono
+                directo.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="ex">
+          <div class="ex-num">02</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                Set up a Project<br />in <em>depth</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Monta un Proyecto<br />a <em>fondo</em>.
+              </h2>
+              <span class="ex-time">15 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Finishes the Projects piece: clear instructions and a knowledge
+              base with your stable materials. Tomorrow you open a space that
+              already knows which course you mean.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Termina la pieza de Proyectos: instrucciones claras y una base de
+              conocimiento con tus materiales estables. Mañana entras a un
+              espacio que ya sabe de qué asignatura hablas.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Create a Project and name it with the course and year.</span
+                ><span class="lx" lang="es"
+                  >Crea un Proyecto y nómbralo con la asignatura y el curso.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Upload 3–5 stable files to the knowledge base: syllabus,
+                  reading list, rubric, key readings.</span
+                ><span class="lx" lang="es"
+                  >Sube 3-5 archivos estables a la base de conocimiento: guía
+                  docente, temario, rúbrica, lecturas clave.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Write instructions: what you use it for, tone, what to cite
+                  and what it must not do.</span
+                ><span class="lx" lang="es"
+                  >Escribe instrucciones: para qué lo usas, tono, qué citar y qué
+                  no debe hacer.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >Ask a test question and check it answers citing your
+                  materials.</span
+                ><span class="lx" lang="es"
+                  >Haz una pregunta de prueba y comprueba que responde citando
+                  tus materiales.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en"
+                >Project instructions · example</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Instrucciones de proyecto · ejemplo</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                You are my assistant in <em>[course, year]</em>. Always work from
+                the project files and cite the document and page. Direct tone,
+                European Spanish. If a fact isn't in the material, say so instead
+                of inventing it. Don't invent references.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Eres mi ayudante en <em>[asignatura, curso]</em>. Trabaja siempre
+                a partir de los archivos del proyecto y cita el documento y la
+                página. Tono directo, español de España. Si un dato no está en el
+                material, dilo en vez de inventarlo. No inventes bibliografía.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="ex">
+          <div class="ex-num">03</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                An interactive resource<br />with <em>Artifacts</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Un material interactivo<br />con <em>Artifacts</em>.
+              </h2>
+              <span class="ex-time">10 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Practises Artifacts: asking Claude for material that opens in the
+              side panel and edits live. You finish with a resource ready to
+              project or share.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Practica los Artifacts: pedir a Claude un material que se abre en el
+              panel lateral y se edita en vivo. Sales con un recurso listo para
+              proyectar o compartir.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Think of a short resource: a timeline, a fact sheet, an
+                  interactive diagram.</span
+                ><span class="lx" lang="es"
+                  >Piensa un material breve: una línea del tiempo, una ficha, un
+                  esquema interactivo.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Ask Claude for it, telling it to deliver it as an Artifact
+                  (HTML or document).</span
+                ><span class="lx" lang="es"
+                  >Pídeselo a Claude indicando que lo entregue como Artifact
+                  (HTML o documento).</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Iterate in the panel: «make it more visual», «add a column»,
+                  «change the example».</span
+                ><span class="lx" lang="es"
+                  >Itera en el panel: «hazlo más visual», «añade una columna»,
+                  «cambia el ejemplo».</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >Download it or copy the code to reuse it.</span
+                ><span class="lx" lang="es"
+                  >Descárgalo o copia el código para reutilizarlo.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Starter template</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Plantilla para empezar</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                Create, as an Artifact, an interactive timeline of
+                <em>[topic]</em>, with <em>[N]</em> milestones. Each milestone:
+                year, title and one sentence. Clean design, in Spanish, that
+                looks good projected. I want to be able to ask you for changes on
+                the Artifact itself.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Crea como Artifact una línea del tiempo interactiva de
+                <em>[tema]</em>, con <em>[N]</em> hitos. Cada hito: año, título y
+                una frase. Diseño limpio, en español, que se vea bien proyectado.
+                Quiero poder pedirte cambios sobre el propio Artifact.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="ex">
+          <div class="ex-num">04</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                Your self-marking<br />quiz in <em>HTML</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Tu cuestionario<br />autocorregible en <em>HTML</em>.
+              </h2>
+              <span class="ex-time">15 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Closes the session with what you built in class: a self-marking
+              HTML quiz on your own topic. Ready for your students.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Cierra la sesión con lo que montaste en clase: un cuestionario en
+              HTML que se corrige solo, sobre tu temario. Listo para tus alumnos.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Gather the material for one topic: notes, a PDF, a lecture
+                  script.</span
+                ><span class="lx" lang="es"
+                  >Reúne el material de un tema: apuntes, un PDF, el guion de una
+                  clase.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Ask for a self-marking quiz in a single HTML file, with N
+                  questions.</span
+                ><span class="lx" lang="es"
+                  >Pídele un cuestionario autocorregible en un único archivo
+                  HTML, con N preguntas.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Specify level, number of questions, and a one-line explanation
+                  per answer.</span
+                ><span class="lx" lang="es"
+                  >Especifica nivel, número de preguntas y una explicación de una
+                  línea por respuesta.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >Open it in the browser, test it, and ask for difficulty
+                  tweaks.</span
+                ><span class="lx" lang="es"
+                  >Ábrelo en el navegador, pruébalo y pídele ajustes de
+                  dificultad.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Starter template</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Plantilla para empezar</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                From the material I attach, create a self-marking quiz in a single
+                HTML file: <em>[N]</em> multiple-choice questions on
+                <em>[course]</em> for <em>[level]</em>, with 4 options, the
+                correct one marked and a one-line explanation in each. If I don't
+                give you a level or number, ask me before generating.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                A partir del material que te adjunto, crea un cuestionario
+                autocorregible en un solo archivo HTML: <em>[N]</em> preguntas
+                tipo test de <em>[asignatura]</em> para <em>[nivel]</em>, con 4
+                opciones, la correcta marcada y una explicación de una línea en
+                cada una. Si no te doy nivel o número, pregúntame antes de
+                generar.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="close">
+        <span class="close-eyebrow lx" lang="en">Once you finish all four</span
+        ><span class="close-eyebrow lx" lang="es">Al acabar los cuatro</span>
+        <p class="close-text lx" lang="en">
+          If you have made it this far, you now have a Project set up, an
+          interactive resource, and a quiz ready for your students. The advanced
+          session (if you sign up) turns these habits into skills of your own.
+        </p>
+        <p class="close-text lx" lang="es">
+          Si has llegado hasta aquí, ya tienes un Proyecto montado, un material
+          interactivo y un cuestionario listo para tus alumnos. La sesión
+          avanzada (si te apuntas) convierte estos hábitos en skills propias.
+        </p>
+      </div>
+    </main>
+
+    <footer>CUNEF Universidad · cunef.edu</footer>
+    <script src="./i18n.js" defer></script>
+  </body>
+</html>
