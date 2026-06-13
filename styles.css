@@ -1315,6 +1315,18 @@ body::before {
   font-style: italic;
 }
 
+/* Columna "Qué es una skill": caja comparativa a todo el ancho con el
+   ejemplo debajo, en vez de caja y ejemplo apretados en una fila */
+.skill-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skill-compare .proj-box {
+  max-width: none;
+}
+
 /* Pasos del proyecto */
 .proj-steps {
   display: grid;
@@ -1944,7 +1956,9 @@ body::before {
   background: var(--paper);
   position: relative;
   border: 2px solid transparent;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 .grid-item:hover .grid-thumb {
   border-color: var(--accent);
