@@ -411,7 +411,92 @@
       </section>
 
       <!-- ============================================================== -->
-      <!-- 02a — CLAUDE DESKTOP -->
+      <!-- 02a — CÓMO FUNCIONA UN LLM -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Cómo funciona">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">01 · Concepts</span
+            ><span class="kicker lx" lang="es">01 · Conceptos</span>
+            <h2 class="h2 lx" lang="en">
+              Underneath, it predicts<br />the next word.
+            </h2>
+            <h2 class="h2 lx" lang="es">
+              Por debajo, predice<br />la siguiente palabra.
+            </h2>
+            <p class="lead lx" lang="en">
+              Claude doesn't <em>look things up</em>. Word by word, it predicts
+              the most likely continuation given everything it read while
+              training and everything you've written. Think of autocomplete:
+              trained on an enormous amount of text and able to hold the whole
+              conversation in mind.
+            </p>
+            <p class="lead lx" lang="es">
+              Claude no <em>consulta</em> nada. Palabra a palabra, predice la
+              continuación más probable según todo lo que leyó al entrenarse y
+              todo lo que tú le escribes. Piensa en el autocompletar: entrenado
+              con una cantidad enorme de texto y capaz de tener toda la
+              conversación en la cabeza.
+            </p>
+          </div>
+          <div class="vs-grid">
+            <div class="vs-card vs-is">
+              <span class="vs-tag lx" lang="en">Why it matters</span
+              ><span class="vs-tag lx" lang="es">Por qué importa</span>
+              <ul>
+                <li class="lx" lang="en">
+                  That's why it's so fluent and flexible: it learned
+                  <em>patterns</em> of language, not a fixed table of facts.
+                </li>
+                <li class="lx" lang="es">
+                  Por eso es tan fluido y flexible: aprendió <em>patrones</em>
+                  del lenguaje, no una tabla fija de datos.
+                </li>
+                <li class="lx" lang="en">
+                  That's why it sounds just as confident when it's wrong: it
+                  always writes the <em>most likely</em> text, it doesn't check
+                  whether it's true.
+                </li>
+                <li class="lx" lang="es">
+                  Por eso suena igual de seguro cuando se equivoca: siempre
+                  escribe el texto <em>más probable</em>, no comprueba si es
+                  verdad.
+                </li>
+                <li class="lx" lang="en">
+                  That's why <em>how</em> you write changes what you get: your
+                  words steer the prediction.
+                </li>
+                <li class="lx" lang="es">
+                  Por eso <em>cómo</em> escribes cambia lo que obtienes: tus
+                  palabras guían la predicción.
+                </li>
+              </ul>
+            </div>
+            <div class="mini-ex">
+              <span class="mini-ex-label lx" lang="en">Example</span
+              ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
+              <p class="lx" lang="en">
+                A statistics lecturer writes "explain heteroskedasticity" and
+                gets a generic answer. She rewrites: "I teach Econometrics II to
+                second-year students who know OLS but not GLS. Explain it with a
+                labour-economics example, 150 words." The extra context steers
+                the prediction and the result changes completely.
+              </p>
+              <p class="lx" lang="es">
+                Una profesora de Estadística escribe "explica la
+                heterocedasticidad" y obtiene una respuesta genérica. Lo
+                reescribe: "Imparto Econometría II a alumnos de segundo que
+                conocen MCO pero no MCG. Explícala con un ejemplo de economía
+                laboral, 150 palabras." El contexto adicional guía la predicción
+                y el resultado cambia por completo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 02b — CLAUDE DESKTOP -->
       <!-- ============================================================== -->
       <section class="slide" data-title="Claude Desktop">
         <div class="slide-inner">
@@ -513,91 +598,6 @@
               trabajo de Cowork, no de Chat. Saber qué modo encaja con cada
               tarea le ahorra ir pegando cosas de un lado a otro.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================== -->
-      <!-- 02b — CÓMO FUNCIONA UN LLM -->
-      <!-- ============================================================== -->
-      <section class="slide" data-title="Cómo funciona">
-        <div class="slide-inner two-col">
-          <div>
-            <span class="kicker lx" lang="en">01 · Concepts</span
-            ><span class="kicker lx" lang="es">01 · Conceptos</span>
-            <h2 class="h2 lx" lang="en">
-              Underneath, it predicts<br />the next word.
-            </h2>
-            <h2 class="h2 lx" lang="es">
-              Por debajo, predice<br />la siguiente palabra.
-            </h2>
-            <p class="lead lx" lang="en">
-              Claude doesn't <em>look things up</em>. Word by word, it predicts
-              the most likely continuation given everything it read while
-              training and everything you've written. Think of autocomplete:
-              trained on an enormous amount of text and able to hold the whole
-              conversation in mind.
-            </p>
-            <p class="lead lx" lang="es">
-              Claude no <em>consulta</em> nada. Palabra a palabra, predice la
-              continuación más probable según todo lo que leyó al entrenarse y
-              todo lo que tú le escribes. Piensa en el autocompletar: entrenado
-              con una cantidad enorme de texto y capaz de tener toda la
-              conversación en la cabeza.
-            </p>
-          </div>
-          <div class="vs-grid">
-            <div class="vs-card vs-is">
-              <span class="vs-tag lx" lang="en">Why it matters</span
-              ><span class="vs-tag lx" lang="es">Por qué importa</span>
-              <ul>
-                <li class="lx" lang="en">
-                  That's why it's so fluent and flexible: it learned
-                  <em>patterns</em> of language, not a fixed table of facts.
-                </li>
-                <li class="lx" lang="es">
-                  Por eso es tan fluido y flexible: aprendió <em>patrones</em>
-                  del lenguaje, no una tabla fija de datos.
-                </li>
-                <li class="lx" lang="en">
-                  That's why it sounds just as confident when it's wrong: it
-                  always writes the <em>most likely</em> text, it doesn't check
-                  whether it's true.
-                </li>
-                <li class="lx" lang="es">
-                  Por eso suena igual de seguro cuando se equivoca: siempre
-                  escribe el texto <em>más probable</em>, no comprueba si es
-                  verdad.
-                </li>
-                <li class="lx" lang="en">
-                  That's why <em>how</em> you write changes what you get: your
-                  words steer the prediction.
-                </li>
-                <li class="lx" lang="es">
-                  Por eso <em>cómo</em> escribes cambia lo que obtienes: tus
-                  palabras guían la predicción.
-                </li>
-              </ul>
-            </div>
-            <div class="mini-ex">
-              <span class="mini-ex-label lx" lang="en">Example</span
-              ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-              <p class="lx" lang="en">
-                A statistics lecturer writes "explain heteroskedasticity" and
-                gets a generic answer. She rewrites: "I teach Econometrics II to
-                second-year students who know OLS but not GLS. Explain it with a
-                labour-economics example, 150 words." The extra context steers
-                the prediction and the result changes completely.
-              </p>
-              <p class="lx" lang="es">
-                Una profesora de Estadística escribe "explica la
-                heterocedasticidad" y obtiene una respuesta genérica. Lo
-                reescribe: "Imparto Econometría II a alumnos de segundo que
-                conocen MCO pero no MCG. Explícala con un ejemplo de economía
-                laboral, 150 palabras." El contexto adicional guía la predicción
-                y el resultado cambia por completo.
-              </p>
-            </div>
           </div>
         </div>
       </section>
