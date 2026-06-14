@@ -434,7 +434,7 @@ body::before {
   color: var(--ink-mute);
   line-height: 1.4;
 }
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .cover-qr {
     display: none; /* en el móvil ya estás dentro */
   }
@@ -697,7 +697,7 @@ body::before {
 .limit-grid-4 .limit-card {
   padding: 22px 20px;
 }
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
   .limit-grid-4 {
     grid-template-columns: 1fr 1fr;
   }
@@ -1636,7 +1636,7 @@ body::before {
   color: #fff;
   box-shadow: 0 10px 24px rgba(255, 87, 0, 0.22);
 }
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .skill-dl {
     flex-wrap: wrap;
   }
@@ -1778,7 +1778,7 @@ body::before {
    RESPONSIVE
    ========================================================= */
 
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
   .slide {
     padding: 70px 20px 28px;
   }
@@ -1827,7 +1827,7 @@ body::before {
   }
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   html,
   body {
     overflow: visible;
