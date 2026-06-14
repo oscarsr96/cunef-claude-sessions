@@ -115,6 +115,11 @@ body::before {
   display: block;
 }
 
+/* Logo solo para impresión/PDF (oculto en pantalla; ver @media print). */
+.pdf-logo {
+  display: none;
+}
+
 .brand-cunef {
   font-family: var(--sans);
   font-weight: 700;
@@ -2054,6 +2059,22 @@ body::before {
   .slide:last-child {
     page-break-after: auto;
     break-after: auto;
+  }
+
+  /* Logo CUNEF fijo en la esquina superior izquierda de cada página impresa.
+     El topbar se oculta al imprimir, así que se usa una <img> dedicada
+     (.pdf-logo): al ser un elemento real respeta el tamaño por CSS al
+     imprimir (content:url() de un pseudo NO lo respeta) y, al estar ya en el
+     DOM, va precargada. Con position:fixed Chrome la repite en cada página.
+     El logo naranja contrasta tanto en fondo claro como en el azul marino. */
+  .pdf-logo {
+    display: block;
+    position: fixed;
+    top: 14px;
+    left: 22px;
+    height: 30px;
+    width: auto;
+    z-index: 1000;
   }
 
   /* El transform de cada slide lo recalcula script.js en beforeprint
