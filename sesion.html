@@ -393,7 +393,92 @@
       </section>
 
       <!-- ============================================================== -->
-      <!-- 02a — CLAUDE DESKTOP -->
+      <!-- 02a — CÓMO FUNCIONA UN LLM -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Cómo funciona">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">01 · Concepts</span
+            ><span class="kicker lx" lang="es">01 · Conceptos</span>
+            <h2 class="h2 lx" lang="en">
+              Underneath, it predicts<br />the next word.
+            </h2>
+            <h2 class="h2 lx" lang="es">
+              Por debajo, predice<br />la siguiente palabra.
+            </h2>
+            <p class="lead lx" lang="en">
+              Claude doesn't <em>look things up</em>. Word by word, it predicts
+              the most likely continuation given everything it read while
+              training and everything you've written. Think of autocomplete:
+              trained on an enormous amount of text and able to hold the whole
+              conversation in mind.
+            </p>
+            <p class="lead lx" lang="es">
+              Claude no <em>consulta</em> nada. Palabra a palabra, predice la
+              continuación más probable según todo lo que leyó al entrenarse y
+              todo lo que tú le escribes. Piensa en el autocompletar: entrenado
+              con una cantidad enorme de texto y capaz de tener toda la
+              conversación en la cabeza.
+            </p>
+          </div>
+          <div class="vs-grid">
+            <div class="vs-card vs-is">
+              <span class="vs-tag lx" lang="en">Why it matters</span
+              ><span class="vs-tag lx" lang="es">Por qué importa</span>
+              <ul>
+                <li class="lx" lang="en">
+                  That's why it's so fluent and flexible: it learned
+                  <em>patterns</em> of language, not a fixed table of facts.
+                </li>
+                <li class="lx" lang="es">
+                  Por eso es tan fluido y flexible: aprendió <em>patrones</em>
+                  del lenguaje, no una tabla fija de datos.
+                </li>
+                <li class="lx" lang="en">
+                  That's why it sounds just as confident when it's wrong: it
+                  always writes the <em>most likely</em> text, it doesn't check
+                  whether it's true.
+                </li>
+                <li class="lx" lang="es">
+                  Por eso suena igual de seguro cuando se equivoca: siempre
+                  escribe el texto <em>más probable</em>, no comprueba si es
+                  verdad.
+                </li>
+                <li class="lx" lang="en">
+                  That's why <em>how</em> you write changes what you get: your
+                  words steer the prediction.
+                </li>
+                <li class="lx" lang="es">
+                  Por eso <em>cómo</em> escribes cambia lo que obtienes: tus
+                  palabras guían la predicción.
+                </li>
+              </ul>
+            </div>
+            <div class="mini-ex">
+              <span class="mini-ex-label lx" lang="en">Example</span
+              ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
+              <p class="lx" lang="en">
+                A statistics lecturer writes "explain heteroskedasticity" and
+                gets a generic answer. She rewrites: "I teach Econometrics II to
+                second-year students who know OLS but not GLS. Explain it with a
+                labour-economics example, 150 words." The extra context steers
+                the prediction and the result changes completely.
+              </p>
+              <p class="lx" lang="es">
+                Una profesora de Estadística escribe "explica la
+                heterocedasticidad" y obtiene una respuesta genérica. Lo
+                reescribe: "Imparto Econometría II a alumnos de segundo que
+                conocen MCO pero no MCG. Explícala con un ejemplo de economía
+                laboral, 150 palabras." El contexto adicional guía la predicción
+                y el resultado cambia por completo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 02b — CLAUDE DESKTOP -->
       <!-- ============================================================== -->
       <section class="slide" data-title="Claude Desktop">
         <div class="slide-inner">
@@ -481,93 +566,20 @@
           <div class="mini-ex">
             <span class="mini-ex-label lx" lang="en">Example</span
             ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-            <p class="lx" lang="en">A marketing professor spends most of her time in Chat, drafting case briefs and rewriting slides. When she needs to rename and sort 200 submission files by surname, that is a Cowork job, not a Chat one. Knowing which mode fits the task saves her from pasting things back and forth.</p>
-            <p class="lx" lang="es">Una profesora de Marketing pasa casi todo el tiempo en Chat, redactando casos y reescribiendo diapositivas. Cuando necesita renombrar y ordenar 200 archivos de entregas por apellido, eso es trabajo de Cowork, no de Chat. Saber qué modo encaja con cada tarea le ahorra ir pegando cosas de un lado a otro.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================== -->
-      <!-- 02b — CÓMO FUNCIONA UN LLM -->
-      <!-- ============================================================== -->
-      <section class="slide" data-title="Cómo funciona">
-        <div class="slide-inner two-col">
-          <div>
-            <span class="kicker lx" lang="en">01 · Concepts</span
-            ><span class="kicker lx" lang="es">01 · Conceptos</span>
-            <h2 class="h2 lx" lang="en">
-              Underneath, it predicts<br />the next word.
-            </h2>
-            <h2 class="h2 lx" lang="es">
-              Por debajo, predice<br />la siguiente palabra.
-            </h2>
-            <p class="lead lx" lang="en">
-              Claude doesn't <em>look things up</em>. Word by word, it predicts
-              the most likely continuation given everything it read while
-              training and everything you've written. Think of autocomplete:
-              trained on an enormous amount of text and able to hold the whole
-              conversation in mind.
+            <p class="lx" lang="en">
+              A marketing professor spends most of her time in Chat, drafting
+              case briefs and rewriting slides. When she needs to rename and
+              sort 200 submission files by surname, that is a Cowork job, not a
+              Chat one. Knowing which mode fits the task saves her from pasting
+              things back and forth.
             </p>
-            <p class="lead lx" lang="es">
-              Claude no <em>consulta</em> nada. Palabra a palabra, predice la
-              continuación más probable según todo lo que leyó al entrenarse y
-              todo lo que tú le escribes. Piensa en el autocompletar: entrenado
-              con una cantidad enorme de texto y capaz de tener toda la
-              conversación en la cabeza.
+            <p class="lx" lang="es">
+              Una profesora de Marketing pasa casi todo el tiempo en Chat,
+              redactando casos y reescribiendo diapositivas. Cuando necesita
+              renombrar y ordenar 200 archivos de entregas por apellido, eso es
+              trabajo de Cowork, no de Chat. Saber qué modo encaja con cada
+              tarea le ahorra ir pegando cosas de un lado a otro.
             </p>
-          </div>
-          <div class="vs-grid">
-            <div class="vs-card vs-is">
-              <span class="vs-tag lx" lang="en">Why it matters</span
-              ><span class="vs-tag lx" lang="es">Por qué importa</span>
-              <ul>
-                <li class="lx" lang="en">
-                  That's why it's so fluent and flexible: it learned
-                  <em>patterns</em> of language, not a fixed table of facts.
-                </li>
-                <li class="lx" lang="es">
-                  Por eso es tan fluido y flexible: aprendió <em>patrones</em>
-                  del lenguaje, no una tabla fija de datos.
-                </li>
-                <li class="lx" lang="en">
-                  That's why it sounds just as confident when it's wrong: it
-                  always writes the <em>most likely</em> text, it doesn't check
-                  whether it's true.
-                </li>
-                <li class="lx" lang="es">
-                  Por eso suena igual de seguro cuando se equivoca: siempre
-                  escribe el texto <em>más probable</em>, no comprueba si es
-                  verdad.
-                </li>
-                <li class="lx" lang="en">
-                  That's why <em>how</em> you write changes what you get: your
-                  words steer the prediction.
-                </li>
-                <li class="lx" lang="es">
-                  Por eso <em>cómo</em> escribes cambia lo que obtienes: tus
-                  palabras guían la predicción.
-                </li>
-              </ul>
-            </div>
-            <div class="mini-ex">
-              <span class="mini-ex-label lx" lang="en">Example</span
-              ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-              <p class="lx" lang="en">
-                A statistics lecturer writes "explain heteroskedasticity" and
-                gets a generic answer. She rewrites: "I teach Econometrics II to
-                second-year students who know OLS but not GLS. Explain it with a
-                labour-economics example, 150 words." The extra context steers
-                the prediction and the result changes completely.
-              </p>
-              <p class="lx" lang="es">
-                Una profesora de Estadística escribe "explica la
-                heterocedasticidad" y obtiene una respuesta genérica. Lo
-                reescribe: "Imparto Econometría II a alumnos de segundo que
-                conocen MCO pero no MCG. Explícala con un ejemplo de economía
-                laboral, 150 palabras." El contexto adicional guía la predicción
-                y el resultado cambia por completo.
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -1024,8 +1036,23 @@
           <div class="mini-ex">
             <span class="mini-ex-label lx" lang="en">Example</span
             ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-            <p class="lx" lang="en">A tax law professor preparing a class on the 2024 corporate income tax reform drafts this prompt: "I teach Tax Law to third-year law students. Generate a 200-word explanation of the new thin capitalisation rules (Royal Decree 1175/2024), with a numerical example using a debt-to-equity ratio of 3:1. Academic tone, no bullet points." Four ingredients, one prompt.</p>
-            <p class="lx" lang="es">Una profesora de Derecho Fiscal que prepara clase sobre la reforma del IS de 2024 redacta este prompt: "Imparto Derecho Fiscal a alumnos de tercero de Derecho. Genera una explicación de 200 palabras sobre las nuevas reglas de subcapitalización (Real Decreto 1175/2024), con un ejemplo numérico usando un ratio deuda/fondos propios de 3:1. Tono académico, sin viñetas." Cuatro ingredientes, un solo prompt.</p>
+            <p class="lx" lang="en">
+              A tax law professor preparing a class on the 2024 corporate income
+              tax reform drafts this prompt: "I teach Tax Law to third-year law
+              students. Generate a 200-word explanation of the new thin
+              capitalisation rules (Royal Decree 1175/2024), with a numerical
+              example using a debt-to-equity ratio of 3:1. Academic tone, no
+              bullet points." Four ingredients, one prompt.
+            </p>
+            <p class="lx" lang="es">
+              Una profesora de Derecho Fiscal que prepara clase sobre la reforma
+              del IS de 2024 redacta este prompt: "Imparto Derecho Fiscal a
+              alumnos de tercero de Derecho. Genera una explicación de 200
+              palabras sobre las nuevas reglas de subcapitalización (Real
+              Decreto 1175/2024), con un ejemplo numérico usando un ratio
+              deuda/fondos propios de 3:1. Tono académico, sin viñetas." Cuatro
+              ingredientes, un solo prompt.
+            </p>
           </div>
         </div>
       </section>
@@ -1136,8 +1163,24 @@
           <div class="mini-ex">
             <span class="mini-ex-label lx" lang="en">Example</span
             ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-            <p class="lx" lang="en">An econometrics researcher asks Claude to outline the assumptions of a panel data model. The first response runs to 600 words and lists eight assumptions in a block of text. She follows up: "Cut it to 150 words maximum, keep only the three assumptions critical for fixed-effects estimation, and present them as a numbered list." The second response is ready to paste into her lecture slides.</p>
-            <p class="lx" lang="es">Una investigadora de Econometría pide a Claude que enumere los supuestos de un modelo de datos de panel. La primera respuesta tiene 600 palabras y lista ocho supuestos en un bloque de texto. Ella escribe: "Acórtalo a 150 palabras como máximo, conserva solo los tres supuestos críticos para la estimación de efectos fijos y preséntalo en lista numerada." La segunda respuesta está lista para pegar en sus diapositivas.</p>
+            <p class="lx" lang="en">
+              An econometrics researcher asks Claude to outline the assumptions
+              of a panel data model. The first response runs to 600 words and
+              lists eight assumptions in a block of text. She follows up: "Cut
+              it to 150 words maximum, keep only the three assumptions critical
+              for fixed-effects estimation, and present them as a numbered
+              list." The second response is ready to paste into her lecture
+              slides.
+            </p>
+            <p class="lx" lang="es">
+              Una investigadora de Econometría pide a Claude que enumere los
+              supuestos de un modelo de datos de panel. La primera respuesta
+              tiene 600 palabras y lista ocho supuestos en un bloque de texto.
+              Ella escribe: "Acórtalo a 150 palabras como máximo, conserva solo
+              los tres supuestos críticos para la estimación de efectos fijos y
+              preséntalo en lista numerada." La segunda respuesta está lista
+              para pegar en sus diapositivas.
+            </p>
           </div>
         </div>
       </section>
@@ -1213,8 +1256,24 @@
           <div class="mini-ex">
             <span class="mini-ex-label lx" lang="en">Example</span
             ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-            <p class="lx" lang="en">An auditing professor asks: "Make up exam questions about internal control." Claude returns five generic questions that could belong to any subject. The problem: no context. The fix: "I teach Auditing to fourth-year students who have just studied Chapter 8 of the syllabus on the COSO framework. Generate five application questions at analysis level, each with a realistic company scenario."</p>
-            <p class="lx" lang="es">Una profesora de Auditoría escribe: "Hazme preguntas de examen sobre control interno." Claude devuelve cinco preguntas genéricas que podrían ser de cualquier asignatura. El problema: sin contexto. La corrección: "Imparto Auditoría a alumnos de cuarto que acaban de estudiar el tema 8 del programa sobre el marco COSO. Genera cinco preguntas de aplicación a nivel de análisis, cada una con un caso de empresa realista."</p>
+            <p class="lx" lang="en">
+              An auditing professor asks: "Make up exam questions about internal
+              control." Claude returns five generic questions that could belong
+              to any subject. The problem: no context. The fix: "I teach
+              Auditing to fourth-year students who have just studied Chapter 8
+              of the syllabus on the COSO framework. Generate five application
+              questions at analysis level, each with a realistic company
+              scenario."
+            </p>
+            <p class="lx" lang="es">
+              Una profesora de Auditoría escribe: "Hazme preguntas de examen
+              sobre control interno." Claude devuelve cinco preguntas genéricas
+              que podrían ser de cualquier asignatura. El problema: sin
+              contexto. La corrección: "Imparto Auditoría a alumnos de cuarto
+              que acaban de estudiar el tema 8 del programa sobre el marco COSO.
+              Genera cinco preguntas de aplicación a nivel de análisis, cada una
+              con un caso de empresa realista."
+            </p>
           </div>
         </div>
       </section>
@@ -1329,8 +1388,23 @@
           <div class="mini-ex">
             <span class="mini-ex-label lx" lang="en">Example</span
             ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-            <p class="lx" lang="en">A financial mathematics professor asks Claude to draft a problem on bond duration for her Fixed Income course. The response states that a 5-year bond with a 4% coupon has a Macaulay duration of 4.73 years. Before using it, she runs the calculation herself: the correct value is 4.55 years. She corrects the figure and adds a note asking Claude to show its working in future problems.</p>
-            <p class="lx" lang="es">Una profesora de Matemáticas Financieras pide a Claude que redacte un problema sobre duración de bonos para su asignatura de Renta Fija. La respuesta indica que un bono a 5 años con cupón del 4% tiene una duración de Macaulay de 4,73 años. Antes de usarlo, lo calcula ella misma: el valor correcto es 4,55 años. Corrige la cifra y añade una nota pidiendo a Claude que muestre los cálculos en futuros problemas.</p>
+            <p class="lx" lang="en">
+              A financial mathematics professor asks Claude to draft a problem
+              on bond duration for her Fixed Income course. The response states
+              that a 5-year bond with a 4% coupon has a Macaulay duration of
+              4.73 years. Before using it, she runs the calculation herself: the
+              correct value is 4.55 years. She corrects the figure and adds a
+              note asking Claude to show its working in future problems.
+            </p>
+            <p class="lx" lang="es">
+              Una profesora de Matemáticas Financieras pide a Claude que redacte
+              un problema sobre duración de bonos para su asignatura de Renta
+              Fija. La respuesta indica que un bono a 5 años con cupón del 4%
+              tiene una duración de Macaulay de 4,73 años. Antes de usarlo, lo
+              calcula ella misma: el valor correcto es 4,55 años. Corrige la
+              cifra y añade una nota pidiendo a Claude que muestre los cálculos
+              en futuros problemas.
+            </p>
           </div>
         </div>
       </section>
