@@ -912,59 +912,117 @@ print(average([4, 8, 6]))
           <div class="ex-body">
             <div class="ex-head">
               <h2 class="ex-title lx" lang="en">
-                Set up your <em>Colab</em> notebook.
+                Build an interactive <em>calculator</em> in Colab.
               </h2>
               <h2 class="ex-title lx" lang="es">
-                Monta tu cuaderno de <em>Colab</em>.
+                Construye una <em>calculadora</em> interactiva en Colab.
               </h2>
-              <span class="ex-skill">SETUP</span>
-              <span class="ex-time">5 min</span>
+              <span class="ex-skill">BUILD</span>
+              <span class="ex-time">12 min</span>
             </div>
             <p class="ex-why lx" lang="en">
-              Google Colab is a free notebook that runs Python in your browser —
-              nothing to install. You run code in cells, one step per cell,
-              which maps exactly onto how we build next.
+              Your first real program in Colab — a free notebook that runs
+              Python in your browser, nothing to install. The calculator asks
+              for two numbers and an operation, then prints the result. You'll
+              meet <em>input()</em>, number conversion,
+              <em>if / elif / else</em>, and your first edge case: dividing by
+              zero.
             </p>
             <p class="ex-why lx" lang="es">
-              Google Colab es un cuaderno gratuito que ejecuta Python en el
-              navegador — sin instalar nada. Ejecutas el código en celdas, un
-              paso por celda, que encaja justo con cómo construimos después.
+              Tu primer programa de verdad en Colab — un cuaderno gratuito que
+              ejecuta Python en el navegador, sin instalar nada. La calculadora
+              pide dos números y una operación, y luego imprime el resultado.
+              Conocerás <em>input()</em>, la conversión de números,
+              <em>if / elif / else</em> y tu primer caso límite: dividir entre
+              cero.
             </p>
             <div class="ex-steps">
               <div class="ex-step">
                 <span class="ex-step-num">01</span>
                 <span class="lx" lang="en"
-                  >Open <strong>colab.research.google.com</strong> and click
-                  "New notebook".</span
+                  >Open <strong>colab.research.google.com</strong> → "New
+                  notebook", and open Claude in a second tab.</span
                 ><span class="lx" lang="es"
-                  >Abre <strong>colab.research.google.com</strong> y pulsa
-                  "Nuevo cuaderno".</span
+                  >Abre <strong>colab.research.google.com</strong> → "Nuevo
+                  cuaderno", y abre Claude en una segunda pestaña.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">02</span>
                 <span class="lx" lang="en"
-                  >Type the line below and press <strong>Shift+Enter</strong> to
-                  run it. The output appears right below.</span
+                  >Build it with Claude step by step — don't paste the whole
+                  thing. Start by reading two numbers with
+                  <strong>input()</strong> and printing their sum. Run the cell
+                  with <strong>Shift+Enter</strong>.</span
                 ><span class="lx" lang="es"
-                  >Escribe la línea de abajo y pulsa
-                  <strong>Mayús+Intro</strong> para ejecutarla. La salida
-                  aparece justo debajo.</span
+                  >Constrúyela con Claude paso a paso — no pegues el bloque
+                  entero. Empieza leyendo dos números con
+                  <strong>input()</strong> e imprimiendo su suma. Ejecuta la
+                  celda con <strong>Mayús+Intro</strong>.</span
                 >
               </div>
               <div class="ex-step">
                 <span class="ex-step-num">03</span>
                 <span class="lx" lang="en"
-                  >Open Claude in a second tab. Two tabs: Claude on one side,
-                  your notebook on the other.</span
+                  >Add the operation choice (+, −, ×, ÷) with
+                  <strong>if / elif / else</strong>. Test each one — predict the
+                  result before you run.</span
                 ><span class="lx" lang="es"
-                  >Abre Claude en una segunda pestaña. Dos pestañas: Claude en
-                  un lado, tu cuaderno en el otro.</span
+                  >Añade la elección de operación (+, −, ×, ÷) con
+                  <strong>if / elif / else</strong>. Prueba cada una — predice
+                  el resultado antes de ejecutar.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >Hit the edge case: divide by zero. Predict what happens, run
+                  it to see the error, then ask Claude for the cause and guard
+                  against it.</span
+                ><span class="lx" lang="es"
+                  >Llega al caso límite: dividir entre cero. Predice qué pasa,
+                  ejecútalo para ver el error, luego pide a Claude la causa y
+                  protégete de él.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">05</span>
+                <span class="lx" lang="en"
+                  >Extend it: add a power (**) or remainder (%) operation, or
+                  loop so it keeps asking for another calculation.</span
+                ><span class="lx" lang="es"
+                  >Amplíala: añade una operación de potencia (**) o resto (%), o
+                  haz un bucle para que siga pidiendo otra operación.</span
                 >
               </div>
             </div>
-            <pre class="ex-code">print('Hello, Colab')
-<span class="cm"># → Hello, Colab</span></pre>
+            <pre
+              class="ex-code"
+            ><span class="cm"># What your calculator should do in the Colab cell:</span>
+First number: 7
+Operation (+, -, *, /): *
+Second number: 6
+Result: 42.0</pre>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Starter prompt</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Prompt de partida</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                I'm a beginner using Google Colab. Let's build an interactive
+                calculator in Python,
+                <em>step by step — don't write it all at once</em>. Start with
+                just reading two numbers and printing their sum, explain each
+                line, and wait for me to run it before the next step.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Soy principiante y uso Google Colab. Construyamos una
+                calculadora interactiva en Python,
+                <em>paso a paso — no lo escribas todo de golpe</em>. Empieza
+                solo leyendo dos números e imprimiendo su suma, explica cada
+                línea y espera a que lo ejecute antes del siguiente paso.
+              </p>
+            </div>
           </div>
         </article>
 
