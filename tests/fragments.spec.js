@@ -62,7 +62,7 @@ test("los pares EN/ES de un mismo fragmento se revelan juntos", async ({ page })
 
 // Regresión: ninguna slide de contenido debe quedarse sin animación.
 // Solo portadas y separadores pueden tener 0 fragmentos.
-const decks = ["sesion.html", "sesion2.html", "sesion3.html"];
+const decks = ["sesion.html", "sesion2.html", "sesion3.html", "guia.html"];
 for (const deck of decks) {
   test(`toda slide de contenido de ${deck} anima`, async ({ page }) => {
     await page.goto("/" + deck + "#1");

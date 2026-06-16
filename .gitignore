@@ -1,5 +1,9 @@
 # Documentos de trabajo / propuestas (no se publican)
 *.docx
+*.pdf
+
+# Trabajo interno (no se publica)
+tasks/
 
 # Vercel
 .vercel

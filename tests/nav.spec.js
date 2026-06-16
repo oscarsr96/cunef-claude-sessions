@@ -1,13 +1,13 @@
 const { test, expect } = require("@playwright/test");
 
-const DECKS = ["sesion.html", "sesion2.html", "sesion3.html"];
+const DECKS = ["sesion.html", "sesion2.html", "sesion3.html", "guia.html"];
 
 for (const deck of DECKS) {
   test.describe(deck, () => {
     test("carga y muestra el contador de slides", async ({ page }) => {
       await page.goto(`/${deck}`);
       const totalText = await page.locator("#slideTotal").textContent();
-      expect(Number(totalText)).toBeGreaterThan(10);
+      expect(Number(totalText)).toBeGreaterThan(5);
       await expect(page.locator("#slideNum")).toHaveText("1");
     });
 

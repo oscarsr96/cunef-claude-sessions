@@ -7,6 +7,11 @@
         "data-lang",
         localStorage.getItem("cunef-lang") || "en",
       );
+      // Embebido como miniatura (iframe en notas2.html): marca el documento para
+      // que el CSS de impresión muestre solo la slide activa, no todas.
+      if (window.self !== window.top) {
+        document.documentElement.setAttribute("data-embed", "");
+      }
     </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title
@@ -28,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20260614c" />
+    <link rel="stylesheet" href="./styles.css?v=20260615a" />
   </head>
   <body>
     <img
@@ -2286,6 +2291,220 @@
             Los enlaces publicados se actualizan al editar; los archivos
             descargados son copias congeladas.
           </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 14b — ARTIFACT VS AI-POWERED ARTIFACT -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Artifact con IA">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">03 · One step beyond</span
+          ><span class="kicker lx" lang="es">03 · Un paso más</span>
+          <h2 class="h2 lx" lang="en">
+            An Artifact can keep<br />using <em>Claude</em>.
+          </h2>
+          <h2 class="h2 lx" lang="es">
+            Un Artifact puede seguir<br />usando <em>Claude</em>.
+          </h2>
+          <div class="compare">
+            <div class="compare-col">
+              <h3 class="compare-h lx" lang="en">Static artifact</h3>
+              <h3 class="compare-h lx" lang="es">Artifact estático</h3>
+              <p class="compare-p lx" lang="en">
+                The <em>result</em> Claude generated: finished and
+                self-contained.
+              </p>
+              <p class="compare-p lx" lang="es">
+                El <em>resultado</em> que generó Claude: terminado y autónomo.
+              </p>
+              <ul class="compare-list">
+                <li class="lx" lang="en">An HTML page, a doc, a chart.</li>
+                <li class="lx" lang="es">
+                  Una página HTML, un documento, un gráfico.
+                </li>
+                <li class="lx" lang="en">Works offline; no account needed.</li>
+                <li class="lx" lang="es">Funciona sin conexión; sin cuenta.</li>
+                <li class="lx" lang="en">The same for everyone who opens it.</li>
+                <li class="lx" lang="es">Igual para todo el que lo abre.</li>
+                <li class="lx" lang="en">You download it or publish a link.</li>
+                <li class="lx" lang="es">Lo descargas o publicas un enlace.</li>
+              </ul>
+            </div>
+            <div class="compare-divider" aria-hidden="true"></div>
+            <div class="compare-col">
+              <h3 class="compare-h lx" lang="en">AI-powered artifact</h3>
+              <h3 class="compare-h lx" lang="es">Artifact con IA dentro</h3>
+              <p class="compare-p lx" lang="en">
+                A mini-app that <em>keeps calling Claude</em> while it's used.
+              </p>
+              <p class="compare-p lx" lang="es">
+                Una mini-app que <em>sigue llamando a Claude</em> mientras se
+                usa.
+              </p>
+              <ul class="compare-list">
+                <li class="lx" lang="en">
+                  It generates, explains and adapts on the fly.
+                </li>
+                <li class="lx" lang="es">
+                  Genera, explica y se adapta sobre la marcha.
+                </li>
+                <li class="lx" lang="en">
+                  Each user signs in with their own Claude account.
+                </li>
+                <li class="lx" lang="es">
+                  Cada usuario entra con su propia cuenta de Claude.
+                </li>
+                <li class="lx" lang="en">
+                  Usage counts against their plan, not yours.
+                </li>
+                <li class="lx" lang="es">
+                  El uso va contra su plan, no contra el tuyo.
+                </li>
+                <li class="lx" lang="en">
+                  No API keys, no deployment: hosted in Claude.
+                </li>
+                <li class="lx" lang="es">
+                  Sin API keys ni despliegue: alojado en Claude.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="note lx" lang="en">
+            Anthropic calls these «AI-powered apps» (not «Live Artifact»). It's
+            an advanced feature, and anyone who uses it needs a Claude account on
+            any plan.
+          </p>
+          <p class="note lx" lang="es">
+            Anthropic los llama «AI-powered apps» (no «Live Artifact»). Es una
+            función avanzada, y quien la use necesita una cuenta de Claude de
+            cualquier plan.
+          </p>
+          <div class="mini-ex">
+            <span class="mini-ex-label lx" lang="en">Example</span
+            ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
+            <p class="lx" lang="en">
+              A corporate finance professor builds a «valuation tutor»: students
+              paste a company's figures and it walks them through a DCF,
+              answering follow-up questions as they go. Because it's AI-powered,
+              each student interacts with Claude on their own account; she shares
+              one link, pays nothing for their usage, and a static HTML page
+              could never hold that back-and-forth.
+            </p>
+            <p class="lx" lang="es">
+              Una profesora de Finanzas Corporativas construye un «tutor de
+              valoración»: los alumnos pegan las cifras de una empresa y les guía
+              por un DCF, respondiendo sus dudas sobre la marcha. Al ser
+              AI-powered, cada alumno interactúa con Claude en su propia cuenta;
+              ella comparte un enlace, no paga nada por su uso, y una página HTML
+              estática no podría sostener ese ida y vuelta.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 14b2 — LLEVAR LAS PREGUNTAS A TU PLATAFORMA -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Exportar preguntas">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">03 · Beyond the HTML</span
+          ><span class="kicker lx" lang="es">03 · Más allá del HTML</span>
+          <h2 class="h2 lx" lang="en">
+            Take the questions<br />to <em>your</em> platform.
+          </h2>
+          <h2 class="h2 lx" lang="es">
+            Lleva las preguntas<br />a <em>tu</em> plataforma.
+          </h2>
+          <p class="lead lx" lang="en">
+            The HTML quiz is ready to share as-is. But if you need it graded in
+            your LMS or as a live game, there's no «upload to Moodle» button: ask
+            Claude for the questions in the format each platform imports.
+          </p>
+          <p class="lead lx" lang="es">
+            El cuestionario HTML va muy bien tal cual. Pero si lo necesitas
+            calificado en tu LMS o como juego en vivo, no hay botón de «subir a
+            Moodle»: pídele a Claude las preguntas en el formato que cada
+            plataforma importa.
+          </p>
+          <div class="limit-grid">
+            <article class="limit-card">
+              <span class="limit-num">①</span>
+              <h3 class="lx" lang="en">To grade: your LMS</h3>
+              <h3 class="lx" lang="es">Para calificar: tu LMS</h3>
+              <p class="lx" lang="en">
+                <strong>Moodle</strong> imports <strong>GIFT</strong> (plain
+                text). <strong>Canvas</strong> imports <strong>QTI</strong> (the
+                tool text2qti turns plain text into the .zip).
+              </p>
+              <p class="lx" lang="es">
+                <strong>Moodle</strong> importa <strong>GIFT</strong> (texto
+                plano). <strong>Canvas</strong> importa <strong>QTI</strong> (la
+                herramienta text2qti convierte el texto en el .zip).
+              </p>
+              <p class="limit-fix lx" lang="en">
+                <strong>Then:</strong> import it in the question bank and the
+                quiz lands in your gradebook.
+              </p>
+              <p class="limit-fix lx" lang="es">
+                <strong>Luego:</strong> impórtalo en el banco de preguntas y el
+                test cae en tu cuaderno de notas.
+              </p>
+            </article>
+            <article class="limit-card">
+              <span class="limit-num">②</span>
+              <h3 class="lx" lang="en">To play in class: live quiz</h3>
+              <h3 class="lx" lang="es">Para jugar en clase: quiz en vivo</h3>
+              <p class="lx" lang="en">
+                Claude writes the questions; you paste them into
+                <strong>Kahoot</strong>, <strong>Quizizz</strong> or
+                <strong>Wooclap</strong>.
+              </p>
+              <p class="lx" lang="es">
+                Claude escribe las preguntas; las pegas en
+                <strong>Kahoot</strong>, <strong>Quizizz</strong> o
+                <strong>Wooclap</strong>.
+              </p>
+              <p class="limit-fix lx" lang="en">
+                <strong>Then:</strong> students join with a QR or PIN from their
+                phones; scores in real time.
+              </p>
+              <p class="limit-fix lx" lang="es">
+                <strong>Luego:</strong> los alumnos entran con un QR o PIN desde
+                el móvil; puntuación en directo.
+              </p>
+            </article>
+          </div>
+          <p class="note lx" lang="en">
+            Ask for the format by name: «give me these 10 questions in GIFT
+            format for Moodle» (save as UTF-8). Step by step in
+            <a href="./practica2.html#export-lms">exercise 5 of the practice</a>.
+          </p>
+          <p class="note lx" lang="es">
+            Pide el formato por su nombre: «dame estas 10 preguntas en formato
+            GIFT para Moodle» (guarda en UTF-8). Paso a paso en
+            <a href="./practica2.html#export-lms">el ejercicio 5 de la práctica</a>.
+          </p>
+          <div class="mini-ex">
+            <span class="mini-ex-label lx" lang="en">Example</span
+            ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
+            <p class="lx" lang="en">
+              An accounting professor generates 20 multiple-choice questions on
+              financial ratios from her chapter. She asks Claude for them in
+              GIFT, imports the file into Moodle, and the graded quiz is in the
+              gradebook in two minutes. For the revision session, she asks for
+              the same questions formatted for Kahoot and runs a live game the
+              week before the exam.
+            </p>
+            <p class="lx" lang="es">
+              Una profesora de Contabilidad genera 20 preguntas tipo test sobre
+              ratios financieros a partir de su capítulo. Se las pide a Claude en
+              GIFT, importa el archivo en Moodle y el test calificado está en el
+              cuaderno de notas en dos minutos. Para el repaso, pide las mismas
+              preguntas en formato Kahoot y monta un juego en vivo la semana
+              antes del examen.
+            </p>
+          </div>
         </div>
       </section>
 

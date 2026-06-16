@@ -39,6 +39,21 @@
       letter-spacing: 0.1em;
       margin-bottom: 6px;
     }
+    .ponente {
+      display: inline-block;
+      font-family: system-ui, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .ponente.oscar { background: var(--ink); }
+    .ponente.javier { background: var(--accent); }
     .thumb {
       width: 300px;
       aspect-ratio: 16 / 10;
@@ -89,10 +104,47 @@
       border-left: 3px solid var(--accent);
       padding: 8px 12px;
     }
+    .qa + .qa { margin-top: 6px; }
+    .qa-final {
+      max-width: 1100px;
+      margin: 32px auto 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px 28px;
+    }
+    .qa-final h2 { font-size: 22px; color: var(--ink); margin-bottom: 4px; }
+    .qa-final .sub {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--mute);
+      margin-bottom: 18px;
+    }
+    .qa-final h3 {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 20px 0 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 4px;
+    }
+    .qa-final dl { margin: 0; }
+    .qa-final dt { font-weight: 700; margin-top: 12px; }
+    .qa-final dd { margin: 3px 0 0; color: #333; font-size: 14px; line-height: 1.5; }
+    .qa-final dt .src {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--mute);
+      font-weight: 400;
+      margin-left: 6px;
+    }
     @media print {
       @page { size: A4 landscape; margin: 10mm; }
       body { background: #fff; padding: 0; }
       .ficha { border: 1px solid #ccc; max-width: none; }
+      .qa-final { border: 1px solid #ccc; max-width: none; page-break-before: always; }
     }
   </style>
 </head>
@@ -104,16 +156,17 @@
   <!-- SLIDE 1: PORTADA -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 1 / 25 · PORTADA</div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 1 / 23 · PORTADA</div>
       <div class="thumb"><iframe src="./sesion3.html#1" loading="lazy"></iframe></div>
       <div class="pron">personalise /PÉR-so-na-laiz/ · interlocutor /in-ter-LÓK-iu-tor/</div>
     </div>
     <div>
       <div class="script">
-        <p>"Good morning, everyone. Welcome to the third session. Same as before: there's a QR code on this slide, go ahead and scan it now so you have the deck on your phone throughout."</p>
-        <p>"Today we work with two verbs: personalise and think. Personalise means building your own custom skill so Claude behaves the way you need it to, not the way it behaves for everyone. Think means using Claude as something more demanding: a partner that pushes back on your ideas."</p>
-        <p>"This is the advanced session. If you've come through sessions one and two, you already know prompts and Projects. What we do today sits on top of that. If this is your first time, don't worry: the first exercise gives you the foundation."</p>
-        <p>"You leave today with a skill you built yourself. Let me show you the plan."</p>
+        <p>"Good morning. Welcome to session three. Scan the QR now."</p>
+        <p>"Two verbs today: personalise and think. Personalise: build a custom skill so Claude works your way. Think: use Claude as a partner that pushes back, not one that just agrees."</p>
+        <p>"Advanced session. Sessions one and two help, but the first exercise covers what you need if you're new."</p>
+        <p>"You leave today with a skill you built yourself. Here's the plan."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Pausa para el QR, unos 20-30 segundos. Este es el taller avanzado: el ritmo es más alto que las sesiones anteriores. Preséntate brevemente si hay caras nuevas y añade: "If you haven't been to sessions one or two, the first part today covers what you need." No leas el subtítulo de portada.</div>
       <div class="trans">→ "Four blocks, two hours. Let me walk you through what each delivers."</div>
@@ -123,32 +176,35 @@
   <!-- SLIDE 2: AGENDA -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 2 / 25 · AGENDA</div>
+      <div class="ponente javier">Javier</div>
+      <div class="ficha-num">SLIDE 2 / 23 · AGENDA</div>
       <div class="thumb"><iframe src="./sesion3.html#2" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
-        <p>"Four blocks. The first eighteen minutes cover custom skills: what they are, how to install them, and we build one live from scratch."</p>
-        <p>"Fifteen minutes on Claude as a critical interlocutor: devil's advocate, a simulated thesis panel, and contrasting arguments. These are techniques for thinking better, not just producing more."</p>
-        <p>"Seventeen minutes on putting it all together: combining a project with a skill, and designing assessments that AI cannot complete on its own. This is where the ethics live."</p>
-        <p>"The last sixty minutes are entirely yours. You build your own skill, test it with real material, and leave with a quarterly flow designed for one of your courses. That is the promise."</p>
+        <p>"Four blocks. Block one: custom skills. What they are, how to install them, we build one live. Eighteen minutes."</p>
+        <p>"Block two: Claude as a critical interlocutor. Devil's advocate, a simulated thesis panel, contrasting arguments. Fifteen minutes."</p>
+        <p>"Block three: putting it all together. Project plus skill, AI-resistant assessment, a quarterly flow. Seventeen minutes."</p>
+        <p>"Block four: sixty minutes, yours. You build your own skill and leave with a real quarterly flow."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Lee los cuatro bloques con sus tiempos: B1 18 min, B2 15 min, B3 17 min, B4 60 min. El bloque 4 es intencionalmente el más largo: es trabajo real. Avisa de que el objetivo concreto es salir con una skill funcionando. La nota al pie (todo en Claude Desktop, el terminal queda para otra sesión) es importante para gestionar expectativas si alguien esperaba ver APIs.</div>
       <div class="trans">→ "Let's start with block one: what a skill actually is."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Do we need to have attended the previous sessions?" → "No, but it helps. The core concepts from sessions one and two are baked into block one here. If you know what a Project is, you're ahead. If not, the first exercise brings you up to speed."</div>
     </div>
   </article>
 
   <!-- SLIDE 3: DIVIDER BLOQUE 1 -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 3 / 25 · DIVIDER BLOQUE 1</div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 3 / 23 · DIVIDER BLOQUE 1</div>
       <div class="thumb"><iframe src="./sesion3.html#3" loading="lazy"></iframe></div>
       <div class="pron">custom /CÁS-tom/ · capability /kei-pa-BÍ-li-ti/</div>
     </div>
     <div>
       <div class="script">
         <p>"Block one. Custom skills. Eighteen minutes."</p>
-        <p>"Until now you've had to explain your procedure to Claude every single time. A skill changes that: you write it once, and Claude applies it whenever the task fits, without you having to repeat yourself."</p>
+        <p>"Until now you've had to explain your procedure every time. A skill changes that: write it once, Claude applies it whenever the task fits."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Slide de transición, 20 segundos. Marca el cambio hacia algo concreto y construible. No te extiendas aquí.</div>
       <div class="trans">→ "So what exactly is a skill?"</div>
@@ -158,400 +214,479 @@
   <!-- SLIDE 4: QUÉ ES UNA SKILL -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 4 / 25 · QUÉ ES UNA SKILL</div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 4 / 23 · QUÉ ES UNA SKILL</div>
       <div class="thumb"><iframe src="./sesion3.html#4" loading="lazy"></iframe></div>
       <div class="pron">persistent /per-SÍS-tent/ · rubric /RÚ-brik/</div>
     </div>
     <div>
       <div class="script">
-        <p>"A skill is a manual. A text file that teaches Claude how to perform a specific task the same way every time: grading according to your rubric, writing feedback in the format you use, citing according to the norms of your faculty."</p>
-        <p>"The key distinction on the left: it's not a long prompt. A prompt you send once and it applies once. A skill is a persistent capability that activates automatically when the task fits."</p>
-        <p>"[click] Look at the comparison in the diagram. Without a skill: every time you want to grade, you paste the rubric, recall the tone, repeat the format. The result varies. With a skill: you say 'grade this' and it already knows everything. Same criterion every time."</p>
-        <p>"[click] The mini-example lands it: one afternoon investing in the skill, and then every submission comes back in the same structured format without pasting anything again."</p>
+        <p>"A skill is a manual. A text file that teaches Claude how to perform one task the same way every time: grade by your rubric, write feedback in your format, cite by your faculty's norms."</p>
+        <p>"Key distinction: not a long prompt. A prompt applies once. A skill is a persistent capability that activates automatically when the task fits."</p>
+        <p>"[click] Without a skill: paste the rubric every time, recall the tone, repeat the format. Result varies. With a skill: say 'grade this' and it already knows everything. Same criterion every time."</p>
+        <p>"[click] One afternoon building the skill. Every submission after that comes back in the same structured format, without pasting a thing."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Minuto 2 del bloque 1. El concepto de "manual" funciona bien con profesores: ellos ya conocen el valor de tener un criterio escrito. Sigue el reveal: primero la descripción, luego el sin/con skill, después el mini-ex. El mini-ex se revela al último clic: úsalo como punto de aterrizaje.</div>
-      <div class="trans">→ "Before building one, let's be clear about when a skill is the right tool and when something else is better."</div>
+      <div class="trans">→ "Before building one, let's be clear about when a skill is the right tool."</div>
       <div class="qa"><strong>Posible pregunta:</strong> "Is this only for Claude Desktop, or does it work on claude.ai in the browser?" → "Skills work in claude.ai too, not just Desktop. You upload the zipped folder in Settings, under Capabilities. The skills are then available in any conversation. The session focuses on Desktop because that's where most people will use them, but the install is the same in the browser."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Can a skill read files I haven't uploaded yet?" → "No. A skill tells Claude how to process whatever you give it in that conversation. The files are still your responsibility to attach. The skill handles the procedure; you provide the material."</div>
     </div>
   </article>
 
   <!-- SLIDE 5: SKILL VS PROYECTO VS PROMPT -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 5 / 25 · SKILL VS PROYECTO VS PROMPT</div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 5 / 23 · SKILL VS PROYECTO VS PROMPT</div>
       <div class="thumb"><iframe src="./sesion3.html#5" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
-        <p>"Three tools, three jobs. You need to know which one fits what you're trying to do right now."</p>
-        <p>"A prompt is one-off: a single message for a task you won't repeat. A skill is reusable: a procedure you run the same way again and again. A project is stable context: files and instructions that persist across all your conversations."</p>
-        <p>"The callout says it well: they work best together. The project holds the files, the skill does the work, the prompt kicks it off. One course, one project, one skill, one message."</p>
-        <p>"[click] The mini-example shows all three in one person's workflow: a one-off prompt for a specific rule, a skill for generating practice problems with her five-step structure, and a project that holds the syllabus and tone. Different tool for each job."</p>
+        <p>"Three tools, three jobs. Know which one fits what you're doing right now."</p>
+        <p>"Prompt: one-off, a single message for a task you won't repeat. Skill: reusable, a procedure you run the same way again and again. Project: stable context, files and instructions that persist across all conversations."</p>
+        <p>"They work best together. The project holds the files, the skill does the work, the prompt kicks it off. One course, one project, one skill, one message."</p>
+        <p>"[click] Three tools in one workflow: a one-off prompt for a specific rule, a skill for generating practice problems, a project that holds the syllabus and tone. Different tool, different job."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Minuto 4. Esta distinción evita la confusión frecuente de "¿cuándo uso un skill y cuándo un proyecto?" Deja que la audiencia lea las tres columnas antes de continuar. Si alguien del público no ha hecho las sesiones anteriores, la columna PROJECT es lo que construyeron en la sesión 1. El mini-ex se revela al hacer clic.</div>
-      <div class="trans">→ "Now, skills worth building: six patterns that pay off across almost any course."</div>
+      <div class="trans">→ "One more concept on the map: the agent. We name it now."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "If I already have a project, do I still need a skill?" → "Yes, if you have a repeatable procedure. The project holds context; the skill provides the action. Without a skill, you still have to describe the procedure in each chat. With a skill, you just say 'grade this' and it knows how."</div>
     </div>
   </article>
 
-  <!-- SLIDE 6: MENÚ DE SKILLS -->
+  <!-- SLIDE 6: QUÉ ES UN AGENTE -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 6 / 25 · MENÚ DE SKILLS</div>
+      <div class="ponente javier">Javier</div>
+      <div class="ficha-num">SLIDE 6 / 23 · QUÉ ES UN AGENTE</div>
       <div class="thumb"><iframe src="./sesion3.html#6" loading="lazy"></iframe></div>
+      <div class="pron">agent /ÉI-yent/ · agentic /ei-YÉN-tik/</div>
     </div>
     <div>
       <div class="script">
-        <p>"Six skills worth building. The same recipe each time: when to use it, the steps, an example. But each one gives you a completely different assistant."</p>
-        <p>"Rubric: grade by criterion, mark, feedback. Quiz: self-marking tests straight from your syllabus. Feedback: structured response in the same tone and format every time. Digest: summary plus questions for a paper. Style: flags dense or unclear writing. Lab report: checks structure against your template."</p>
-        <p>"What you pick for the exercise is up to you. The one rule: it should be something you repeat at least five times a term. If you only do it once, a prompt is enough."</p>
+        <p>"One more concept before the skill menu: the agent. We're not building one today. You need to know what it is so the term doesn't confuse you later."</p>
+        <p>"Skill: a manual for one task. Project: persistent context. Agent: goes further, decides the steps itself and acts autonomously using tools. Instead of one reply, it plans and executes a sequence."</p>
+        <p>"We're naming it. Building agents with the terminal, Claude Code, or MCP is a separate session. Today we stay inside Claude Desktop."</p>
+        <p>"[click] What agentic grading looks like: given forty submissions, Claude opens each file itself, applies the rubric, writes one feedback document per student, and saves them. No prompt at each one. That's the difference."</p>
       </div>
-      <div class="acot"><strong>Acotación:</strong> Minuto 6. Lee las seis tarjetas rápidamente, un nombre y dos palabras por cada una. No te extiendes. El objetivo es que la audiencia identifique cuál le viene mejor para el ejercicio del bloque 4. Pregunta rápida: "Which of these six is the one you'd build first?" Deja que dos o tres personas respondan: sirve para calibrar el grupo.</div>
-      <div class="trans">→ "Good. Before you build one, you need to install the capability. Three requirements."</div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 5. Esta slide es nueva: su función es prevenir confusión terminológica, no enseñar a construir agentes. El tono debe ser tranquilo: "lo nombramos, no lo construimos hoy." El ejemplo del grading agéntico es muy eficaz porque conecta directamente con la skill que están a punto de construir. No te extiendas más de 90 segundos aquí.</div>
+      <div class="trans">→ "Now: six skills that pay off across almost any course."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "When will we get a session on agents?" → "That's planned for a future session. It requires the terminal and Claude Code, which go beyond Desktop. For now, a well-built skill covers most of what a teaching workflow needs."</div>
     </div>
   </article>
 
-  <!-- SLIDE 7: CÓMO SE INSTALA -->
+  <!-- SLIDE 7: MENÚ DE SKILLS -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 7 / 25 · CÓMO SE INSTALA</div>
+      <div class="ponente javier">Javier</div>
+      <div class="ficha-num">SLIDE 7 / 23 · MENÚ DE SKILLS</div>
       <div class="thumb"><iframe src="./sesion3.html#7" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Six skills worth building. Same recipe each time. Completely different assistant depending on which you pick."</p>
+        <p>"Rubric: grade by criterion, mark, feedback. Quiz: self-marking tests from your syllabus. Feedback: structured response in the same tone every time. Digest: summary plus questions for a paper. Style: flags dense or unclear writing. Lab report: checks structure against your template."</p>
+        <p>"One rule: it should be something you repeat at least five times a term. If you only do it once, a prompt is enough."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 6. Lee las seis tarjetas rápidamente, un nombre y dos palabras por cada una. No te extiendes. El objetivo es que la audiencia identifique cuál le viene mejor para el ejercicio del bloque 4. Pregunta rápida: "Which of these six is the one you'd build first?" Deja que dos o tres personas respondan: sirve para calibrar el grupo.</div>
+      <div class="trans">→ "Good. Before you build one, you need to install the capability. Three requirements."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Can I build a skill for something not on this list?" → "Absolutely. The six are starting points, not limits. Any procedure you repeat identically is a candidate. If you can write the steps clearly enough to brief a new assistant, you can write a skill."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 8: CÓMO SE INSTALA -->
+  <article class="ficha">
+    <div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 8 / 23 · CÓMO SE INSTALA</div>
+      <div class="thumb"><iframe src="./sesion3.html#8" loading="lazy"></iframe></div>
       <div class="pron">capabilities /kei-pa-bi-LÍ-tis/ · compress /com-PRÉS/</div>
     </div>
     <div>
       <div class="script">
         <p>"Three requirements before you start building."</p>
-        <p>"First: in Settings, under Capabilities, turn on code execution and file creation. Without that, the Skills section doesn't even appear. That step takes thirty seconds."</p>
-        <p>"Second: when Claude has drafted your SKILL.md, save it in a folder and compress the whole folder. Then Settings, Capabilities, Skills, Add. Always the zipped folder, never just a loose file. Once uploaded, it's available in any conversation."</p>
-        <p>"Third: skills are personal to your account: each instructor installs their own. They don't sync across devices, so install it on the machine you actually work on."</p>
+        <p>"First: Settings, Capabilities, turn on code execution and file creation. Without that, the Skills section doesn't even appear. Thirty seconds."</p>
+        <p>"Second: when Claude has drafted your SKILL.md, save it in a folder, zip the folder. Settings, Capabilities, Skills, Add. Always the zipped folder, never a loose file. Once uploaded, it's available in any conversation."</p>
+        <p>"Third: skills are personal to your account. Each instructor installs their own. They don't sync across devices: install it on the machine you actually work on."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Minuto 8. La nota al pie es importante: si el menú de Skills no aparece, no es un fallo, falta activar la capacidad del paso 1. Di esto en voz alta antes de continuar porque alguien en la sala lo intentará durante el ejercicio y se trabará aquí. Mantén el ritmo: 2 minutos máximo en este slide.</div>
       <div class="trans">→ "Now let's look at what a skill actually looks like inside: the anatomy."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "What if the Skills menu still doesn't appear after enabling the capabilities?" → "Log out and back in, or restart the Desktop app. The capabilities toggle sometimes needs a session restart to take effect. If it still doesn't show, check that both code execution and file creation are on, not just one."</div>
     </div>
   </article>
 
-  <!-- SLIDE 8: ANATOMÍA DE UNA SKILL -->
+  <!-- SLIDE 9: ANATOMÍA DE UNA SKILL -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 8 / 25 · ANATOMÍA DE UNA SKILL</div>
-      <div class="thumb"><iframe src="./sesion3.html#8" loading="lazy"></iframe></div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 9 / 23 · ANATOMÍA DE UNA SKILL</div>
+      <div class="thumb"><iframe src="./sesion3.html#9" loading="lazy"></iframe></div>
       <div class="pron">anatomy /a-NÁ-to-mi/ · frontmatter /FRÓNT-ma-ter/ · minimal /MÍ-ni-mal/</div>
     </div>
     <div>
       <div class="script">
-        <p>"Three parts, and little else. A minimal skill is two header lines and a body written in plain language. You tell Claude when to use it and what to do. The rest is just writing clearly, as if you were briefing a new assistant on their first day."</p>
-        <p>"The header is the frontmatter: the name of the skill and, most importantly, the description. The description is what triggers automatic activation: Claude reads it and decides whether this task calls for the skill. Write it precisely."</p>
-        <p>"The body is the instructions: numbered steps, short blocks. Then, optionally, an example. The example at the end is optional but it's the most powerful part: it fixes format and difficulty better than any written explanation."</p>
-        <p>"[click] The diagram on the right shows a minimal quiz skill. Header: name and a description that says exactly when to activate. Steps: three numbered actions. Example at the end: one solved problem that sets the exact level and format you want."</p>
+        <p>"Three parts. A minimal skill is two header lines and a body in plain language. Tell Claude when to use it and what to do. Write it as if you were briefing a new assistant on their first day."</p>
+        <p>"The header is the frontmatter: name and description. The description is what triggers automatic activation. Claude reads it and decides whether this task calls for the skill. Write it precisely."</p>
+        <p>"The body: numbered steps, short blocks. Then, optionally, one example. That example is the most powerful part: it fixes format and difficulty better than any written explanation."</p>
+        <p>"[click] A minimal quiz skill: header with name and precise description, three numbered steps, one solved example that sets the exact level and format you want."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Minuto 10. Este es el slide técnico central del bloque. Léelo más despacio que los anteriores. El diagrama de la derecha es el modelo que la audiencia va a seguir en el ejercicio: haz que lo vean claramente. El mini-ex (la profesora de estadística empresarial) se revela al último clic. Tiempo: minuto ~11.</div>
+      <div class="trans">→ "Let's build one live."</div>
       <div class="qa"><strong>Posible pregunta:</strong> "How long should the description be?" → "Short and precise: one or two sentences that name the exact situation. Long vague descriptions cause the skill to over-trigger or miss. Think of it as a trigger condition, not a summary: 'use this skill when the user asks to generate practice exercises on a topic from attached course material.'"</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Does the example in the skill have to be a real solved problem?" → "It should be realistic and at the exact level you want. A sketch is fine. The point is that Claude sees the output shape once, and then replicates it. One clear example beats three paragraphs of instructions."</div>
     </div>
   </article>
 
-  <!-- SLIDE 9: DEMO: SKILL DESDE CERO -->
+  <!-- SLIDE 10: DEMO: SKILL DESDE CERO -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 9 / 25 · DEMO: SKILL DESDE CERO</div>
-      <div class="thumb"><iframe src="./sesion3.html#9" loading="lazy"></iframe></div>
+      <div class="ponente javier">Javier</div>
+      <div class="ficha-num">SLIDE 10 / 23 · DEMO: SKILL DESDE CERO</div>
+      <div class="thumb"><iframe src="./sesion3.html#10" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
-        <p>"Now we build one live. No code, no technical knowledge required: we describe a procedure to Claude in plain language, it drafts the SKILL.md, we read and tweak it together, package it, install it, and run it on a real topic. All of that, right now."</p>
+        <p>"We build one live. No code, no technical knowledge. We describe a procedure in plain language, Claude drafts the SKILL.md, we read and tweak it, package it, install it, and run it on a real topic. Right now."</p>
         <p>"What you give it: the topic or the syllabus as a file, and a simple instruction like 'make a quiz on this.' Optionally: the level, the number of questions, whether you want plain text or an interactive page."</p>
-        <p>"What comes back: questions with the correct answer and a short explanation each. Or a self-marking HTML page if you ask for it. The same format every single time, without re-explaining."</p>
-        <p>"[click] The important note at the bottom: the point isn't this particular quiz. The point is that the procedure is now a reusable skill. You described it once, Claude wrote it, it's yours forever."</p>
+        <p>"What comes back: questions with the correct answer and a short explanation each. Same format every single time, without re-explaining."</p>
+        <p>"[click] The point isn't this particular quiz. The point is that the procedure is now a reusable skill. You described it once, Claude wrote it, it's yours."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Minuto 12. Ahora es la demo en vivo: abre Claude, comparte pantalla y construye la skill en directo. Empieza con un mensaje simple a Claude: "Help me write a SKILL.md for a skill that turns a course topic into a practice quiz. Ask me any questions you need first." Lee el borrador con la audiencia. El botón de descarga (.skill y .zip) en la parte inferior del slide es el recurso que se llevan: señálalo.</div>
-      <div class="trans">→ "Skills rarely come out perfect on the first try. Here's how to fix them when they misbehave."</div>
+      <div class="trans">→ "Skills rarely come out perfect on the first try. Here's how to fix them."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "What if Claude's draft of the SKILL.md is too long or too vague?" → "Edit it. The file is just text. Cut any step that duplicates another. Replace vague instructions with one clear sentence. Then re-zip and reinstall. The whole cycle takes under two minutes once you've done it once."</div>
     </div>
   </article>
 
-  <!-- SLIDE 10: CUANDO TU SKILL FALLA -->
+  <!-- SLIDE 11: CUANDO TU SKILL FALLA -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 10 / 25 · CUANDO TU SKILL FALLA</div>
-      <div class="thumb"><iframe src="./sesion3.html#10" loading="lazy"></iframe></div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 11 / 23 · CUANDO TU SKILL FALLA</div>
+      <div class="thumb"><iframe src="./sesion3.html#11" loading="lazy"></iframe></div>
       <div class="pron">trigger /TRÍ-guer/ · iterate /Í-te-reit/</div>
     </div>
     <div>
       <div class="script">
         <p>"Four common failures. Each one has a single fix."</p>
-        <p>"It doesn't trigger: Claude ignores the skill when it should be using it. Fix: sharpen the description. Name the exact situation, not a vague category. It gives inconsistent format: each run looks different. Fix: add one fully worked example at the end. Nothing beats showing it what you want."</p>
-        <p>"It skips a step: parts of the procedure go missing. Fix: number every step and keep each one short. One action per step. It over-triggers: fires on tasks it shouldn't touch. Fix: narrow the 'when' in the header. Add an explicit boundary: 'use this skill only when...' and name the negative case too."</p>
-        <p>"[click] The mini-example is the classic over-trigger: a skill built for one specific task starts firing on vague related questions. The fix is in the description: add the explicit scope."</p>
+        <p>"Doesn't trigger: sharpen the description. Name the exact situation. Inconsistent format: add one fully worked example at the end. Nothing beats showing it what you want."</p>
+        <p>"Skips a step: number every step and keep each one short. One action per step. Over-triggers: narrow the 'when' in the header. Add an explicit boundary and name the negative case too."</p>
+        <p>"[click] The classic over-trigger: a skill built for one task starts firing on vague related questions. The fix is in the description: add the explicit scope."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Minuto 15. Cierre del bloque 1. Lee las cuatro tarjetas de fallo claramente: son el troubleshooting que la audiencia necesitará esta tarde en el ejercicio. El ejemplo del profesor de regulación bancaria es muy concreto y reconocible. Tecla B para una pregunta abierta rápida: "Has anyone had Claude start doing something you didn't ask it to?" Tiempo: minuto ~17.</div>
+      <div class="trans">→ "Block two. Claude as a critical interlocutor."</div>
       <div class="qa"><strong>Posible pregunta:</strong> "Can I have multiple skills installed at the same time?" → "Yes, you can install as many as you want. They all live in Settings, Capabilities, Skills, and you can enable or disable each one individually. Claude reads all active skills and decides which applies to each conversation based on the descriptions. If two skills seem relevant, it will usually pick the more specific one."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "If I update the SKILL.md file, do I need to reinstall it?" → "Yes. Delete the old skill from Settings, re-zip the updated folder, and upload it again. The new version applies to all conversations you open after that. It takes about a minute."</div>
     </div>
   </article>
 
-  <!-- SLIDE 11: DIVIDER BLOQUE 2 -->
+  <!-- SLIDE 12: DIVIDER BLOQUE 2 -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 11 / 25 · DIVIDER BLOQUE 2</div>
-      <div class="thumb"><iframe src="./sesion3.html#11" loading="lazy"></iframe></div>
+      <div class="ponente javier">Javier</div>
+      <div class="ficha-num">SLIDE 12 / 23 · DIVIDER BLOQUE 2</div>
+      <div class="thumb"><iframe src="./sesion3.html#12" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
         <p>"Block two. Fifteen minutes. Claude as a critical interlocutor."</p>
-        <p>"Up to now Claude has been helping you produce: drafts, quizzes, feedback. Now we ask something harder: for it to make you think better by pushing back. These three techniques are the most useful thing in this session for research and serious intellectual work."</p>
+        <p>"Until now Claude has helped you produce: drafts, quizzes, feedback. Now we ask something harder: make you think better by pushing back. These three techniques are the most useful thing in this session for research and serious intellectual work."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Slide de transición, 20 segundos. El cambio de registro es importante: de "producir" a "pensar". Anuncia que este bloque tiene tres técnicas concretas con plantilla lista para copiar. Mantén el ritmo.</div>
       <div class="trans">→ "Technique A: let it attack your own text."</div>
     </div>
   </article>
 
-  <!-- SLIDE 12: ABOGADO DEL DIABLO -->
+  <!-- SLIDE 13: ABOGADO DEL DIABLO -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 12 / 25 · ABOGADO DEL DIABLO</div>
-      <div class="thumb"><iframe src="./sesion3.html#12" loading="lazy"></iframe></div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 13 / 23 · ABOGADO DEL DIABLO</div>
+      <div class="thumb"><iframe src="./sesion3.html#13" loading="lazy"></iframe></div>
       <div class="pron">devil's advocate /DÉ-vils ÁD-vo-ket/ · objection /ob-DYÉK-shon/</div>
     </div>
     <div>
       <div class="script">
-        <p>"Technique A: devil's advocate. When reviewing your own work, the natural tendency is to defend it. Claude doesn't have that bias. You ask it explicitly to take the opposing stance and demolish your article, your report, or your proposal with the strongest arguments it can find."</p>
-        <p>"Three things make this work well. First: ask for the single strongest counter-argument, not ten weak ones. Second: tell it the audience, because what matters as an objection depends on who's reading. Third: read the critique knowing where a critical reader can land a blow, then revise."</p>
-        <p>"Look at the template on the right: you tell it the topic, the audience, and you explicitly forbid it from going easy. 'Be tough: I'd rather have a sharp critique than a comfortable rubber stamp.' That last line is doing important work."</p>
-        <p>"[click] The mini-example: a researcher gets two objections she hadn't anticipated, both genuine weaknesses. She revises before submission. That's the return on investment."</p>
+        <p>"Technique A: devil's advocate. When you review your own work, you defend it. Claude has no bias. Ask it explicitly to take the opposing stance and demolish your article, report, or proposal with the strongest arguments it can find."</p>
+        <p>"Three things that make it work. Ask for the single strongest counter-argument, not ten weak ones. Tell it the audience: what matters as an objection depends on who's reading. Read the critique knowing where a critical reader can land a blow, then revise."</p>
+        <p>"The template: topic, audience, and you explicitly forbid it from going easy. 'Be tough: I'd rather have a sharp critique than a comfortable rubber stamp.' That last line is doing important work."</p>
+        <p>"[click] A researcher gets two objections she hadn't anticipated, both genuine weaknesses. She revises before submission. That's the return on investment."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Minuto 20. Lee el template en voz alta, despacio: la audiencia necesita escuchar la estructura. La profesora investigadora del mini-ex es muy reconocible para este grupo: es exactamente el tipo de trabajo que hacen. El mini-ex se revela al hacer clic. Deja un momento de pausa después para que la implicación aterrice.</div>
       <div class="trans">→ "Technique D: make it disagree with you, on purpose."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "What if the critique Claude gives is too generic?" → "Add context: the journal you're targeting, the methodology you used, the specific claim you're worried about. The more specific the target, the sharper the objection. If it's still vague, ask: 'Give me the one objection that would get this rejected at peer review.'"</div>
     </div>
   </article>
 
-  <!-- SLIDE 13: QUE TE LLEVE LA CONTRARIA -->
+  <!-- SLIDE 14: QUE TE LLEVE LA CONTRARIA -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 13 / 25 · QUE TE LLEVE LA CONTRARIA</div>
-      <div class="thumb"><iframe src="./sesion3.html#13" loading="lazy"></iframe></div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 14 / 23 · QUE TE LLEVE LA CONTRARIA</div>
+      <div class="thumb"><iframe src="./sesion3.html#14" loading="lazy"></iframe></div>
       <div class="pron">steelman /STÍL-man/ · hedging /HÉ-ching/</div>
     </div>
     <div>
       <div class="script">
-        <p>"Technique D: make it disagree. This is related to devil's advocate but targets a specific problem: Claude's default tendency is to agree with you. That's its biggest blind spot as a thinking partner."</p>
-        <p>"To get real pushback, you have to demand it explicitly. Three things that help: ask for the steelman first, the strongest possible case against your position. Forbid hedging: 'no it-depends answers, commit and justify.' And give the critic real stakes: 'you're the reviewer who rejects weak work.'"</p>
-        <p>"The template is short and direct: give me the three strongest objections to this exam design, ranked, from a colleague who wants it rejected. Don't soften them. Then tell me which one is fatal."</p>
+        <p>"Technique D: make it disagree. Related to devil's advocate but targets a specific problem: Claude's default is to agree with you. That is its biggest blind spot as a thinking partner."</p>
+        <p>"Three things that force real pushback. Ask for the steelman first: the strongest possible case against your position. Forbid hedging: 'no it-depends answers, commit and justify.' Give the critic real stakes: 'you're the reviewer who rejects weak work.'"</p>
+        <p>"The template: 'Give me the three strongest objections to this exam design, ranked, from a colleague who wants it rejected. Don't soften them. Tell me which one is fatal.'"</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Minuto 22. Rápido: 90 segundos. El punto clave, que Claude tiende a estar de acuerdo contigo, es algo que la audiencia reconocerá de sus propias conversaciones. Poner las cosas en voz alta. "Has anyone noticed Claude being suspiciously supportive?" suele generar risas y asentimiento. Lee el template.</div>
       <div class="trans">→ "Technique B: simulate the panel before the real panel."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Won't Claude just tell me what I want to hear even when I ask for criticism?" → "By default, yes. That's why you have to forbid softening explicitly. 'Do not add diplomatic qualifications. Identify the fatal flaw.' Each time you add a constraint, the critique sharpens. It needs permission to be harsh."</div>
     </div>
   </article>
 
-  <!-- SLIDE 14: TRIBUNAL SIMULADO -->
+  <!-- SLIDE 15: TRIBUNAL SIMULADO -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 14 / 25 · TRIBUNAL SIMULADO</div>
-      <div class="thumb"><iframe src="./sesion3.html#14" loading="lazy"></iframe></div>
+      <div class="ponente javier">Javier</div>
+      <div class="ficha-num">SLIDE 15 / 23 · TRIBUNAL SIMULADO</div>
+      <div class="thumb"><iframe src="./sesion3.html#15" loading="lazy"></iframe></div>
       <div class="pron">thesis /ZÍI-sis/ · panel /PÁ-nel/ · defence /di-FÉNS/</div>
     </div>
     <div>
       <div class="script">
-        <p>"Technique B: the simulated panel. For dissertation defences, theses, or any evaluated presentation, ask Claude to simulate the tough questions a real panel will ask you. Better to face the discomfort in private now than in front of the committee."</p>
-        <p>"Three things that make the simulation sharp. Define who the panellists are: a strict methodologist, a field specialist, a practitioner. Ask for questions, not comments: the questions force you to answer out loud, which is where the real preparation happens. And iterate: when you dodge one, ask for the sharpest version of it."</p>
-        <p>"Read the template: you define three roles and ask it to give you the most uncomfortable question from each, one by one, waiting for your answer before moving to the next. That one phrase, 'wait for my answer', turns it into a real conversation."</p>
-        <p>"[click] The doctoral student example shows how one unexpected question from the theorist sends her back to re-examine her assumptions. That is exactly the point: find the weakness before the committee does."</p>
+        <p>"Technique B: the simulated panel. For dissertation defences, theses, or any evaluated presentation: ask Claude to simulate the tough questions a real panel will ask. Better to face the discomfort in private than in front of the committee."</p>
+        <p>"Three things that make the simulation sharp. Define who the panellists are: a strict methodologist, a field specialist, a practitioner. Ask for questions, not comments: questions force you to answer out loud, which is where the real preparation happens. And iterate: when you dodge one, ask for the sharpest version of it."</p>
+        <p>"The template: three roles, most uncomfortable question from each, one by one, wait for your answer before moving to the next. That phrase 'wait for my answer' turns it into a real conversation."</p>
+        <p>"[click] A doctoral student gets one unexpected question from the theorist and goes back to re-examine her assumptions. That's the point: find the weakness before the committee does."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Minuto 24. Este slide conecta directamente con la experiencia de cualquier profesor que haya tutorizado defensas de TFG o TFM. Puedes preguntarles: "How many of you have seen a student get ambushed by a question they clearly hadn't thought about?" Ese es el gap que esta técnica cierra. El mini-ex se revela al clic. Tecla B para una discusión rápida si hay tiempo.</div>
       <div class="trans">→ "Technique C: put two positions face to face without diluting either."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Can I use this for students preparing their TFG defence, not just for my own research?" → "Exactly the use case. Share the template with students and tell them to run a simulated session the night before. They define the three panel roles based on who will actually be on their committee. Ten minutes of practice changes what they walk in with."</div>
     </div>
   </article>
 
-  <!-- SLIDE 15: CONTRASTAR ARGUMENTOS -->
+  <!-- SLIDE 16: CONTRASTAR ARGUMENTOS -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 15 / 25 · CONTRASTAR ARGUMENTOS</div>
-      <div class="thumb"><iframe src="./sesion3.html#15" loading="lazy"></iframe></div>
-    </div>
-    <div>
-      <div class="script">
-        <p>"Technique C: contrasting arguments. For preparing class, round tables, or any topic where two legitimate positions exist, ask Claude to defend both sides at their strongest, without softening either one into a lukewarm consensus."</p>
-        <p>"The instruction that makes this work is the last line of the template: 'Don't dilute the differences into a lukewarm consensus.' Without that, Claude naturally drifts towards balance and conciliation. That's useful for some things, but not here: you want the sharpest version of each position so you can present the real disagreement to your students."</p>
-        <p>"Ask for a closing section on where the two sides agree and where they are genuinely irreconcilable. That distinction, empirical disagreement versus normative disagreement, is often what you want to open with in class."</p>
-        <p>"[click] The public finance example: two positions on a wealth tax, defended at their strongest, plus a note on what type of disagreement this actually is. That is ready material for a seminar introduction."</p>
-      </div>
-      <div class="acot"><strong>Acotación:</strong> Minuto 26. Cierre del bloque 2. Lee el template en voz alta. El ejemplo de la profesora de hacienda es muy concreto: úsalo. Si hay tiempo, pregunta: "What's a topic in your field where this would work well?" Recoge una o dos respuestas: sirven como demostración del alcance de la técnica. Minuto ~27.</div>
-      <div class="qa"><strong>Posible pregunta:</strong> "Is Claude good enough at this to actually be useful, or does it just repeat what's in Wikipedia?" → "For well-established academic debates it goes considerably beyond Wikipedia: it can articulate the underlying assumptions, the evidence each side invokes, and the logical structure of each argument. For very specialist or recent debates in a narrow subfield, you should paste the key papers yourself so it works from primary material, not just general training data."</div>
-    </div>
-  </article>
-
-  <!-- SLIDE 16: DIVIDER BLOQUE 3 -->
-  <article class="ficha">
-    <div>
-      <div class="ficha-num">SLIDE 16 / 25 · DIVIDER BLOQUE 3</div>
+      <div class="ponente javier">Javier</div>
+      <div class="ficha-num">SLIDE 16 / 23 · CONTRASTAR ARGUMENTOS</div>
       <div class="thumb"><iframe src="./sesion3.html#16" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
+        <p>"Technique C: contrasting arguments. For class prep, round tables, or any topic with two legitimate positions: ask Claude to defend both sides at their strongest, without softening either into lukewarm consensus."</p>
+        <p>"The instruction that makes it work: 'Don't dilute the differences into a lukewarm consensus.' Without that, Claude drifts towards balance. You want the sharpest version of each position so you can present the real disagreement to your students."</p>
+        <p>"Ask for a closing section on where the two sides agree and where they're genuinely irreconcilable. That distinction, empirical versus normative disagreement, is often what you want to open class with."</p>
+        <p>"[click] Two positions on a wealth tax, defended at their strongest, plus a note on what type of disagreement this is. Ready material for a seminar introduction."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 26. Cierre del bloque 2. Lee el template en voz alta. El ejemplo de la profesora de hacienda es muy concreto: úsalo. Si hay tiempo, pregunta: "What's a topic in your field where this would work well?" Recoge una o dos respuestas: sirven como demostración del alcance de la técnica. Minuto ~27.</div>
+      <div class="trans">→ "Block three. Your flow with ethics."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Is Claude good enough at this to actually be useful, or does it just repeat what's in Wikipedia?" → "For well-established academic debates it goes considerably beyond Wikipedia: it can articulate the underlying assumptions, the evidence each side invokes, and the logical structure of each argument. For very specialist or recent debates in a narrow subfield, you should paste the key papers yourself so it works from primary material, not just general training data."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "What if Claude refuses to defend one of the positions because it considers it too extreme?" → "Reframe it: 'You are a scholar writing the strongest possible academic defence of this position. Set aside your own views.' Claude responds to role framing. For genuinely extreme positions that violate ethics, it will decline; for legitimate academic debates, that frame unlocks the critique."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 17: DIVIDER BLOQUE 3 -->
+  <article class="ficha">
+    <div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 17 / 23 · DIVIDER BLOQUE 3</div>
+      <div class="thumb"><iframe src="./sesion3.html#17" loading="lazy"></iframe></div>
+    </div>
+    <div>
+      <div class="script">
         <p>"Block three. Your flow with ethics. Seventeen minutes."</p>
-        <p>"The individual pieces are useful. The real advantage comes when a project, a skill, and an assessment design work inside the same flow. That's what we build in this block."</p>
+        <p>"The individual pieces are useful. The real advantage comes when a project, a skill, and an assessment design work inside the same flow. That's what we build here."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Slide de transición, 20 segundos. El bloque 3 es el más integrativo: conecta todo lo anterior. Anuncia que hay tres temas: la pareja proyecto + skill, el diseño de tareas resistentes a IA, y un flujo trimestral como plantilla. Mantén el ritmo.</div>
       <div class="trans">→ "First: project plus skill. Why the pairing matters."</div>
     </div>
   </article>
 
-  <!-- SLIDE 17: PROYECTO + SKILL -->
+  <!-- SLIDE 18: PROYECTO + SKILL -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 17 / 25 · PROYECTO + SKILL</div>
-      <div class="thumb"><iframe src="./sesion3.html#17" loading="lazy"></iframe></div>
-    </div>
-    <div>
-      <div class="script">
-        <p>"Project plus skill: the pairing. The project holds the stable elements of your course: rubric, guide, bibliography. The skill provides the specific capability you execute on top. Together they form a workstation, not a chat."</p>
-        <p>"Think of it in three layers. Project equals context: it changes little through the term. Skill equals action: the verb you perform again and again with that context. Conversation equals today's case: a specific piece of work that passes through both."</p>
-        <p>"The diagram shows the Microeconomics example: project holds the guide, bibliography, rubric, and instructions with role and tone. Active skill: quiz-from-syllabus. Today's case: 'make a revision quiz on elasticity.' Out it comes in the same format, ready to share."</p>
-        <p>"That combination is what lets you go from raw course material to student-ready content in minutes, consistently, without rebuilding from scratch each time."</p>
-      </div>
-      <div class="acot"><strong>Acotación:</strong> Minuto 30. La metáfora del "puesto de trabajo" funciona bien: no es una conversación de chat, es un entorno de trabajo. Si alguien ya tiene un proyecto de las sesiones anteriores, pueden ver claramente adónde encaja la skill. Usa el diagrama: léelo con la audiencia, columna por columna. 2 minutos máximo.</div>
-      <div class="trans">→ "Now the ethics question: how do you design assessments that AI cannot complete alone?"</div>
-    </div>
-  </article>
-
-  <!-- SLIDE 18: TAREAS RESISTENTES A IA -->
-  <article class="ficha">
-    <div>
-      <div class="ficha-num">SLIDE 18 / 25 · TAREAS RESISTENTES A IA</div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 18 / 23 · PROYECTO + SKILL</div>
       <div class="thumb"><iframe src="./sesion3.html#18" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
-        <p>"Here is the core challenge for any professor using AI tools: if the entire assessment is a text submitted from home, AI passes the course. The solution is not to ban it. The solution is to redesign the assessment so that the part that counts cannot be outsourced."</p>
-        <p>"Six patterns. Oral defence: ten minutes out loud on what was submitted. AI does not sit at the table. Visible drafts: assess the chain of versions and decisions, not just the final product. Classroom data: work with data generated in class or local cases that AI doesn't know."</p>
-        <p>"Critique an AI: ask the student to demolish a text generated by Claude. Justify choices: 'why this method and not that one?', out loud, without notes. Reformulate live: change one parameter on the spot and have them rework it in class."</p>
-        <p>"[click] The useful rule at the bottom: if the submission can be generated entirely by asking Claude, there's a missing piece that AI cannot do for the student. Find that piece and assess it."</p>
+        <p>"Project plus skill: the pairing. The project holds the stable elements of your course: rubric, guide, bibliography. The skill provides the specific capability you execute on top. Together they form a workstation, not a chat."</p>
+        <p>"Three layers. Project equals context: changes little through the term. Skill equals action: the verb you perform again and again with that context. Conversation equals today's case: a specific piece of work that passes through both."</p>
+        <p>"The Microeconomics example: project holds the guide, bibliography, rubric, role and tone. Active skill: quiz-from-syllabus. Today's task: 'make a revision quiz on elasticity.' Out it comes in the same format, ready to share."</p>
+        <p>"That combination takes you from raw course material to student-ready content in minutes, consistently, without rebuilding from scratch each time."</p>
       </div>
-      <div class="acot"><strong>Acotación:</strong> Minuto 32. Este es el slide de mayor impacto institucional del taller. Tómalo con calma. Después de las seis tarjetas, pausa antes de leer la nota. Tecla B para una discusión abierta: "Which of these have you already used or thought about?" La audiencia de profesores suele tener experiencias y preocupaciones concretas aquí. El mini-ex se revela al clic. Tiempo: minuto ~34.</div>
-      <div class="qa"><strong>Posible pregunta:</strong> "Should we tell students when we've generated AI content to show them, or do we pretend it's human-written?" → "Transparency is the better default. 'I asked Claude to draft an answer to this question. Your job is to find what's wrong, missing, or misleading.' That makes the AI visible as a tool and the student's task genuine. It also models the honest use of AI that you want to see from them."</div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 30. La metáfora del "puesto de trabajo" funciona bien: no es una conversación de chat, es un entorno de trabajo. Si alguien ya tiene un proyecto de las sesiones anteriores, pueden ver claramente adónde encaja la skill. Usa el diagrama: léelo con la audiencia, columna por columna. 2 minutos máximo.</div>
+      <div class="trans">→ "Now the ethics question: how do you design assessments AI cannot complete alone?"</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Do I need to set up the project and the skill in the same session, or can I do them separately?" → "Separately is fine. Build the project first if you have one from sessions one or two. Add the skill when it's ready. They connect the moment you open a chat inside the project with the skill active."</div>
     </div>
   </article>
 
-  <!-- SLIDE 19: CHECKLIST: EVALUACIÓN RESISTENTE A IA -->
+  <!-- SLIDE 19: TAREAS RESISTENTES A IA -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 19 / 25 · CHECKLIST: EVALUACIÓN RESISTENTE A IA</div>
+      <div class="ponente javier">Javier</div>
+      <div class="ficha-num">SLIDE 19 / 23 · TAREAS RESISTENTES A IA</div>
       <div class="thumb"><iframe src="./sesion3.html#19" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
-        <p>"The checklist version: five patterns that keep the student's own work in the loop. These are the 'how' behind the previous slide."</p>
-        <p>"Process evidence: ask for drafts, notes, the prompt history. That chain shows who did the thinking. Oral defence: even five minutes changes the accountability completely. Local data: this week's class, your own dataset, a field visit. AI cannot fabricate the specific."</p>
-        <p>"In-class checkpoints: one step produced live, not at home. And the most powerful: critique the AI. Have them mark and improve an AI-generated answer. They learn more from finding the errors than from avoiding the tool entirely."</p>
-        <p>"The callout at the bottom is the policy sentence you can put directly in your syllabus: AI use is permitted if disclosed, and you are responsible for every claim you submit. That's the position that's both honest and teachable."</p>
+        <p>"The core challenge: if the entire assessment is a text submitted from home, AI passes the course. The solution is not to ban it. Redesign so the part that counts cannot be outsourced."</p>
+        <p>"Six patterns. Oral defence: ten minutes out loud. AI does not sit at the table. Visible drafts: assess the chain of versions and decisions, not the final product. Classroom data: work with data generated in class or local cases that AI doesn't know."</p>
+        <p>"Critique an AI: ask the student to demolish a text generated by Claude. Justify choices: 'why this method and not that one?', out loud, without notes. Reformulate live: change one parameter and have them rework it in class."</p>
+        <p>"[click] The rule: if the submission can be generated entirely by asking Claude, there's a missing piece AI cannot do for the student. Find that piece and assess it."</p>
       </div>
-      <div class="acot"><strong>Acotación:</strong> Minuto 36. Rápido: 2 minutos. El callout del pie es concreto y directamente copiable para una guía docente: señálalo. Si alguien pregunta por la política de CUNEF sobre IA, toma nota para seguimiento posterior; no improvises una respuesta institucional en directo.</div>
-      <div class="trans">→ "Let me put it all into a single quarterly template you can take and adapt."</div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 32. Este es el slide de mayor impacto institucional del taller. Tómalo con calma. Después de las seis tarjetas, pausa antes de leer la nota. Tecla B para una discusión abierta: "Which of these have you already used or thought about?" La audiencia de profesores suele tener experiencias y preocupaciones concretas aquí. El mini-ex se revela al clic. Tiempo: minuto ~34.</div>
+      <div class="trans">→ "The checklist version of those six patterns."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Should we tell students when we've generated AI content to show them, or do we pretend it's human-written?" → "Transparency is the better default. 'I asked Claude to draft an answer to this question. Your job is to find what's wrong, missing, or misleading.' That makes the AI visible as a tool and the student's task genuine. It also models the honest use of AI that you want to see from them."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Isn't oral defence too time-consuming for large groups?" → "Five minutes per student changes accountability completely. You don't need a full defence: one targeted question on the submission is enough. It can happen informally at the start of a seminar or as a brief live check. The point is that the student has to know their own work."</div>
     </div>
   </article>
 
-  <!-- SLIDE 20: TU FLUJO DEL TRIMESTRE -->
+  <!-- SLIDE 20: CHECKLIST: EVALUACIÓN RESISTENTE A IA -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 20 / 25 · TU FLUJO DEL TRIMESTRE</div>
+      <div class="ponente javier">Javier</div>
+      <div class="ficha-num">SLIDE 20 / 23 · CHECKLIST: EVALUACIÓN RESISTENTE A IA</div>
       <div class="thumb"><iframe src="./sesion3.html#20" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
-        <p>"Your flow for one term. Three elements, all connected."</p>
-        <p>"One project: your course guide, bibliography, and rubric all in one place. That's where the course lives. One recurring task: a skill for whatever you repeat identically, grading, giving feedback, formatting citations. And one assessment component: something AI cannot solve alone, oral, process, or classroom data."</p>
-        <p>"With those three set up, Claude handles the mechanics. You keep what only you can do: decide and sign off. That's not outsourcing your job; that's redirecting the time you were spending on mechanical work towards what actually deserves your judgement."</p>
-        <p>"The exercise in the next block is building exactly this: one project, one skill, one flow. Concrete enough to start next week."</p>
+        <p>"Five patterns that keep the student's own work in the loop. The 'how' behind the previous slide."</p>
+        <p>"Process evidence: ask for drafts, notes, the prompt history. That chain shows who did the thinking. Oral defence: even five minutes changes accountability. Local data: this week's class, your own dataset, a field visit. AI cannot fabricate the specific."</p>
+        <p>"In-class checkpoints: one step produced live, not at home. And the most powerful: critique the AI. Have them mark and improve an AI-generated answer. They learn more from finding the errors than from avoiding the tool entirely."</p>
+        <p>"The callout is the policy sentence you can put directly in your syllabus: AI use is permitted if disclosed, and you are responsible for every claim you submit."</p>
       </div>
-      <div class="acot"><strong>Acotación:</strong> Minuto 38. Cierre del bloque 3. Lee los tres ítems con calma: son la promesa de lo que se pueden llevar a casa. El callout ("Claude handles the mechanics, you keep what only you can do") es la frase central del taller avanzado: dila con peso. Este slide prepara mentalmente el ejercicio largo que viene a continuación. Minuto ~39.</div>
-      <div class="trans">→ "Block four. Your turn. One hour."</div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 36. Rápido: 2 minutos. El callout del pie es concreto y directamente copiable para una guía docente: señálalo. Si alguien pregunta por la política de CUNEF sobre IA, toma nota para seguimiento posterior; no improvises una respuesta institucional en directo.</div>
+      <div class="trans">→ "Let me put it all into a single quarterly template."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Can we ask students to submit their Claude conversation history as proof of process?" → "Yes. Exporting a conversation as a PDF is straightforward. It shows the prompts and iterations, which reveals how much thinking the student actually did. Pair it with an oral question and the accountability is solid."</div>
     </div>
   </article>
 
-  <!-- SLIDE 21: DIVIDER BLOQUE 4 -->
+  <!-- SLIDE 21: TU FLUJO DEL TRIMESTRE -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 21 / 25 · DIVIDER BLOQUE 4</div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 21 / 23 · TU FLUJO DEL TRIMESTRE</div>
       <div class="thumb"><iframe src="./sesion3.html#21" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
-        <p>"Block four. Your turn. One hour."</p>
-        <p>"You leave with three things: a working custom skill adapted to your course, a quarterly flow you've designed, and a clear head on how to assess without AI running the exam for you. Let's go."</p>
+        <p>"Your flow for one term. Three elements, all connected."</p>
+        <p>"One project: course guide, bibliography, rubric in one place. That's where the course lives. One recurring task: a skill for whatever you repeat identically, grading, feedback, formatting citations. One assessment component: something AI cannot solve alone, oral, process, or classroom data."</p>
+        <p>"With those three set up, Claude handles the mechanics. You keep what only you can do: decide and sign off. That's not outsourcing your job. That's redirecting time from mechanical work to what deserves your judgement."</p>
+        <p>"The exercise in the next block is building exactly this: one project, one skill, one flow. Concrete enough to start next week."</p>
       </div>
-      <div class="acot"><strong>Acotación:</strong> Slide de transición, 15 segundos. Energía: este es el momento en que el trabajo empieza. Avisa de que estarás circulando por la sala. Di que la pantalla puede quedarse en este slide o que pueden avanzar al ejercicio 1. Tecla B para apagar la pantalla mientras trabajan si lo prefieres.</div>
-      <div class="trans">→ "Exercise one: build your own skill. Forty minutes."</div>
+      <div class="acot"><strong>Acotación:</strong> Minuto 38. Cierre del bloque 3. Lee los tres ítems con calma: son la promesa de lo que se pueden llevar a casa. El callout ("Claude handles the mechanics, you keep what only you can do") es la frase central del taller avanzado: dila con peso. Este slide prepara mentalmente el ejercicio largo que viene a continuación. Minuto ~39.</div>
+      <div class="trans">→ "Before we close: two caveats that are non-negotiable at the advanced level."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "How long does it actually take to set up the three elements from scratch?" → "Realistically: a project in five minutes if your files are ready, a skill in twenty to thirty minutes the first time, assessment redesign varies by course. Budget one afternoon the first time. After that, maintenance is five minutes per term."</div>
     </div>
   </article>
 
-  <!-- SLIDE 22: EJERCICIO 1: TU SKILL PROPIA -->
+  <!-- SLIDE 22: CAUTELAS -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 22 / 25 · EJERCICIO 1: TU SKILL PROPIA</div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 22 / 23 · CAUTELAS</div>
       <div class="thumb"><iframe src="./sesion3.html#22" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
-        <p>"First exercise: forty minutes. Three steps. You leave this block with a skill running on your Desktop."</p>
-        <p>"Step one: describe your procedure to Claude. Pick something you do every term, maybe turning a topic into a quiz, or grading against your rubric. Describe the steps in plain language and let Claude draft the SKILL.md. Read it: does it capture what you'd actually do?"</p>
-        <p>"Step two: package and install. Tweak the draft where it's off, save the folder, zip it, upload it in Settings, Capabilities, Skills. Check it appears activated in a new conversation."</p>
-        <p>"Step three: test with real material. Give it an actual topic or file and run it. Did it do what you wanted? Refine the SKILL.md, repackage, test again. The cycle is fast: five minutes per iteration."</p>
-      </div>
-      <div class="acot"><strong>Acotación:</strong> Minuto 40. Circula activamente durante este ejercicio. El paso 1 es donde más gente se traba: "What procedure do I pick?" Si alguien no sabe, pregúntales qué hacen más de cinco veces por cuatrimestre. El paso 2 es donde pueden trabarse con el empaquetado: ten el proceso de compresión y subida en mente para ayudar rápido. Recoge 2-3 skills interesantes para el debrief. Tecla B mientras trabajan.</div>
-      <div class="trans">→ "Last exercise: twenty minutes. Think better and set up the flow."</div>
-    </div>
-  </article>
-
-  <!-- SLIDE 23: EJERCICIO 2: PENSAR + FLUJO -->
-  <article class="ficha">
-    <div>
-      <div class="ficha-num">SLIDE 23 / 25 · EJERCICIO 2: PENSAR + FLUJO</div>
-      <div class="thumb"><iframe src="./sesion3.html#23" loading="lazy"></iframe></div>
-    </div>
-    <div>
-      <div class="script">
-        <p>"Final exercise: twenty minutes. Two steps. The first gets you used to Claude as a critical partner; the second gives you a quarterly plan you can start next week."</p>
-        <p>"Step one: devil's advocate. Take a recent text of your own, an article, a teaching portfolio, a project proposal, and ask Claude to attack it using the template we saw in block two. Keep the sharpest criticism. The goal is finding the weakest point before someone else does."</p>
-        <p>"Step two: design your quarterly flow. On a sheet: which project, which skill, and which AI-resistant assessment component you'll bring to one of your courses next term. Concrete, a single course, ready to start."</p>
-        <p>"It doesn't have to be perfect. It has to be concrete and startable next week. Vague plans don't survive Monday morning."</p>
-      </div>
-      <div class="acot"><strong>Acotación:</strong> Minuto 80. Sigue circulando. El paso 1 (devil's advocate) suele sorprender a quien nunca lo ha intentado: algunas personas van a recibir una crítica más dura de lo esperado. Es bueno: normalízalo. El paso 2 es el deliverable concreto del taller: si alguien se queda en blanco con el flujo, ayúdales a identificar una sola asignatura y una sola tarea recurrente. Reserva los últimos 15 minutos para el debrief. Tecla G durante el debrief para localizar slides que quieran revisar.</div>
-      <div class="trans">→ "Before we close: two caveats that are non-negotiable at the advanced level."</div>
-    </div>
-  </article>
-
-  <!-- SLIDE 24: CAUTELAS -->
-  <article class="ficha">
-    <div>
-      <div class="ficha-num">SLIDE 24 / 25 · CAUTELAS</div>
-      <div class="thumb"><iframe src="./sesion3.html#24" loading="lazy"></iframe></div>
-    </div>
-    <div>
-      <div class="script">
         <p>"Two caveats before you go."</p>
-        <p>"First: the skill drafts, you check. A skill proposes: questions, a correction, a summary. You validate. Especially if it touches real assessment, go through the first batch by hand. Are the questions correct? Are the answers actually right? Is the level fair? The skill speeds up the mechanics; what reaches the student is signed by you."</p>
-        <p>"Second: what goes up, goes up. Sensitive data, active exams, student identities: keep them out. Skills process what you give them. If you'd hesitate to send it by email to a third party, don't give it to the AI either. Anonymise before uploading, and check your faculty's data policy."</p>
-        <p>"The callout captures the positive version of this: a well-designed skill gives you back time. The time that used to go on mechanical work now goes on what actually deserves your judgement."</p>
+        <p>"First: the skill drafts, you check. A skill proposes: questions, a correction, a summary. You validate. Especially for real assessment, go through the first batch by hand. Are the questions correct? Are the answers actually right? Is the level fair? The skill speeds up the mechanics; what reaches the student is signed by you."</p>
+        <p>"Second: what goes in, goes in. Sensitive data, active exams, student identities: keep them out. If you'd hesitate to send it by email to a third party, don't give it to the AI. Anonymise before uploading and check your faculty's data policy."</p>
+        <p>"A well-designed skill gives you back time. The time that used to go on mechanical work now goes on what actually deserves your judgement."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Minuto ~100. Trata este slide con peso institucional: no lo apresures. La caveat 1 (el skill redacta, tú revisas) es la que más necesita énfasis: es fácil bajar la guardia cuando la herramienta funciona bien. La caveat 2 (privacidad) cierra el tema antes de que alguien pregunte. El callout es la nota positiva con la que salir del bloque de cautelas. Si alguien pregunta por la política de datos de la institución, di que lo verifican con su departamento de TI.</div>
       <div class="trans">→ "Last slide: three things you're taking with you."</div>
       <div class="qa"><strong>Posible pregunta:</strong> "What if I build a skill and then Claude updates and breaks it?" → "Skills are plain text files: they don't have code that can break. What can happen is that a new model version interprets the description or instructions slightly differently. If that happens, the fix is the same as always: review the description and sharpen it, or add an example. Your SKILL.md is yours and doesn't change unless you change it."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Does the paid plan offer any data protection guarantee for course content?" → "Anthropic's paid plans include options to opt out of training data use. For institutional guarantees, you need to check whether CUNEF has an enterprise agreement with Anthropic. If in doubt, anonymise the content before uploading: that protects you regardless of the plan."</div>
     </div>
   </article>
 
-  <!-- SLIDE 25: CIERRE -->
+  <!-- SLIDE 23: CIERRE -->
   <article class="ficha">
     <div>
-      <div class="ficha-num">SLIDE 25 / 25 · CIERRE</div>
-      <div class="thumb"><iframe src="./sesion3.html#25" loading="lazy"></iframe></div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 23 / 23 · CIERRE</div>
+      <div class="thumb"><iframe src="./sesion3.html#23" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
         <p>"Three things you're taking home today."</p>
-        <p>"Your own skill: adapted to your course, running on your Desktop, doing a task you used to do manually every time. A critical interlocutor: for papers, defences, and class preparation, Claude pushing back on your ideas instead of just validating them. And a flow with ethics: project, skill, and an assessment component AI can't complete alone, all fitted together."</p>
-        <p>"What this session deliberately left out: Claude in the terminal. Claude Code, agents, sub-agents, MCP, the API. For those who want to automate and build tools at a deeper level, that's a future dedicated session."</p>
-        <p>"Thank you. Before you go: does anyone want to share the skill they built today? And if your skill isn't working yet, stay for five minutes and we'll fix it together. The floor is open."</p>
+        <p>"Your own skill: adapted to your course, running on your Desktop, doing a task you used to do manually. A critical interlocutor: for papers, defences, and class prep, Claude pushing back instead of just validating. A flow with ethics: project, skill, and an assessment component AI can't complete alone, all fitted together."</p>
+        <p>"What we deliberately left out: Claude in the terminal. Claude Code, agents, sub-agents, MCP, the API. For those who want to automate at a deeper level, that's a future dedicated session."</p>
+        <p>"Four exercises are waiting: do them now or tonight. If your skill isn't working, stay five minutes and we'll fix it together. Thank you. The floor is open."</p>
       </div>
-      <div class="acot"><strong>Acotación:</strong> Minuto ~105-110. Lee los tres ítems del takeaway lentamente: son la promesa cumplida de la agenda. La mención de lo que queda fuera (terminal, Claude Code) gestiona expectativas y planta la semilla de la siguiente sesión. Antes de cerrar, verifica que cada persona ha guardado o tiene acceso a su skill: ese es el entregable concreto. Tecla G durante el Q&A final para localizar cualquier slide.</div>
+      <div class="acot"><strong>Acotación:</strong> Minuto ~105-110. Lee los tres ítems del takeaway lentamente: son la promesa cumplida de la agenda. El botón de práctica en el slide dice ahora "Time to practice" y los ejercicios son "for now", no "for this week": ajusta el tono al presente, son para hacer aquí o en casa inmediatamente. La mención de lo que queda fuera (terminal, Claude Code) gestiona expectativas y planta la semilla de la siguiente sesión. Antes de cerrar, verifica que cada persona ha guardado o tiene acceso a su skill. Tecla G durante el Q&A final para localizar cualquier slide.</div>
       <div class="trans">→ (Fin de la sesión 3)</div>
       <div class="qa"><strong>Posible pregunta:</strong> "Is there a way to share skills with colleagues, or does everyone have to build their own?" → "Skills aren't shared automatically: each person installs them individually in their own account. But the SKILL.md file is just a text file, so you can send it to a colleague by email or a shared folder. They save it in a folder, zip it, and upload it exactly as you did. A well-built skill that works for you will work for a colleague in the same faculty with the same rubric and norms."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Where do I start tomorrow?" → "Open Claude with your skill active and use it for the first real task you'd normally do manually. Grade one submission, generate one quiz, digest one paper. That first real run is the habit."</div>
     </div>
   </article>
+
+  <!-- RECOPILATORIO FINAL: TODAS LAS POSIBLES PREGUNTAS -->
+  <section class="qa-final">
+    <h2>Todas las posibles preguntas</h2>
+    <div class="sub">Recopilatorio para el Q&amp;A final. Agrupadas por bloque, con la slide de origen.</div>
+
+    <h3>Bloque 1 · Custom skills: qué son, cómo se instalan y cómo se construyen (slides 3–11)</h3>
+    <dl>
+      <dt>Do we need to have attended the previous sessions? <span class="src">slide 2</span></dt>
+      <dd>No, but it helps. The core concepts from sessions one and two are baked into block one here. If you know what a Project is, you're ahead. If not, the first exercise brings you up to speed.</dd>
+      <dt>Is this only for Claude Desktop, or does it work on claude.ai in the browser? <span class="src">slide 4</span></dt>
+      <dd>Skills work in claude.ai too, not just Desktop. You upload the zipped folder in Settings, under Capabilities. The skills are then available in any conversation. The session focuses on Desktop because that's where most people will use them, but the install is the same in the browser.</dd>
+      <dt>Can a skill read files I haven't uploaded yet? <span class="src">slide 4</span></dt>
+      <dd>No. A skill tells Claude how to process whatever you give it in that conversation. The files are still your responsibility to attach. The skill handles the procedure; you provide the material.</dd>
+      <dt>If I already have a project, do I still need a skill? <span class="src">slide 5</span></dt>
+      <dd>Yes, if you have a repeatable procedure. The project holds context; the skill provides the action. Without a skill, you still have to describe the procedure in each chat. With a skill, you just say 'grade this' and it knows how.</dd>
+      <dt>When will we get a session on agents? <span class="src">slide 6</span></dt>
+      <dd>That's planned for a future session. It requires the terminal and Claude Code, which go beyond Desktop. For now, a well-built skill covers most of what a teaching workflow needs.</dd>
+      <dt>Can I build a skill for something not on the menu? <span class="src">slide 7</span></dt>
+      <dd>Absolutely. The six are starting points, not limits. Any procedure you repeat identically is a candidate. If you can write the steps clearly enough to brief a new assistant, you can write a skill.</dd>
+      <dt>What if the Skills menu still doesn't appear after enabling the capabilities? <span class="src">slide 8</span></dt>
+      <dd>Log out and back in, or restart the Desktop app. The capabilities toggle sometimes needs a session restart to take effect. If it still doesn't show, check that both code execution and file creation are on, not just one.</dd>
+      <dt>How long should the description be? <span class="src">slide 9</span></dt>
+      <dd>Short and precise: one or two sentences that name the exact situation. Long vague descriptions cause the skill to over-trigger or miss. Think of it as a trigger condition, not a summary: 'use this skill when the user asks to generate practice exercises on a topic from attached course material.'</dd>
+      <dt>Does the example in the skill have to be a real solved problem? <span class="src">slide 9</span></dt>
+      <dd>It should be realistic and at the exact level you want. A sketch is fine. The point is that Claude sees the output shape once, and then replicates it. One clear example beats three paragraphs of instructions.</dd>
+      <dt>What if Claude's draft of the SKILL.md is too long or too vague? <span class="src">slide 10</span></dt>
+      <dd>Edit it. The file is just text. Cut any step that duplicates another. Replace vague instructions with one clear sentence. Then re-zip and reinstall. The whole cycle takes under two minutes once you've done it once.</dd>
+      <dt>Can I have multiple skills installed at the same time? <span class="src">slide 11</span></dt>
+      <dd>Yes, you can install as many as you want. They all live in Settings, Capabilities, Skills, and you can enable or disable each one individually. Claude reads all active skills and decides which applies based on the descriptions. If two skills seem relevant, it will usually pick the more specific one.</dd>
+      <dt>If I update the SKILL.md file, do I need to reinstall it? <span class="src">slide 11</span></dt>
+      <dd>Yes. Delete the old skill from Settings, re-zip the updated folder, and upload it again. The new version applies to all conversations you open after that. It takes about a minute.</dd>
+    </dl>
+
+    <h3>Bloque 2 · Claude como interlocutor crítico: devil's advocate, tribunal simulado y contraste de argumentos (slides 12–16)</h3>
+    <dl>
+      <dt>What if the critique Claude gives is too generic? <span class="src">slide 13</span></dt>
+      <dd>Add context: the journal you're targeting, the methodology you used, the specific claim you're worried about. The more specific the target, the sharper the objection. If it's still vague, ask: 'Give me the one objection that would get this rejected at peer review.'</dd>
+      <dt>Won't Claude just tell me what I want to hear even when I ask for criticism? <span class="src">slide 14</span></dt>
+      <dd>By default, yes. That's why you have to forbid softening explicitly. 'Do not add diplomatic qualifications. Identify the fatal flaw.' Each time you add a constraint, the critique sharpens. It needs permission to be harsh.</dd>
+      <dt>Can I use the simulated panel for students preparing their TFG defence? <span class="src">slide 15</span></dt>
+      <dd>Exactly the use case. Share the template with students and tell them to run a simulated session the night before. They define the three panel roles based on who will actually be on their committee. Ten minutes of practice changes what they walk in with.</dd>
+      <dt>Is Claude good enough at contrasting arguments to be actually useful, or does it just repeat Wikipedia? <span class="src">slide 16</span></dt>
+      <dd>For well-established academic debates it goes considerably beyond Wikipedia: it can articulate the underlying assumptions, the evidence each side invokes, and the logical structure of each argument. For very specialist or recent debates in a narrow subfield, paste the key papers yourself so it works from primary material.</dd>
+      <dt>What if Claude refuses to defend one of the positions because it considers it too extreme? <span class="src">slide 16</span></dt>
+      <dd>Reframe it: 'You are a scholar writing the strongest possible academic defence of this position. Set aside your own views.' Claude responds to role framing. For genuinely extreme positions that violate ethics, it will decline; for legitimate academic debates, that frame unlocks the critique.</dd>
+    </dl>
+
+    <h3>Bloque 3 · Tu flujo con ética: proyecto + skill, evaluación resistente a IA y flujo trimestral (slides 17–23)</h3>
+    <dl>
+      <dt>Do I need to set up the project and the skill in the same session? <span class="src">slide 18</span></dt>
+      <dd>Separately is fine. Build the project first if you have one from sessions one or two. Add the skill when it's ready. They connect the moment you open a chat inside the project with the skill active.</dd>
+      <dt>Should we tell students when we've generated AI content to show them? <span class="src">slide 19</span></dt>
+      <dd>Transparency is the better default. 'I asked Claude to draft an answer to this question. Your job is to find what's wrong, missing, or misleading.' That makes the AI visible as a tool and the student's task genuine. It also models the honest use of AI that you want to see from them.</dd>
+      <dt>Isn't oral defence too time-consuming for large groups? <span class="src">slide 19</span></dt>
+      <dd>Five minutes per student changes accountability completely. You don't need a full defence: one targeted question on the submission is enough. It can happen informally at the start of a seminar or as a brief live check. The point is that the student has to know their own work.</dd>
+      <dt>Can we ask students to submit their Claude conversation history as proof of process? <span class="src">slide 20</span></dt>
+      <dd>Yes. Exporting a conversation as a PDF is straightforward. It shows the prompts and iterations, which reveals how much thinking the student actually did. Pair it with an oral question and the accountability is solid.</dd>
+      <dt>How long does it take to set up the three elements from scratch? <span class="src">slide 21</span></dt>
+      <dd>Realistically: a project in five minutes if your files are ready, a skill in twenty to thirty minutes the first time, assessment redesign varies by course. Budget one afternoon the first time. After that, maintenance is five minutes per term.</dd>
+      <dt>What if I build a skill and then Claude updates and breaks it? <span class="src">slide 22</span></dt>
+      <dd>Skills are plain text files: they don't have code that can break. What can happen is that a new model version interprets the description or instructions slightly differently. If that happens, review the description and sharpen it, or add an example. Your SKILL.md is yours and doesn't change unless you change it.</dd>
+      <dt>Does the paid plan offer any data protection guarantee for course content? <span class="src">slide 22</span></dt>
+      <dd>Anthropic's paid plans include options to opt out of training data use. For institutional guarantees, check whether CUNEF has an enterprise agreement with Anthropic. If in doubt, anonymise the content before uploading: that protects you regardless of the plan.</dd>
+      <dt>Is there a way to share skills with colleagues? <span class="src">slide 23</span></dt>
+      <dd>Skills aren't shared automatically: each person installs them individually. But the SKILL.md file is just a text file, so you can send it by email or shared folder. They save it in a folder, zip it, and upload it exactly as you did. A well-built skill that works for you will work for a colleague with the same rubric and norms.</dd>
+      <dt>Where do I start tomorrow? <span class="src">slide 23</span></dt>
+      <dd>Open Claude with your skill active and use it for the first real task you'd normally do manually. Grade one submission, generate one quiz, digest one paper. That first real run is the habit.</dd>
+    </dl>
+  </section>
 
 </body>
 </html>

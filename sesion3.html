@@ -7,6 +7,11 @@
         "data-lang",
         localStorage.getItem("cunef-lang") || "en",
       );
+      // Embebido como miniatura (iframe en notas3.html): marca el documento para
+      // que el CSS de impresión muestre solo la slide activa, no todas.
+      if (window.self !== window.top) {
+        document.documentElement.setAttribute("data-embed", "");
+      }
     </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title
@@ -28,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20260614c" />
+    <link rel="stylesheet" href="./styles.css?v=20260615a" />
   </head>
   <body>
     <img
@@ -1516,6 +1521,119 @@
       </section>
 
       <!-- ============================================================== -->
+      <!-- 10b — MEDIR LA CALIDAD DE UNA TRADUCCIÓN -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Medir traducciones">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">02 · Trust, but measure</span
+          ><span class="kicker lx" lang="es">02 · Fíate, pero mide</span>
+          <h2 class="h2 lx" lang="en">
+            Is the translation<br />actually <em>good</em>?
+          </h2>
+          <h2 class="h2 lx" lang="es">
+            ¿Es <em>buena</em> de verdad<br />la traducción?
+          </h2>
+          <p class="lead lx" lang="en">
+            Claude translates fluently, which is exactly why a wrong term reads
+            as confidently as a right one. Same skeptical stance as before, now
+            on its own output: four ways to measure quality before you rely on
+            it.
+          </p>
+          <p class="lead lx" lang="es">
+            Claude traduce con fluidez, y por eso un término equivocado suena
+            igual de seguro que uno correcto. La misma actitud escéptica de
+            antes, ahora sobre su propia salida: cuatro formas de medir la
+            calidad antes de fiarte.
+          </p>
+          <div class="files-grid">
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">BACK</span
+              ><span class="file-ico lx" lang="es">VUELTA</span>
+              <h3 class="lx" lang="en">Back-translation</h3>
+              <h3 class="lx" lang="es">Retrotraducción</h3>
+              <p class="lx" lang="en">
+                Translate it back and compare with the original. Drift shows up
+                fast.
+              </p>
+              <p class="lx" lang="es">
+                Tradúcela de vuelta y compárala con el original. La desviación
+                salta enseguida.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">JUDGE</span
+              ><span class="file-ico lx" lang="es">JUEZ</span>
+              <h3 class="lx" lang="en">AI as judge</h3>
+              <h3 class="lx" lang="es">IA como juez</h3>
+              <p class="lx" lang="en">
+                Another model scores fidelity, fluency and terminology against a
+                rubric.
+              </p>
+              <p class="lx" lang="es">
+                Otro modelo puntúa fidelidad, fluidez y terminología con una
+                rúbrica.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">HUMAN</span
+              ><span class="file-ico lx" lang="es">HUMANO</span>
+              <h3 class="lx" lang="en">Human review</h3>
+              <h3 class="lx" lang="es">Revisión humana</h3>
+              <p class="lx" lang="en">
+                A sample plus a rubric and an expert eye for the high-stakes
+                parts.
+              </p>
+              <p class="lx" lang="es">
+                Una muestra con rúbrica y ojo experto para lo que más pesa.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">METRICS</span
+              ><span class="file-ico lx" lang="es">MÉTRICAS</span>
+              <h3 class="lx" lang="en">Automatic metrics</h3>
+              <h3 class="lx" lang="es">Métricas automáticas</h3>
+              <p class="lx" lang="en">
+                COMET or chrF when the volume is too large to read by hand.
+              </p>
+              <p class="lx" lang="es">
+                COMET o chrF cuando el volumen es demasiado para leerlo a mano.
+              </p>
+            </div>
+          </div>
+          <p class="note lx" lang="en">
+            Pick by stakes: back-translation for a quick check, human review for
+            anything published, metrics only at scale.
+          </p>
+          <p class="note lx" lang="es">
+            Elige por lo que está en juego: retrotraducción para una comprobación
+            rápida, revisión humana para lo que se publica, métricas solo a gran
+            escala.
+          </p>
+          <div class="mini-ex">
+            <span class="mini-ex-label lx" lang="en">Example</span
+            ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
+            <p class="lx" lang="en">
+              This very course is bilingual. Before publishing the Spanish
+              slides, the team back-translates a sample to English and has Claude
+              judge each pair against a three-point rubric: fidelity, fluency,
+              and whether the field's terminology is right. A finance term
+              rendered as a literal cognate instead of the established Spanish
+              one is caught here, not by a student in class.
+            </p>
+            <p class="lx" lang="es">
+              Este mismo curso es bilingüe. Antes de publicar las slides en
+              español, el equipo retrotraduce una muestra al inglés y pide a
+              Claude que juzgue cada par con una rúbrica de tres puntos:
+              fidelidad, fluidez y si la terminología del campo es la correcta.
+              Un término financiero traducido como calco literal en vez de por
+              el término asentado en español se detecta aquí, no por un alumno en
+              clase.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
       <!-- 11 — DIVIDER BLOQUE 3 -->
       <!-- ============================================================== -->
       <section class="slide slide-divider" data-title="Bloque 3">
@@ -2071,6 +2189,195 @@
             Una skill bien diseñada te <em>devuelve tiempo</em>: el que antes se
             iba en la parte mecánica, ahora va a lo que sí merece tu criterio.
           </blockquote>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 18b — GOBERNANZA Y RGPD (COMPLETO) -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Gobernanza y RGPD">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">Before we close · governance</span
+          ><span class="kicker lx" lang="es">Antes de cerrar · gobernanza</span>
+          <h2 class="h2 lx" lang="en">The compliance<br />you can cite.</h2>
+          <h2 class="h2 lx" lang="es">El cumplimiento<br />que puedes citar.</h2>
+          <p class="lead lx" lang="en">
+            Beyond «don't upload student data», here is what backs an
+            institutional rollout under the GDPR: the facts a department needs
+            before adopting Claude.
+          </p>
+          <p class="lead lx" lang="es">
+            Más allá de «no subas datos de alumnos», esto es lo que respalda una
+            adopción institucional bajo el RGPD: los datos que un departamento
+            necesita antes de adoptar Claude.
+          </p>
+          <div class="files-grid">
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">TRAINING</span
+              ><span class="file-ico lx" lang="es">ENTRENO</span>
+              <h3 class="lx" lang="en">No training</h3>
+              <h3 class="lx" lang="es">Sin entrenamiento</h3>
+              <p class="lx" lang="en">
+                Team / Enterprise / Education are excluded automatically.
+                Individual Free / Pro may be used for training unless you opt
+                out in settings.
+              </p>
+              <p class="lx" lang="es">
+                Team / Enterprise / Education quedan excluidos por defecto. Free
+                / Pro individual sí, salvo que lo desactives.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">RETENTION</span
+              ><span class="file-ico lx" lang="es">RETENCIÓN</span>
+              <h3 class="lx" lang="en">Retention</h3>
+              <h3 class="lx" lang="es">Retención</h3>
+              <p class="lx" lang="en">
+                Data deleted about 30 days after you delete the conversation or
+                the contract ends.
+              </p>
+              <p class="lx" lang="es">
+                Datos borrados ~30 días tras eliminar la conversación o terminar
+                el contrato.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">EU</span
+              ><span class="file-ico lx" lang="es">UE</span>
+              <h3 class="lx" lang="en">EU transfers</h3>
+              <h3 class="lx" lang="es">Transferencias UE</h3>
+              <p class="lx" lang="en">
+                No EU servers by default; US transfers under SCCs. Anthropic
+                Ireland, Ltd is the EEA entity.
+              </p>
+              <p class="lx" lang="es">
+                Sin servidores UE por defecto; transferencias a EE.UU. con SCCs.
+                Anthropic Ireland, Ltd es la entidad para el EEE.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">DPA</span
+              ><span class="file-ico lx" lang="es">DPA</span>
+              <h3 class="lx" lang="en">Data processing</h3>
+              <h3 class="lx" lang="es">Contrato de datos</h3>
+              <p class="lx" lang="en">
+                Signable DPA: Anthropic as processor, you as controller. Breach
+                notice within 48 h and a published subprocessor list.
+              </p>
+              <p class="lx" lang="es">
+                DPA firmable: Anthropic como encargado, tú como responsable.
+                Aviso de brechas en 48 h y lista de subprocesadores publicada.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">CERTS</span
+              ><span class="file-ico lx" lang="es">CERTS</span>
+              <h3 class="lx" lang="en">Certifications</h3>
+              <h3 class="lx" lang="es">Certificaciones</h3>
+              <p class="lx" lang="en">
+                SOC 2 Type II, ISO 27001:2022 and ISO 42001:2023 (AI
+                management).
+              </p>
+              <p class="lx" lang="es">
+                SOC 2 Tipo II, ISO 27001:2022 e ISO 42001:2023 (gestión de IA).
+              </p>
+            </div>
+          </div>
+          <p class="note lx" lang="en">
+            Even with all this, the duty stays with you: no personal student
+            data without a legal basis. The printable reference is in
+            <a href="./guia.html#privacidad">the guide → Privacy &amp; GDPR</a>.
+          </p>
+          <p class="note lx" lang="es">
+            Aun con todo esto, el deber sigue siendo tuyo: nada de datos
+            personales de alumnos sin base legal. La referencia para imprimir
+            está en
+            <a href="./guia.html#privacidad">la guía → Privacidad y RGPD</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 18c — CLAUDE COWORK (VISTAZO ADELANTE) -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Claude Cowork">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">A glimpse ahead</span
+          ><span class="kicker lx" lang="es">Un vistazo adelante</span>
+          <h2 class="h2 lx" lang="en">
+            When Claude stops chatting<br />and starts <em>doing</em>.
+          </h2>
+          <h2 class="h2 lx" lang="es">
+            Cuando Claude deja de chatear<br />y se pone a <em>hacer</em>.
+          </h2>
+          <p class="lead lx" lang="en">
+            <strong>Claude Cowork</strong> is the agentic step: you describe an
+            outcome, step away, and come back to finished work. Worth knowing it
+            exists, with a clear line between what's confirmed and what we're
+            extrapolating.
+          </p>
+          <p class="lead lx" lang="es">
+            <strong>Claude Cowork</strong> es el paso agéntico: describes un
+            resultado, te apartas y vuelves con el trabajo terminado. Conviene
+            saber que existe, con una línea clara entre lo confirmado y lo que
+            extrapolamos.
+          </p>
+          <div class="limit-grid">
+            <article class="limit-card">
+              <span class="limit-num">①</span>
+              <h3 class="lx" lang="en">What's confirmed</h3>
+              <h3 class="lx" lang="es">Lo confirmado</h3>
+              <p class="lx" lang="en">
+                Available now on Claude Desktop (macOS / Windows), on paid plans.
+                It runs locally in an isolated VM, working on the files you allow
+                and your MCP connectors.
+              </p>
+              <p class="lx" lang="es">
+                Disponible ya en Claude Desktop (macOS / Windows), en planes de
+                pago. Corre local en una VM aislada, trabajando sobre los
+                archivos que autorices y tus conectores MCP.
+              </p>
+              <p class="limit-fix lx" lang="en">
+                <strong>In short:</strong> it executes multi-step tasks, it
+                doesn't just answer.
+              </p>
+              <p class="limit-fix lx" lang="es">
+                <strong>En corto:</strong> ejecuta tareas de varios pasos, no
+                solo responde.
+              </p>
+            </article>
+            <article class="limit-card">
+              <span class="limit-num">②</span>
+              <h3 class="lx" lang="en">For teaching: our guess</h3>
+              <h3 class="lx" lang="es">Para docencia: suposición nuestra</h3>
+              <p class="lx" lang="en">
+                Plausibly: organise a folder of submissions, batch-process
+                feedback, assemble a class pack. But Anthropic does not market
+                Cowork for education.
+              </p>
+              <p class="lx" lang="es">
+                Plausiblemente: organizar una carpeta de entregas, procesar
+                feedback en lote, montar un dosier de clase. Pero Anthropic no lo
+                promociona para educación.
+              </p>
+              <p class="limit-fix lx" lang="en">
+                <strong>Caution:</strong> treat these as a glimpse ahead, not an
+                official use; test before trusting.
+              </p>
+              <p class="limit-fix lx" lang="es">
+                <strong>Cautela:</strong> trátalo como un vistazo adelante, no un
+                uso oficial; pruébalo antes de fiarte.
+              </p>
+            </article>
+          </div>
+          <p class="note lx" lang="en">
+            And the rule from day one still holds: it acts on your files, so keep
+            sensitive and personal data out.
+          </p>
+          <p class="note lx" lang="es">
+            Y sigue valiendo la regla del primer día: actúa sobre tus archivos,
+            así que mantén fuera los datos sensibles y personales.
+          </p>
         </div>
       </section>
 

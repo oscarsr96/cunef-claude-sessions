@@ -300,6 +300,12 @@ body::before {
   font-style: italic;
 }
 
+.note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2059,6 +2065,14 @@ body::before {
   .slide:last-child {
     page-break-after: auto;
     break-after: auto;
+  }
+
+  /* Cuando el deck va embebido como miniatura (iframe en notas*.html), al
+     imprimir el documento padre estos iframes también entran en media print y
+     la regla de arriba haría VISIBLES todas las slides: cada miniatura mostraría
+     la portada. Embebido, mantenemos solo la slide activa (la del hash #N). */
+  html[data-embed] .slide:not(.active) {
+    display: none !important;
   }
 
   /* Logo CUNEF fijo en la esquina superior izquierda de cada página impresa.

@@ -7,6 +7,11 @@
         "data-lang",
         localStorage.getItem("cunef-lang") || "en",
       );
+      // Embebido como miniatura (iframe en notas.html): marca el documento para
+      // que el CSS de impresión muestre solo la slide activa, no todas.
+      if (window.self !== window.top) {
+        document.documentElement.setAttribute("data-embed", "");
+      }
     </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title
@@ -28,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20260614c" />
+    <link rel="stylesheet" href="./styles.css?v=20260615a" />
   </head>
   <body>
     <img
@@ -667,6 +672,117 @@
               decisiones clave y explica el razonamiento de cada una en lenguaje
               claro para estudiantes de máster." Una conversación, listo para
               usar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 03b — CLAUDE VS CHATGPT -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Claude vs ChatGPT">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">01 · Honest comparison</span
+          ><span class="kicker lx" lang="es">01 · Comparativa honesta</span>
+          <h2 class="h2 lx" lang="en">
+            It is not the only AI.<br />Here is where it stands out.
+          </h2>
+          <h2 class="h2 lx" lang="es">
+            No es la única IA.<br />Aquí es donde destaca.
+          </h2>
+          <div class="compare">
+            <div class="compare-col">
+              <h3 class="compare-h">Claude</h3>
+              <p class="compare-p lx" lang="en">
+                Stronger when the work is <em>long, written and careful</em>.
+              </p>
+              <p class="compare-p lx" lang="es">
+                Mejor cuando el trabajo es <em>largo, escrito y cuidadoso</em>.
+              </p>
+              <ul class="compare-list">
+                <li class="lx" lang="en">
+                  Long context: dozens of documents at once.
+                </li>
+                <li class="lx" lang="es">
+                  Contexto largo: decenas de documentos a la vez.
+                </li>
+                <li class="lx" lang="en">Structured academic writing.</li>
+                <li class="lx" lang="es">Redacción académica estructurada.</li>
+                <li class="lx" lang="en">
+                  Follows long, detailed instructions.
+                </li>
+                <li class="lx" lang="es">
+                  Sigue instrucciones largas y detalladas.
+                </li>
+                <li class="lx" lang="en">
+                  Tends to say «I don't know» before inventing.
+                </li>
+                <li class="lx" lang="es">
+                  Tiende a decir «no lo sé» antes que inventar.
+                </li>
+                <li class="lx" lang="en">Projects as a permanent workspace.</li>
+                <li class="lx" lang="es">Proyectos como espacio permanente.</li>
+              </ul>
+            </div>
+            <div class="compare-divider" aria-hidden="true"></div>
+            <div class="compare-col">
+              <h3 class="compare-h">ChatGPT</h3>
+              <p class="compare-p lx" lang="en">
+                Stronger when you need <em>images, voice or media</em>.
+              </p>
+              <p class="compare-p lx" lang="es">
+                Mejor cuando necesitas <em>imágenes, voz o multimedia</em>.
+              </p>
+              <ul class="compare-list">
+                <li class="lx" lang="en">Generating images from text.</li>
+                <li class="lx" lang="es">Generar imágenes a partir de texto.</li>
+                <li class="lx" lang="en">
+                  Native voice mode, spoken conversation.
+                </li>
+                <li class="lx" lang="es">
+                  Modo de voz nativo, conversación hablada.
+                </li>
+                <li class="lx" lang="en">Full multimodality: audio and video.</li>
+                <li class="lx" lang="es">
+                  Multimodalidad completa: audio y vídeo.
+                </li>
+                <li class="lx" lang="en">
+                  Large ecosystem of GPTs and plugins.
+                </li>
+                <li class="lx" lang="es">
+                  Gran ecosistema de GPTs y extensiones.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <blockquote class="callout">
+            <span class="lx" lang="en"
+              >Day to day the differences are <em>marginal</em>: both write,
+              summarise and translate very well. Choose by the task, not by
+              camp.</span
+            ><span class="lx" lang="es"
+              >En el día a día las diferencias son <em>marginales</em>: las dos
+              escriben, resumen y traducen muy bien. Elige por la tarea, no por
+              bando.</span
+            >
+          </blockquote>
+          <div class="mini-ex">
+            <span class="mini-ex-label lx" lang="en">Example</span
+            ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
+            <p class="lx" lang="en">
+              For a literature review, a researcher uploads thirty papers and
+              asks Claude to compare their methodologies: that volume of text in
+              one conversation is where it is strongest. The week before,
+              designing a poster for the research seminar, she used ChatGPT to
+              generate the cover image. Each tool for what it does best.
+            </p>
+            <p class="lx" lang="es">
+              Para una revisión de literatura, una investigadora sube treinta
+              artículos y pide a Claude que compare sus metodologías: ese volumen
+              de texto en una conversación es donde más rinde. La semana
+              anterior, diseñando un póster para el seminario de investigación,
+              usó ChatGPT para generar la imagen de portada. Cada herramienta
+              para lo suyo.
             </p>
           </div>
         </div>
@@ -1443,6 +1559,121 @@
       </section>
 
       <!-- ============================================================== -->
+      <!-- 15b — QUÉ SUBIR Y QUÉ NO (RGPD) -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Qué subir y qué no">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">03 · Privacy / GDPR</span
+          ><span class="kicker lx" lang="es">03 · Privacidad / RGPD</span>
+          <h2 class="h2 lx" lang="en">
+            What to upload...<br />and what <em>not</em>.
+          </h2>
+          <h2 class="h2 lx" lang="es">Qué subir...<br />y qué <em>no</em>.</h2>
+          <p class="lead lx" lang="en">
+            On Education plans Anthropic does not train on your data and deletes
+            it about 30 days after you remove a conversation; transfers to the
+            US are covered by Standard Contractual Clauses. Even so, the GDPR
+            still binds you: do not upload students' personal data without a
+            legal basis.
+          </p>
+          <p class="lead lx" lang="es">
+            En los planes de Education, Anthropic no entrena con vuestros datos y
+            los borra unos 30 días después de eliminar la conversación; las
+            transferencias a EE.UU. se cubren con Cláusulas Contractuales
+            Estándar. Aun así, el RGPD te obliga: no subas datos personales de
+            alumnos sin base legal.
+          </p>
+          <div class="two-col">
+            <div class="vs-card vs-is">
+              <span class="vs-tag lx" lang="en">Safe to upload</span
+              ><span class="vs-tag lx" lang="es">Puedes subir</span>
+              <ul>
+                <li class="lx" lang="en">
+                  Papers, chapters, public regulations.
+                </li>
+                <li class="lx" lang="es">Papers, capítulos, normativa pública.</li>
+                <li class="lx" lang="en">Your own notes and course guides.</li>
+                <li class="lx" lang="es">Tus apuntes y guías docentes.</li>
+                <li class="lx" lang="en">
+                  Already anonymised or aggregated data.
+                </li>
+                <li class="lx" lang="es">Datos ya anonimizados o agregados.</li>
+                <li class="lx" lang="en">
+                  Material you authored or that is public.
+                </li>
+                <li class="lx" lang="es">
+                  Material del que eres autor o es público.
+                </li>
+              </ul>
+            </div>
+            <div class="vs-card vs-isnt">
+              <span class="vs-tag lx" lang="en">Anonymise or keep out</span
+              ><span class="vs-tag lx" lang="es">Anonimiza o no lo subas</span>
+              <ul>
+                <li class="lx" lang="en">
+                  Exams or papers with student names or ID numbers.
+                </li>
+                <li class="lx" lang="es">
+                  Exámenes o trabajos con nombre o DNI de alumnos.
+                </li>
+                <li class="lx" lang="en">
+                  Personal data: emails, records, identified grades.
+                </li>
+                <li class="lx" lang="es">
+                  Datos personales: correos, expedientes, notas identificadas.
+                </li>
+                <li class="lx" lang="en">
+                  Confidential institutional information.
+                </li>
+                <li class="lx" lang="es">Información confidencial del centro.</li>
+                <li class="lx" lang="en">
+                  Any sensitive data without a legal basis.
+                </li>
+                <li class="lx" lang="es">
+                  Cualquier dato sensible sin base legal.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <blockquote class="callout">
+            <span class="lx" lang="en"
+              >Quick rule: if you would not send it by email to a third party, do
+              not give it to the AI.</span
+            ><span class="lx" lang="es"
+              >Regla rápida: si no lo enviarías por correo a un tercero, no se lo
+              des a la IA.</span
+            >
+          </blockquote>
+          <p class="note lx" lang="en">
+            The full version (no-training, DPA, EU residency, certifications) is
+            in the reference guide →
+            <a href="./guia.html#privacidad">Privacy &amp; GDPR</a>.
+          </p>
+          <p class="note lx" lang="es">
+            La versión completa (no-entrenamiento, DPA, residencia UE,
+            certificaciones) está en la guía de referencia →
+            <a href="./guia.html#privacidad">Privacidad y RGPD</a>.
+          </p>
+          <div class="mini-ex">
+            <span class="mini-ex-label lx" lang="en">Example</span
+            ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
+            <p class="lx" lang="en">
+              Before asking Claude for feedback on Financial Accounting exam
+              answers, a professor replaces each name with "Student 1, Student
+              2..." in the Word file and deletes ID numbers. Two minutes of
+              cleaning, and what reaches the AI carries no personal data.
+            </p>
+            <p class="lx" lang="es">
+              Antes de pedirle a Claude feedback sobre respuestas de un examen de
+              Contabilidad Financiera, un profesor sustituye cada nombre por
+              "Alumno 1, Alumno 2..." en el Word y borra los DNI. Dos minutos de
+              limpieza, y lo que llega a la IA no lleva ningún dato personal.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
       <!-- 17 — TRANSICIÓN PROYECTOS -->
       <!-- ============================================================== -->
       <section class="slide slide-divider" data-title="Bloque 4">
@@ -1559,61 +1790,46 @@
       </section>
 
       <!-- ============================================================== -->
-      <!-- 19b — PRIVACIDAD Y CRITERIO -->
+      <!-- 19b — EL CRITERIO ES TUYO -->
       <!-- ============================================================== -->
-      <section class="slide" data-title="Privacidad y criterio">
+      <section class="slide" data-title="El criterio es tuyo">
         <div class="slide-inner">
           <span class="kicker lx" lang="en">Before we close</span
           ><span class="kicker lx" lang="es">Antes de cerrar</span>
           <h2 class="h2 lx" lang="en">
-            Two cautions<br />that are non-negotiable.
+            The judgement<br />is <em>yours</em>.
           </h2>
-          <h2 class="h2 lx" lang="es">Dos cautelas<br />que no se negocian.</h2>
-          <div class="limit-grid">
-            <article class="limit-card">
-              <span class="limit-num">①</span>
-              <h3 class="lx" lang="en">Sensitive data</h3>
-              <h3 class="lx" lang="es">Datos sensibles</h3>
-              <p class="lx" lang="en">
-                Do not upload personal student data, identified exam papers or
-                confidential institutional information. Anonymise before
-                pasting.
-              </p>
-              <p class="lx" lang="es">
-                No subas datos personales de alumnos, exámenes identificados ni
-                información confidencial del centro. Anonimiza antes de pegar.
-              </p>
-              <p class="limit-fix lx" lang="en">
-                <strong>Rule:</strong> if you would not send it by email to a
-                third party, do not give it to the AI.
-              </p>
-              <p class="limit-fix lx" lang="es">
-                <strong>Regla:</strong> si no lo enviarías por correo a un
-                tercero, no se lo des a la IA.
-              </p>
-            </article>
-            <article class="limit-card">
-              <span class="limit-num">②</span>
-              <h3 class="lx" lang="en">The judgement is yours</h3>
-              <h3 class="lx" lang="es">El criterio es tuyo</h3>
-              <p class="lx" lang="en">
-                Verify critical data, review citations and declare AI use
-                according to CUNEF policy. The final grade is not delegated.
-              </p>
-              <p class="lx" lang="es">
-                Verifica los datos críticos, revisa las citas y declara el uso
-                de IA según la política de CUNEF. La nota final no se delega.
-              </p>
-              <p class="limit-fix lx" lang="en">
-                <strong>Rule:</strong> the AI drafts and proposes; you decide
-                and are accountable.
-              </p>
-              <p class="limit-fix lx" lang="es">
-                <strong>Regla:</strong> la IA redacta y propone; tú decides y
-                respondes.
-              </p>
-            </article>
-          </div>
+          <h2 class="h2 lx" lang="es">El criterio<br />es <em>tuyo</em>.</h2>
+          <p class="lead lx" lang="en">
+            The AI drafts and proposes; you decide and are accountable. Three
+            things stay in your hands:
+          </p>
+          <p class="lead lx" lang="es">
+            La IA redacta y propone; tú decides y respondes. Tres cosas siguen
+            en tu mano:
+          </p>
+          <ul class="proj-list">
+            <li class="lx" lang="en">
+              <strong>Verify</strong> critical data, citations, dates and
+              figures before using them.
+            </li>
+            <li class="lx" lang="es">
+              <strong>Verifica</strong> los datos críticos, citas, fechas y
+              cifras antes de usarlos.
+            </li>
+            <li class="lx" lang="en">
+              <strong>Declare</strong> AI use according to CUNEF policy.
+            </li>
+            <li class="lx" lang="es">
+              <strong>Declara</strong> el uso de IA según la política de CUNEF.
+            </li>
+            <li class="lx" lang="en">
+              The <strong>final grade is not delegated</strong>.
+            </li>
+            <li class="lx" lang="es">
+              La <strong>nota final no se delega</strong>.
+            </li>
+          </ul>
           <blockquote class="callout">
             <span class="lx" lang="en"
               >Used well, it <em>gives you back time</em> for what truly
@@ -1624,22 +1840,6 @@
               criterio: pensar, debatir y acompañar a los alumnos.</span
             >
           </blockquote>
-          <div class="mini-ex">
-            <span class="mini-ex-label lx" lang="en">Example</span
-            ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-            <p class="lx" lang="en">
-              Before asking Claude for feedback on Financial Accounting exam
-              answers, a professor replaces each name with "Student 1, Student
-              2..." in the Word file and deletes ID numbers. Two minutes of
-              cleaning, and what reaches the AI carries no personal data.
-            </p>
-            <p class="lx" lang="es">
-              Antes de pedirle a Claude feedback sobre respuestas de un examen
-              de Contabilidad Financiera, un profesor sustituye cada nombre por
-              "Alumno 1, Alumno 2..." en el Word y borra los DNI. Dos minutos de
-              limpieza, y lo que llega a la IA no lleva ningún dato personal.
-            </p>
-          </div>
         </div>
       </section>
 
