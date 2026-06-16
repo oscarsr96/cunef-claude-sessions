@@ -43,7 +43,8 @@
         white-space: pre-wrap;
         word-break: break-word;
         border: 1px solid rgba(255, 255, 255, 0.08);
-        margin-top: 10px;
+        margin: 10px 0 0;
+        overflow-x: auto;
       }
       .code-block .cm {
         color: #8d92c4;
@@ -542,16 +543,14 @@
                 Escríbeme un programa que ordene una lista.
               </p>
             </div>
-            <div class="code-block lx" lang="en">
-              def sort_list(items): return sorted(items)
+            <pre class="code-block lx" lang="en">def sort_list(items):
+    return sorted(items)
 
-              <span class="cm"># Correct. And you learned nothing.</span>
-            </div>
-            <div class="code-block lx" lang="es">
-              def ordenar_lista(items): return sorted(items)
+<span class="cm"># Correct. And you learned nothing.</span></pre>
+            <pre class="code-block lx" lang="es">def ordenar_lista(items):
+    return sorted(items)
 
-              <span class="cm"># Correcto. Y no has aprendido nada.</span>
-            </div>
+<span class="cm"># Correcto. Y no has aprendido nada.</span></pre>
             <span class="hook-stamp lx" lang="en">⚠️ you learned nothing</span>
             <span class="hook-stamp lx" lang="es"
               >⚠️ no has aprendido nada</span
@@ -840,9 +839,10 @@
                 ¿Qué hace este código?
               </p>
             </div>
-            <div class="code-block">
-              nums = [3, 1, 4, 1, 5] print(nums[::-1][:2])
-            </div>
+            <pre class="code-block">
+nums = [3, 1, 4, 1, 5]
+print(nums[::-1][:2])</pre
+            >
             <div class="prompt-box prompt-bad prompt-mini">
               <div class="prompt-head">
                 <span class="prompt-dot"></span
@@ -922,9 +922,13 @@
             ><span class="kicker lx" lang="es">02 · Te toca</span>
             <h2 class="h2 lx" lang="en">Predict the <em>output</em>.</h2>
             <h2 class="h2 lx" lang="es">Predice la <em>salida</em>.</h2>
-            <div class="code-block">
-              total = 0 for n in [2, 4, 6]: if n &gt; 3: total += n print(total)
-            </div>
+            <pre class="code-block">
+total = 0
+for n in [2, 4, 6]:
+    if n &gt; 3:
+        total += n
+print(total)</pre
+            >
             <span class="timer-chip lx" lang="en">⏱ 5 minutes</span>
             <span class="timer-chip lx" lang="es">⏱ 5 minutos</span>
           </div>
@@ -1141,16 +1145,18 @@
                 temporizador, ranking y que guarde los resultados en un fichero.
               </p>
             </div>
-            <div class="code-block lx" lang="en">
-              import json, csv class Question: ... class Quiz: ... class App:
-              def run(self): ...
-              <span class="cm"># (+82 more lines you can't read)</span>
-            </div>
-            <div class="code-block lx" lang="es">
-              import json, csv class Pregunta: ... class Cuestionario: ... class
-              App: def ejecutar(self): ...
-              <span class="cm"># (+82 líneas que no puedes leer)</span>
-            </div>
+            <pre class="code-block lx" lang="en">import json, csv
+class Question: ...
+class Quiz: ...
+class App:
+    def run(self): ...
+<span class="cm"># (+82 more lines you can't read)</span></pre>
+            <pre class="code-block lx" lang="es">import json, csv
+class Pregunta: ...
+class Cuestionario: ...
+class App:
+    def ejecutar(self): ...
+<span class="cm"># (+82 líneas que no puedes leer)</span></pre>
             <span class="hook-stamp lx" lang="en">⚠️ now what?</span>
             <span class="hook-stamp lx" lang="es">⚠️ ¿y ahora qué?</span>
           </div>
@@ -1518,12 +1524,15 @@
               Debug the quiz<br />that scores 0/3.
             </h2>
             <h2 class="h2 lx" lang="es">Depura el quiz<br />que saca 0/3.</h2>
-            <div class="code-block">
-              quiz = [("Capital of France?", "Paris"), ("Capital of Spain?",
-              "Madrid")] score = 0 for question, correct in quiz: if
-              input(question + " ") == correct: score += 1 print(f"You got
-              {score} out of {len(quiz)}")
-            </div>
+            <pre class="code-block">
+quiz = [("Capital of France?", "Paris"),
+        ("Capital of Spain?", "Madrid")]
+score = 0
+for question, correct in quiz:
+    if input(question + " ") == correct:
+        score += 1
+print(f"You got {score} out of {len(quiz)}")</pre
+            >
             <span class="timer-chip lx" lang="en">⏱ 6 minutes</span>
             <span class="timer-chip lx" lang="es">⏱ 6 minutos</span>
           </div>
@@ -1708,16 +1717,17 @@
                 >Hora de practicar</span
               >
               <span class="close-cta-title lx" lang="en"
-                >Practice: three blocks
+                >Ten exercises to do now
                 <span class="close-cta-arrow">→</span></span
               ><span class="close-cta-title lx" lang="es"
-                >Práctica: tres bloques
+                >Diez ejercicios para hacer ahora
                 <span class="close-cta-arrow">→</span></span
               >
               <span class="close-cta-note lx" lang="en"
-                >Review · a guided project · a prompt arena</span
+                >Warm-up drills · a guided Colab project · a prompt arena</span
               ><span class="close-cta-note lx" lang="es"
-                >Repaso · un proyecto guiado · una arena de prompts</span
+                >Calentamiento · un proyecto guiado en Colab · una arena de
+                prompts</span
               >
             </a>
           </div>
