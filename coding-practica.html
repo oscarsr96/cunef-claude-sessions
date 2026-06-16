@@ -526,13 +526,13 @@
       </h1>
       <p class="intro lx" lang="en">
         Ten hands-on exercises to practise using Claude as a coding tutor. Warm
-        up the four skills, build a real program step by step in Google Colab,
-        and sharpen your prompts in a quick arena. No coding experience assumed.
+        up the four skills, sharpen your prompts in a quick arena, and finish by
+        building real programs in Google Colab. No coding experience assumed.
       </p>
       <p class="intro lx" lang="es">
         Diez ejercicios prácticos para usar Claude como tutor de programación.
-        Calienta las cuatro habilidades, construye un programa de verdad paso a
-        paso en Google Colab y afina tus prompts en una arena rápida. Sin
+        Calienta las cuatro habilidades, afina tus prompts en una arena rápida y
+        termina construyendo programas de verdad en Google Colab. Sin
         experiencia previa.
       </p>
       <div class="meta-row">
@@ -894,21 +894,430 @@ print(average([4, 8, 6]))
       </div>
 
       <!-- ============================================================ -->
-      <!-- BLOQUE 2 · PROYECTO -->
+      <!-- BLOQUE 2 · ARENA -->
       <!-- ============================================================ -->
       <div class="ex-band">
-        <span class="ex-band-name lx" lang="en"
-          >Block 2 · One project, start to finish</span
+        <span class="ex-band-name lx" lang="en">Block 2 · Prompt arena</span
         ><span class="ex-band-name lx" lang="es"
-          >Bloque 2 · Un proyecto de principio a fin</span
+          >Bloque 2 · Arena de prompts</span
         >
         <span class="ex-band-rule" aria-hidden="true"></span>
       </div>
 
       <div class="exercises">
-        <!-- 05 -->
         <article class="ex">
           <div class="ex-num">05</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                The best <em>tutor</em>-prompt.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                El mejor prompt-<em>tutor</em>.
+              </h2>
+              <span class="ex-skill">ASK</span>
+              <span class="ex-time">5 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Scenario: you're a beginner learning <em>for loops</em>, and you
+              want to learn, not copy. Write the best prompt you can, then
+              reveal the sample below and compare — there's more than one good
+              answer.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Escenario: eres principiante y aprendes <em>bucles for</em>, y
+              quieres aprender, no copiar. Escribe el mejor prompt que puedas,
+              luego revela el ejemplo de abajo y compara — hay más de una buena
+              respuesta.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Make Claude teach you, not hand over code.</span
+                ><span class="lx" lang="es"
+                  >Que Claude te enseñe, no que te suelte el código.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Set a boundary: don't let it write the full solution
+                  yet.</span
+                ><span class="lx" lang="es"
+                  >Pon un límite: que no escriba la solución completa
+                  todavía.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en">Keep room to try it yourself.</span
+                ><span class="lx" lang="es"
+                  >Deja hueco para intentarlo tú.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Sample prompt</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Prompt de ejemplo</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                I'm a beginner learning for loops.
+                <em>Don't give me the full code</em>. Explain the idea in 3
+                steps with one tiny example, then let me try writing one and
+                I'll paste my attempt.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Soy principiante y aprendo bucles for.
+                <em>No me des el código completo</em>. Explícame la idea en 3
+                pasos con un ejemplo mínimo y luego déjame escribir uno y te
+                pego mi intento.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="ex">
+          <div class="ex-num">06</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                Demand an explanation you'll <em>understand</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Exige una explicación que <em>entiendas</em>.
+              </h2>
+              <span class="ex-skill">READ</span>
+              <span class="ex-time">5 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Scenario: a beginner facing the snippet below. Write a prompt that
+              gets a line-by-line, jargon-free explanation and includes a
+              prediction it can check.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Escenario: un principiante ante el snippet de abajo. Escribe un
+              prompt que consiga una explicación línea a línea y sin jerga, e
+              incluya una predicción que pueda comprobar.
+            </p>
+            <pre class="ex-code">[n*2 for n in [1,2,3] if n&gt;1]</pre>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >State your level and the format you want the answer in.</span
+                ><span class="lx" lang="es"
+                  >Declara tu nivel y el formato en que quieres la
+                  respuesta.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Ask it to define any technical term in one sentence.</span
+                ><span class="lx" lang="es"
+                  >Pídele que defina cualquier término técnico en una
+                  frase.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Include your prediction and have it confirm (it prints [4,
+                  6]).</span
+                ><span class="lx" lang="es"
+                  >Incluye tu predicción y que la confirme (imprime [4,
+                  6]).</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Sample prompt</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Prompt de ejemplo</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                I'm a beginner. Explain this <em>line by line, no jargon</em>;
+                if you use a technical term, define it in one sentence: [n*2 for
+                n in [1,2,3] if n&gt;1]. I think it prints [4, 6] — tell me what
+                I got wrong.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Soy principiante. Explícame esto
+                <em>línea a línea, sin jerga</em>; si usas un término técnico,
+                defínelo en una frase: [n*2 for n in [1,2,3] if n&gt;1]. Creo
+                que imprime [4, 6] — dime qué entendí mal.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="ex">
+          <div class="ex-num">07</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                From an idea to a <em>plan</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                De la idea a un <em>plan</em>.
+              </h2>
+              <span class="ex-skill">BUILD</span>
+              <span class="ex-time">7 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Scenario: you want to split a bill among friends — but no code
+              yet. Write a prompt that gets the inputs, the output and the steps
+              in plain language, and forbids code until the plan is agreed.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Escenario: quieres dividir una cuenta entre amigos — pero nada de
+              código aún. Escribe un prompt que consiga las entradas, la salida
+              y los pasos en lenguaje claro, y prohíba el código hasta acordar
+              el plan.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Forbid code until the plan is agreed.</span
+                ><span class="lx" lang="es"
+                  >Prohíbe el código hasta acordar el plan.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Ask Claude to flag any gap or missing step.</span
+                ><span class="lx" lang="es"
+                  >Pide a Claude que señale cualquier hueco o paso que
+                  falte.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Have it wait for your confirmation before writing
+                  anything.</span
+                ><span class="lx" lang="es"
+                  >Que espere a que confirmes antes de escribir nada.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Sample prompt</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Prompt de ejemplo</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                I want to build a program that splits a bill among friends.
+                <em>Before any code</em>, list the inputs, the output and the
+                steps in plain language. Point out anything I'm forgetting, and
+                wait for me to confirm before writing code.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Quiero construir un programa que divida una cuenta entre amigos.
+                <em>Antes de nada de código</em>, lista las entradas, la salida
+                y los pasos en lenguaje claro. Señala lo que se me olvida y
+                espera a que confirme antes de escribir código.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="ex">
+          <div class="ex-num">08</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                Fix it and learn <em>why</em>.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Arréglalo y entiende <em>por qué</em>.
+              </h2>
+              <span class="ex-skill">DEBUG</span>
+              <span class="ex-time">7 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Scenario: the code below raises an error. Write a prompt that
+              carries the exact error and what you expected, and asks for the
+              concept — not just the patched line.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Escenario: el código de abajo lanza un error. Escribe un prompt
+              que lleve el error exacto y qué esperabas, y pida el concepto — no
+              solo la línea parcheada.
+            </p>
+            <pre class="ex-code">def media(xs):
+    return sum(xs) / len(x)
+
+media([2, 4, 6])
+<span class="cm"># NameError: name 'x' is not defined</span></pre>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Carry the exact error and what you expected (the average,
+                  4.0).</span
+                ><span class="lx" lang="es"
+                  >Lleva el error exacto y qué esperabas (la media, 4.0).</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Ask for the concept, not just the patched line (the fix is
+                  len(xs)).</span
+                ><span class="lx" lang="es"
+                  >Pide el concepto, no solo la línea parcheada (el arreglo es
+                  len(xs)).</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Ask how to avoid this class of bug next time.</span
+                ><span class="lx" lang="es"
+                  >Pregunta cómo evitar este tipo de bug la próxima vez.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en">Sample prompt</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Prompt de ejemplo</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                Beginner here. This raises
+                <em>"NameError: name 'x' is not defined"</em> on the return
+                line: def media(xs): return sum(xs)/len(x), called as
+                media([2,4,6]). I expected the average, 4.0. Why does it happen,
+                and what concept about variable names am I missing?
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Soy principiante. Esto lanza
+                <em>"NameError: name 'x' is not defined"</em> en la línea del
+                return: def media(xs): return sum(xs)/len(x), llamado como
+                media([2,4,6]). Esperaba la media, 4.0. ¿Por qué pasa y qué
+                concepto sobre nombres de variables me falta?
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- BLOQUE 3 · CONSTRUYE EN COLAB -->
+      <!-- ============================================================ -->
+      <div class="ex-band">
+        <span class="ex-band-name lx" lang="en"
+          >Block 3 · Build it in Colab</span
+        ><span class="ex-band-name lx" lang="es"
+          >Bloque 3 · Constrúyelo en Colab</span
+        >
+        <span class="ex-band-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="exercises">
+        <article class="ex">
+          <div class="ex-num">09</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">
+                Build a number-guessing <em>game</em>, phase by phase.
+              </h2>
+              <h2 class="ex-title lx" lang="es">
+                Construye un juego de <em>adivinar</em> el número, fase a fase.
+              </h2>
+              <span class="ex-skill">PROJECT</span>
+              <span class="ex-time">30 min</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              The capstone: one real program, built across four phases that each
+              use one skill. The game picks a secret 1–100, you guess, it
+              replies higher or lower, and it ends when you get it right.
+            </p>
+            <p class="ex-why lx" lang="es">
+              El reto final: un programa de verdad, construido en cuatro fases
+              que usan cada una un skill. El juego elige un secreto 1–100, tú
+              adivinas, responde mayor o menor y acaba cuando aciertas.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  ><strong>Plan (BUILD).</strong> Before any code, agree the
+                  inputs, the output and the steps in plain language. Add any
+                  step you both missed.</span
+                ><span class="lx" lang="es"
+                  ><strong>Planifica (BUILD).</strong> Antes de nada de código,
+                  acordad las entradas, la salida y los pasos en lenguaje claro.
+                  Añade cualquier paso que se os pasara.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  ><strong>Build (ASK).</strong> Ask for step 1 only (pick a
+                  secret 1–100), with each line explained. Run it in a cell
+                  before the next.</span
+                ><span class="lx" lang="es"
+                  ><strong>Construye (ASK).</strong> Pide solo el paso 1 (elegir
+                  un secreto 1–100), con cada línea explicada. Ejecútalo en una
+                  celda antes del siguiente.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  ><strong>Read (READ).</strong> Add the input + higher/lower
+                  loop. Predict what it does before running, and explain the
+                  loop back to Claude in your words.</span
+                ><span class="lx" lang="es"
+                  ><strong>Lee (READ).</strong> Añade la entrada + el bucle de
+                  mayor/menor. Predice qué hace antes de ejecutar y explícale el
+                  bucle a Claude con tus palabras.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  ><strong>Debug (DEBUG).</strong> Break one line on purpose
+                  (swap higher/lower). Bring the exact error and what you
+                  expected, fix it, then re-run to confirm.</span
+                ><span class="lx" lang="es"
+                  ><strong>Depura (DEBUG).</strong> Rompe una línea a propósito
+                  (intercambia mayor/menor). Trae el error exacto y qué
+                  esperabas, arréglalo y vuelve a ejecutar para confirmar.</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <span class="ex-prompt-label lx" lang="en"
+                >Starter prompt · phase 1</span
+              ><span class="ex-prompt-label lx" lang="es"
+                >Prompt de partida · fase 1</span
+              >
+              <p class="ex-prompt-text lx" lang="en">
+                I'm a beginner. Let's build a number-guessing game in Python,
+                step by step — <em>don't write it all at once</em>. First, help
+                me list the inputs, the output and the steps in plain language.
+                Ask me about any gaps, and don't write code until I confirm.
+              </p>
+              <p class="ex-prompt-text lx" lang="es">
+                Soy principiante. Construyamos un juego de adivinar el número en
+                Python, paso a paso — <em>no lo escribas todo de golpe</em>.
+                Primero, ayúdame a listar las entradas, la salida y los pasos en
+                lenguaje claro. Pregúntame por los huecos y no escribas código
+                hasta que confirme.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="ex">
+          <div class="ex-num">10</div>
           <div class="ex-body">
             <div class="ex-head">
               <h2 class="ex-title lx" lang="en">
@@ -1032,421 +1441,6 @@ print(average([4, 8, 6]))
                 <em>«controla la división entre cero»</em> ·
                 <em>«déjame escribir 8 + 5 directamente»</em> ·
                 <em>«añade ** y %»</em>.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 06 -->
-        <article class="ex">
-          <div class="ex-num">06</div>
-          <div class="ex-body">
-            <div class="ex-head">
-              <h2 class="ex-title lx" lang="en">
-                Build a number-guessing <em>game</em>, phase by phase.
-              </h2>
-              <h2 class="ex-title lx" lang="es">
-                Construye un juego de <em>adivinar</em> el número, fase a fase.
-              </h2>
-              <span class="ex-skill">PROJECT</span>
-              <span class="ex-time">30 min</span>
-            </div>
-            <p class="ex-why lx" lang="en">
-              The capstone: one real program, built across four phases that each
-              use one skill. The game picks a secret 1–100, you guess, it
-              replies higher or lower, and it ends when you get it right.
-            </p>
-            <p class="ex-why lx" lang="es">
-              El reto final: un programa de verdad, construido en cuatro fases
-              que usan cada una un skill. El juego elige un secreto 1–100, tú
-              adivinas, responde mayor o menor y acaba cuando aciertas.
-            </p>
-            <div class="ex-steps">
-              <div class="ex-step">
-                <span class="ex-step-num">01</span>
-                <span class="lx" lang="en"
-                  ><strong>Plan (BUILD).</strong> Before any code, agree the
-                  inputs, the output and the steps in plain language. Add any
-                  step you both missed.</span
-                ><span class="lx" lang="es"
-                  ><strong>Planifica (BUILD).</strong> Antes de nada de código,
-                  acordad las entradas, la salida y los pasos en lenguaje claro.
-                  Añade cualquier paso que se os pasara.</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">02</span>
-                <span class="lx" lang="en"
-                  ><strong>Build (ASK).</strong> Ask for step 1 only (pick a
-                  secret 1–100), with each line explained. Run it in a cell
-                  before the next.</span
-                ><span class="lx" lang="es"
-                  ><strong>Construye (ASK).</strong> Pide solo el paso 1 (elegir
-                  un secreto 1–100), con cada línea explicada. Ejecútalo en una
-                  celda antes del siguiente.</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">03</span>
-                <span class="lx" lang="en"
-                  ><strong>Read (READ).</strong> Add the input + higher/lower
-                  loop. Predict what it does before running, and explain the
-                  loop back to Claude in your words.</span
-                ><span class="lx" lang="es"
-                  ><strong>Lee (READ).</strong> Añade la entrada + el bucle de
-                  mayor/menor. Predice qué hace antes de ejecutar y explícale el
-                  bucle a Claude con tus palabras.</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">04</span>
-                <span class="lx" lang="en"
-                  ><strong>Debug (DEBUG).</strong> Break one line on purpose
-                  (swap higher/lower). Bring the exact error and what you
-                  expected, fix it, then re-run to confirm.</span
-                ><span class="lx" lang="es"
-                  ><strong>Depura (DEBUG).</strong> Rompe una línea a propósito
-                  (intercambia mayor/menor). Trae el error exacto y qué
-                  esperabas, arréglalo y vuelve a ejecutar para confirmar.</span
-                >
-              </div>
-            </div>
-            <div class="ex-prompt">
-              <span class="ex-prompt-label lx" lang="en"
-                >Starter prompt · phase 1</span
-              ><span class="ex-prompt-label lx" lang="es"
-                >Prompt de partida · fase 1</span
-              >
-              <p class="ex-prompt-text lx" lang="en">
-                I'm a beginner. Let's build a number-guessing game in Python,
-                step by step — <em>don't write it all at once</em>. First, help
-                me list the inputs, the output and the steps in plain language.
-                Ask me about any gaps, and don't write code until I confirm.
-              </p>
-              <p class="ex-prompt-text lx" lang="es">
-                Soy principiante. Construyamos un juego de adivinar el número en
-                Python, paso a paso — <em>no lo escribas todo de golpe</em>.
-                Primero, ayúdame a listar las entradas, la salida y los pasos en
-                lenguaje claro. Pregúntame por los huecos y no escribas código
-                hasta que confirme.
-              </p>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- ============================================================ -->
-      <!-- BLOQUE 3 · ARENA -->
-      <!-- ============================================================ -->
-      <div class="ex-band">
-        <span class="ex-band-name lx" lang="en">Block 3 · Prompt arena</span
-        ><span class="ex-band-name lx" lang="es"
-          >Bloque 3 · Arena de prompts</span
-        >
-        <span class="ex-band-rule" aria-hidden="true"></span>
-      </div>
-
-      <div class="exercises">
-        <!-- 07 -->
-        <article class="ex">
-          <div class="ex-num">07</div>
-          <div class="ex-body">
-            <div class="ex-head">
-              <h2 class="ex-title lx" lang="en">
-                The best <em>tutor</em>-prompt.
-              </h2>
-              <h2 class="ex-title lx" lang="es">
-                El mejor prompt-<em>tutor</em>.
-              </h2>
-              <span class="ex-skill">ASK</span>
-              <span class="ex-time">5 min</span>
-            </div>
-            <p class="ex-why lx" lang="en">
-              Scenario: you're a beginner learning <em>for loops</em>, and you
-              want to learn, not copy. Write the best prompt you can, then
-              reveal the sample below and compare — there's more than one good
-              answer.
-            </p>
-            <p class="ex-why lx" lang="es">
-              Escenario: eres principiante y aprendes <em>bucles for</em>, y
-              quieres aprender, no copiar. Escribe el mejor prompt que puedas,
-              luego revela el ejemplo de abajo y compara — hay más de una buena
-              respuesta.
-            </p>
-            <div class="ex-steps">
-              <div class="ex-step">
-                <span class="ex-step-num">01</span>
-                <span class="lx" lang="en"
-                  >Make Claude teach you, not hand over code.</span
-                ><span class="lx" lang="es"
-                  >Que Claude te enseñe, no que te suelte el código.</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">02</span>
-                <span class="lx" lang="en"
-                  >Set a boundary: don't let it write the full solution
-                  yet.</span
-                ><span class="lx" lang="es"
-                  >Pon un límite: que no escriba la solución completa
-                  todavía.</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">03</span>
-                <span class="lx" lang="en">Keep room to try it yourself.</span
-                ><span class="lx" lang="es"
-                  >Deja hueco para intentarlo tú.</span
-                >
-              </div>
-            </div>
-            <div class="ex-prompt">
-              <span class="ex-prompt-label lx" lang="en">Sample prompt</span
-              ><span class="ex-prompt-label lx" lang="es"
-                >Prompt de ejemplo</span
-              >
-              <p class="ex-prompt-text lx" lang="en">
-                I'm a beginner learning for loops.
-                <em>Don't give me the full code</em>. Explain the idea in 3
-                steps with one tiny example, then let me try writing one and
-                I'll paste my attempt.
-              </p>
-              <p class="ex-prompt-text lx" lang="es">
-                Soy principiante y aprendo bucles for.
-                <em>No me des el código completo</em>. Explícame la idea en 3
-                pasos con un ejemplo mínimo y luego déjame escribir uno y te
-                pego mi intento.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 08 -->
-        <article class="ex">
-          <div class="ex-num">08</div>
-          <div class="ex-body">
-            <div class="ex-head">
-              <h2 class="ex-title lx" lang="en">
-                Demand an explanation you'll <em>understand</em>.
-              </h2>
-              <h2 class="ex-title lx" lang="es">
-                Exige una explicación que <em>entiendas</em>.
-              </h2>
-              <span class="ex-skill">READ</span>
-              <span class="ex-time">5 min</span>
-            </div>
-            <p class="ex-why lx" lang="en">
-              Scenario: a beginner facing the snippet below. Write a prompt that
-              gets a line-by-line, jargon-free explanation and includes a
-              prediction it can check.
-            </p>
-            <p class="ex-why lx" lang="es">
-              Escenario: un principiante ante el snippet de abajo. Escribe un
-              prompt que consiga una explicación línea a línea y sin jerga, e
-              incluya una predicción que pueda comprobar.
-            </p>
-            <pre class="ex-code">[n*2 for n in [1,2,3] if n&gt;1]</pre>
-            <div class="ex-steps">
-              <div class="ex-step">
-                <span class="ex-step-num">01</span>
-                <span class="lx" lang="en"
-                  >State your level and the format you want the answer in.</span
-                ><span class="lx" lang="es"
-                  >Declara tu nivel y el formato en que quieres la
-                  respuesta.</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">02</span>
-                <span class="lx" lang="en"
-                  >Ask it to define any technical term in one sentence.</span
-                ><span class="lx" lang="es"
-                  >Pídele que defina cualquier término técnico en una
-                  frase.</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">03</span>
-                <span class="lx" lang="en"
-                  >Include your prediction and have it confirm (it prints [4,
-                  6]).</span
-                ><span class="lx" lang="es"
-                  >Incluye tu predicción y que la confirme (imprime [4,
-                  6]).</span
-                >
-              </div>
-            </div>
-            <div class="ex-prompt">
-              <span class="ex-prompt-label lx" lang="en">Sample prompt</span
-              ><span class="ex-prompt-label lx" lang="es"
-                >Prompt de ejemplo</span
-              >
-              <p class="ex-prompt-text lx" lang="en">
-                I'm a beginner. Explain this <em>line by line, no jargon</em>;
-                if you use a technical term, define it in one sentence: [n*2 for
-                n in [1,2,3] if n&gt;1]. I think it prints [4, 6] — tell me what
-                I got wrong.
-              </p>
-              <p class="ex-prompt-text lx" lang="es">
-                Soy principiante. Explícame esto
-                <em>línea a línea, sin jerga</em>; si usas un término técnico,
-                defínelo en una frase: [n*2 for n in [1,2,3] if n&gt;1]. Creo
-                que imprime [4, 6] — dime qué entendí mal.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 09 -->
-        <article class="ex">
-          <div class="ex-num">09</div>
-          <div class="ex-body">
-            <div class="ex-head">
-              <h2 class="ex-title lx" lang="en">
-                From an idea to a <em>plan</em>.
-              </h2>
-              <h2 class="ex-title lx" lang="es">
-                De la idea a un <em>plan</em>.
-              </h2>
-              <span class="ex-skill">BUILD</span>
-              <span class="ex-time">7 min</span>
-            </div>
-            <p class="ex-why lx" lang="en">
-              Scenario: you want to split a bill among friends — but no code
-              yet. Write a prompt that gets the inputs, the output and the steps
-              in plain language, and forbids code until the plan is agreed.
-            </p>
-            <p class="ex-why lx" lang="es">
-              Escenario: quieres dividir una cuenta entre amigos — pero nada de
-              código aún. Escribe un prompt que consiga las entradas, la salida
-              y los pasos en lenguaje claro, y prohíba el código hasta acordar
-              el plan.
-            </p>
-            <div class="ex-steps">
-              <div class="ex-step">
-                <span class="ex-step-num">01</span>
-                <span class="lx" lang="en"
-                  >Forbid code until the plan is agreed.</span
-                ><span class="lx" lang="es"
-                  >Prohíbe el código hasta acordar el plan.</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">02</span>
-                <span class="lx" lang="en"
-                  >Ask Claude to flag any gap or missing step.</span
-                ><span class="lx" lang="es"
-                  >Pide a Claude que señale cualquier hueco o paso que
-                  falte.</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">03</span>
-                <span class="lx" lang="en"
-                  >Have it wait for your confirmation before writing
-                  anything.</span
-                ><span class="lx" lang="es"
-                  >Que espere a que confirmes antes de escribir nada.</span
-                >
-              </div>
-            </div>
-            <div class="ex-prompt">
-              <span class="ex-prompt-label lx" lang="en">Sample prompt</span
-              ><span class="ex-prompt-label lx" lang="es"
-                >Prompt de ejemplo</span
-              >
-              <p class="ex-prompt-text lx" lang="en">
-                I want to build a program that splits a bill among friends.
-                <em>Before any code</em>, list the inputs, the output and the
-                steps in plain language. Point out anything I'm forgetting, and
-                wait for me to confirm before writing code.
-              </p>
-              <p class="ex-prompt-text lx" lang="es">
-                Quiero construir un programa que divida una cuenta entre amigos.
-                <em>Antes de nada de código</em>, lista las entradas, la salida
-                y los pasos en lenguaje claro. Señala lo que se me olvida y
-                espera a que confirme antes de escribir código.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 10 -->
-        <article class="ex">
-          <div class="ex-num">10</div>
-          <div class="ex-body">
-            <div class="ex-head">
-              <h2 class="ex-title lx" lang="en">
-                Fix it and learn <em>why</em>.
-              </h2>
-              <h2 class="ex-title lx" lang="es">
-                Arréglalo y entiende <em>por qué</em>.
-              </h2>
-              <span class="ex-skill">DEBUG</span>
-              <span class="ex-time">7 min</span>
-            </div>
-            <p class="ex-why lx" lang="en">
-              Scenario: the code below raises an error. Write a prompt that
-              carries the exact error and what you expected, and asks for the
-              concept — not just the patched line.
-            </p>
-            <p class="ex-why lx" lang="es">
-              Escenario: el código de abajo lanza un error. Escribe un prompt
-              que lleve el error exacto y qué esperabas, y pida el concepto — no
-              solo la línea parcheada.
-            </p>
-            <pre class="ex-code">def media(xs):
-    return sum(xs) / len(x)
-
-media([2, 4, 6])
-<span class="cm"># NameError: name 'x' is not defined</span></pre>
-            <div class="ex-steps">
-              <div class="ex-step">
-                <span class="ex-step-num">01</span>
-                <span class="lx" lang="en"
-                  >Carry the exact error and what you expected (the average,
-                  4.0).</span
-                ><span class="lx" lang="es"
-                  >Lleva el error exacto y qué esperabas (la media, 4.0).</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">02</span>
-                <span class="lx" lang="en"
-                  >Ask for the concept, not just the patched line (the fix is
-                  len(xs)).</span
-                ><span class="lx" lang="es"
-                  >Pide el concepto, no solo la línea parcheada (el arreglo es
-                  len(xs)).</span
-                >
-              </div>
-              <div class="ex-step">
-                <span class="ex-step-num">03</span>
-                <span class="lx" lang="en"
-                  >Ask how to avoid this class of bug next time.</span
-                ><span class="lx" lang="es"
-                  >Pregunta cómo evitar este tipo de bug la próxima vez.</span
-                >
-              </div>
-            </div>
-            <div class="ex-prompt">
-              <span class="ex-prompt-label lx" lang="en">Sample prompt</span
-              ><span class="ex-prompt-label lx" lang="es"
-                >Prompt de ejemplo</span
-              >
-              <p class="ex-prompt-text lx" lang="en">
-                Beginner here. This raises
-                <em>"NameError: name 'x' is not defined"</em> on the return
-                line: def media(xs): return sum(xs)/len(x), called as
-                media([2,4,6]). I expected the average, 4.0. Why does it happen,
-                and what concept about variable names am I missing?
-              </p>
-              <p class="ex-prompt-text lx" lang="es">
-                Soy principiante. Esto lanza
-                <em>"NameError: name 'x' is not defined"</em> en la línea del
-                return: def media(xs): return sum(xs)/len(x), llamado como
-                media([2,4,6]). Esperaba la media, 4.0. ¿Por qué pasa y qué
-                concepto sobre nombres de variables me falta?
               </p>
             </div>
           </div>
