@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-lang",
+        localStorage.getItem("cunef-lang") || "en",
+      );
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title
+      data-en="CUNEF Universidad · Code with AI · Practice"
+      data-es="CUNEF Universidad · Programar con IA · Práctica"
+    >
+      CUNEF Universidad · Programar con IA · Práctica
+    </title>
+    <meta
+      name="description"
+      data-en="Practice day for coding with AI · CUNEF Universidad. Three blocks: review, a guided project, and a prompt arena."
+      data-es="Día de práctica para programar con IA · CUNEF Universidad. Tres bloques: repaso, un proyecto guiado y una arena de prompts."
+      content="Día de práctica para programar con IA · CUNEF Universidad. Tres bloques: repaso, un proyecto guiado y una arena de prompts."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260614c" />
+    <style>
+      /* ---- Coding practice deck: code-lesson components, house style ---- */
+      .code-block {
+        font-family: var(--mono);
+        font-size: 0.84rem;
+        line-height: 1.55;
+        text-align: left;
+        background: var(--paper-deep);
+        color: #e9eaf6;
+        border-radius: 12px;
+        padding: 15px 18px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: 10px;
+      }
+      .code-block .cm {
+        color: #8d92c4;
+      }
+      .hook-q {
+        margin-top: 16px;
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 1.25rem;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+      .kbadge {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--paper);
+        background: var(--ink);
+        border-radius: 4px;
+        padding: 2px 7px;
+        margin-left: 4px;
+        vertical-align: middle;
+      }
+      .timer-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--accent-deep);
+        background: rgba(255, 87, 0, 0.08);
+        border: 1px solid rgba(255, 87, 0, 0.25);
+        border-radius: 999px;
+        padding: 6px 14px;
+        margin-top: 14px;
+      }
+      .ex-steps {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: exs;
+      }
+      .ex-steps li {
+        position: relative;
+        padding: 7px 0 7px 36px;
+        border-top: 1px solid var(--line);
+        font-size: 0.98rem;
+        line-height: 1.4;
+      }
+      .ex-steps li::before {
+        counter-increment: exs;
+        content: counter(exs);
+        position: absolute;
+        left: 0;
+        top: 7px;
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+      }
+      /* Battle brief: a row of labelled scenario chips */
+      .brief {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .brief > div {
+        background: var(--paper-warm);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .brief-k {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+      }
+      .brief-v {
+        display: block;
+        margin-top: 3px;
+        font-weight: 600;
+        color: var(--ink);
+        font-size: 0.92rem;
+      }
+      @media (max-width: 900px) {
+        .brief {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img
+      class="pdf-logo"
+      src="./assets/cunef-logo.png"
+      alt="CUNEF Universidad"
+      aria-hidden="true"
+    />
+    <!-- BARRA DE PROGRESO Y NAV -->
+    <div class="topbar">
+      <a
+        class="brand"
+        href="./index.html"
+        data-en-title="Back to home"
+        data-es-title="Volver al inicio"
+        title="Volver al inicio"
+      >
+        <img class="brand-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
+        <span class="brand-sep">·</span>
+        <span class="brand-text lx" lang="en">Code with AI · Practice</span
+        ><span class="brand-text lx" lang="es"
+          >Programar con IA · Práctica</span
+        >
+      </a>
+      <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="counter">
+        <span id="slideNum">1</span><span class="counter-sep">/</span
+        ><span id="slideTotal">0</span>
+      </div>
+      <div
+        class="lang-toggle"
+        id="langToggle"
+        role="group"
+        aria-label="Language / Idioma"
+      >
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button
+        class="topbar-pdf"
+        id="pdfBtn"
+        type="button"
+        data-en-title="Download as PDF (P)"
+        data-es-title="Descargar como PDF (P)"
+        title="Descargar como PDF (P)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        PDF
+      </button>
+    </div>
+
+    <main id="deck">
+      <!-- ============================================================== -->
+      <!-- 00 — PORTADA -->
+      <!-- ============================================================== -->
+      <section class="slide slide-cover" data-title="Portada">
+        <div class="cover-grid">
+          <div class="cover-meta">
+            <div class="meta-block">
+              <span class="meta-label lx" lang="en">Practice</span
+              ><span class="meta-label lx" lang="es">Práctica</span>
+              <span class="meta-val lx" lang="en">Code with AI</span
+              ><span class="meta-val lx" lang="es">Programar con IA</span>
+            </div>
+            <div class="meta-block">
+              <span class="meta-label lx" lang="en">Made of</span
+              ><span class="meta-label lx" lang="es">Consta de</span>
+              <span class="meta-val lx" lang="en">Three blocks</span
+              ><span class="meta-val lx" lang="es">Tres bloques</span>
+            </div>
+            <div class="meta-block">
+              <span class="meta-label lx" lang="en">You need</span
+              ><span class="meta-label lx" lang="es">Necesitas</span>
+              <span class="meta-val lx" lang="en">Claude open</span
+              ><span class="meta-val lx" lang="es">Claude abierto</span>
+            </div>
+          </div>
+          <h1 class="cover-title lx" lang="en">
+            Put it<br />
+            <em>all</em><br />
+            together.
+          </h1>
+          <h1 class="cover-title lx" lang="es">
+            Ponlo<br />
+            <em>todo</em><br />
+            junto.
+          </h1>
+          <p class="cover-sub lx" lang="en">
+            No new theory. Three hands-on blocks that re-run the four skills on
+            real problems: a review, a guided project in Google Colab, and a
+            timed prompt arena. This is a gym, not an exam.
+          </p>
+          <p class="cover-sub lx" lang="es">
+            Nada de teoría nueva. Tres bloques prácticos que repiten las cuatro
+            habilidades en problemas reales: un repaso, un proyecto guiado en
+            Google Colab y una arena de prompts cronometrada. Esto es un
+            gimnasio, no un examen.
+          </p>
+          <div class="cover-foot">
+            <span class="lx" lang="en">→ Use the arrow keys to navigate</span
+            ><span class="lx" lang="es"
+              >→ Usa las flechas del teclado para avanzar</span
+            >
+            <span class="cover-foot-dot">·</span>
+            <span class="lx" lang="en">Press <kbd>?</kbd> for help</span
+            ><span class="lx" lang="es">Pulsa <kbd>?</kbd> para ayuda</span>
+          </div>
+        </div>
+        <div class="cover-ornament" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <rect
+              x="60"
+              y="60"
+              width="280"
+              height="280"
+              rx="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.5"
+            />
+            <path
+              d="M120 200 L180 260 L290 130"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.5"
+            />
+            <path
+              d="M 200 20 L 200 380 M 20 200 L 380 200"
+              stroke="currentColor"
+              stroke-width="0.3"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 01 — AGENDA -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Agenda">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">Agenda · Three blocks</span
+          ><span class="kicker lx" lang="es">Agenda · Tres bloques</span>
+          <h2 class="h2 lx" lang="en">How today works.</h2>
+          <h2 class="h2 lx" lang="es">Cómo funciona hoy.</h2>
+          <p class="lead lx" lang="en">
+            Try it yourself first. Predict before you run. Compare answers out
+            loud. There are no marks — the goal is to leave with habits, not
+            finished code.
+          </p>
+          <p class="lead lx" lang="es">
+            Inténtalo tú primero. Predice antes de ejecutar. Comparad respuestas
+            en voz alta. No hay nota — el objetivo es salir con hábitos, no con
+            código terminado.
+          </p>
+          <ol class="agenda">
+            <li>
+              <span class="agenda-num">01</span>
+              <span class="agenda-time">REVIEW</span>
+              <div>
+                <span class="agenda-title lx" lang="en"
+                  >Review the four skills</span
+                ><span class="agenda-title lx" lang="es"
+                  >Repasa las cuatro habilidades</span
+                >
+                <span class="agenda-desc lx" lang="en"
+                  >Quick drills on ASK, READ, idea→program and debug, then a
+                  capstone that chains all four.</span
+                ><span class="agenda-desc lx" lang="es"
+                  >Ejercicios rápidos de PIDE, LEER, idea→programa y depurar, y
+                  un reto que los encadena.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="agenda-num">02</span>
+              <span class="agenda-time">PROJECT</span>
+              <div>
+                <span class="agenda-title lx" lang="en"
+                  >One project, start to finish</span
+                ><span class="agenda-title lx" lang="es"
+                  >Un proyecto de principio a fin</span
+                >
+                <span class="agenda-desc lx" lang="en"
+                  >Build a number-guessing game in Google Colab, one skill per
+                  phase.</span
+                ><span class="agenda-desc lx" lang="es"
+                  >Construye un juego de adivinar el número en Google Colab, un
+                  skill por fase.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="agenda-num">03</span>
+              <span class="agenda-time">ARENA</span>
+              <div>
+                <span class="agenda-title lx" lang="en">Prompt arena</span
+                ><span class="agenda-title lx" lang="es">Arena de prompts</span>
+                <span class="agenda-desc lx" lang="en"
+                  >Four timed best-prompt rounds, one per skill, with a sample
+                  revealed each time.</span
+                ><span class="agenda-desc lx" lang="es"
+                  >Cuatro rondas cronometradas de mejor prompt, una por skill,
+                  con un ejemplo revelable.</span
+                >
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 02 — LAS CUATRO HERRAMIENTAS -->
+      <section class="slide" data-title="Las cuatro herramientas">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">Your toolkit</span
+          ><span class="kicker lx" lang="es">Tu caja de herramientas</span>
+          <h2 class="h2 lx" lang="en">Your four tools.</h2>
+          <h2 class="h2 lx" lang="es">Tus cuatro herramientas.</h2>
+          <div class="files-grid">
+            <div class="file-card">
+              <span class="file-ico">ASK</span>
+              <h3 class="lx" lang="en">Make it teach you</h3>
+              <h3 class="lx" lang="es">Que te enseñe</h3>
+              <p class="lx" lang="en">
+                Ask Claude to teach you, don't just take the answer.
+              </p>
+              <p class="lx" lang="es">
+                Pide a Claude que te enseñe, no te quedes solo con la respuesta.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">READ</span>
+              <h3 class="lx" lang="en">Read actively</h3>
+              <h3 class="lx" lang="es">Lee activo</h3>
+              <p class="lx" lang="en">
+                Predict the output, explain the code back in your words.
+              </p>
+              <p class="lx" lang="es">
+                Predice la salida, explica el código con tus palabras.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">BUILD</span>
+              <h3 class="lx" lang="en">Idea → program</h3>
+              <h3 class="lx" lang="es">Idea → programa</h3>
+              <p class="lx" lang="en">
+                Break a problem into steps before any code.
+              </p>
+              <p class="lx" lang="es">
+                Descompón el problema en pasos antes de escribir código.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">DEBUG</span>
+              <h3 class="lx" lang="en">Debug with method</h3>
+              <h3 class="lx" lang="es">Depura con método</h3>
+              <p class="lx" lang="en">
+                Bring the exact error and what you expected.
+              </p>
+              <p class="lx" lang="es">Trae el error exacto y qué esperabas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- BLOQUE 1 · REVIEW (s5) -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 1 · Repaso">
+        <div class="divider-inner">
+          <span class="divider-num">01</span>
+          <h2 class="divider-title lx" lang="en">
+            Review.<br />One drill per skill.
+          </h2>
+          <h2 class="divider-title lx" lang="es">
+            Repaso.<br />Un ejercicio por skill.
+          </h2>
+          <p class="divider-sub lx" lang="en">
+            Re-run the four skills on fresh problems, then a capstone that needs
+            all four at once.
+          </p>
+          <p class="divider-sub lx" lang="es">
+            Repite las cuatro habilidades sobre problemas nuevos y cierra con un
+            reto que las necesita todas.
+          </p>
+        </div>
+      </section>
+
+      <!-- 1.1 — Cuatro drills -->
+      <section class="slide" data-title="Cuatro drills rápidos">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">01 · Drills</span
+          ><span class="kicker lx" lang="es">01 · Ejercicios</span>
+          <h2 class="h2 lx" lang="en">Four quick drills.</h2>
+          <h2 class="h2 lx" lang="es">Cuatro ejercicios rápidos.</h2>
+          <div class="files-grid">
+            <div class="file-card">
+              <span class="file-ico">ASK</span>
+              <h3 class="lx" lang="en">Ask to be taught</h3>
+              <h3 class="lx" lang="es">Pide que te enseñen</h3>
+              <p class="prompt-text-mono lx" lang="en">
+                I'm learning &lt;topic&gt;. Don't give me the full answer.
+                Explain it in a few steps, then let me try.
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Estoy aprendiendo &lt;tema&gt;. No me des la respuesta completa.
+                Explícamelo en unos pasos y déjame intentarlo.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">READ</span>
+              <h3 class="lx" lang="en">Predict the output</h3>
+              <h3 class="lx" lang="es">Predice la salida</h3>
+              <p class="prompt-text-mono lx" lang="en">
+                nums=[1,2,3,4]; double the evens, sum them. My prediction: …
+                Right? Why?
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                nums=[1,2,3,4]; duplica los pares y súmalos. Mi predicción: …
+                ¿Acerté? ¿Por qué?
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">BUILD</span>
+              <h3 class="lx" lang="en">Decompose first</h3>
+              <h3 class="lx" lang="es">Descompón primero</h3>
+              <p class="prompt-text-mono lx" lang="en">
+                I want a program that &lt;goal&gt;. List inputs, output and
+                steps in plain language. No code yet.
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Quiero un programa que &lt;objetivo&gt;. Lista entradas, salida
+                y pasos en lenguaje claro. Nada de código aún.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">DEBUG</span>
+              <h3 class="lx" lang="en">Hunt the bug</h3>
+              <h3 class="lx" lang="es">Caza el bug</h3>
+              <p class="prompt-text-mono lx" lang="en">
+                This raises "NameError: 'numero' is not defined" on the return
+                line: … Why, and what concept am I missing?
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Esto lanza "NameError: 'numero' is not defined" en el return: …
+                ¿Por qué y qué concepto me falta?
+              </p>
+            </div>
+          </div>
+          <span class="timer-chip lx" lang="en">⏱ ~6 min each · pick two</span>
+          <span class="timer-chip lx" lang="es"
+            >⏱ ~6 min cada uno · elige dos</span
+          >
+        </div>
+      </section>
+
+      <!-- 1.2 — Capstone battle -->
+      <section class="slide" data-title="Capstone · juego de adivinar">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">01 · Capstone</span
+            ><span class="kicker lx" lang="es">01 · Capstone</span>
+            <h2 class="h2 lx" lang="en">Build a number-<br />guessing game.</h2>
+            <h2 class="h2 lx" lang="es">
+              Construye un juego<br />de adivinar el número.
+            </h2>
+            <div class="brief">
+              <div>
+                <span class="brief-k lx" lang="en">Picks</span
+                ><span class="brief-k lx" lang="es">Elige</span>
+                <span class="brief-v lx" lang="en">secret 1–100</span
+                ><span class="brief-v lx" lang="es">secreto 1–100</span>
+              </div>
+              <div>
+                <span class="brief-k lx" lang="en">Asks</span
+                ><span class="brief-k lx" lang="es">Pide</span>
+                <span class="brief-v lx" lang="en">your guess</span
+                ><span class="brief-v lx" lang="es">tu intento</span>
+              </div>
+              <div>
+                <span class="brief-k lx" lang="en">Replies</span
+                ><span class="brief-k lx" lang="es">Responde</span>
+                <span class="brief-v lx" lang="en">higher / lower</span
+                ><span class="brief-v lx" lang="es">mayor / menor</span>
+              </div>
+              <div>
+                <span class="brief-k lx" lang="en">Ends</span
+                ><span class="brief-k lx" lang="es">Acaba</span>
+                <span class="brief-v lx" lang="en">on correct guess</span
+                ><span class="brief-v lx" lang="es">al acertar</span>
+              </div>
+            </div>
+            <span class="timer-chip lx" lang="en">⏱ 10 minutes</span>
+            <span class="timer-chip lx" lang="es">⏱ 10 minutos</span>
+          </div>
+          <div>
+            <ul class="tips">
+              <li class="lx" lang="en">
+                Decompose first: inputs, output, steps before any code
+                <span class="kbadge">BUILD</span>.
+              </li>
+              <li class="lx" lang="es">
+                Descompón primero: entradas, salida, pasos antes de nada de
+                código <span class="kbadge">BUILD</span>.
+              </li>
+              <li class="lx" lang="en">
+                Ask Claude to teach, one step at a time
+                <span class="kbadge">ASK</span>.
+              </li>
+              <li class="lx" lang="es">
+                Pide a Claude que te enseñe, paso a paso
+                <span class="kbadge">ASK</span>.
+              </li>
+              <li class="lx" lang="en">
+                Read each piece — predict before running
+                <span class="kbadge">READ</span>.
+              </li>
+              <li class="lx" lang="es">
+                Lee cada trozo — predice antes de ejecutar
+                <span class="kbadge">READ</span>.
+              </li>
+              <li class="lx" lang="en">
+                When it breaks, bring the exact error
+                <span class="kbadge">DEBUG</span>.
+              </li>
+              <li class="lx" lang="es">
+                Cuando se rompa, trae el error exacto
+                <span class="kbadge">DEBUG</span>.
+              </li>
+            </ul>
+            <div class="prompt-box prompt-good prompt-mini">
+              <div class="prompt-head">
+                <span class="prompt-dot prompt-dot-good"></span
+                ><span class="prompt-label lx" lang="en">Sample (reveal →)</span
+                ><span class="prompt-label lx" lang="es"
+                  >Ejemplo (revela →)</span
+                >
+              </div>
+              <p class="prompt-text-mono lx" lang="en">
+                I'm a beginner. Let's build a number-guessing game in Python
+                step by step — don't write it all at once. Start with step 1
+                only (pick a secret 1–100), explain each line, and wait for me
+                before step 2.
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Soy principiante. Construyamos un juego de adivinar el número en
+                Python paso a paso — no lo escribas todo de golpe. Empieza solo
+                por el paso 1 (elegir un secreto 1–100), explica cada línea y
+                espérame antes del paso 2.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- BLOQUE 2 · PROJECT (s6) -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 2 · Proyecto">
+        <div class="divider-inner">
+          <span class="divider-num">02</span>
+          <h2 class="divider-title lx" lang="en">
+            Project.<br />Start to finish, in Colab.
+          </h2>
+          <h2 class="divider-title lx" lang="es">
+            Proyecto.<br />De principio a fin, en Colab.
+          </h2>
+          <p class="divider-sub lx" lang="en">
+            One thread, not separate drills. Build the game together, applying
+            each skill in turn.
+          </p>
+          <p class="divider-sub lx" lang="es">
+            Un solo hilo, no ejercicios sueltos. Construid el juego juntos
+            aplicando cada skill por turnos.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2.1 — Google Colab -->
+      <section class="slide" data-title="Google Colab">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">02 · The tool</span
+            ><span class="kicker lx" lang="es">02 · La herramienta</span>
+            <h2 class="h2 lx" lang="en">What is Google <em>Colab</em>?</h2>
+            <h2 class="h2 lx" lang="es">¿Qué es Google <em>Colab</em>?</h2>
+            <p class="lead lx" lang="en">
+              A free notebook that runs Python in your browser — nothing to
+              install. You write code in cells and run them one at a time, one
+              step per cell. That maps exactly onto how we build.
+            </p>
+            <p class="lead lx" lang="es">
+              Un cuaderno gratuito que ejecuta Python en el navegador — sin
+              instalar nada. Escribes el código en celdas y las ejecutas de una
+              en una, un paso por celda. Encaja justo con cómo construimos.
+            </p>
+          </div>
+          <div>
+            <ul class="tips">
+              <li class="lx" lang="en">
+                Open <strong>colab.research.google.com</strong> → "New
+                notebook".
+              </li>
+              <li class="lx" lang="es">
+                Abre <strong>colab.research.google.com</strong> → "Nuevo
+                cuaderno".
+              </li>
+              <li class="lx" lang="en">
+                Press <strong>Shift+Enter</strong> to run a cell; output appears
+                below.
+              </li>
+              <li class="lx" lang="es">
+                Pulsa <strong>Mayús+Intro</strong> para ejecutar una celda; la
+                salida aparece debajo.
+              </li>
+              <li class="lx" lang="en">
+                Two tabs: Claude on one side, your Colab notebook on the other.
+              </li>
+              <li class="lx" lang="es">
+                Dos pestañas: Claude en un lado, tu cuaderno de Colab en el
+                otro.
+              </li>
+            </ul>
+            <div class="code-block lx" lang="en">
+              print('Hello, Colab') <span class="cm"># → Hello, Colab</span>
+            </div>
+            <div class="code-block lx" lang="es">
+              print('Hola, Colab') <span class="cm"># → Hola, Colab</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.2 — Las cuatro fases -->
+      <section class="slide" data-title="Las cuatro fases">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">02 · The build</span
+          ><span class="kicker lx" lang="es">02 · La construcción</span>
+          <h2 class="h2 lx" lang="en">Four phases, one game.</h2>
+          <h2 class="h2 lx" lang="es">Cuatro fases, un juego.</h2>
+          <div class="files-grid">
+            <div class="file-card">
+              <span class="file-ico">1 · PLAN</span>
+              <h3 class="lx" lang="en">Break the idea into steps</h3>
+              <h3 class="lx" lang="es">Trocea la idea en pasos</h3>
+              <p class="prompt-text-mono lx" lang="en">
+                Before any code, help me list the inputs, the output and the
+                steps. Ask about gaps — don't write code yet.
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Antes de nada de código, ayúdame a listar entradas, salida y
+                pasos. Pregunta por los huecos — no escribas código aún.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">2 · BUILD</span>
+              <h3 class="lx" lang="en">Ask the tutor, piece by piece</h3>
+              <h3 class="lx" lang="es">Pide al tutor, trozo a trozo</h3>
+              <p class="prompt-text-mono lx" lang="en">
+                From our plan, write ONLY step 1 (pick a secret 1–100). Explain
+                each line. I'll run it before the next.
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                De nuestro plan, escribe SOLO el paso 1 (elegir un secreto
+                1–100). Explica cada línea. Lo ejecuto antes del siguiente.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">3 · READ</span>
+              <h3 class="lx" lang="en">Understand what you built</h3>
+              <h3 class="lx" lang="es">Entiende lo que construiste</h3>
+              <p class="prompt-text-mono lx" lang="en">
+                Here's the loop and what I think it does: … Tell me what I got
+                wrong and what I'm missing.
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Aquí está el bucle y lo que creo que hace: … Dime qué entendí
+                mal y qué me falta.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico">4 · DEBUG</span>
+              <h3 class="lx" lang="en">Break it, then fix it</h3>
+              <h3 class="lx" lang="es">Rómpelo y arréglalo</h3>
+              <p class="prompt-text-mono lx" lang="en">
+                I changed a line and it misbehaves. Code: … Error / wrong
+                behaviour: … I expected: … Why, and what am I missing?
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Cambié una línea y falla. Código: … Error / comportamiento raro:
+                … Esperaba: … ¿Por qué y qué me falta?
+              </p>
+            </div>
+          </div>
+          <span class="timer-chip lx" lang="en"
+            >⏱ ~8 min per phase · one cell at a time</span
+          >
+          <span class="timer-chip lx" lang="es"
+            >⏱ ~8 min por fase · una celda cada vez</span
+          >
+        </div>
+      </section>
+
+      <!-- 2.3 — Show it & reflect -->
+      <section class="slide" data-title="Enséñalo y reflexiona">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">02 · Wrap-up</span
+          ><span class="kicker lx" lang="es">02 · Cierre</span>
+          <h2 class="h2 lx" lang="en">Show it and reflect.</h2>
+          <h2 class="h2 lx" lang="es">Enséñalo y reflexiona.</h2>
+          <ul class="tips">
+            <li class="lx" lang="en">
+              Demo your game to the person next to you in 60 seconds.
+            </li>
+            <li class="lx" lang="es">
+              Enseña tu juego a quien tienes al lado en 60 segundos.
+            </li>
+            <li class="lx" lang="en">
+              Which phase was hardest — planning, asking, reading or debugging?
+            </li>
+            <li class="lx" lang="es">
+              ¿Qué fase fue la más difícil — planificar, pedir, leer o depurar?
+            </li>
+            <li class="lx" lang="en">
+              You just used every skill from the course on one real program.
+            </li>
+            <li class="lx" lang="es">
+              Acabas de usar todas las habilidades del curso en un programa
+              real.
+            </li>
+          </ul>
+          <blockquote class="callout">
+            <span class="lx" lang="en"
+              >Can you explain your own code <em>without</em> Claude's exact
+              words? That's the line between "rings a bell" and "I understand
+              it".</span
+            ><span class="lx" lang="es"
+              >¿Sabes explicar tu propio código <em>sin</em> las palabras
+              exactas de Claude? Esa es la línea entre "me suena" y "lo
+              entiendo".</span
+            >
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- BLOQUE 3 · ARENA (s7) -->
+      <!-- ============================================================== -->
+      <section class="slide slide-divider" data-title="Bloque 3 · Arena">
+        <div class="divider-inner">
+          <span class="divider-num">03</span>
+          <h2 class="divider-title lx" lang="en">
+            Arena.<br />Four timed rounds.
+          </h2>
+          <h2 class="divider-title lx" lang="es">
+            Arena.<br />Cuatro rondas cronometradas.
+          </h2>
+          <p class="divider-sub lx" lang="en">
+            One round per skill. Everyone writes the best prompt they can, the
+            class votes, then we reveal a sample.
+          </p>
+          <p class="divider-sub lx" lang="es">
+            Una ronda por skill. Todos escriben el mejor prompt que puedan, la
+            clase vota y revelamos un ejemplo.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3.1 — Ronda 1 · ASK -->
+      <section class="slide" data-title="Ronda 1 · ASK">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">03 · Round 1 · ASK</span
+            ><span class="kicker lx" lang="es">03 · Ronda 1 · PIDE</span>
+            <h2 class="h2 lx" lang="en">The best tutor-prompt.</h2>
+            <h2 class="h2 lx" lang="es">El mejor prompt-tutor.</h2>
+            <div class="brief">
+              <div>
+                <span class="brief-k lx" lang="en">Topic</span
+                ><span class="brief-k lx" lang="es">Tema</span>
+                <span class="brief-v">for loops</span>
+              </div>
+              <div>
+                <span class="brief-k lx" lang="en">Level</span
+                ><span class="brief-k lx" lang="es">Nivel</span>
+                <span class="brief-v lx" lang="en">beginner</span
+                ><span class="brief-v lx" lang="es">principiante</span>
+              </div>
+              <div>
+                <span class="brief-k lx" lang="en">Goal</span
+                ><span class="brief-k lx" lang="es">Meta</span>
+                <span class="brief-v lx" lang="en">learn, not copy</span
+                ><span class="brief-v lx" lang="es">aprender, no copiar</span>
+              </div>
+            </div>
+            <span class="timer-chip lx" lang="en">⏱ 5 minutes</span>
+            <span class="timer-chip lx" lang="es">⏱ 5 minutos</span>
+          </div>
+          <div>
+            <ul class="tips">
+              <li class="lx" lang="en">
+                Make Claude teach you, not hand over code.
+              </li>
+              <li class="lx" lang="es">
+                Que Claude te enseñe, no que te suelte el código.
+              </li>
+              <li class="lx" lang="en">
+                Set a boundary: no full solution yet.
+              </li>
+              <li class="lx" lang="es">
+                Pon un límite: nada de solución completa aún.
+              </li>
+              <li class="lx" lang="en">Keep room to try it yourself.</li>
+              <li class="lx" lang="es">Deja hueco para intentarlo tú.</li>
+            </ul>
+            <div class="prompt-box prompt-good prompt-mini">
+              <div class="prompt-head">
+                <span class="prompt-dot prompt-dot-good"></span
+                ><span class="prompt-label lx" lang="en">Sample (reveal →)</span
+                ><span class="prompt-label lx" lang="es"
+                  >Ejemplo (revela →)</span
+                >
+              </div>
+              <p class="prompt-text-mono lx" lang="en">
+                I'm a beginner learning for loops. Don't give me the full code.
+                Explain the idea in 3 steps with one tiny example, then let me
+                try writing one and I'll paste my attempt.
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Soy principiante y aprendo bucles for. No me des el código
+                completo. Explícame la idea en 3 pasos con un ejemplo mínimo y
+                luego déjame escribir uno y te pego mi intento.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.2 — Ronda 2 · READ -->
+      <section class="slide" data-title="Ronda 2 · READ">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">03 · Round 2 · READ</span
+            ><span class="kicker lx" lang="es">03 · Ronda 2 · LEER</span>
+            <h2 class="h2 lx" lang="en">
+              An explanation<br />you'll understand.
+            </h2>
+            <h2 class="h2 lx" lang="es">Una explicación<br />que entiendas.</h2>
+            <div class="code-block">[n*2 for n in [1,2,3] if n&gt;1]</div>
+            <span class="timer-chip lx" lang="en">⏱ 5 minutes</span>
+            <span class="timer-chip lx" lang="es">⏱ 5 minutos</span>
+          </div>
+          <div>
+            <ul class="tips">
+              <li class="lx" lang="en">
+                Get a line-by-line, jargon-free explanation.
+              </li>
+              <li class="lx" lang="es">
+                Consigue una explicación línea a línea y sin jerga.
+              </li>
+              <li class="lx" lang="en">
+                State your level and the format you want.
+              </li>
+              <li class="lx" lang="es">
+                Declara tu nivel y el formato que quieres.
+              </li>
+              <li class="lx" lang="en">
+                Include a prediction and have it check you.
+              </li>
+              <li class="lx" lang="es">
+                Incluye una predicción y que te compruebe.
+              </li>
+            </ul>
+            <div class="prompt-box prompt-good prompt-mini">
+              <div class="prompt-head">
+                <span class="prompt-dot prompt-dot-good"></span
+                ><span class="prompt-label lx" lang="en">Sample (reveal →)</span
+                ><span class="prompt-label lx" lang="es"
+                  >Ejemplo (revela →)</span
+                >
+              </div>
+              <p class="prompt-text-mono lx" lang="en">
+                I'm a beginner. Explain this line by line, no jargon; if you use
+                a technical term, define it in one sentence: [n*2 for n in
+                [1,2,3] if n&gt;1]. I think it prints [4, 6] — tell me what I
+                got wrong.
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Soy principiante. Explícame esto línea a línea, sin jerga; si
+                usas un término técnico, defínelo en una frase: [n*2 for n in
+                [1,2,3] if n&gt;1]. Creo que imprime [4, 6] — dime qué entendí
+                mal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.3 — Ronda 3 · BUILD -->
+      <section class="slide" data-title="Ronda 3 · BUILD">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">03 · Round 3 · Idea</span
+            ><span class="kicker lx" lang="es">03 · Ronda 3 · Idea</span>
+            <h2 class="h2 lx" lang="en">From idea to a plan.</h2>
+            <h2 class="h2 lx" lang="es">De la idea a un plan.</h2>
+            <div class="brief">
+              <div>
+                <span class="brief-k lx" lang="en">Goal</span
+                ><span class="brief-k lx" lang="es">Meta</span>
+                <span class="brief-v lx" lang="en"
+                  >split a bill among friends</span
+                ><span class="brief-v lx" lang="es"
+                  >dividir una cuenta entre amigos</span
+                >
+              </div>
+              <div>
+                <span class="brief-k lx" lang="en">Rule</span
+                ><span class="brief-k lx" lang="es">Regla</span>
+                <span class="brief-v lx" lang="en">no code yet</span
+                ><span class="brief-v lx" lang="es">nada de código aún</span>
+              </div>
+            </div>
+            <span class="timer-chip lx" lang="en">⏱ 7 minutes</span>
+            <span class="timer-chip lx" lang="es">⏱ 7 minutos</span>
+          </div>
+          <div>
+            <ul class="tips">
+              <li class="lx" lang="en">
+                Get inputs, output and steps in plain language.
+              </li>
+              <li class="lx" lang="es">
+                Consigue entradas, salida y pasos en lenguaje claro.
+              </li>
+              <li class="lx" lang="en">
+                Forbid code until the plan is agreed.
+              </li>
+              <li class="lx" lang="es">
+                Prohíbe el código hasta acordar el plan.
+              </li>
+              <li class="lx" lang="en">
+                Ask it to flag any gap or missing step.
+              </li>
+              <li class="lx" lang="es">
+                Pídele que señale huecos o pasos que falten.
+              </li>
+            </ul>
+            <div class="prompt-box prompt-good prompt-mini">
+              <div class="prompt-head">
+                <span class="prompt-dot prompt-dot-good"></span
+                ><span class="prompt-label lx" lang="en">Sample (reveal →)</span
+                ><span class="prompt-label lx" lang="es"
+                  >Ejemplo (revela →)</span
+                >
+              </div>
+              <p class="prompt-text-mono lx" lang="en">
+                I want a program that splits a bill among friends. Before any
+                code, list the inputs, the output and the steps in plain
+                language. Point out anything I'm forgetting, and wait for me to
+                confirm before writing code.
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Quiero un programa que divida una cuenta entre amigos. Antes de
+                nada de código, lista las entradas, la salida y los pasos en
+                lenguaje claro. Señala lo que se me olvida y espera a que
+                confirme antes de escribir código.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.4 — Ronda 4 · DEBUG -->
+      <section class="slide" data-title="Ronda 4 · DEBUG">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">03 · Round 4 · Debug</span
+            ><span class="kicker lx" lang="es">03 · Ronda 4 · Depurar</span>
+            <h2 class="h2 lx" lang="en">Fix it and learn why.</h2>
+            <h2 class="h2 lx" lang="es">Arréglalo y entiende por qué.</h2>
+            <div class="code-block">
+              def media(xs): return sum(xs)/len(x) media([2, 4, 6])
+              <span class="cm"># NameError: 'x' not defined</span>
+            </div>
+            <span class="timer-chip lx" lang="en">⏱ 7 minutes</span>
+            <span class="timer-chip lx" lang="es">⏱ 7 minutos</span>
+          </div>
+          <div>
+            <ul class="tips">
+              <li class="lx" lang="en">
+                Carry the exact error and what you expected.
+              </li>
+              <li class="lx" lang="es">
+                Lleva el error exacto y qué esperabas.
+              </li>
+              <li class="lx" lang="en">
+                Ask for the concept, not just the patched line.
+              </li>
+              <li class="lx" lang="es">
+                Pide el concepto, no solo la línea parcheada.
+              </li>
+              <li class="lx" lang="en">
+                Ask how to avoid this class of bug next time.
+              </li>
+              <li class="lx" lang="es">
+                Pregunta cómo evitar este tipo de bug la próxima vez.
+              </li>
+            </ul>
+            <div class="prompt-box prompt-good prompt-mini">
+              <div class="prompt-head">
+                <span class="prompt-dot prompt-dot-good"></span
+                ><span class="prompt-label lx" lang="en">Sample (reveal →)</span
+                ><span class="prompt-label lx" lang="es"
+                  >Ejemplo (revela →)</span
+                >
+              </div>
+              <p class="prompt-text-mono lx" lang="en">
+                Beginner here. This raises "NameError: 'x' not defined" on the
+                return line: def media(xs): return sum(xs)/len(x), called as
+                media([2,4,6]). I expected the average, 4.0. Why, and what
+                concept about variable names am I missing?
+              </p>
+              <p class="prompt-text-mono lx" lang="es">
+                Soy principiante. Esto lanza "NameError: 'x' not defined" en el
+                return: def media(xs): return sum(xs)/len(x), llamado como
+                media([2,4,6]). Esperaba la media, 4.0. ¿Por qué y qué concepto
+                sobre nombres de variables me falta?
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- CIERRE -->
+      <!-- ============================================================== -->
+      <section class="slide slide-close" data-title="Cierre">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">Closing</span
+          ><span class="kicker lx" lang="es">Cierre</span>
+          <h2 class="h2-close lx" lang="en">The whole course in one word.</h2>
+          <h2 class="h2-close lx" lang="es">El curso entero en una palabra.</h2>
+          <div class="recipe lx" lang="en">
+            <div class="recipe-step">
+              <span class="recipe-letter">B</span>
+              <div>
+                <h3>Break down the idea</h3>
+                <p>Split the problem into steps before asking for code.</p>
+              </div>
+            </div>
+            <div class="recipe-step">
+              <span class="recipe-letter">U</span>
+              <div>
+                <h3>Use your tutor</h3>
+                <p>Ask to be taught, not just answered.</p>
+              </div>
+            </div>
+            <div class="recipe-step">
+              <span class="recipe-letter">I</span>
+              <div>
+                <h3>Inspect the code</h3>
+                <p>Read it and predict the output before trusting it.</p>
+              </div>
+            </div>
+            <div class="recipe-step">
+              <span class="recipe-letter">L</span>
+              <div>
+                <h3>Locate the bug</h3>
+                <p>Bring the exact error and what you expected.</p>
+              </div>
+            </div>
+            <div class="recipe-step">
+              <span class="recipe-letter">D</span>
+              <div>
+                <h3>Drive it</h3>
+                <p>Run the program, check, and loop again.</p>
+              </div>
+            </div>
+          </div>
+          <div class="recipe lx" lang="es">
+            <div class="recipe-step">
+              <span class="recipe-letter">B</span>
+              <div>
+                <h3>Boceta la idea</h3>
+                <p>Descompón el problema en pasos antes de pedir código.</p>
+              </div>
+            </div>
+            <div class="recipe-step">
+              <span class="recipe-letter">U</span>
+              <div>
+                <h3>Usa tu tutor</h3>
+                <p>Pide que te enseñe, no que te resuelva.</p>
+              </div>
+            </div>
+            <div class="recipe-step">
+              <span class="recipe-letter">C</span>
+              <div>
+                <h3>Comprende el código</h3>
+                <p>Léelo y predice la salida antes de fiarte.</p>
+              </div>
+            </div>
+            <div class="recipe-step">
+              <span class="recipe-letter">L</span>
+              <div>
+                <h3>Localiza el fallo</h3>
+                <p>Trae el error exacto y qué esperabas.</p>
+              </div>
+            </div>
+            <div class="recipe-step">
+              <span class="recipe-letter">E</span>
+              <div>
+                <h3>Ejecuta y repite</h3>
+                <p>Corre el programa, comprueba y vuelve a empezar.</p>
+              </div>
+            </div>
+          </div>
+          <p class="close-next">
+            <span class="close-next-tag lx" lang="en">That's it →</span
+            ><span class="close-next-tag lx" lang="es">Y ya está →</span>
+            <span class="lx" lang="en"
+              ><strong>BUILD</strong> is the loop you repeat every time you code
+              with AI: break it down, use your tutor, inspect, locate,
+              drive.</span
+            ><span class="lx" lang="es"
+              ><strong>BUCLE</strong> es el ciclo que repites cada vez que
+              programas con IA: bocétalo, usa tu tutor, comprende, localiza,
+              ejecuta.</span
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- CONTROLES FLOTANTES -->
+    <div
+      class="controls"
+      data-en-aria-label="Navigation controls"
+      data-es-aria-label="Controles de navegación"
+      aria-label="Controles de navegación"
+    >
+      <button
+        class="ctrl ctrl-prev"
+        id="prevBtn"
+        data-en-aria-label="Previous"
+        data-es-aria-label="Anterior"
+        aria-label="Anterior"
+      >
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M15 6l-6 6 6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <button
+        class="ctrl ctrl-next"
+        id="nextBtn"
+        data-en-aria-label="Next"
+        data-es-aria-label="Siguiente"
+        aria-label="Siguiente"
+      >
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M9 6l6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- AYUDA -->
+    <div class="help" id="help" hidden>
+      <div class="help-inner">
+        <h3 class="lx" lang="en">Shortcuts</h3>
+        <h3 class="lx" lang="es">Atajos</h3>
+        <ul>
+          <li>
+            <kbd>→</kbd>
+            <kbd
+              ><span class="lx" lang="en">Space</span
+              ><span class="lx" lang="es">Espacio</span></kbd
+            >
+            <span class="lx" lang="en">Next</span
+            ><span class="lx" lang="es">Siguiente</span>
+          </li>
+          <li>
+            <kbd>←</kbd> <span class="lx" lang="en">Previous</span
+            ><span class="lx" lang="es">Anterior</span>
+          </li>
+          <li>
+            <kbd
+              ><span class="lx" lang="en">Home</span
+              ><span class="lx" lang="es">Inicio</span></kbd
+            >
+            <span class="lx" lang="en">To the beginning</span
+            ><span class="lx" lang="es">Al principio</span>
+          </li>
+          <li>
+            <kbd
+              ><span class="lx" lang="en">End</span
+              ><span class="lx" lang="es">Fin</span></kbd
+            >
+            <span class="lx" lang="en">To the end</span
+            ><span class="lx" lang="es">Al final</span>
+          </li>
+          <li>
+            <kbd>P</kbd> <span class="lx" lang="en">Download as PDF</span
+            ><span class="lx" lang="es">Descargar como PDF</span>
+          </li>
+          <li>
+            <kbd>B</kbd> <span class="lx" lang="en">Black screen on/off</span
+            ><span class="lx" lang="es">Pantalla en negro sí/no</span>
+          </li>
+          <li>
+            <kbd>G</kbd> <span class="lx" lang="en">Slide overview grid</span
+            ><span class="lx" lang="es">Vista general de slides</span>
+          </li>
+          <li>
+            <kbd>?</kbd> <span class="lx" lang="en">Show / hide this help</span
+            ><span class="lx" lang="es">Mostrar / ocultar esta ayuda</span>
+          </li>
+        </ul>
+        <button id="helpClose">
+          <span class="lx" lang="en">Close</span
+          ><span class="lx" lang="es">Cerrar</span>
+        </button>
+      </div>
+    </div>
+
+    <script src="./i18n.js?v=20260613" defer></script>
+    <script src="./script.js?v=20260613" defer></script>
+  </body>
+</html>
