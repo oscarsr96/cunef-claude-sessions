@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-lang",
+        localStorage.getItem("cunef-lang") || "en",
+      );
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title
+      data-en="CUNEF · Coding review · Are you in control of the code?"
+      data-es="CUNEF · Repaso de coding · ¿Controlas el código?"
+    >
+      CUNEF · Repaso de coding · ¿Controlas el código?
+    </title>
+    <meta
+      name="description"
+      data-en="Interactive review of the coding workshop. 10 challenges on ask, read, build, debug and verify with Claude. CUNEF Universidad."
+      data-es="Repaso interactivo del taller de coding. 10 retos sobre pedir, leer, construir, depurar y verificar con Claude. CUNEF Universidad."
+      content="Repaso interactivo del taller de coding. 10 retos sobre pedir, leer, construir, depurar y verificar con Claude. CUNEF Universidad."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1f6c;
+        --ink-soft: #3b4080;
+        --ink-mute: #7c80a6;
+        --paper: #ffffff;
+        --paper-warm: #f0ebdd;
+        --paper-deep: #101340;
+        --accent: #ff5700;
+        --accent-deep: #c8410f;
+        --gold: #fe961f;
+        --line: #e2ded0;
+        --ok: #0796a3;
+        --bad: #d6452e;
+        --serif: "Taviraj", Georgia, serif;
+        --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+        --mono: "JetBrains Mono", Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scrollbar-gutter: stable;
+        overflow-y: scroll;
+      }
+
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        background-image:
+          radial-gradient(
+            ellipse at 18% 12%,
+            rgba(26, 31, 108, 0.05) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 85% 88%,
+            rgba(255, 87, 0, 0.045) 0%,
+            transparent 55%
+          );
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- TOPBAR ---------- */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 14px 28px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .bar-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .bar-brand a {
+        display: flex;
+        align-items: center;
+      }
+      .bar-logo {
+        height: 26px;
+        width: auto;
+        display: block;
+        flex-shrink: 0;
+      }
+      .bar-sub {
+        color: var(--ink-mute);
+        display: none;
+      }
+      .bar-progress {
+        flex: 1;
+        height: 3px;
+        background: var(--line);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        border-radius: 2px;
+        transition: width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+      }
+      .bar-score {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink);
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+      .bar-score b {
+        color: var(--accent);
+      }
+      @media (min-width: 720px) {
+        .bar-sub {
+          display: inline;
+        }
+      }
+
+      /* ---------- LAYOUT ---------- */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+        display: flex;
+        align-items: center;
+      }
+      .screen {
+        width: 100%;
+        animation: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .screen[hidden] {
+        display: none;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ---------- INTRO ---------- */
+      .hero {
+        text-align: center;
+        padding: 24px 0;
+      }
+      .hero-kicker {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: inline-block;
+        margin-bottom: 22px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--accent);
+      }
+      .hero h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(40px, 8vw, 76px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin-bottom: 26px;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .hero p {
+        font-size: clamp(16px, 2vw, 19px);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 48ch;
+        margin: 0 auto 16px;
+      }
+      .hero-meta {
+        display: flex;
+        gap: 26px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 28px 0 36px;
+      }
+      .hero-meta div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .hero-meta .n {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 34px;
+        color: var(--ink);
+        line-height: 1;
+      }
+      .hero-meta .l {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        font-weight: 600;
+      }
+
+      /* ---------- CARD ---------- */
+      .card {
+        background: #fbfaf6;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 34px 32px;
+        box-shadow: 0 14px 40px rgba(26, 31, 108, 0.06);
+      }
+      .qmeta {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        margin-bottom: 14px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .qmeta .tag {
+        background: rgba(255, 87, 0, 0.1);
+        color: var(--accent-deep);
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-weight: 600;
+      }
+      .qtext {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(23px, 3.2vw, 31px);
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        margin-bottom: 8px;
+      }
+      .qhint {
+        font-size: 13.5px;
+        color: var(--ink-mute);
+        margin-bottom: 22px;
+      }
+
+      /* ---------- OPTIONS ---------- */
+      .opts {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .opt {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-align: left;
+        width: 100%;
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        padding: 15px 18px;
+        font-family: var(--sans);
+        font-size: 15.5px;
+        line-height: 1.4;
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          border-color 0.18s ease,
+          background 0.18s ease,
+          transform 0.12s ease;
+      }
+      .opt:hover:not(:disabled) {
+        border-color: var(--ink-mute);
+        transform: translateX(2px);
+      }
+      .opt .mark {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        transition: all 0.18s ease;
+      }
+      .opt.multi .mark {
+        border-radius: 7px;
+      }
+      .opt.sel {
+        border-color: var(--accent);
+        background: rgba(255, 87, 0, 0.05);
+      }
+      .opt.sel .mark {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .opt:disabled {
+        cursor: default;
+      }
+      .opt.correct {
+        border-color: var(--ok);
+        background: rgba(7, 150, 163, 0.08);
+      }
+      .opt.correct .mark {
+        background: var(--ok);
+        border-color: var(--ok);
+      }
+      .opt.wrong {
+        border-color: var(--bad);
+        background: rgba(214, 69, 46, 0.07);
+      }
+      .opt.wrong .mark {
+        background: var(--bad);
+        border-color: var(--bad);
+      }
+
+      /* ---------- CLASSIFY ---------- */
+      .citems {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .citem {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .citem-text {
+        font-size: 15px;
+        line-height: 1.4;
+        margin-bottom: 11px;
+        color: var(--ink);
+      }
+      .citem-text .res {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        margin-left: 6px;
+        padding: 2px 7px;
+        border-radius: 12px;
+      }
+      .res.ok {
+        background: rgba(7, 150, 163, 0.13);
+        color: var(--ok);
+      }
+      .res.no {
+        background: rgba(214, 69, 46, 0.13);
+        color: var(--bad);
+      }
+      .buckets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .bkt {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 20px;
+        padding: 7px 15px;
+        font-family: var(--sans);
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--ink-soft);
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .bkt:hover:not(:disabled) {
+        border-color: var(--ink-mute);
+      }
+      .bkt.sel {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .bkt:disabled {
+        cursor: default;
+      }
+      .bkt.correct {
+        background: var(--ok);
+        border-color: var(--ok);
+        color: #fff;
+      }
+      .bkt.wrong {
+        background: var(--bad);
+        border-color: var(--bad);
+        color: #fff;
+      }
+      .bkt.reveal {
+        border-color: var(--ok);
+        color: var(--ok);
+        border-style: dashed;
+      }
+
+      /* ---------- FEEDBACK ---------- */
+      .feedback {
+        margin-top: 22px;
+        border-radius: 8px;
+        padding: 16px 18px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        border-left: 4px solid var(--ink-mute);
+        background: rgba(26, 31, 108, 0.04);
+      }
+      .feedback[hidden] {
+        display: none;
+      }
+      .feedback.good {
+        border-left-color: var(--ok);
+        background: rgba(7, 150, 163, 0.07);
+      }
+      .feedback.bad {
+        border-left-color: var(--bad);
+        background: rgba(214, 69, 46, 0.06);
+      }
+      .feedback .fh {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 4px;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .feedback.good .fh {
+        color: var(--ok);
+      }
+      .feedback.bad .fh {
+        color: var(--bad);
+      }
+      .feedback p {
+        color: var(--ink-soft);
+      }
+
+      /* ---------- ACTIONS ---------- */
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 26px;
+      }
+      .btn {
+        font-family: var(--sans);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        border: none;
+        border-radius: 8px;
+        padding: 13px 28px;
+        cursor: pointer;
+        transition:
+          transform 0.12s ease,
+          background 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(255, 87, 0, 0.28);
+      }
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(255, 87, 0, 0.34);
+      }
+      .btn-primary:disabled {
+        background: var(--line);
+        color: var(--ink-mute);
+        box-shadow: none;
+        cursor: not-allowed;
+      }
+      .btn-ink {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn-ink:hover {
+        transform: translateY(-2px);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+      }
+      .btn-ghost:hover {
+        border-color: var(--ink);
+      }
+      .btn-lg {
+        padding: 16px 40px;
+        font-size: 16px;
+      }
+
+      /* ---------- RESULTS ---------- */
+      .results {
+        text-align: center;
+        padding: 16px 0;
+      }
+      .ring {
+        --pct: 0;
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        margin: 8px auto 26px;
+        display: grid;
+        place-items: center;
+        background: conic-gradient(
+          var(--accent) calc(var(--pct) * 1%),
+          var(--line) 0
+        );
+        position: relative;
+        transition: --pct 1s ease;
+      }
+      .ring::before {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border-radius: 50%;
+        background: #fbfaf6;
+      }
+      .ring-inner {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+      .ring-pct {
+        font-family: var(--serif);
+        font-size: 52px;
+        line-height: 1;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .ring-sub {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-mute);
+        letter-spacing: 0.05em;
+        margin-top: 4px;
+      }
+      .results h2 {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(28px, 5vw, 42px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 14px;
+      }
+      .results h2 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .results p {
+        font-size: 16px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 46ch;
+        margin: 0 auto 30px;
+      }
+      .results-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* ---------- CONFETTI ---------- */
+      .confetti {
+        position: fixed;
+        top: -24px;
+        z-index: 999;
+        border-radius: 2px;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0.85;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .card {
+          padding: 26px 20px;
+        }
+        .actions {
+          flex-direction: column-reverse;
+        }
+        .btn {
+          width: 100%;
+        }
+      }
+
+      /* ---------- i18n: ocultar idioma inactivo ---------- */
+      html[data-lang="en"] .lx[lang="es"] {
+        display: none !important;
+      }
+      html[data-lang="es"] .lx[lang="en"] {
+        display: none !important;
+      }
+
+      /* ---------- Selector de idioma ---------- */
+      .lang-toggle {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1px solid var(--line, #d8d8d8);
+        border-radius: 999px;
+        overflow: hidden;
+        font-family: var(--sans, system-ui, sans-serif);
+      }
+      .lang-toggle button {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-mute, #777);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 5px 12px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .lang-toggle button.is-active {
+        background: var(--accent, #ff5700);
+        color: #fff;
+      }
+      @media print {
+        .lang-toggle {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BARRA -->
+    <header class="bar">
+      <span class="bar-brand">
+        <a href="./index.html" title="Volver al inicio">
+          <img class="bar-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
+        </a>
+        <span class="bar-sub"
+          ><span class="lx" lang="en">· Interactive review</span
+          ><span class="lx" lang="es">· Repaso interactivo</span></span
+        >
+      </span>
+      <div class="bar-progress"><div class="bar-fill" id="barFill"></div></div>
+      <span class="bar-score"
+        ><span class="lx" lang="en">Correct</span
+        ><span class="lx" lang="es">Aciertos</span>
+        <b id="scoreNum">0</b>/10</span
+      >
+      <div
+        class="lang-toggle"
+        id="langToggle"
+        role="group"
+        aria-label="Language / Idioma"
+      >
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- INTRO -->
+      <section class="screen" id="introScreen">
+        <div class="hero">
+          <span class="hero-kicker"
+            ><span class="lx" lang="en">Coding · Review</span
+            ><span class="lx" lang="es">Coding · Repaso</span></span
+          >
+          <h1 class="lx" lang="en">Tutor, not<br /><em>photocopier</em>?</h1>
+          <h1 class="lx" lang="es">¿Tutor, no<br /><em>fotocopiadora</em>?</h1>
+          <p class="lx" lang="en">
+            Ten quick challenges on what you take from the session: the five
+            moves (ask, read, build, debug, verify), reading and verifying code,
+            and using Claude as a tutor instead of a shortcut. With an
+            explanation for every answer.
+          </p>
+          <p class="lx" lang="es">
+            Diez retos rápidos sobre lo que te llevas de la sesión: los cinco
+            movimientos (pedir, leer, construir, depurar, verificar), leer y
+            verificar código, y usar Claude como tutor en vez de como atajo. Con
+            explicación en cada respuesta.
+          </p>
+          <div class="hero-meta">
+            <div>
+              <span class="n">10</span
+              ><span class="l"
+                ><span class="lx" lang="en">Challenges</span
+                ><span class="lx" lang="es">Retos</span></span
+              >
+            </div>
+            <div>
+              <span class="n">~3′</span
+              ><span class="l"
+                ><span class="lx" lang="en">Minutes</span
+                ><span class="lx" lang="es">Minutos</span></span
+              >
+            </div>
+            <div>
+              <span class="n">0</span
+              ><span class="l"
+                ><span class="lx" lang="en">Risk</span
+                ><span class="lx" lang="es">Riesgo</span></span
+              >
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" id="startBtn">
+            <span class="lx" lang="en">Start the review →</span
+            ><span class="lx" lang="es">Empezar el repaso →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="screen" id="quizScreen" hidden>
+        <div class="card">
+          <div class="qmeta">
+            <span id="qCounter"></span>
+            <span class="tag" id="qType"></span>
+          </div>
+          <h2 class="qtext" id="qText"></h2>
+          <p class="qhint" id="qHint"></p>
+          <div id="qBody"></div>
+          <div class="feedback" id="feedback" hidden>
+            <span class="fh" id="fbHead"></span>
+            <p id="fbText"></p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="checkBtn" disabled>
+            <span class="lx" lang="en">Check</span
+            ><span class="lx" lang="es">Comprobar</span>
+          </button>
+          <button class="btn btn-ink" id="nextBtn" hidden></button>
+        </div>
+      </section>
+
+      <!-- RESULTADOS -->
+      <section class="screen" id="resultScreen" hidden>
+        <div class="results">
+          <div class="ring" id="ring">
+            <div class="ring-inner">
+              <div class="ring-pct" id="ringPct">0%</div>
+              <div class="ring-sub" id="ringSub">0 / 10</div>
+            </div>
+          </div>
+          <h2 id="resTitle"></h2>
+          <p id="resMsg"></p>
+          <div class="results-actions">
+            <button class="btn btn-primary" id="replayBtn">
+              <span class="lx" lang="en">Repeat the review</span
+              ><span class="lx" lang="es">Repetir el repaso</span>
+            </button>
+            <a class="btn btn-ghost" href="./coding.html"
+              ><span class="lx" lang="en">View the session</span
+              ><span class="lx" lang="es">Ver la sesión</span></a
+            >
+            <a class="btn btn-ghost" href="./index.html"
+              >← <span class="lx" lang="en">Home</span
+              ><span class="lx" lang="es">Inicio</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./i18n.js" defer></script>
+    <script>
+      // =====================================================
+      // Repaso interactivo — motor de preguntas
+      // =====================================================
+
+      // ---- i18n helper ----
+      function L(en, es) {
+        return (document.documentElement.dataset.lang || "en") === "es"
+          ? es
+          : en;
+      }
+
+      const TYPE_LABEL = {
+        choice: { en: "Single choice", es: "Opción única" },
+        multi: { en: "Multiple choice", es: "Opción múltiple" },
+        classify: { en: "Classify", es: "Clasifica" },
+      };
+
+      const QUESTIONS = [
+        {
+          type: "choice",
+          q: {
+            en: "When Claude writes code for you, what is it actually doing?",
+            es: "Cuando Claude te escribe código, ¿qué hace en realidad?",
+          },
+          options: [
+            { en: "Predicting likely code from patterns it learned in training", es: "Predice código probable a partir de patrones que aprendió" },
+            { en: "Running and testing your program to be sure", es: "Ejecuta y prueba tu programa para asegurarse" },
+            { en: "Looking it up in a database of correct programs", es: "Lo busca en una base de datos de programas correctos" },
+            { en: "Proving the code is mathematically correct", es: "Demuestra que el código es matemáticamente correcto" },
+          ],
+          correct: 0,
+          explain: {
+            en: "It predicts likely code from training patterns; it doesn't run or test your program. Confident does not mean correct.",
+            es: "Predice código probable a partir de su entrenamiento; no ejecuta ni prueba tu programa. Que suene seguro no significa que acierte.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "What is \"vibe coding\"?",
+            es: "¿Qué es el \"vibe coding\"?",
+          },
+          options: [
+            { en: "Asking Claude to explain each line before you accept it", es: "Pedir a Claude que explique cada línea antes de aceptarla" },
+            { en: "Programming with background music", es: "Programar con música de fondo" },
+            { en: "Pair-programming with a colleague", es: "Programar en pareja con un colega" },
+            { en: "Accepting the AI's code and running it without reading or understanding it", es: "Aceptar el código de la IA y ejecutarlo sin leerlo ni entenderlo" },
+          ],
+          correct: 3,
+          explain: {
+            en: "Vibe coding is trusting AI code by feel, without reading it: fast until it breaks and you can't fix it. This session does the opposite: you stay the one who understands.",
+            es: "El vibe coding es fiarte del código a ojo, sin leerlo: rápido hasta que se rompe y no sabes arreglarlo. Aquí hacemos lo contrario: el que entiende eres tú.",
+          },
+        },
+        {
+          type: "multi",
+          q: {
+            en: "Which of these are part of this session?",
+            es: "¿Cuáles forman parte de esta sesión?",
+          },
+          hint: { en: "Select all that apply.", es: "Marca todas las que apliquen." },
+          options: [
+            { en: "Using Claude as a coding assistant, in the browser", es: "Usar Claude como ayudante de programación, en el navegador" },
+            { en: "Running Python in Google Colab, with nothing to install", es: "Ejecutar Python en Google Colab, sin instalar nada" },
+            { en: "Building a 3,000-line app with a fleet of autonomous agents", es: "Construir una app de 3000 líneas con un ejército de agentes autónomos" },
+            { en: "Reading and understanding the code you accept", es: "Leer y entender el código que aceptas" },
+          ],
+          correct: [0, 1, 3],
+          explain: {
+            en: "This session is a method, with Claude as a tutor in Colab. No Claude Code, no autonomous agents, no 3,000-line product.",
+            es: "Esta sesión es un método, con Claude como tutor en Colab. Nada de Claude Code, ni agentes autónomos, ni un producto de 3000 líneas.",
+          },
+        },
+        {
+          type: "classify",
+          q: {
+            en: "Two ways to ask. Which keeps you learning?",
+            es: "Dos formas de pedir. ¿Cuál te mantiene aprendiendo?",
+          },
+          buckets: [
+            { en: "Photocopier", es: "Fotocopiadora" },
+            { en: "Tutor", es: "Tutor" },
+          ],
+          items: [
+            { text: { en: "«Write me the full solution to reverse a list»", es: "«Escríbeme la solución completa para invertir una lista»" }, bucket: 0 },
+            { text: { en: "«Explain the approach in 3 steps, then let me try»", es: "«Explícame el enfoque en 3 pasos y luego déjame intentarlo»" }, bucket: 1 },
+            { text: { en: "«Here's all my code, just fix it»", es: "«Aquí está todo mi código, arréglalo sin más»" }, bucket: 0 },
+            { text: { en: "«I'm a beginner: explain it line by line, no jargon»", es: "«Soy principiante: explícamelo línea a línea, sin jerga»" }, bucket: 1 },
+          ],
+          explain: {
+            en: "Tutor prompts set a boundary and keep the practice for you. Photocopier prompts hand you an answer you can't reason about.",
+            es: "Los prompts de tutor ponen un límite y te reservan la práctica. Los de fotocopiadora te dan una respuesta que no puedes razonar.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "Claude shows you a snippet you don't fully get. What's the READ move?",
+            es: "Claude te enseña un fragmento que no entiendes del todo. ¿Cuál es el movimiento LEER?",
+          },
+          options: [
+            { en: "Run it and hope for the best", es: "Ejecutarlo y cruzar los dedos" },
+            { en: "Accept it if it 'rings a bell'", es: "Aceptarlo si «te suena»" },
+            { en: "Predict the output, then check; demand a line-by-line explanation at your level", es: "Predecir la salida y comprobar; exigir una explicación línea a línea a tu nivel" },
+            { en: "Ask Claude to make it shorter", es: "Pedir a Claude que lo haga más corto" },
+          ],
+          correct: 2,
+          explain: {
+            en: "Reading is active: predict and verify, and you're entitled to an explanation at your level. 'It rings a bell' is not 'I understand it'.",
+            es: "Leer es activo: predice y verifica, y tienes derecho a una explicación a tu nivel. «Me suena» no es «lo entiendo».",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "You want to build a small quiz program. What's the BUILD move?",
+            es: "Quieres construir un pequeño programa de quiz. ¿Cuál es el movimiento CONSTRUYE?",
+          },
+          options: [
+            { en: "Ask for the whole app, with every feature, in one prompt", es: "Pedir la app entera, con todas las funciones, en un solo prompt" },
+            { en: "Write a small, checkable spec, then add one step at a time and read each diff", es: "Escribir una spec pequeña y comprobable, y añadir un paso cada vez leyendo cada cambio" },
+            { en: "Copy a big finished app and edit it", es: "Copiar una app grande ya hecha y editarla" },
+            { en: "Let Claude decide every next step", es: "Dejar que Claude decida cada paso siguiente" },
+          ],
+          correct: 1,
+          explain: {
+            en: "A vague idea is not a plan. Turn it into a small spec, build in tiny steps you can follow, and you decide what comes next.",
+            es: "Una idea vaga no es un plan. Conviértela en una spec pequeña, construye en pasos diminutos que puedas seguir, y tú decides qué viene después.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "Your program misbehaves. Before asking for a fix, what should you do?",
+            es: "Tu programa falla. Antes de pedir el arreglo, ¿qué deberías hacer?",
+          },
+          options: [
+            { en: "Reproduce it with the smallest input, then ask for the cause before the fix", es: "Reproducirlo con la entrada más pequeña y pedir la causa antes que el arreglo" },
+            { en: "Paste all your code and say 'just fix it'", es: "Pegar todo el código y decir «arréglalo sin más»" },
+            { en: "Rewrite the whole thing from scratch", es: "Reescribirlo entero desde cero" },
+            { en: "Try random changes until it works", es: "Probar cambios al azar hasta que funcione" },
+          ],
+          correct: 0,
+          explain: {
+            en: "A bug you can't reproduce is a rumor. Reproduce it, get the cause, then apply the smallest fix and re-run to confirm.",
+            es: "Un bug que no puedes reproducir es un rumor. Reprodúcelo, consigue la causa, aplica el arreglo más pequeño y re-ejecuta para confirmar.",
+          },
+        },
+        {
+          type: "multi",
+          q: {
+            en: "Claude says your function is correct. How do you actually verify it?",
+            es: "Claude dice que tu función es correcta. ¿Cómo lo verificas de verdad?",
+          },
+          hint: { en: "Select all that apply.", es: "Marca todas las que apliquen." },
+          options: [
+            { en: "Run it on an example where you already know the answer", es: "Ejecutarla con un ejemplo del que ya sabes la respuesta" },
+            { en: "Accept it because it sounds confident", es: "Aceptarla porque suena segura" },
+            { en: "Ask Claude to list the inputs where it breaks", es: "Pedir a Claude que liste las entradas en las que falla" },
+            { en: "Try the edge cases: the empty, the zero, the very large", es: "Probar los casos límite: el vacío, el cero, el enorme" },
+          ],
+          correct: [0, 2, 3],
+          explain: {
+            en: "Confident is not correct. Run it on a known case, make Claude challenge its own answer, and test the edge cases.",
+            es: "Seguro no es correcto. Ejecútala en un caso conocido, haz que Claude rebata su propia respuesta y prueba los casos límite.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "Claude is strong at some coding tasks and weak at others. Which one is it reliably good at?",
+            es: "Claude es bueno en unas tareas de código y flojo en otras. ¿En cuál es fiable?",
+          },
+          options: [
+            { en: "Knowing your exact setup and which files you have", es: "Conocer tu configuración exacta y qué archivos tienes" },
+            { en: "Explaining unfamiliar code and suggesting an approach", es: "Explicar código ajeno y sugerir un enfoque" },
+            { en: "Guaranteeing the code it writes is correct", es: "Garantizar que el código que escribe es correcto" },
+            { en: "Telling you, on its own, when it has got something wrong", es: "Avisarte, por su cuenta, cuando se ha equivocado" },
+          ],
+          correct: 1,
+          explain: {
+            en: "Claude is strong at explaining code and suggesting approaches; it can't know your exact setup, guarantee correctness, or flag its own mistakes. That's why you read and verify.",
+            es: "Claude es bueno explicando código y sugiriendo enfoques; no conoce tu configuración exacta, ni garantiza que acierta, ni avisa de sus propios fallos. Por eso lees y verificas.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "Now that Claude makes generating code cheap, what matters most from you?",
+            es: "Ahora que Claude hace barato generar código, ¿qué es lo que más importa de tu parte?",
+          },
+          options: [
+            { en: "Typing code as fast as possible", es: "Escribir código lo más rápido posible" },
+            { en: "Memorising the syntax of many languages", es: "Memorizar la sintaxis de muchos lenguajes" },
+            { en: "Staying in control of what gets built: reading, deciding, verifying", es: "Mantener el control de lo que se construye: leer, decidir, verificar" },
+            { en: "Letting Claude make all the decisions for you", es: "Dejar que Claude tome todas las decisiones por ti" },
+          ],
+          correct: 2,
+          explain: {
+            en: "When generating code is cheap, what matters is staying in control of what gets built. That's exactly what ask, read, build, debug and verify protect.",
+            es: "Cuando generar código es barato, lo que importa es mantener el control de lo que se construye. Es justo lo que protegen pedir, leer, construir, depurar y verificar.",
+          },
+        },
+      ];
+
+      const TOTAL = QUESTIONS.length;
+
+      // ---- estado ----
+      let idx = 0;
+      let score = 0;
+      let answered = false;
+      let sel = null; // choice: int | multi: Set | classify: int[]
+
+      // ---- refs ----
+      const $ = (id) => document.getElementById(id);
+      const introScreen = $("introScreen");
+      const quizScreen = $("quizScreen");
+      const resultScreen = $("resultScreen");
+      const qBody = $("qBody");
+      const feedback = $("feedback");
+      const checkBtn = $("checkBtn");
+      const nextBtn = $("nextBtn");
+      const barFill = $("barFill");
+
+      $("scoreNum").parentElement.parentElement; // noop guard
+
+      // ---- helpers ----
+      function setProgress() {
+        const done = answered ? idx + 1 : idx;
+        barFill.style.width = (done / TOTAL) * 100 + "%";
+        $("scoreNum").textContent = score;
+      }
+
+      function arraysEqualSet(a, b) {
+        if (a.size !== b.length) return false;
+        return b.every((x) => a.has(x));
+      }
+
+      // ---- render ----
+      function renderQuestion() {
+        const item = QUESTIONS[idx];
+        answered = false;
+        feedback.hidden = true;
+        feedback.className = "feedback";
+        nextBtn.hidden = true;
+        checkBtn.hidden = false;
+        checkBtn.disabled = true;
+        nextBtn.textContent =
+          idx === TOTAL - 1
+            ? L("See results →", "Ver resultados →")
+            : L("Next →", "Siguiente →");
+
+        $("qCounter").textContent = L(
+          `Challenge ${idx + 1} / ${TOTAL}`,
+          `Reto ${idx + 1} / ${TOTAL}`,
+        );
+        $("qType").textContent = TYPE_LABEL[item.type][L("en", "es")];
+        $("qText").textContent = item.q[L("en", "es")];
+        const hint = item.hint ? item.hint[L("en", "es")] : "";
+        $("qHint").textContent = hint;
+        $("qHint").style.display = hint ? "block" : "none";
+
+        qBody.innerHTML = "";
+        if (item.type === "choice") renderChoice(item);
+        else if (item.type === "multi") renderMulti(item);
+        else if (item.type === "classify") renderClassify(item);
+
+        setProgress();
+      }
+
+      function optEl(text, multi) {
+        const b = document.createElement("button");
+        b.className = "opt" + (multi ? " multi" : "");
+        b.innerHTML = `<span class="mark"></span><span class="otext">${text}</span>`;
+        return b;
+      }
+
+      function renderChoice(item) {
+        sel = null;
+        const wrap = document.createElement("div");
+        wrap.className = "opts";
+        item.options.forEach((opt, i) => {
+          const b = optEl(opt[L("en", "es")], false);
+          b.addEventListener("click", () => {
+            if (answered) return;
+            sel = i;
+            wrap
+              .querySelectorAll(".opt")
+              .forEach((o) => o.classList.remove("sel"));
+            b.classList.add("sel");
+            b.querySelector(".mark").textContent = "✓";
+            wrap.querySelectorAll(".opt").forEach((o) => {
+              if (o !== b) o.querySelector(".mark").textContent = "";
+            });
+            checkBtn.disabled = false;
+          });
+          wrap.appendChild(b);
+        });
+        qBody.appendChild(wrap);
+      }
+
+      function renderMulti(item) {
+        sel = new Set();
+        const wrap = document.createElement("div");
+        wrap.className = "opts";
+        item.options.forEach((opt, i) => {
+          const b = optEl(opt[L("en", "es")], true);
+          b.addEventListener("click", () => {
+            if (answered) return;
+            if (sel.has(i)) {
+              sel.delete(i);
+              b.classList.remove("sel");
+              b.querySelector(".mark").textContent = "";
+            } else {
+              sel.add(i);
+              b.classList.add("sel");
+              b.querySelector(".mark").textContent = "✓";
+            }
+            checkBtn.disabled = sel.size === 0;
+          });
+          wrap.appendChild(b);
+        });
+        qBody.appendChild(wrap);
+      }
+
+      function renderClassify(item) {
+        sel = new Array(item.items.length).fill(-1);
+        const wrap = document.createElement("div");
+        wrap.className = "citems";
+        item.items.forEach((it, i) => {
+          const row = document.createElement("div");
+          row.className = "citem";
+          row.dataset.i = i;
+          const t = document.createElement("div");
+          t.className = "citem-text";
+          t.textContent = it.text[L("en", "es")];
+          row.appendChild(t);
+          const bks = document.createElement("div");
+          bks.className = "buckets";
+          item.buckets.forEach((bucket, b) => {
+            const btn = document.createElement("button");
+            btn.className = "bkt";
+            btn.textContent = bucket[L("en", "es")];
+            btn.addEventListener("click", () => {
+              if (answered) return;
+              sel[i] = b;
+              bks
+                .querySelectorAll(".bkt")
+                .forEach((x) => x.classList.remove("sel"));
+              btn.classList.add("sel");
+              checkBtn.disabled = sel.some((s) => s === -1);
+            });
+            bks.appendChild(btn);
+          });
+          row.appendChild(bks);
+          wrap.appendChild(row);
+        });
+        qBody.appendChild(wrap);
+      }
+
+      // ---- comprobar ----
+      function check() {
+        const item = QUESTIONS[idx];
+        let ok = false;
+        const opts = qBody.querySelectorAll(".opt");
+
+        if (item.type === "choice") {
+          ok = sel === item.correct;
+          opts.forEach((o, i) => {
+            o.disabled = true;
+            if (i === item.correct) {
+              o.classList.add("correct");
+              o.querySelector(".mark").textContent = "✓";
+            } else if (i === sel) {
+              o.classList.add("wrong");
+              o.querySelector(".mark").textContent = "✕";
+            }
+          });
+        } else if (item.type === "multi") {
+          ok = arraysEqualSet(sel, item.correct);
+          opts.forEach((o, i) => {
+            o.disabled = true;
+            const shouldBe = item.correct.includes(i);
+            if (shouldBe) {
+              o.classList.add("correct");
+              o.querySelector(".mark").textContent = "✓";
+            } else if (sel.has(i)) {
+              o.classList.add("wrong");
+              o.querySelector(".mark").textContent = "✕";
+            }
+          });
+        } else if (item.type === "classify") {
+          ok = item.items.every((it, i) => sel[i] === it.bucket);
+          qBody.querySelectorAll(".citem").forEach((row, i) => {
+            const it = item.items[i];
+            const good = sel[i] === it.bucket;
+            const btns = row.querySelectorAll(".bkt");
+            btns.forEach((btn, b) => {
+              btn.disabled = true;
+              btn.classList.remove("sel");
+              if (b === sel[i]) btn.classList.add(good ? "correct" : "wrong");
+              if (!good && b === it.bucket) btn.classList.add("reveal");
+            });
+            const badge = document.createElement("span");
+            badge.className = "res " + (good ? "ok" : "no");
+            badge.textContent = good
+              ? L("CORRECT", "BIEN")
+              : item.buckets[it.bucket][L("en", "es")];
+            row.querySelector(".citem-text").appendChild(badge);
+          });
+        }
+
+        if (ok) score++;
+        answered = true;
+
+        feedback.hidden = false;
+        feedback.className = "feedback " + (ok ? "good" : "bad");
+        $("fbHead").textContent = ok
+          ? L("Correct!", "¡Correcto!")
+          : L("Almost", "Casi");
+        $("fbText").textContent = item.explain[L("en", "es")];
+
+        checkBtn.hidden = true;
+        nextBtn.hidden = false;
+        setProgress();
+      }
+
+      function next() {
+        idx++;
+        if (idx >= TOTAL) showResults();
+        else renderQuestion();
+      }
+
+      // ---- resultados ----
+      function showResults() {
+        quizScreen.hidden = true;
+        resultScreen.hidden = false;
+        barFill.style.width = "100%";
+
+        const pct = Math.round((score / TOTAL) * 100);
+        $("ringPct").textContent = pct + "%";
+        $("ringSub").textContent = `${score} / ${TOTAL}`;
+        // animar el aro
+        const ring = $("ring");
+        ring.style.setProperty("--pct", "0");
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => ring.style.setProperty("--pct", pct)),
+        );
+
+        let title, msg;
+        if (pct >= 90) {
+          title = L(
+            "You master <em>Claude</em>.",
+            "Dominas a <em>Claude</em>.",
+          );
+          msg = L(
+            "You have the recipe internalised and the use cases clear. You can now set up your Project and start saving real time.",
+            "Tienes la receta interiorizada y los casos claros. Ya puedes montar tu Proyecto y empezar a ahorrar tiempo de verdad.",
+          );
+        } else if (pct >= 70) {
+          title = L(
+            "Very well <em>on track</em>.",
+            "Muy <em>bien</em> encaminado.",
+          );
+          msg = L(
+            "You have the essentials. A review of the mistakes and you'll be ready to bring it into your subjects tomorrow.",
+            "Lo esencial lo tienes. Un repaso a los fallos y estarás listo para llevarlo a tus asignaturas mañana mismo.",
+          );
+        } else if (pct >= 50) {
+          title = L(
+            "You're on the <em>right track</em>.",
+            "Vas por <em>buen camino</em>.",
+          );
+          msg = L(
+            "Review the Context · Task · Format · Tone recipe and the use cases: that's where most of the magic is.",
+            "Repasa la receta Contexto · Tarea · Formato · Tono y los casos de uso: ahí está la mayor parte de la magia.",
+          );
+        } else {
+          title = L("Time to <em>review</em>.", "Toca <em>repasar</em>.");
+          msg = L(
+            "No rush: go back to the session, focus on the anatomy of the prompt and try a real case. Then repeat this review.",
+            "Sin prisa: vuelve a la sesión, fíjate en la anatomía del prompt y prueba un caso real. Después, repite este repaso.",
+          );
+        }
+        $("resTitle").innerHTML = title;
+        $("resMsg").textContent = msg;
+
+        if (pct >= 80) confetti();
+      }
+
+      function confetti() {
+        const colors = ["#1a1f6c", "#ff5700", "#fe961f", "#0796a3"];
+        for (let i = 0; i < 90; i++) {
+          const c = document.createElement("div");
+          c.className = "confetti";
+          c.style.left = Math.random() * 100 + "vw";
+          c.style.background = colors[i % colors.length];
+          c.style.width = 6 + Math.random() * 7 + "px";
+          c.style.height = 8 + Math.random() * 9 + "px";
+          c.style.animationDelay = Math.random() * 0.7 + "s";
+          c.style.animationDuration = 2.4 + Math.random() * 1.8 + "s";
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 4600);
+        }
+      }
+
+      function startQuiz() {
+        idx = 0;
+        score = 0;
+        introScreen.hidden = true;
+        resultScreen.hidden = true;
+        quizScreen.hidden = false;
+        renderQuestion();
+      }
+
+      // ---- eventos ----
+      $("startBtn").addEventListener("click", startQuiz);
+      $("replayBtn").addEventListener("click", startQuiz);
+      checkBtn.addEventListener("click", () => {
+        if (!checkBtn.disabled) check();
+      });
+      nextBtn.addEventListener("click", next);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          if (!quizScreen.hidden && !nextBtn.hidden) next();
+          else if (!quizScreen.hidden && !checkBtn.disabled) check();
+        }
+      });
+
+      // ---- re-localise on language change ----
+      document.addEventListener("langchange", function () {
+        // Re-render whichever screen is active
+        if (!quizScreen.hidden) {
+          // Preserve answered state: if already answered, re-render then re-check display
+          const wasAnswered = answered;
+          if (!wasAnswered) {
+            // Not yet answered: safe to fully re-render question
+            renderQuestion();
+          } else {
+            // Question already answered: update texts without re-grading
+            const item = QUESTIONS[idx];
+            $("qCounter").textContent = L(
+              `Challenge ${idx + 1} / ${TOTAL}`,
+              `Reto ${idx + 1} / ${TOTAL}`,
+            );
+            $("qType").textContent = TYPE_LABEL[item.type][L("en", "es")];
+            $("qText").textContent = item.q[L("en", "es")];
+            const hint = item.hint ? item.hint[L("en", "es")] : "";
+            $("qHint").textContent = hint;
+            $("qHint").style.display = hint ? "block" : "none";
+            nextBtn.textContent =
+              idx === TOTAL - 1
+                ? L("See results →", "Ver resultados →")
+                : L("Next →", "Siguiente →");
+            // Update feedback head/text
+            $("fbHead").textContent = feedback.classList.contains("good")
+              ? L("Correct!", "¡Correcto!")
+              : L("Almost", "Casi");
+            $("fbText").textContent = item.explain[L("en", "es")];
+            // Update option texts and classify item texts / bucket labels
+            if (item.type === "choice" || item.type === "multi") {
+              qBody.querySelectorAll(".otext").forEach((span, i) => {
+                span.textContent = item.options[i][L("en", "es")];
+              });
+            } else if (item.type === "classify") {
+              qBody.querySelectorAll(".citem").forEach((row, i) => {
+                const it = item.items[i];
+                // Update item text (first text node of .citem-text, before the badge)
+                const ct = row.querySelector(".citem-text");
+                // The first child is a text node or there's only the badge appended
+                // Replace text content keeping the badge child
+                const badge = ct.querySelector(".res");
+                ct.textContent = it.text[L("en", "es")];
+                if (badge) {
+                  // Update badge text too
+                  const good = badge.classList.contains("ok");
+                  badge.textContent = good
+                    ? L("CORRECT", "BIEN")
+                    : item.buckets[it.bucket][L("en", "es")];
+                  ct.appendChild(badge);
+                }
+                // Update bucket button labels
+                row.querySelectorAll(".bkt").forEach((btn, b) => {
+                  // Preserve classes; just update text
+                  btn.textContent = item.buckets[b][L("en", "es")];
+                });
+              });
+            }
+          }
+        } else if (!resultScreen.hidden) {
+          showResults();
+        }
+      });
+    </script>
+  </body>
+</html>
