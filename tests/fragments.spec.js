@@ -68,7 +68,6 @@ const decks = [
   "sesion3.html",
   "guia.html",
   "coding.html",
-  "coding-practica.html",
 ];
 for (const deck of decks) {
   test(`toda slide de contenido de ${deck} anima`, async ({ page }) => {

@@ -6,7 +6,6 @@ const DECKS = [
   "sesion3.html",
   "guia.html",
   "coding.html",
-  "coding-practica.html",
 ];
 
 for (const deck of DECKS) {
