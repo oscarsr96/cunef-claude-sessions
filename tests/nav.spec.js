@@ -1,6 +1,13 @@
 const { test, expect } = require("@playwright/test");
 
-const DECKS = ["sesion.html", "sesion2.html", "sesion3.html", "guia.html"];
+const DECKS = [
+  "sesion.html",
+  "sesion2.html",
+  "sesion3.html",
+  "guia.html",
+  "coding.html",
+  "coding-practica.html",
+];
 
 for (const deck of DECKS) {
   test.describe(deck, () => {
