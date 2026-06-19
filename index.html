@@ -270,6 +270,39 @@
         height: 1px;
         background: var(--line);
       }
+      .level-band .rec-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--accent-deep);
+        text-decoration: none;
+        white-space: nowrap;
+        padding: 5px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          background 0.2s ease;
+      }
+      .level-band .rec-link:hover {
+        border-color: var(--accent);
+        background: #fff;
+        color: var(--accent);
+      }
+      .level-band .rec-link .rec-ico {
+        font-size: 9px;
+      }
+      @media (max-width: 720px) {
+        .level-band .rec-link {
+          padding: 4px 9px;
+          font-size: 11px;
+        }
+      }
       .level-title {
         font-family: var(--serif);
         font-weight: 400;
@@ -715,6 +748,16 @@
         <span class="level-name lx" lang="en">Session 1 · Basic level</span
         ><span class="level-name lx" lang="es">Sesión 1 · Nivel básico</span>
         <span class="level-rule" aria-hidden="true"></span>
+        <a
+          class="rec-link"
+          href="https://cunef.zoom.us/rec/share/YP4UiO6CdqnMaKYvjnNSKaCJuW29pKmcL7NR9fYaAkPsZave0AZ8Z5OehMMvpbkI.Ja9LDDr1dRwfwZpN?startTime=1781508444000"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="rec-ico" aria-hidden="true">▶</span>
+          <span class="lx" lang="en">Watch recording</span
+          ><span class="lx" lang="es">Ver grabación</span>
+        </a>
       </div>
       <h2 class="level-title lx" lang="en">
         Getting started with <em>Claude</em>.
@@ -889,6 +932,16 @@
           >Sesión 2 · Nivel intermedio</span
         >
         <span class="level-rule" aria-hidden="true"></span>
+        <a
+          class="rec-link"
+          href="https://cunef.zoom.us/rec/share/YP4UiO6CdqnMaKYvjnNSKaCJuW29pKmcL7NR9fYaAkPsZave0AZ8Z5OehMMvpbkI.Ja9LDDr1dRwfwZpN?startTime=1781508444000"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="rec-ico" aria-hidden="true">▶</span>
+          <span class="lx" lang="en">Watch recording</span
+          ><span class="lx" lang="es">Ver grabación</span>
+        </a>
       </div>
       <h2 class="level-title lx" lang="en">
         Claude as an <em>academic</em> collaborator.
@@ -1073,6 +1126,16 @@
         <span class="level-name lx" lang="en">Session 3 · Advanced level</span
         ><span class="level-name lx" lang="es">Sesión 3 · Nivel avanzado</span>
         <span class="level-rule" aria-hidden="true"></span>
+        <a
+          class="rec-link"
+          href="https://cunef.zoom.us/rec/share/YP4UiO6CdqnMaKYvjnNSKaCJuW29pKmcL7NR9fYaAkPsZave0AZ8Z5OehMMvpbkI.Ja9LDDr1dRwfwZpN?startTime=1781531282000"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="rec-ico" aria-hidden="true">▶</span>
+          <span class="lx" lang="en">Watch recording</span
+          ><span class="lx" lang="es">Ver grabación</span>
+        </a>
       </div>
       <h2 class="level-title lx" lang="en">
         Personalize and <em>think</em> with Claude.
@@ -1236,6 +1299,16 @@
           >Coding · Aprende a programar con IA</span
         >
         <span class="level-rule" aria-hidden="true"></span>
+        <a
+          class="rec-link"
+          href="https://cunef.zoom.us/rec/play/a-Y4x4uTZ3RfZjmfrO8Mvhh4Ni1-Xr3YGsw4-Kw4rLr3DooUmvFw6kvXSEDaukvlHHTmZFRf8TRUm4pd.NlrSWJ8HXGGN4JH_?autoplay=true&startTime=1781680577000"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="rec-ico" aria-hidden="true">▶</span>
+          <span class="lx" lang="en">Watch recording</span
+          ><span class="lx" lang="es">Ver grabación</span>
+        </a>
       </div>
       <h2 class="level-title lx" lang="en">
         Claude as your coding <em>tutor</em>.
@@ -1270,8 +1343,9 @@
           </p>
           <p class="lx" lang="es">
             Cinco movimientos para usar Claude como tutor, no como
-            autocompletar: pedir para aprender, leer código, construir por pasos,
-            depurar con método y verificar el resultado. Sin experiencia previa.
+            autocompletar: pedir para aprender, leer código, construir por
+            pasos, depurar con método y verificar el resultado. Sin experiencia
+            previa.
           </p>
           <div class="card-meta">
             <span class="lx" lang="en">39 slides</span
@@ -1318,9 +1392,9 @@
           <h2 class="lx" lang="en">Put it <em>all</em> together</h2>
           <h2 class="lx" lang="es">Ponlo <em>todo</em> junto</h2>
           <p class="lx" lang="en">
-            Ten hands-on exercises: warm up the four moves, build a real
-            program step by step in Google Colab, and sharpen your prompts in a
-            quick arena. A gym, not an exam.
+            Ten hands-on exercises: warm up the four moves, build a real program
+            step by step in Google Colab, and sharpen your prompts in a quick
+            arena. A gym, not an exam.
           </p>
           <p class="lx" lang="es">
             Diez ejercicios prácticos: calienta los cuatro movimientos,
