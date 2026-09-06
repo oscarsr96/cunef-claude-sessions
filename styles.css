@@ -1,13 +1,13 @@
 /* =========================================================
-   Sesión 1 — Empezar a hablar con Claude
+   Sesión 1: Empezar a hablar con Claude
    Branding: CUNEF Universidad · azul marino + naranja sobre blanco
    ========================================================= */
 
 :root {
-  /* Paleta CUNEF — azul marino institucional + naranja de acento */
+  /* Paleta CUNEF: azul marino institucional + naranja de acento */
   --ink: #1a1f6c; /* azul marino CUNEF, texto principal */
   --ink-soft: #3b4080; /* marino suavizado */
-  --ink-mute: #7c80a6; /* marino desaturado, texto terciario */
+  --ink-mute: #5f6491; /* marino desaturado, texto terciario */
   --paper: #ffffff; /* fondo principal, blanco */
   --paper-warm: #f0ebdd; /* crema CUNEF, secciones alternas */
   --paper-deep: #101340; /* marino profundo, divisores */
@@ -18,7 +18,7 @@
   --ok: #0796a3; /* teal CUNEF (acento positivo) */
   --warn: #c8410f;
 
-  /* Tipografía — Taviraj (display serif CUNEF) + Inter Tight (stand-in de Aeonik) */
+  /* Tipografía: Taviraj (display serif CUNEF) + Inter Tight (stand-in de Aeonik) */
   --serif: "Taviraj", "Iowan Old Style", "Palatino", Georgia, serif;
   --sans: "Inter Tight", "Aeonik", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", "Menlo", monospace;
@@ -102,13 +102,6 @@ body::before {
   color: inherit;
 }
 
-.brand-mark {
-  font-size: 11px;
-  color: var(--accent);
-  display: inline-block;
-  line-height: 1;
-}
-
 .brand-logo {
   height: 26px;
   width: auto;
@@ -118,14 +111,6 @@ body::before {
 /* Logo solo para impresión/PDF (oculto en pantalla; ver @media print). */
 .pdf-logo {
   display: none;
-}
-
-.brand-cunef {
-  font-family: var(--sans);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--ink);
-  text-transform: uppercase;
 }
 
 .brand-sep {
@@ -254,7 +239,7 @@ body::before {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-deep);
   margin-bottom: 18px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--accent);
@@ -301,7 +286,7 @@ body::before {
 }
 
 .note a {
-  color: var(--accent);
+  color: var(--accent-deep);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -497,7 +482,7 @@ body::before {
 .agenda-num {
   font-family: var(--mono);
   font-size: 14px;
-  color: var(--accent);
+  color: var(--accent-deep);
   font-weight: 500;
   letter-spacing: 0.05em;
 }
@@ -589,7 +574,7 @@ body::before {
 }
 
 .vs-card li::before {
-  content: "—";
+  content: "–";
   position: absolute;
   left: 0;
   color: var(--ink-mute);
@@ -1170,24 +1155,6 @@ body::before {
    EJERCICIOS (fondo destacado)
    ========================================================= */
 
-.slide-exercise {
-  background: linear-gradient(135deg, var(--paper-warm) 0%, var(--paper) 100%);
-}
-
-.kicker-ex {
-  color: var(--accent-deep);
-  border-color: var(--accent-deep);
-  background: rgba(200, 65, 15, 0.07);
-  padding: 6px 14px;
-  border-radius: 2px;
-  border: none;
-  border-bottom: 1px solid var(--accent-deep);
-}
-
-.h2-ex em {
-  color: var(--accent-deep);
-}
-
 .ex-steps {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1226,17 +1193,6 @@ body::before {
 .ex-step em {
   font-style: italic;
   color: var(--accent);
-}
-
-.note-ex {
-  margin-top: 36px;
-  padding: 16px 20px;
-  background: var(--ink);
-  color: var(--paper);
-  border-left: 4px solid var(--gold);
-  font-family: var(--sans);
-  font-style: normal;
-  font-size: 16px;
 }
 
 /* =========================================================
@@ -1451,7 +1407,7 @@ body::before {
 .close-num {
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-deep);
   font-weight: 600;
   letter-spacing: 0.15em;
   display: block;
@@ -1534,7 +1490,7 @@ body::before {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-deep);
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -1565,6 +1521,17 @@ body::before {
   font-size: 13px;
   color: var(--ink-mute);
   margin-top: 8px;
+}
+
+.close-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.close-cta-grid .close-cta {
+  margin-top: 0;
 }
 
 /* ---- Skill download button ---- */
@@ -1802,7 +1769,8 @@ body::before {
     height: 1px;
   }
   .files-grid,
-  .close-grid {
+  .close-grid,
+  .close-cta-grid {
     grid-template-columns: 1fr;
   }
   .agenda li {
@@ -1915,6 +1883,15 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .frag,
   .frag.is-revealed {
+    transition: none;
+  }
+  .cover-ornament {
+    animation: none;
+  }
+  .card,
+  .recipe-step,
+  .file-card,
+  .close-cta {
     transition: none;
   }
 }
@@ -2045,7 +2022,7 @@ body::before {
   /* Una slide por página, ocupando la hoja entera.
      El padding superior se relaja: sin topbar, no hace falta reserva.
      align-items/justify-content replican .slide.active para centrar el
-     contenido verticalmente — sin esto las slides ligeras quedan arriba. */
+     contenido verticalmente: sin esto las slides ligeras quedan arriba. */
   .slide {
     display: flex !important;
     align-items: center !important;
@@ -2123,7 +2100,7 @@ body::before {
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-deep);
   font-weight: 600;
   margin-bottom: 6px;
 }
@@ -2173,5 +2150,15 @@ html[data-lang="es"] .lx[lang="en"] {
 @media print {
   .lang-toggle {
     display: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .lang-toggle button {
+    padding: 11px 14px;
+    min-height: 44px;
+  }
+  .topbar-pdf {
+    min-height: 44px;
   }
 }
