@@ -144,6 +144,11 @@
       font-weight: 400;
       margin-left: 6px;
     }
+    @media (max-width: 720px) {
+      body { padding: 16px; }
+      .ficha { grid-template-columns: 1fr; }
+      .thumb { width: 100%; max-width: 300px; }
+    }
     @media print {
       @page { size: A4 landscape; margin: 10mm; }
       body { background: #fff; padding: 0; }
@@ -161,7 +166,7 @@
   <article class="ficha">
     <div>
       <div class="ponente dual">Óscar y Javier</div>
-      <div class="ficha-num">SLIDE 1 / 20 · PORTADA</div>
+      <div class="ficha-num">SLIDE 1 / 22 · PORTADA</div>
       <div class="thumb"><iframe src="./sesion.html#1" loading="lazy"></iframe></div>
       <div class="pron">session /SÉ-shon/ · workshop /UÓRK-shop/</div>
     </div>
@@ -181,7 +186,7 @@
   <article class="ficha">
     <div>
       <div class="ponente dual">Óscar y Javier</div>
-      <div class="ficha-num">SLIDE 2 / 20 · AGENDA</div>
+      <div class="ficha-num">SLIDE 2 / 22 · AGENDA</div>
       <div class="thumb"><iframe src="./sesion.html#2" loading="lazy"></iframe></div>
     </div>
     <div>
@@ -200,7 +205,7 @@
   <article class="ficha">
     <div>
       <div class="ponente oscar">Óscar</div>
-      <div class="ficha-num">SLIDE 3 / 20 · QUÉ ES CLAUDE</div>
+      <div class="ficha-num">SLIDE 3 / 22 · QUÉ ES CLAUDE</div>
       <div class="thumb"><iframe src="./sesion.html#3" loading="lazy"></iframe></div>
       <div class="pron">language model /LÁN-guich MÓ-del/ · collaborator /co-LÁ-bo-rei-tor/</div>
     </div>
@@ -222,7 +227,7 @@
   <article class="ficha">
     <div>
       <div class="ponente oscar">Óscar</div>
-      <div class="ficha-num">SLIDE 4 / 20 · CÓMO FUNCIONA</div>
+      <div class="ficha-num">SLIDE 4 / 22 · CÓMO FUNCIONA</div>
       <div class="thumb"><iframe src="./sesion.html#4" loading="lazy"></iframe></div>
       <div class="pron">autocomplete /ÓT-o-com-plit/ · prediction /pre-DÍK-shon/</div>
     </div>
@@ -243,7 +248,7 @@
   <article class="ficha">
     <div>
       <div class="ponente oscar">Óscar</div>
-      <div class="ficha-num">SLIDE 5 / 20 · CLAUDE DESKTOP</div>
+      <div class="ficha-num">SLIDE 5 / 22 · CLAUDE DESKTOP</div>
       <div class="thumb"><iframe src="./sesion.html#5" loading="lazy"></iframe></div>
       <div class="pron">cowork /KÓU-uerk/ · agentic /a-CHÉN-tik/</div>
     </div>
@@ -264,7 +269,7 @@
   <article class="ficha">
     <div>
       <div class="ponente javier">Javier</div>
-      <div class="ficha-num">SLIDE 6 / 20 · BUSCADOR VS CLAUDE</div>
+      <div class="ficha-num">SLIDE 6 / 22 · BUSCADOR VS CLAUDE</div>
       <div class="thumb"><iframe src="./sesion.html#6" loading="lazy"></iframe></div>
     </div>
     <div>
@@ -275,17 +280,38 @@
         <p>"[click] An economics professor wants material on ECB rate decisions. Google: four press releases to read. Claude: she pastes the ECB statement, asks for a summary for master's students. One conversation. Done."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> Deja leer las dos columnas. Suele ser el primer "Ah, I've been using it like a search engine."</div>
-      <div class="trans">→ "Two limitations you must know."</div>
+      <div class="trans">→ "Not the only AI: an honest comparison."</div>
       <div class="qa"><strong>Posible pregunta:</strong> "So should I stop using Google?" → "No. Google to find sources. Claude to work with them. Different tools, different jobs."</div>
     </div>
   </article>
 
-  <!-- SLIDE 7: LIMITACIONES -->
+  <!-- SLIDE 7: CLAUDE VS CHATGPT -->
   <article class="ficha">
     <div>
       <div class="ponente javier">Javier</div>
-      <div class="ficha-num">SLIDE 7 / 20 · LIMITACIONES</div>
+      <div class="ficha-num">SLIDE 7 / 22 · CLAUDE VS CHATGPT</div>
       <div class="thumb"><iframe src="./sesion.html#7" loading="lazy"></iframe></div>
+      <div class="pron">marginal /MÁR-yi-nal/ · multimodality /mul-ti-mo-DÁ-li-ti/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"An honest comparison, because you will be asked. Claude is not the only AI. Here is where it stands out, and where it doesn't."</p>
+        <p>"Claude: stronger when the work is long, written and careful. Dozens of documents in one conversation. Structured academic writing. Long, detailed instructions. It tends to say 'I don't know' before inventing. And Projects as a permanent workspace."</p>
+        <p>"ChatGPT: stronger when you need images, voice or media. Image generation, native voice mode, audio and video, a large ecosystem of GPTs and plugins."</p>
+        <p>"[click] Day to day the differences are marginal: both write, summarise and translate very well. Choose by the task, not by camp. The researcher uploads thirty papers to Claude for her literature review; the week before, she made the poster image with ChatGPT. Each tool for what it does best."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> No conviertas la slide en un debate de marcas: la frase que se llevan es "choose by the task, not by camp". Si alguien defiende ChatGPT, dale la razón en imágenes y voz y sigue. El mini-ex se revela al clic. 90 segundos.</div>
+      <div class="trans">→ "Two limitations you must know."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Should I pay for both?" → "Only if you really use both sides: images and voice on one, long documents and Projects on the other. For teaching, pick one, learn it well, and keep the free tier of the other for the odd task."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 8: LIMITACIONES -->
+  <article class="ficha">
+    <div>
+      <div class="ponente javier">Javier</div>
+      <div class="ficha-num">SLIDE 8 / 22 · LIMITACIONES</div>
+      <div class="thumb"><iframe src="./sesion.html#8" loading="lazy"></iframe></div>
       <div class="pron">hallucination /ha-lu-si-NEI-shon/ · knowledge cutoff /NÓ-lich CÁ-tof/</div>
     </div>
     <div>
@@ -302,12 +328,12 @@
     </div>
   </article>
 
-  <!-- SLIDE 8: DETECTAR Y VERIFICAR -->
+  <!-- SLIDE 9: DETECTAR Y VERIFICAR -->
   <article class="ficha">
     <div>
       <div class="ponente javier">Javier</div>
-      <div class="ficha-num">SLIDE 8 / 20 · DETECTAR Y VERIFICAR</div>
-      <div class="thumb"><iframe src="./sesion.html#8" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 9 / 22 · DETECTAR Y VERIFICAR</div>
+      <div class="thumb"><iframe src="./sesion.html#9" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -322,12 +348,12 @@
     </div>
   </article>
 
-  <!-- SLIDE 9: BLOQUE 2 DIVIDER -->
+  <!-- SLIDE 10: BLOQUE 2 DIVIDER -->
   <article class="ficha">
     <div>
       <div class="ponente oscar">Óscar</div>
-      <div class="ficha-num">SLIDE 9 / 20 · TRANSICIÓN BLOQUE 2</div>
-      <div class="thumb"><iframe src="./sesion.html#9" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 10 / 22 · TRANSICIÓN BLOQUE 2</div>
+      <div class="thumb"><iframe src="./sesion.html#10" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -340,12 +366,12 @@
     </div>
   </article>
 
-  <!-- SLIDE 10: CUATRO INGREDIENTES -->
+  <!-- SLIDE 11: CUATRO INGREDIENTES -->
   <article class="ficha">
     <div>
       <div class="ponente oscar">Óscar</div>
-      <div class="ficha-num">SLIDE 10 / 20 · CUATRO INGREDIENTES</div>
-      <div class="thumb"><iframe src="./sesion.html#10" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 11 / 22 · CUATRO INGREDIENTES</div>
+      <div class="thumb"><iframe src="./sesion.html#11" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -360,12 +386,12 @@
     </div>
   </article>
 
-  <!-- SLIDE 11: AFINAR LA RESPUESTA -->
+  <!-- SLIDE 12: AFINAR LA RESPUESTA -->
   <article class="ficha">
     <div>
       <div class="ponente oscar">Óscar</div>
-      <div class="ficha-num">SLIDE 11 / 20 · AFINAR LA RESPUESTA</div>
-      <div class="thumb"><iframe src="./sesion.html#11" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 12 / 22 · AFINAR LA RESPUESTA</div>
+      <div class="thumb"><iframe src="./sesion.html#12" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -379,12 +405,12 @@
     </div>
   </article>
 
-  <!-- SLIDE 12: ERRORES FRECUENTES -->
+  <!-- SLIDE 13: ERRORES FRECUENTES -->
   <article class="ficha">
     <div>
       <div class="ponente javier">Javier</div>
-      <div class="ficha-num">SLIDE 12 / 20 · ERRORES FRECUENTES</div>
-      <div class="thumb"><iframe src="./sesion.html#12" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 13 / 22 · ERRORES FRECUENTES</div>
+      <div class="thumb"><iframe src="./sesion.html#13" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -399,12 +425,12 @@
     </div>
   </article>
 
-  <!-- SLIDE 13: EVALUAR LA RESPUESTA -->
+  <!-- SLIDE 14: EVALUAR LA RESPUESTA -->
   <article class="ficha">
     <div>
       <div class="ponente javier">Javier</div>
-      <div class="ficha-num">SLIDE 13 / 20 · EVALUAR LA RESPUESTA</div>
-      <div class="thumb"><iframe src="./sesion.html#13" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 14 / 22 · EVALUAR LA RESPUESTA</div>
+      <div class="thumb"><iframe src="./sesion.html#14" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -418,12 +444,12 @@
     </div>
   </article>
 
-  <!-- SLIDE 14: BLOQUE 3 DIVIDER (ARCHIVOS) -->
+  <!-- SLIDE 15: BLOQUE 3 DIVIDER (ARCHIVOS) -->
   <article class="ficha">
     <div>
       <div class="ponente oscar">Óscar</div>
-      <div class="ficha-num">SLIDE 14 / 20 · TRANSICIÓN BLOQUE 3</div>
-      <div class="thumb"><iframe src="./sesion.html#14" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 15 / 22 · TRANSICIÓN BLOQUE 3</div>
+      <div class="thumb"><iframe src="./sesion.html#15" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -435,12 +461,12 @@
     </div>
   </article>
 
-  <!-- SLIDE 15: QUÉ ARCHIVOS -->
+  <!-- SLIDE 16: QUÉ ARCHIVOS -->
   <article class="ficha">
     <div>
       <div class="ponente oscar">Óscar</div>
-      <div class="ficha-num">SLIDE 15 / 20 · QUÉ ARCHIVOS</div>
-      <div class="thumb"><iframe src="./sesion.html#15" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 16 / 22 · QUÉ ARCHIVOS</div>
+      <div class="thumb"><iframe src="./sesion.html#16" loading="lazy"></iframe></div>
       <div class="pron">spreadsheet /SPRÉD-sheet/ · syllabus /SÍ-la-bos/</div>
     </div>
     <div>
@@ -450,18 +476,41 @@
         <p>"Images surprise people: photograph a whiteboard, ask Claude to transcribe and organise it. Spreadsheets are great for problem statements from real data."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> No leas cada tarjeta. Di el resumen y destaca imágenes y spreadsheets. La guía docente como base es muy potente para este público.</div>
-      <div class="trans">→ "Projects give all of this a permanent home."</div>
+      <div class="trans">→ "Before Projects: what to upload, and what not."</div>
       <div class="qa"><strong>Posible pregunta:</strong> "How large a file can I upload?" → "Up to roughly 10,000 words comfortably in one conversation. Very long texts may get truncated. Work through them in sections."</div>
       <div class="qa"><strong>Posible pregunta:</strong> "Can it read handwriting?" → "Often yes, if it's legible. Photograph the page and ask. Always check the transcription."</div>
     </div>
   </article>
 
-  <!-- SLIDE 16: BLOQUE 4 DIVIDER (PROYECTOS) -->
+  <!-- SLIDE 17: QUÉ SUBIR Y QUÉ NO -->
+  <article class="ficha">
+    <div>
+      <div class="ponente oscar">Óscar</div>
+      <div class="ficha-num">SLIDE 17 / 22 · QUÉ SUBIR Y QUÉ NO</div>
+      <div class="thumb"><iframe src="./sesion.html#17" loading="lazy"></iframe></div>
+      <div class="pron">GDPR /yi-di-pi-ÁR/ · anonymise /a-NÓ-ni-maiz/ · legal basis /LÍ-gal BÉI-sis/</div>
+    </div>
+    <div>
+      <div class="script">
+        <p>"Before Projects, the privacy question, because you are about to upload real material."</p>
+        <p>"The facts: on Education plans Anthropic does not train on your data, and deletes it about thirty days after you remove a conversation. Transfers to the US are covered by Standard Contractual Clauses. Even so, the GDPR still binds you: no students' personal data without a legal basis."</p>
+        <p>"Safe to upload: papers, chapters, public regulations. Your own notes and course guides. Anonymised or aggregated data. Anything you authored or that is public."</p>
+        <p>"Anonymise or keep out: exams with names or ID numbers. Emails, records, identified grades. Confidential institutional information. Any sensitive data without a legal basis."</p>
+        <p>"[click] The quick rule: if you would not send it by email to a third party, do not give it to the AI. The accounting professor replaces every name with 'Student 1, Student 2' and deletes the ID numbers. Two minutes, and nothing personal reaches the AI."</p>
+      </div>
+      <div class="acot"><strong>Acotación:</strong> Peso institucional: no lo apresures. Lee las dos columnas despacio; la regla rápida es lo que se llevan. La versión completa (no-entrenamiento, DPA, residencia UE, certificaciones) está en la guía de referencia, sección Privacidad y RGPD: remite a ella, no la expliques aquí. Si preguntan por la política de CUNEF, anótalo para seguimiento. El mini-ex se revela al clic.</div>
+      <div class="trans">→ "Projects give all of this a permanent home."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "What data does Anthropic store?" → "On Education, Team and Enterprise plans your conversations are not used for training, and they are deleted about thirty days after you remove them. Individual Free or Pro accounts may be used for training unless you opt out in settings. Either way: anonymise student data before uploading."</div>
+      <div class="qa"><strong>Posible pregunta:</strong> "Is anonymising enough to comply with the GDPR?" → "For most teaching tasks, yes: if nobody can be identified, it is no longer personal data. Remove names, ID numbers, emails and anything that identifies a student indirectly. When in doubt, ask the data protection officer before uploading."</div>
+    </div>
+  </article>
+
+  <!-- SLIDE 18: BLOQUE 4 DIVIDER (PROYECTOS) -->
   <article class="ficha">
     <div>
       <div class="ponente javier">Javier</div>
-      <div class="ficha-num">SLIDE 16 / 20 · TRANSICIÓN BLOQUE 4</div>
-      <div class="thumb"><iframe src="./sesion.html#16" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 18 / 22 · TRANSICIÓN BLOQUE 4</div>
+      <div class="thumb"><iframe src="./sesion.html#18" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -473,12 +522,12 @@
     </div>
   </article>
 
-  <!-- SLIDE 17: QUÉ ES UN PROYECTO -->
+  <!-- SLIDE 19: QUÉ ES UN PROYECTO -->
   <article class="ficha">
     <div>
       <div class="ponente javier">Javier</div>
-      <div class="ficha-num">SLIDE 17 / 20 · QUÉ ES UN PROYECTO</div>
-      <div class="thumb"><iframe src="./sesion.html#17" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 19 / 22 · QUÉ ES UN PROYECTO</div>
+      <div class="thumb"><iframe src="./sesion.html#19" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -487,38 +536,38 @@
         <p>"Look at the diagram: 'Contemporary History, 3rd year'. Three base files. Instructions: 'cite the bibliography, direct tone.' Three saved conversations. Every new chat inherits all of it."</p>
       </div>
       <div class="acot"><strong>Acotación:</strong> El gancho: "A conversation is forgotten. A project is not." Apunta al diagrama: es lo más concreto. Conecta con el archivo que acaban de subir.</div>
-      <div class="trans">→ "Two cautions before we close."</div>
+      <div class="trans">→ "One thing before we close: the judgement is yours."</div>
       <div class="qa"><strong>Posible pregunta:</strong> "Can I share a Project with colleagues?" → "Yes, on paid plans you can share Projects within your team. Great for a shared course."</div>
     </div>
   </article>
 
-  <!-- SLIDE 18: PRIVACIDAD Y CRITERIO -->
+  <!-- SLIDE 20: EL CRITERIO ES TUYO -->
   <article class="ficha">
     <div>
       <div class="ponente javier">Javier</div>
-      <div class="ficha-num">SLIDE 18 / 20 · PRIVACIDAD Y CRITERIO</div>
-      <div class="thumb"><iframe src="./sesion.html#18" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 20 / 22 · EL CRITERIO ES TUYO</div>
+      <div class="thumb"><iframe src="./sesion.html#20" loading="lazy"></iframe></div>
+      <div class="pron">judgement /YÁCH-ment/ · accountable /a-KÁUN-ta-bl/</div>
     </div>
     <div>
       <div class="script">
-        <p>"Two things that are non-negotiable, however useful Claude is."</p>
-        <p>"First: sensitive data. No personal student data, no identified exams, no confidential information. Anonymise first. The rule: if you wouldn't email it to a stranger, don't give it to the AI."</p>
-        <p>"Second: the judgement is yours. Verify critical data, review citations, declare AI use per CUNEF policy. The grade is not delegated."</p>
-        <p>"[click] What I want you to keep: 'Used well, it gives you back time for what truly needs your judgement: thinking, debating, supporting your students.'"</p>
+        <p>"One thing before we close, however useful Claude is: the judgement is yours."</p>
+        <p>"The AI drafts and proposes; you decide and you are accountable. Three things stay in your hands."</p>
+        <p>"Verify critical data, citations, dates and figures before using them. Declare AI use according to CUNEF policy. And the final grade is not delegated."</p>
+        <p>"[click] What I want you to keep: 'Used well, it gives you back time for what truly requires your judgement: thinking, debating and supporting your students.'"</p>
       </div>
-      <div class="acot"><strong>Acotación:</strong> Peso institucional: no lo apresures. El mini-ex de anonimización es fácil de recordar. Anota dudas sobre la política de IA para seguimiento.</div>
+      <div class="acot"><strong>Acotación:</strong> Peso institucional: no lo apresures. Conecta con la slide de privacidad del bloque 3: allí, lo que entra; aquí, lo que sale con tu firma. Anota dudas sobre la política de IA para seguimiento.</div>
       <div class="trans">→ "Last before the close: six shortcuts."</div>
-      <div class="qa"><strong>Posible pregunta:</strong> "What data does Anthropic store?" → "By default, conversations may be stored and reviewed. You can adjust retention in settings. For student data, anonymise first and check if your institution has an enterprise agreement."</div>
       <div class="qa"><strong>Posible pregunta:</strong> "Can students use it for assignments?" → "That's a course-design question. Decide what's allowed, say it clearly, and assess in a way that values their judgement. Declare AI use per CUNEF policy."</div>
     </div>
   </article>
 
-  <!-- SLIDE 19: ATAJOS DEL DESKTOP -->
+  <!-- SLIDE 21: ATAJOS DEL DESKTOP -->
   <article class="ficha">
     <div>
       <div class="ponente javier">Javier</div>
-      <div class="ficha-num">SLIDE 19 / 20 · ATAJOS DEL DESKTOP</div>
-      <div class="thumb"><iframe src="./sesion.html#19" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 21 / 22 · ATAJOS DEL DESKTOP</div>
+      <div class="thumb"><iframe src="./sesion.html#21" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -533,12 +582,12 @@
     </div>
   </article>
 
-  <!-- SLIDE 20: CIERRE -->
+  <!-- SLIDE 22: CIERRE -->
   <article class="ficha">
     <div>
       <div class="ponente oscar">Óscar</div>
-      <div class="ficha-num">SLIDE 20 / 20 · CIERRE</div>
-      <div class="thumb"><iframe src="./sesion.html#20" loading="lazy"></iframe></div>
+      <div class="ficha-num">SLIDE 22 / 22 · CIERRE</div>
+      <div class="thumb"><iframe src="./sesion.html#22" loading="lazy"></iframe></div>
     </div>
     <div>
       <div class="script">
@@ -558,7 +607,7 @@
     <h2>Todas las posibles preguntas</h2>
     <div class="sub">Recopilatorio para el Q&amp;A final. Agrupadas por bloque, con la slide de origen.</div>
 
-    <h3>Bloque 1 · Qué es Claude (slides 3–8)</h3>
+    <h3>Bloque 1 · Qué es Claude (slides 3–9)</h3>
     <dl>
       <dt>Is it the same as ChatGPT? <span class="src">slide 3</span></dt>
       <dd>Different product, similar technology. Claude is made by Anthropic, focused on safety and following instructions. The differences show in tone, long documents, and precision.</dd>
@@ -570,45 +619,49 @@
       <dd>No. Everything works in the browser at claude.ai. The app just adds convenience and Cowork. Today, browser is enough.</dd>
       <dt>So should I stop using Google? <span class="src">slide 6</span></dt>
       <dd>No. Google to find sources. Claude to work with them. Different tools, different jobs.</dd>
-      <dt>Can we use it for research and cite it? <span class="src">slide 7</span></dt>
+      <dt>Should I pay for both Claude and ChatGPT? <span class="src">slide 7</span></dt>
+      <dd>Only if you really use both sides: images and voice on one, long documents and Projects on the other. For teaching, pick one, learn it well, and keep the free tier of the other for the odd task.</dd>
+      <dt>Can we use it for research and cite it? <span class="src">slide 8</span></dt>
       <dd>Use it as a thinking partner and drafting tool. Don't cite Claude. Verify every claim against primary sources. Claude drafts, you verify, you're accountable.</dd>
-      <dt>How do I know its cutoff date? <span class="src">slide 7</span></dt>
+      <dt>How do I know its cutoff date? <span class="src">slide 8</span></dt>
       <dd>Just ask: "What's your knowledge cutoff?" For anything recent, enable web search or paste the source.</dd>
-      <dt>Isn't verifying everything slower than doing it myself? <span class="src">slide 8</span></dt>
+      <dt>Isn't verifying everything slower than doing it myself? <span class="src">slide 9</span></dt>
       <dd>Only at first. You learn fast where it slips: quotes, recent data, exact numbers. Those you check. The rest it nails.</dd>
     </dl>
 
-    <h3>Bloque 2 · Anatomía del prompt (slides 9–13)</h3>
+    <h3>Bloque 2 · Anatomía del prompt (slides 10–14)</h3>
     <dl>
-      <dt>Do I need all four ingredients every time? <span class="src">slide 10</span></dt>
+      <dt>Do I need all four ingredients every time? <span class="src">slide 11</span></dt>
       <dd>For quick questions, no. For anything you'll actually use, yes. Context and Task are non-negotiable.</dd>
-      <dt>What if it still doesn't get it after several tries? <span class="src">slide 11</span></dt>
+      <dt>What if it still doesn't get it after several tries? <span class="src">slide 12</span></dt>
       <dd>Start a fresh conversation with a cleaner prompt. Sometimes resetting beats correcting.</dd>
-      <dt>Which mistake is the worst? <span class="src">slide 12</span></dt>
+      <dt>Which mistake is the worst? <span class="src">slide 13</span></dt>
       <dd>Trusting a quote you didn't check. It's the one that ends up in a handout with your name on it.</dd>
-      <dt>What's the single fastest check? <span class="src">slide 13</span></dt>
+      <dt>What's the single fastest check? <span class="src">slide 14</span></dt>
       <dd>Open the source file and search for the quoted phrase. If it's not there, nothing else matters.</dd>
     </dl>
 
-    <h3>Bloque 3 · Archivos (slides 14–15)</h3>
+    <h3>Bloque 3 · Archivos y privacidad (slides 15–17)</h3>
     <dl>
-      <dt>How large a file can I upload? <span class="src">slide 15</span></dt>
+      <dt>How large a file can I upload? <span class="src">slide 16</span></dt>
       <dd>Up to roughly 10,000 words comfortably in one conversation. Very long texts may get truncated. Work through them in sections.</dd>
-      <dt>Can it read handwriting? <span class="src">slide 15</span></dt>
+      <dt>Can it read handwriting? <span class="src">slide 16</span></dt>
       <dd>Often yes, if it's legible. Photograph the page and ask. Always check the transcription.</dd>
+      <dt>What data does Anthropic store? <span class="src">slide 17</span></dt>
+      <dd>On Education, Team and Enterprise plans your conversations are not used for training, and they are deleted about thirty days after you remove them. Individual Free or Pro accounts may be used for training unless you opt out in settings. Either way: anonymise student data before uploading.</dd>
+      <dt>Is anonymising enough to comply with the GDPR? <span class="src">slide 17</span></dt>
+      <dd>For most teaching tasks, yes: if nobody can be identified, it is no longer personal data. Remove names, ID numbers, emails and anything that identifies a student indirectly. When in doubt, ask the data protection officer before uploading.</dd>
     </dl>
 
-    <h3>Bloque 4 · Proyectos y cierre (slides 16–20)</h3>
+    <h3>Bloque 4 · Proyectos y cierre (slides 18–22)</h3>
     <dl>
-      <dt>Can I share a Project with colleagues? <span class="src">slide 17</span></dt>
+      <dt>Can I share a Project with colleagues? <span class="src">slide 19</span></dt>
       <dd>Yes, on paid plans you can share Projects within your team. Great for a shared course.</dd>
-      <dt>What data does Anthropic store? <span class="src">slide 18</span></dt>
-      <dd>By default, conversations may be stored and reviewed. You can adjust retention in settings. For student data, anonymise first and check if your institution has an enterprise agreement.</dd>
-      <dt>Can students use it for assignments? <span class="src">slide 18</span></dt>
+      <dt>Can students use it for assignments? <span class="src">slide 20</span></dt>
       <dd>That's a course-design question. Decide what's allowed, say it clearly, and assess in a way that values their judgement. Declare AI use per CUNEF policy.</dd>
-      <dt>Which shortcut saves the most time? <span class="src">slide 19</span></dt>
+      <dt>Which shortcut saves the most time? <span class="src">slide 21</span></dt>
       <dd>Dictation for long requests, and "regenerate" when the first answer is close but not right.</dd>
-      <dt>Where do I start tomorrow? <span class="src">slide 20</span></dt>
+      <dt>Where do I start tomorrow? <span class="src">slide 22</span></dt>
       <dd>Open the Project you built today and use it for your next class prep. One real task. That's the habit.</dd>
     </dl>
   </section>
