@@ -17,9 +17,9 @@
     </title>
     <meta
       name="description"
-      data-en="Four mini-exercises to complete at home after the basic Claude workshop. CUNEF Universidad."
-      data-es="Cuatro mini-ejercicios para hacer en casa tras el taller básico de Claude. CUNEF Universidad."
-      content="Cuatro mini-ejercicios para hacer en casa tras el taller básico de Claude. CUNEF Universidad."
+      data-en="Twelve mini-exercises to complete at home after the basic Claude workshop. CUNEF Universidad."
+      data-es="Doce mini-ejercicios para hacer en casa tras el taller básico de Claude. CUNEF Universidad."
+      content="Doce mini-ejercicios para hacer en casa tras el taller básico de Claude. CUNEF Universidad."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -415,6 +415,12 @@
       .lang-toggle button.is-active {
         background: var(--accent, #ff5700);
         color: #fff;
+      }
+      @media (pointer: coarse) {
+        .lang-toggle button {
+          padding: 11px 14px;
+          min-height: 44px;
+        }
       }
       @media print {
         .lang-toggle {
