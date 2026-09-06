@@ -273,6 +273,39 @@
         height: 1px;
         background: var(--line);
       }
+      .level-band .rec-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--accent-deep);
+        text-decoration: none;
+        white-space: nowrap;
+        padding: 5px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          background 0.2s ease;
+      }
+      .level-band .rec-link:hover {
+        border-color: var(--accent);
+        background: #fff;
+        color: var(--accent);
+      }
+      .level-band .rec-link .rec-ico {
+        font-size: 9px;
+      }
+      @media (max-width: 720px) {
+        .level-band .rec-link {
+          padding: 4px 9px;
+          font-size: 11px;
+        }
+      }
       .level-title {
         font-family: var(--serif);
         font-weight: 400;
@@ -280,6 +313,14 @@
         line-height: 1.02;
         letter-spacing: -0.025em;
         margin: 0 0 26px;
+      }
+      .level-prof {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--ink-mute);
+        margin: 0 0 18px;
       }
       .level-title em {
         font-style: italic;
@@ -732,6 +773,16 @@
         <span class="level-name lx" lang="en">Session 1 · Basic level</span
         ><span class="level-name lx" lang="es">Sesión 1 · Nivel básico</span>
         <span class="level-rule" aria-hidden="true"></span>
+        <a
+          class="rec-link"
+          href="https://cunef.instructuremedia.com/embed/3821af77-5045-4117-8b80-c82a57cee807"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="rec-ico" aria-hidden="true">▶</span>
+          <span class="lx" lang="en">Watch recording</span
+          ><span class="lx" lang="es">Ver grabación</span>
+        </a>
       </div>
       <h2 class="level-title lx" lang="en">
         Getting started with <em>Claude</em>.
@@ -739,6 +790,13 @@
       <h2 class="level-title lx" lang="es">
         Primeros pasos con <em>Claude</em>.
       </h2>
+      <p class="level-prof">
+        <span class="lx" lang="en"
+          >Faculty: Javier Sánchez Rueda &amp; Óscar Sánchez Rueda</span
+        ><span class="lx" lang="es"
+          >Profesores: Javier Sánchez Rueda y Óscar Sánchez Rueda</span
+        >
+      </p>
 
       <div class="picker picker-three">
         <!-- LA SESIÓN -->
@@ -906,6 +964,16 @@
           >Sesión 2 · Nivel intermedio</span
         >
         <span class="level-rule" aria-hidden="true"></span>
+        <a
+          class="rec-link"
+          href="https://cunef.instructuremedia.com/embed/33451ab8-9d89-4bf6-b28a-3a595fcfdfe4"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="rec-ico" aria-hidden="true">▶</span>
+          <span class="lx" lang="en">Watch recording</span
+          ><span class="lx" lang="es">Ver grabación</span>
+        </a>
       </div>
       <h2 class="level-title lx" lang="en">
         Claude as an <em>academic</em> collaborator.
@@ -913,6 +981,13 @@
       <h2 class="level-title lx" lang="es">
         Claude como colaborador <em>académico</em>.
       </h2>
+      <p class="level-prof">
+        <span class="lx" lang="en"
+          >Faculty: Javier Sánchez Rueda &amp; Óscar Sánchez Rueda</span
+        ><span class="lx" lang="es"
+          >Profesores: Javier Sánchez Rueda y Óscar Sánchez Rueda</span
+        >
+      </p>
 
       <div class="picker picker-three">
         <a class="card card-intermedio" href="./sesion2.html">
@@ -1093,6 +1168,16 @@
         <span class="level-name lx" lang="en">Session 3 · Advanced level</span
         ><span class="level-name lx" lang="es">Sesión 3 · Nivel avanzado</span>
         <span class="level-rule" aria-hidden="true"></span>
+        <a
+          class="rec-link"
+          href="https://cunef.zoom.us/rec/share/YP4UiO6CdqnMaKYvjnNSKaCJuW29pKmcL7NR9fYaAkPsZave0AZ8Z5OehMMvpbkI.Ja9LDDr1dRwfwZpN?startTime=1781531282000"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="rec-ico" aria-hidden="true">▶</span>
+          <span class="lx" lang="en">Watch recording</span
+          ><span class="lx" lang="es">Ver grabación</span>
+        </a>
       </div>
       <h2 class="level-title lx" lang="en">
         Personalize and <em>think</em> with Claude.
@@ -1100,6 +1185,13 @@
       <h2 class="level-title lx" lang="es">
         Personalizar y <em>pensar</em> con Claude.
       </h2>
+      <p class="level-prof">
+        <span class="lx" lang="en"
+          >Faculty: Javier Sánchez Rueda &amp; Óscar Sánchez Rueda</span
+        ><span class="lx" lang="es"
+          >Profesores: Javier Sánchez Rueda y Óscar Sánchez Rueda</span
+        >
+      </p>
 
       <div class="picker picker-three">
         <a class="card card-avanzado" href="./sesion3.html">
@@ -1253,11 +1345,21 @@
       <!-- ===== CODING SESSION ===== -->
       <div class="level-band">
         <span class="level-name lx" lang="en"
-          >Coding · Learn to code with AI</span
+          >Session 4 · Coding · Learn to code with AI</span
         ><span class="level-name lx" lang="es"
-          >Coding · Aprende a programar con IA</span
+          >Sesión 4 · Coding · Aprende a programar con IA</span
         >
         <span class="level-rule" aria-hidden="true"></span>
+        <a
+          class="rec-link"
+          href="https://cunef.zoom.us/rec/play/a-Y4x4uTZ3RfZjmfrO8Mvhh4Ni1-Xr3YGsw4-Kw4rLr3DooUmvFw6kvXSEDaukvlHHTmZFRf8TRUm4pd.NlrSWJ8HXGGN4JH_?autoplay=true&startTime=1781680577000"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="rec-ico" aria-hidden="true">▶</span>
+          <span class="lx" lang="en">Watch recording</span
+          ><span class="lx" lang="es">Ver grabación</span>
+        </a>
       </div>
       <h2 class="level-title lx" lang="en">
         Claude as your coding <em>tutor</em>.
@@ -1265,6 +1367,13 @@
       <h2 class="level-title lx" lang="es">
         Claude como tu <em>tutor</em> de programación.
       </h2>
+      <p class="level-prof">
+        <span class="lx" lang="en"
+          >Faculty: Javier Sánchez Rueda &amp; Óscar Sánchez Rueda</span
+        ><span class="lx" lang="es"
+          >Profesores: Javier Sánchez Rueda y Óscar Sánchez Rueda</span
+        >
+      </p>
 
       <div class="picker picker-three">
         <!-- LA TEORÍA -->
@@ -1292,8 +1401,9 @@
           </p>
           <p class="lx" lang="es">
             Cinco movimientos para usar Claude como tutor, no como
-            autocompletar: pedir para aprender, leer código, construir por pasos,
-            depurar con método y verificar el resultado. Sin experiencia previa.
+            autocompletar: pedir para aprender, leer código, construir por
+            pasos, depurar con método y verificar el resultado. Sin experiencia
+            previa.
           </p>
           <div class="card-meta">
             <span class="lx" lang="en">39 slides</span
@@ -1340,9 +1450,9 @@
           <h2 class="lx" lang="en">Put it <em>all</em> together</h2>
           <h2 class="lx" lang="es">Ponlo <em>todo</em> junto</h2>
           <p class="lx" lang="en">
-            Ten hands-on exercises: warm up the four moves, build a real
-            program step by step in Google Colab, and sharpen your prompts in a
-            quick arena. A gym, not an exam.
+            Ten hands-on exercises: warm up the four moves, build a real program
+            step by step in Google Colab, and sharpen your prompts in a quick
+            arena. A gym, not an exam.
           </p>
           <p class="lx" lang="es">
             Diez ejercicios prácticos: calienta los cuatro movimientos,
@@ -1409,6 +1519,76 @@
           >
         </a>
       </div>
+
+      <!-- ===== SESIÓN 5 · RESEARCH TOOLS ===== -->
+      <div class="level-band">
+        <span class="level-name lx" lang="en">Session 5 · Research tools</span
+        ><span class="level-name lx" lang="es"
+          >Sesión 5 · Herramientas de investigación</span
+        >
+        <span class="level-rule" aria-hidden="true"></span>
+        <a
+          class="rec-link"
+          href="https://eur02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fcunef.zoom.us%2Frec%2Fshare%2FZhzPQglyILvMVCKUIvlRw7lEBdCkdO3Dr9GJUT983a1xKKcLNWiKvvnzsTrv0F7d.xoMIDw3UKWVTS6P8%3FstartTime%3D1781078595000&data=05%7C02%7Co.sanchezrueda%40cunef.edu%7C2528ec71a9ff4ffb169f08ded051464a%7Cfc761bbf17634621877cab1759097553%7C0%7C0%7C639177244684970249%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=A3LLEh1rR0Sz3J8lQJ8BBZctYP5lj9X5ztn0CYJcJ8U%3D&reserved=0"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="rec-ico" aria-hidden="true">▶</span>
+          <span class="lx" lang="en">Watch recording</span
+          ><span class="lx" lang="es">Ver grabación</span>
+        </a>
+      </div>
+      <h2 class="level-title lx" lang="en">
+        Claude for research in <em>social sciences</em>.
+      </h2>
+      <h2 class="level-title lx" lang="es">
+        Claude para investigación en <em>ciencias sociales</em>.
+      </h2>
+      <p class="level-prof">
+        <span class="lx" lang="en"
+          >Faculty: Jacob Adenbaum &amp; Iván Blanco</span
+        ><span class="lx" lang="es"
+          >Profesores: Jacob Adenbaum e Iván Blanco</span
+        >
+      </p>
+
+      <a
+        class="card"
+        href="./Research%20tools.%20Claude%20for%20research%20in%20social%20sciences.pdf"
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="card-tag lx" lang="en">The materials</span
+        ><span class="card-tag lx" lang="es">Los materiales</span>
+        <h2 class="lx" lang="en">Research tools with <em>Claude</em></h2>
+        <h2 class="lx" lang="es">
+          Herramientas de investigación con <em>Claude</em>
+        </h2>
+        <p class="lx" lang="en">
+          The session slides: how to use Claude as a research assistant in the
+          social sciences — literature review, working with sources, analysis
+          and writing, with the limits to keep in mind.
+        </p>
+        <p class="lx" lang="es">
+          Las diapositivas de la sesión: cómo usar Claude como asistente de
+          investigación en ciencias sociales — revisión de literatura, trabajo
+          con fuentes, análisis y escritura, con los límites a tener en cuenta.
+        </p>
+        <div class="card-meta">
+          <span class="lx" lang="en">PDF slides</span
+          ><span class="lx" lang="es">Diapositivas en PDF</span>
+          <span class="sep">·</span>
+          <span class="lx" lang="en">consult any time</span
+          ><span class="lx" lang="es">consulta libre</span>
+        </div>
+        <span class="card-go"
+          ><span class="lx" lang="en"
+            >Open the slides <span class="arrow">→</span></span
+          ><span class="lx" lang="es"
+            >Abrir las diapositivas <span class="arrow">→</span></span
+          ></span
+        >
+      </a>
     </main>
 
     <footer>CUNEF Universidad · cunef.edu</footer>

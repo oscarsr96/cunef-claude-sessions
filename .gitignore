@@ -1,6 +1,8 @@
 # Documentos de trabajo / propuestas (no se publican)
 *.docx
 *.pdf
+# Excepción: este PDF sí se publica (material de la Sesión 5)
+!Research tools. Claude for research in social sciences.pdf
 
 # Trabajo interno (no se publica)
 tasks/
