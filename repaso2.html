@@ -656,6 +656,12 @@
         background: var(--accent, #ff5700);
         color: #fff;
       }
+      @media (pointer: coarse) {
+        .lang-toggle button {
+          padding: 11px 14px;
+          min-height: 44px;
+        }
+      }
       @media print {
         .lang-toggle {
           display: none !important;
@@ -750,13 +756,13 @@
       <section class="screen" id="quizScreen" hidden>
         <div class="card">
           <div class="qmeta">
-            <span id="qCounter"></span>
+            <span id="qCounter" aria-live="polite"></span>
             <span class="tag" id="qType"></span>
           </div>
           <h2 class="qtext" id="qText"></h2>
           <p class="qhint" id="qHint"></p>
           <div id="qBody"></div>
-          <div class="feedback" id="feedback" hidden>
+          <div class="feedback" id="feedback" hidden aria-live="polite">
             <span class="fh" id="fbHead"></span>
             <p id="fbText"></p>
           </div>
@@ -1230,8 +1236,6 @@
       const nextBtn = $("nextBtn");
       const barFill = $("barFill");
 
-      $("scoreNum").parentElement.parentElement; // noop guard
-
       // ---- helpers ----
       function setProgress() {
         const done = answered ? idx + 1 : idx;
@@ -1274,11 +1278,14 @@
         else if (item.type === "classify") renderClassify(item);
 
         setProgress();
+        const firstOpt = qBody.querySelector(".opt, .bkt");
+        if (firstOpt) firstOpt.focus();
       }
 
       function optEl(text, multi) {
         const b = document.createElement("button");
         b.className = "opt" + (multi ? " multi" : "");
+        b.setAttribute("aria-pressed", "false");
         b.innerHTML = `<span class="mark"></span><span class="otext">${text}</span>`;
         return b;
       }
@@ -1292,10 +1299,12 @@
           b.addEventListener("click", () => {
             if (answered) return;
             sel = i;
-            wrap
-              .querySelectorAll(".opt")
-              .forEach((o) => o.classList.remove("sel"));
+            wrap.querySelectorAll(".opt").forEach((o) => {
+              o.classList.remove("sel");
+              o.setAttribute("aria-pressed", "false");
+            });
             b.classList.add("sel");
+            b.setAttribute("aria-pressed", "true");
             b.querySelector(".mark").textContent = "✓";
             wrap.querySelectorAll(".opt").forEach((o) => {
               if (o !== b) o.querySelector(".mark").textContent = "";
@@ -1318,10 +1327,12 @@
             if (sel.has(i)) {
               sel.delete(i);
               b.classList.remove("sel");
+              b.setAttribute("aria-pressed", "false");
               b.querySelector(".mark").textContent = "";
             } else {
               sel.add(i);
               b.classList.add("sel");
+              b.setAttribute("aria-pressed", "true");
               b.querySelector(".mark").textContent = "✓";
             }
             checkBtn.disabled = sel.size === 0;
@@ -1348,14 +1359,17 @@
           item.buckets.forEach((bucket, b) => {
             const btn = document.createElement("button");
             btn.className = "bkt";
+            btn.setAttribute("aria-pressed", "false");
             btn.textContent = bucket[L("en", "es")];
             btn.addEventListener("click", () => {
               if (answered) return;
               sel[i] = b;
-              bks
-                .querySelectorAll(".bkt")
-                .forEach((x) => x.classList.remove("sel"));
+              bks.querySelectorAll(".bkt").forEach((x) => {
+                x.classList.remove("sel");
+                x.setAttribute("aria-pressed", "false");
+              });
               btn.classList.add("sel");
+              btn.setAttribute("aria-pressed", "true");
               checkBtn.disabled = sel.some((s) => s === -1);
             });
             bks.appendChild(btn);
@@ -1431,6 +1445,7 @@
         checkBtn.hidden = true;
         nextBtn.hidden = false;
         setProgress();
+        nextBtn.focus();
       }
 
       function next() {
@@ -1529,9 +1544,15 @@
       });
       nextBtn.addEventListener("click", next);
       document.addEventListener("keydown", (e) => {
+        if (e.target.closest(".opt, .bkt")) return;
         if (e.key === "Enter") {
-          if (!quizScreen.hidden && !nextBtn.hidden) next();
-          else if (!quizScreen.hidden && !checkBtn.disabled) check();
+          if (!quizScreen.hidden && !nextBtn.hidden) {
+            e.preventDefault();
+            next();
+          } else if (!quizScreen.hidden && !checkBtn.disabled) {
+            e.preventDefault();
+            check();
+          }
         }
       });
 
