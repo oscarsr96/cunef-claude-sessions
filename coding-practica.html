@@ -477,6 +477,12 @@
           display: none !important;
         }
       }
+      @media (pointer: coarse) {
+        .lang-toggle button {
+          padding: 11px 14px;
+          min-height: 44px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -812,12 +818,12 @@ print(total)</pre
             </div>
             <p class="ex-why lx" lang="en">
               Bring the exact error and what you expected, and ask for the
-              concept you're missing — not just the patched line. That's what
+              concept you're missing, not just the patched line. That's what
               transfers to the next bug.
             </p>
             <p class="ex-why lx" lang="es">
               Trae el error exacto y qué esperabas, y pide el concepto que te
-              falta — no solo la línea parcheada. Eso es lo que se transfiere al
+              falta, no solo la línea parcheada. Eso es lo que se transfiere al
               siguiente bug.
             </p>
             <pre class="ex-code">def average(numeros):
@@ -842,10 +848,10 @@ print(average([4, 8, 6]))
               <div class="ex-step">
                 <span class="ex-step-num">02</span>
                 <span class="lx" lang="en"
-                  >Send the starter — note it carries the exact error and the
+                  >Send the starter: note it carries the exact error and the
                   code.</span
                 ><span class="lx" lang="es"
-                  >Envía el prompt — fíjate en que lleva el error exacto y el
+                  >Envía el prompt: fíjate en que lleva el error exacto y el
                   código.</span
                 >
               </div>
@@ -921,13 +927,13 @@ print(average([4, 8, 6]))
             <p class="ex-why lx" lang="en">
               Scenario: you're a beginner learning <em>for loops</em>, and you
               want to learn, not copy. Write the best prompt you can, then
-              reveal the sample below and compare — there's more than one good
+              reveal the sample below and compare: there's more than one good
               answer.
             </p>
             <p class="ex-why lx" lang="es">
               Escenario: eres principiante y aprendes <em>bucles for</em>, y
               quieres aprender, no copiar. Escribe el mejor prompt que puedas,
-              luego revela el ejemplo de abajo y compara — hay más de una buena
+              luego revela el ejemplo de abajo y compara: hay más de una buena
               respuesta.
             </p>
             <div class="ex-steps">
@@ -1040,14 +1046,14 @@ print(average([4, 8, 6]))
               <p class="ex-prompt-text lx" lang="en">
                 I'm a beginner. Explain this <em>line by line, no jargon</em>;
                 if you use a technical term, define it in one sentence: [n*2 for
-                n in [1,2,3] if n&gt;1]. I think it prints [4, 6] — tell me what
+                n in [1,2,3] if n&gt;1]. I think it prints [4, 6]: tell me what
                 I got wrong.
               </p>
               <p class="ex-prompt-text lx" lang="es">
                 Soy principiante. Explícame esto
                 <em>línea a línea, sin jerga</em>; si usas un término técnico,
                 defínelo en una frase: [n*2 for n in [1,2,3] if n&gt;1]. Creo
-                que imprime [4, 6] — dime qué entendí mal.
+                que imprime [4, 6]: dime qué entendí mal.
               </p>
             </div>
           </div>
@@ -1067,12 +1073,12 @@ print(average([4, 8, 6]))
               <span class="ex-time">7 min</span>
             </div>
             <p class="ex-why lx" lang="en">
-              Scenario: you want to split a bill among friends — but no code
+              Scenario: you want to split a bill among friends, but no code
               yet. Write a prompt that gets the inputs, the output and the steps
               in plain language, and forbids code until the plan is agreed.
             </p>
             <p class="ex-why lx" lang="es">
-              Escenario: quieres dividir una cuenta entre amigos — pero nada de
+              Escenario: quieres dividir una cuenta entre amigos, pero nada de
               código aún. Escribe un prompt que consiga las entradas, la salida
               y los pasos en lenguaje claro, y prohíba el código hasta acordar
               el plan.
@@ -1142,11 +1148,11 @@ print(average([4, 8, 6]))
             <p class="ex-why lx" lang="en">
               Scenario: the code below raises an error. Write a prompt that
               carries the exact error and what you expected, and asks for the
-              concept — not just the patched line.
+              concept, not just the patched line.
             </p>
             <p class="ex-why lx" lang="es">
               Escenario: el código de abajo lanza un error. Escribe un prompt
-              que lleve el error exacto y qué esperabas, y pida el concepto — no
+              que lleve el error exacto y qué esperabas, y pida el concepto, no
               solo la línea parcheada.
             </p>
             <pre class="ex-code">def media(xs):
@@ -1301,13 +1307,13 @@ media([2, 4, 6])
               >
               <p class="ex-prompt-text lx" lang="en">
                 I'm a beginner. Let's build a number-guessing game in Python,
-                step by step — <em>don't write it all at once</em>. First, help
+                step by step: <em>don't write it all at once</em>. First, help
                 me list the inputs, the output and the steps in plain language.
                 Ask me about any gaps, and don't write code until I confirm.
               </p>
               <p class="ex-prompt-text lx" lang="es">
                 Soy principiante. Construyamos un juego de adivinar el número en
-                Python, paso a paso — <em>no lo escribas todo de golpe</em>.
+                Python, paso a paso: <em>no lo escribas todo de golpe</em>.
                 Primero, ayúdame a listar las entradas, la salida y los pasos en
                 lenguaje claro. Pregúntame por los huecos y no escribas código
                 hasta que confirme.
@@ -1333,15 +1339,15 @@ media([2, 4, 6])
               The move here is <em>iterating in the chat</em>. Don't aim for
               the perfect calculator in one prompt: ask Claude for a basic
               interactive one, then keep asking for a single improvement at a
-              time — reading each change — until it's genuinely nice. When
+              time (reading each change) until it's genuinely nice. When
               you're happy with it, paste it into a Google Colab cell and run
               it.
             </p>
             <p class="ex-why lx" lang="es">
               El movimiento de hoy es <em>iterar en el chat</em>. No busques la
               calculadora perfecta en un solo prompt: pídele a Claude una básica
-              e interactiva y luego ve pidiendo una mejora cada vez — leyendo
-              cada cambio — hasta que quede chula. Cuando te guste, pégala en
+              e interactiva y luego ve pidiendo una mejora cada vez (leyendo
+              cada cambio) hasta que quede chula. Cuando te guste, pégala en
               una celda de Google Colab y ejecútala.
             </p>
             <div class="ex-steps">
@@ -1374,10 +1380,10 @@ media([2, 4, 6])
               <div class="ex-step">
                 <span class="ex-step-num">03</span>
                 <span class="lx" lang="en"
-                  >"Make it cooler" is a fair prompt — but always read what
+                  >"Make it cooler" is a fair prompt, but always read what
                   changed and check you could explain it.</span
                 ><span class="lx" lang="es"
-                  >"Hazla más chula" es un prompt válido — pero lee siempre qué
+                  >"Hazla más chula" es un prompt válido, pero lee siempre qué
                   cambió y comprueba que sabrías explicarlo.</span
                 >
               </div>
@@ -1407,7 +1413,7 @@ media([2, 4, 6])
             </div>
             <pre
               class="ex-code"
-            ><span class="cm"># After a few rounds with Claude — paste this into Colab and run:</span>
+            ><span class="cm"># After a few rounds with Claude, paste this into Colab and run:</span>
 === Calculator ===   (type q to quit)
 &gt; 10 / 0
    can't divide by zero, try again
@@ -1451,12 +1457,12 @@ media([2, 4, 6])
         <span class="close-eyebrow lx" lang="en">When you finish them all</span
         ><span class="close-eyebrow lx" lang="es">Al acabar todos</span>
         <p class="close-text lx" lang="en">
-          You've run the whole loop — <strong>BUILD</strong>: break down the
+          You've run the whole loop (<strong>BUILD</strong>): break down the
           idea, use your tutor, inspect the code, locate the bug, drive it. That
           is the loop you repeat every time you code with AI.
         </p>
         <p class="close-text lx" lang="es">
-          Has recorrido el bucle entero — <strong>BUCLE</strong>: boceta la
+          Has recorrido el bucle entero (<strong>BUCLE</strong>): boceta la
           idea, usa tu tutor, comprende el código, localiza el fallo, ejecuta y
           repite. Ese es el ciclo que repites cada vez que programas con IA.
         </p>
