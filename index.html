@@ -145,6 +145,9 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 24px;
       }
+      .picker-three {
+        grid-template-columns: repeat(3, 1fr);
+      }
       .card {
         position: relative;
         display: flex;
@@ -326,6 +329,12 @@
         color: var(--ink-mute);
         font-family: var(--mono);
         letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 900px) {
+        .picker-three {
+          grid-template-columns: repeat(2, 1fr);
+        }
       }
 
       @media (max-width: 720px) {
@@ -558,6 +567,12 @@
         background: var(--accent, #ff5700);
         color: #fff;
       }
+      @media (pointer: coarse) {
+        .lang-toggle button {
+          padding: 11px 14px;
+          min-height: 44px;
+        }
+      }
       @media print {
         .lang-toggle {
           display: none !important;
@@ -767,8 +782,8 @@
             para docencia, subir archivos y montar tu primer Proyecto.
           </p>
           <div class="card-meta">
-            <span class="lx" lang="en">20 slides</span
-            ><span class="lx" lang="es">20 diapositivas</span>
+            <span class="lx" lang="en">22 slides</span
+            ><span class="lx" lang="es">22 diapositivas</span>
             <span class="sep">·</span>
             <span class="lx" lang="en">~50 minutes</span
             ><span class="lx" lang="es">~50 minutos</span>
@@ -952,8 +967,8 @@
             cuestionario autocorregible de tu asignatura.
           </p>
           <div class="card-meta">
-            <span class="lx" lang="en">29 slides</span
-            ><span class="lx" lang="es">29 diapositivas</span>
+            <span class="lx" lang="en">31 slides</span
+            ><span class="lx" lang="es">31 diapositivas</span>
             <span class="sep">·</span>
             <span class="lx" lang="en">~50 minutes</span
             ><span class="lx" lang="es">~50 minutos</span>
@@ -996,21 +1011,22 @@
           <h2 class="lx" lang="en">Time to <em>practice</em></h2>
           <h2 class="lx" lang="es">Hora de <em>practicar</em></h2>
           <p class="lx" lang="en">
-            Four mini-exercises after the intermediate session: prompting, a
-            Project in depth, an Artifact and a self-marking quiz. You leave
-            with reusable material for your course.
+            Five mini-exercises after the intermediate session: prompting, a
+            Project in depth, an Artifact, a self-marking quiz and an export to
+            Moodle or Canvas. You leave with reusable material for your course.
           </p>
           <p class="lx" lang="es">
-            Cuatro mini-ejercicios tras la sesión intermedia: prompting, un
-            Proyecto a fondo, un Artifact y un cuestionario autocorregible.
-            Sales con material reutilizable para tu asignatura.
+            Cinco mini-ejercicios tras la sesión intermedia: prompting, un
+            Proyecto a fondo, un Artifact, un cuestionario autocorregible y una
+            exportación a Moodle o Canvas. Sales con material reutilizable para
+            tu asignatura.
           </p>
           <div class="card-meta">
-            <span class="lx" lang="en">4 exercises</span
-            ><span class="lx" lang="es">4 ejercicios</span>
+            <span class="lx" lang="en">5 exercises</span
+            ><span class="lx" lang="es">5 ejercicios</span>
             <span class="sep">·</span>
-            <span class="lx" lang="en">~50 minutes</span
-            ><span class="lx" lang="es">~50 minutos</span>
+            <span class="lx" lang="en">~65 minutes</span
+            ><span class="lx" lang="es">~65 minutos</span>
           </div>
           <span class="card-go"
             ><span class="lx" lang="en"
@@ -1114,8 +1130,8 @@
             tribunal simulado) y diseño de evaluación resistente a IA.
           </p>
           <div class="card-meta">
-            <span class="lx" lang="en">23 slides</span
-            ><span class="lx" lang="es">23 diapositivas</span>
+            <span class="lx" lang="en">26 slides</span
+            ><span class="lx" lang="es">26 diapositivas</span>
             <span class="sep">·</span>
             <span class="lx" lang="en">~50 minutes</span
             ><span class="lx" lang="es">~50 minutos</span>
