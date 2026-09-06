@@ -49,6 +49,29 @@ test.describe("home: contadores de ejercicios", () => {
   }
 });
 
+test.describe("home: contadores de duración", () => {
+  for (const practica of PRACTICAS) {
+    test(`la tarjeta de ${practica} anuncia la misma duración que la página`, async ({
+      page,
+    }) => {
+      await page.goto("/index.html");
+      const card = page.locator(`a.card[href="./${practica}"]`);
+      const cardDuration = Number(
+        (await card.locator('.card-meta .lx[lang="en"]').nth(1).textContent()).match(
+          /\d+/,
+        )[0],
+      );
+      await page.goto(`/${practica}`);
+      const realDuration = Number(
+        (await page.locator('.meta-row .lx[lang="en"]').nth(1).textContent()).match(
+          /\d+/,
+        )[0],
+      );
+      expect(cardDuration).toBe(realDuration);
+    });
+  }
+});
+
 test.describe("home: .picker-three a 1280px", () => {
   test("las 4 rejillas .picker-three renderizan 3 columnas", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
