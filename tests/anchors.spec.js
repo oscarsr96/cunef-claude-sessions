@@ -2,9 +2,9 @@ const { test, expect } = require("@playwright/test");
 
 // A02: anclas por id de slide (los enlaces a guia.html#privacidad)
 test.describe("hash por id de slide", () => {
-  test("guia.html#privacidad abre la slide de privacidad (7)", async ({ page }) => {
+  test("guia.html#privacidad abre la slide de privacidad (8)", async ({ page }) => {
     await page.goto("/guia.html#privacidad");
-    await expect(page.locator("#slideNum")).toHaveText("7");
+    await expect(page.locator("#slideNum")).toHaveText("8");
     await expect(page.locator(".slide.active")).toHaveAttribute("id", "privacidad");
   });
 
