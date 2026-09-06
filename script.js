@@ -30,7 +30,7 @@ blackout.addEventListener("click", function () {
 });
 
 // ---- Fragmentos (revelado progresivo) ----
-const HEADER_SEL = ".kicker, .kicker-ex, h2, .h2, .h2-ex, .lead, .diag-h";
+const HEADER_SEL = ".kicker, h2, .h2, .lead, .diag-h";
 
 // Agrupa hijos directos; los .lx consecutivos con misma firma e idiomas
 // distintos son un único grupo (par EN+ES que se revela junto).
@@ -258,9 +258,24 @@ function prev() {
 nextBtn.addEventListener("click", next);
 prevBtn.addEventListener("click", prev);
 
+// Tras un clic de ratón el botón se queda con el foco y Espacio activaría ese
+// botón en vez de avanzar (guard del keydown). Se suelta el foco solo en clics
+// de puntero (detail > 0); la activación por teclado (detail 0) lo conserva.
+function blurAfterPointerClick(e) {
+  if (e.detail > 0) e.currentTarget.blur();
+}
+document
+  .querySelectorAll("#langToggle button, #prevBtn, #nextBtn, #pdfBtn")
+  .forEach(function (btn) {
+    btn.addEventListener("click", blurAfterPointerClick);
+  });
+
 document.addEventListener("keydown", (e) => {
-  // Ignorar si el foco está en un input
+  // Ignorar si el evento no viene de un elemento o si el foco está en un input
+  if (!(e.target instanceof Element)) return;
   if (e.target.matches("input, textarea")) return;
+  // Espacio sobre un botón o enlace enfocado: que actúe su clic nativo
+  if (e.key === " " && e.target.closest("button, a")) return;
 
   // Con la rejilla abierta es un diálogo modal: solo Escape/G (cerrar) y
   // Tab (trampa de foco). Bloqueamos la navegación de la presentación de fondo.
@@ -418,6 +433,7 @@ function buildGrid() {
     clone.classList.remove("active");
     clone.classList.add("grid-thumb-slide");
     clone.setAttribute("aria-hidden", "true");
+    clone.removeAttribute("id");
     clone.querySelectorAll("[id]").forEach(function (n) {
       n.removeAttribute("id");
     });
@@ -497,10 +513,12 @@ helpEl.addEventListener("click", (e) => {
 
 // Swipe en móvil
 let touchStartX = 0;
+let touchStartY = 0;
 document.addEventListener(
   "touchstart",
   (e) => {
     touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
   },
   { passive: true },
 );
@@ -510,17 +528,21 @@ document.addEventListener(
   (e) => {
     if (gridIsOpen()) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 60) {
-      if (dx < 0) next();
-      else prev();
-    }
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    // Gesto corto o más vertical que horizontal: es scroll, no swipe
+    if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;
+    if (dx < 0) next();
+    else prev();
   },
   { passive: true },
 );
 
-// Estado inicial desde hash
+// Estado inicial desde hash: por id de slide (#privacidad) o por número (#5)
+const byId = slides.findIndex((s) => s.id && "#" + s.id === location.hash);
 const initial = parseInt(location.hash.replace("#", ""), 10);
-if (!Number.isNaN(initial) && initial >= 1 && initial <= total) {
+if (byId >= 0) {
+  showSlide(byId);
+} else if (!Number.isNaN(initial) && initial >= 1 && initial <= total) {
   showSlide(initial - 1);
 } else {
   showSlide(0);
