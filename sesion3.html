@@ -525,16 +525,14 @@
           <h2 class="h2 lx" lang="en">And an <em>agent</em>?</h2>
           <h2 class="h2 lx" lang="es">¿Y un <em>agente</em>?</h2>
           <p class="lead lx" lang="en">
-            A skill tells Claude <em>how</em>; a project gives it <em>what</em>
-            to work with. An agent goes one step further: it decides the steps
-            and acts on its own (using tools) to reach a goal, instead of
-            answering in a single reply.
+            A skill tells Claude <em>how</em>; a project, <em>what</em> to work
+            with. An agent decides the steps and acts on its own. What changes
+            for you is how much autonomy you give it.
           </p>
           <p class="lead lx" lang="es">
-            Una skill le dice a Claude el <em>cómo</em>; un proyecto le da el
-            <em>con qué</em>. Un agente va un paso más allá: decide los pasos y
-            actúa solo (usando herramientas) para alcanzar un objetivo, en vez
-            de responder en un único mensaje.
+            Una skill le dice a Claude el <em>cómo</em>; un proyecto, el
+            <em>con qué</em>. Un agente decide los pasos y actúa solo. Lo que
+            cambia para ti es cuánta autonomía le das.
           </p>
           <div class="files-grid">
             <div class="file-card">
@@ -574,31 +572,69 @@
               </p>
             </div>
           </div>
-          <blockquote class="callout">
-            <span class="lx" lang="en"
-              >Today we just name it: building agents (with the terminal, Claude
-              Code or MCP) is a session of its own.</span
-            ><span class="lx" lang="es"
-              >Hoy solo lo nombramos: construir agentes (con la terminal, Claude
-              Code o MCP) es una sesión aparte.</span
-            >
-          </blockquote>
-          <div class="mini-ex">
-            <span class="mini-ex-label lx" lang="en">Example</span
-            ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-            <p class="lx" lang="en">
-              Your grading skill turns agentic when, given a folder of 40
-              submissions, Claude opens each file on its own, applies the
-              rubric, writes a feedback document per student and saves them,
-              choosing the steps itself, not waiting for a prompt at each one.
-            </p>
-            <p class="lx" lang="es">
-              Tu skill de corrección se vuelve agéntica cuando, ante una carpeta
-              con 40 entregas, Claude abre cada archivo por su cuenta, aplica la
-              rúbrica, redacta un documento de feedback por alumno y los guarda,
-              eligiendo él los pasos, sin esperar un prompt en cada uno.
-            </p>
+          <p class="note lx" lang="en">
+            You hold the controls → the AI gains autonomy. Three modes, three
+            levels of oversight:
+          </p>
+          <p class="note lx" lang="es">
+            Tú llevas el control → la IA gana autonomía. Tres modos, tres
+            niveles de vigilancia:
+          </p>
+          <div class="files-grid">
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">1 · AUTOMATION</span
+              ><span class="file-ico lx" lang="es">1 · AUTOMATIZACIÓN</span>
+              <h3 class="lx" lang="en">The taxi with an exact destination</h3>
+              <h3 class="lx" lang="es">El taxi con destino exacto</h3>
+              <p class="lx" lang="en">
+                You set the what and the how; oversight is occasional but firm.
+                In Chat: «grade these 30 answers with this template».
+              </p>
+              <p class="lx" lang="es">
+                Tú pones el qué y el cómo; vigilancia puntual pero firme. En
+                Chat: «corrige estas 30 respuestas con esta plantilla».
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">2 · AUGMENTATION</span
+              ><span class="file-ico lx" lang="es">2 · AUMENTACIÓN</span>
+              <h3 class="lx" lang="en">The copilot</h3>
+              <h3 class="lx" lang="es">El copiloto</h3>
+              <p class="lx" lang="en">
+                You think together, back and forth; constant oversight. In
+                Chat: designing the rubric for a practical with you.
+              </p>
+              <p class="lx" lang="es">
+                Pensáis juntos, con idas y venidas; vigilancia constante. En
+                Chat: diseñar contigo la rúbrica de una práctica.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">3 · AGENCY</span
+              ><span class="file-ico lx" lang="es">3 · AGENCIA</span>
+              <h3 class="lx" lang="en">The trusted chauffeur</h3>
+              <h3 class="lx" lang="es">El chófer de confianza</h3>
+              <p class="lx" lang="en">
+                Acts alone by your criteria; maximum oversight. An agent: opens
+                40 submissions, applies the rubric and saves one feedback per
+                student.
+              </p>
+              <p class="lx" lang="es">
+                Actúa sola con tus criterios; vigilancia máxima. Un agente: abre
+                40 entregas, aplica la rúbrica y guarda un feedback por alumno.
+              </p>
+            </div>
           </div>
+          <p class="note lx" lang="en">
+            More autonomy, more weight on discerning and answering for the
+            result. Agents are another session; Cowork, at the end of this one,
+            is the first glimpse.
+          </p>
+          <p class="note lx" lang="es">
+            A más autonomía, más pesan discernir y responder por el resultado.
+            Construir agentes es otra sesión; Cowork, al final de esta, es el
+            primer vistazo.
+          </p>
         </div>
       </section>
 
@@ -808,8 +844,19 @@
                 el nivel mejor que cualquier explicación.
               </li>
             </ul>
+            <p class="note lx" lang="en">
+              Claude decides whether to activate it by reading its description:
+              that is why the description rules. The rest it opens only when
+              the task calls for it; a skill you don't use barely costs
+              context.
+            </p>
+            <p class="note lx" lang="es">
+              Claude decide si activarla leyendo su description: por eso la
+              description manda. Lo demás lo abre solo cuando la tarea lo pide;
+              una skill que no se usa apenas gasta contexto.
+            </p>
           </div>
-          <div class="proj-diag">
+          <div class="skill-compare">
             <div class="proj-box">
               <div class="proj-box-h lx" lang="en">
                 SKILL.md · minimal example
@@ -864,29 +911,46 @@
                 </p>
               </div>
             </div>
-          </div>
-          <div class="mini-ex">
-            <span class="mini-ex-label lx" lang="en">Example</span
-            ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-            <p class="lx" lang="en">
-              A business statistics professor writes a minimal skill: the header
-              says it activates when asked to generate exercises on probability
-              or descriptive statistics; the instructions list four steps
-              (identify the topic, choose a real-world data scenario, write the
-              question, add a model solution); and the example shows one solved
-              problem on a supermarket sales dataset so Claude always matches
-              the exact difficulty and format she wants.
-            </p>
-            <p class="lx" lang="es">
-              Una profesora de Estadística Empresarial escribe una skill mínima:
-              la cabecera indica que se activa cuando se le pide generar
-              ejercicios sobre probabilidad o estadística descriptiva; las
-              instrucciones listan cuatro pasos (identificar el tema, elegir un
-              escenario con datos reales, redactar el enunciado, añadir solución
-              modelo); y el ejemplo muestra un problema resuelto con un conjunto
-              de datos de ventas de supermercado para que Claude reproduzca
-              siempre la dificultad y el formato exactos que ella quiere.
-            </p>
+            <div class="proj-box">
+              <div class="proj-box-h lx" lang="en">my-skill/ · when it grows</div>
+              <div class="proj-box-h lx" lang="es">mi-skill/ · cuando crece</div>
+              <div class="proj-box-section">
+                <span class="proj-box-label lx" lang="en">Folder</span
+                ><span class="proj-box-label lx" lang="es">Carpeta</span>
+                <ul>
+                  <li class="lx" lang="en">
+                    SKILL.md · what it does, when it fires, the steps
+                  </li>
+                  <li class="lx" lang="es">
+                    SKILL.md · qué hace, cuándo se activa, los pasos
+                  </li>
+                  <li class="lx" lang="en">
+                    references/ · the full rubric, good feedback
+                  </li>
+                  <li class="lx" lang="es">
+                    referencias/ · la rúbrica completa, buen feedback
+                  </li>
+                  <li class="lx" lang="en">
+                    templates/ · the format the output copies
+                  </li>
+                  <li class="lx" lang="es">
+                    plantillas/ · el formato que el resultado calca
+                  </li>
+                  <li class="lx" lang="en">
+                    scripts/ · what must come out identical (optional)
+                  </li>
+                  <li class="lx" lang="es">
+                    scripts/ · lo que debe salir igual siempre (opcional)
+                  </li>
+                </ul>
+                <p class="lx" lang="en">
+                  Keep SKILL.md short; the heavy material goes in references/.
+                </p>
+                <p class="lx" lang="es">
+                  SKILL.md corto; lo pesado, en referencias/.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1887,39 +1951,148 @@
               </p>
             </div>
           </div>
-          <div class="two-col">
-            <blockquote class="callout">
-              <span class="lx" lang="en"
-                >Put it in the syllabus: «AI use is allowed if disclosed; you
-                are responsible for every claim you submit.»</span
-              ><span class="lx" lang="es"
-                >Ponlo en la guía: «el uso de IA se permite si se declara; eres
-                responsable de cada afirmación que entregues.»</span
-              >
-            </blockquote>
-            <div>
-              <div class="mini-ex">
-                <span class="mini-ex-label lx" lang="en">Example</span
-                ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-                <p class="lx" lang="en">
-                  Tax law, marked 40/60: the written analysis, which Claude
-                  drafts in minutes, is worth 40%; an oral defence, three
-                  drafts and a tax ruling seen only in class, 60%.
-                </p>
-                <p class="lx" lang="es">
-                  Derecho Fiscal, nota 40/60: el análisis escrito, que Claude
-                  redacta en minutos, vale el 40%; defensa oral, tres borradores
-                  y una resolución de la Agencia Tributaria vista solo en clase,
-                  el 60%.
-                </p>
-              </div>
-            </div>
+          <div class="mini-ex">
+            <span class="mini-ex-label lx" lang="en">Example</span
+            ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
+            <p class="lx" lang="en">
+              Tax law, marked 40/60: the written analysis, which Claude
+              drafts in minutes, is worth 40%; an oral defence, three
+              drafts and a tax ruling seen only in class, 60%.
+            </p>
+            <p class="lx" lang="es">
+              Derecho Fiscal, nota 40/60: el análisis escrito, que Claude
+              redacta en minutos, vale el 40%; defensa oral, tres borradores
+              y una resolución de la Agencia Tributaria vista solo en clase,
+              el 60%.
+            </p>
           </div>
         </div>
       </section>
 
       <!-- ============================================================== -->
-      <!-- 13b — QUÉ LE DICES A TUS ALUMNOS -->
+      <!-- 13b — TU NORMA DE IA -->
+      <!-- ============================================================== -->
+      <section class="slide" data-title="Tu norma de IA">
+        <div class="slide-inner">
+          <span class="kicker lx" lang="en">03 · Assessment</span
+          ><span class="kicker lx" lang="es">03 · Evaluación</span>
+          <h2 class="h2 lx" lang="en">Your AI rule, per activity, in the syllabus.</h2>
+          <h2 class="h2 lx" lang="es">Tu norma de IA, por actividad, en la guía.</h2>
+          <p class="lead lx" lang="en">
+            Three legitimate positions, one per activity. They are written in
+            the syllabus and said on day one; what goes unsaid, the honest
+            student pays for.
+          </p>
+          <p class="lead lx" lang="es">
+            Tres posturas legítimas, una por actividad. Se escriben en la guía
+            docente y se dicen el primer día; lo que no se dice, lo paga el
+            alumno honesto.
+          </p>
+          <div class="files-grid">
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">PROHIBITED</span
+              ><span class="file-ico lx" lang="es">PROHIBIDA</span>
+              <h3 class="lx" lang="en">«I assess what you do unaided.»</h3>
+              <h3 class="lx" lang="es">«Evalúo lo que haces sin ayuda.»</h3>
+              <p class="lx" lang="en">
+                In-person exam, oral defence, in-class exercise. AI does not
+                sit at the table, and it is said beforehand.
+              </p>
+              <p class="lx" lang="es">
+                Examen presencial, defensa oral, ejercicio en el aula. La IA no
+                se sienta a la mesa, y se dice antes.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">WITH DISCLOSURE</span
+              ><span class="file-ico lx" lang="es">CON DECLARACIÓN</span>
+              <h3 class="lx" lang="en">«Use it and document how.»</h3>
+              <h3 class="lx" lang="es">«Úsala y documenta cómo.»</h3>
+              <p class="lx" lang="en">
+                Take-home work, case study. In the syllabus:
+                «AI use is allowed if disclosed; you are responsible for every
+                claim you submit». A three-line annex: what I delegated, what I
+                checked, what is mine.
+              </p>
+              <p class="lx" lang="es">
+                Entregable, caso práctico. En la guía:
+                «el uso de IA se permite si se declara; eres responsable de
+                cada afirmación que entregues». Anexo de tres líneas: qué
+                delegué, qué comprobé, qué es mío.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">REQUIRED</span
+              ><span class="file-ico lx" lang="es">REQUERIDA</span>
+              <h3 class="lx" lang="en">«This activity is using it well.»</h3>
+              <h3 class="lx" lang="es">«Esta actividad es usarla bien.»</h3>
+              <p class="lx" lang="en">
+                Critique a generated text, compare two answers, improve a
+                prompt. Here, not using it is not doing the task.
+              </p>
+              <p class="lx" lang="es">
+                Criticar un texto generado, comparar dos respuestas, mejorar un
+                prompt. Aquí no usarla es no hacer la tarea.
+              </p>
+            </div>
+          </div>
+          <div class="files-grid">
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">3 MINUTES</span
+              ><span class="file-ico lx" lang="es">3 MINUTOS</span>
+              <h3 class="lx" lang="en">Lightning conference</h3>
+              <h3 class="lx" lang="es">Conferencia relámpago</h3>
+              <p class="lx" lang="en">
+                One targeted question on what was submitted, not extended
+                feedback. Three minutes per student change accountability.
+              </p>
+              <p class="lx" lang="es">
+                Una pregunta dirigida sobre lo entregado, no feedback extenso.
+                Tres minutos por alumno cambian la responsabilidad.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">SAMPLING</span
+              ><span class="file-ico lx" lang="es">MUESTREO</span>
+              <h3 class="lx" lang="en">Oral defence for a share</h3>
+              <h3 class="lx" lang="es">Defensa oral a una parte</h3>
+              <p class="lx" lang="en">
+                Drawn by lot and announced in advance: anyone may be called.
+                Nobody submits what they could not defend.
+              </p>
+              <p class="lx" lang="es">
+                Sorteada y anunciada de antemano: cualquiera puede salir. Nadie
+                entrega lo que no podría defender.
+              </p>
+            </div>
+            <div class="file-card">
+              <span class="file-ico lx" lang="en">PEERS</span
+              ><span class="file-ico lx" lang="es">PARES</span>
+              <h3 class="lx" lang="en">Students assess</h3>
+              <h3 class="lx" lang="es">Los alumnos evalúan</h3>
+              <p class="lx" lang="en">
+                With your criteria and your rubric. They practise discernment,
+                which is what the course asks of them.
+              </p>
+              <p class="lx" lang="es">
+                Con tus criterios y tu rúbrica. Practican discernir, que es lo
+                que el curso les pide.
+              </p>
+            </div>
+          </div>
+          <p class="note lx" lang="en">
+            What matters is not which one you choose: it is that the student
+            knows before starting. The grey zone punishes the honest.
+          </p>
+          <p class="note lx" lang="es">
+            Lo importante no es cuál eliges: es que el alumno lo sepa antes de
+            empezar. La zona gris castiga al honesto.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 13c — QUÉ LE DICES A TUS ALUMNOS -->
       <!-- ============================================================== -->
       <section class="slide" data-title="Qué le dices a tus alumnos">
         <div class="slide-inner">
@@ -2313,15 +2486,13 @@
           </h2>
           <p class="lead lx" lang="en">
             <strong>Claude Cowork</strong> is the agentic step: you describe an
-            outcome, step away, and come back to finished work. Worth knowing it
-            exists, with a clear line between what's confirmed and what we're
-            extrapolating.
+            outcome, step away, and come back to finished work. What's
+            confirmed, and a test to tell if a task is its job.
           </p>
           <p class="lead lx" lang="es">
             <strong>Claude Cowork</strong> es el paso agéntico: describes un
-            resultado, te apartas y vuelves con el trabajo terminado. Conviene
-            saber que existe, con una línea clara entre lo confirmado y lo que
-            extrapolamos.
+            resultado, te apartas y vuelves con el trabajo terminado. Lo
+            confirmado, y un test para saber si una tarea es suya.
           </p>
           <div class="limit-grid">
             <article class="limit-card">
@@ -2353,35 +2524,53 @@
             </article>
             <article class="limit-card">
               <span class="limit-num">②</span>
-              <h3 class="lx" lang="en">For teaching: our guess</h3>
-              <h3 class="lx" lang="es">Para docencia: suposición nuestra</h3>
-              <p class="lx" lang="en">
-                Plausibly: organise a folder of submissions, batch-process
-                feedback, assemble a class pack. But Anthropic does not market
-                Cowork for education.
-              </p>
-              <p class="lx" lang="es">
-                Plausiblemente: organizar una carpeta de entregas, procesar
-                feedback en lote, montar un dosier de clase. Pero Anthropic no lo
-                promociona para educación.
-              </p>
+              <h3 class="lx" lang="en">Is this a job for Cowork? Three patterns</h3>
+              <h3 class="lx" lang="es">¿Es tarea de Cowork? Tres patrones</h3>
+              <ul class="tips">
+                <li class="lx" lang="en">
+                  <strong>Multi-step:</strong> gather, compare, draft, format,
+                  today one at a time (assembling a class pack).
+                </li>
+                <li class="lx" lang="es">
+                  <strong>Multipaso:</strong> recopilar, comparar, redactar, dar
+                  formato, hoy uno a uno (montar un dosier de clase).
+                </li>
+                <li class="lx" lang="en">
+                  <strong>Real files:</strong> the result is a Word or an Excel
+                  file that has to end up saved in your folder (one feedback
+                  file per student).
+                </li>
+                <li class="lx" lang="es">
+                  <strong>Archivos reales:</strong> el resultado es un Word o un
+                  Excel que debe quedar guardado en tu carpeta (un feedback por
+                  alumno).
+                </li>
+                <li class="lx" lang="en">
+                  <strong>Several sources:</strong> email, calendar and folder at
+                  once.
+                </li>
+                <li class="lx" lang="es">
+                  <strong>Varias fuentes:</strong> correo, calendario y carpeta a la
+                  vez.
+                </li>
+              </ul>
               <p class="limit-fix lx" lang="en">
-                <strong>Caution:</strong> treat these as a glimpse ahead, not an
-                official use; test before trusting.
+                <strong>Rule:</strong> one is enough. If it fits in one reply, stay
+                in Chat; teaching uses are our guess.
               </p>
               <p class="limit-fix lx" lang="es">
-                <strong>Cautela:</strong> trátalo como un vistazo adelante, no un
-                uso oficial; pruébalo antes de fiarte.
+                <strong>Regla:</strong> uno basta. Si cabe en una respuesta, sigue
+                en Chat; lo docente es suposición nuestra.
               </p>
             </article>
           </div>
           <p class="note lx" lang="en">
-            And the rule from day one still holds: it acts on your files, so keep
-            sensitive and personal data out.
+            A scoped folder («2026 dissertation submissions»), never «My
+            Documents»: keep sensitive and personal data out.
           </p>
           <p class="note lx" lang="es">
-            Y sigue valiendo la regla del primer día: actúa sobre tus archivos,
-            así que mantén fuera los datos sensibles y personales.
+            Carpeta acotada («Entregas TFG 2026»), nunca «Mis documentos»:
+            datos sensibles y personales, fuera.
           </p>
         </div>
       </section>
@@ -2481,9 +2670,9 @@
                 <span class="close-cta-arrow">→</span></span
               >
               <span class="close-cta-note lx" lang="en"
-                >11 challenges · created, as we said, with Claude</span
+                >16 challenges · created, as we said, with Claude</span
               ><span class="close-cta-note lx" lang="es"
-                >11 retos · creado, como te decíamos, con Claude</span
+                >16 retos · creado, como te decíamos, con Claude</span
               >
             </a>
           </div>
