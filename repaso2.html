@@ -17,9 +17,9 @@
     </title>
     <meta
       name="description"
-      data-en="Interactive review of the intermediate Claude workshop: high-performance prompting, projects and Artifacts. 11 challenges to test what you learned. CUNEF Universidad."
-      data-es="Repaso interactivo del taller intermedio de Claude: prompting que rinde, proyectos y Artifacts. 11 retos para comprobar lo aprendido. CUNEF Universidad."
-      content="Repaso interactivo del taller intermedio de Claude: prompting que rinde, proyectos y Artifacts. 11 retos para comprobar lo aprendido. CUNEF Universidad."
+      data-en="Interactive review of the intermediate Claude workshop: high-performance prompting, projects and Artifacts. 14 challenges to test what you learned. CUNEF Universidad."
+      data-es="Repaso interactivo del taller intermedio de Claude: prompting que rinde, proyectos y Artifacts. 14 retos para comprobar lo aprendido. CUNEF Universidad."
+      content="Repaso interactivo del taller intermedio de Claude: prompting que rinde, proyectos y Artifacts. 14 retos para comprobar lo aprendido. CUNEF Universidad."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -685,7 +685,7 @@
       <span class="bar-score"
         ><span class="lx" lang="en">Correct</span
         ><span class="lx" lang="es">Aciertos</span>
-        <b id="scoreNum">0</b>/11</span
+        <b id="scoreNum">0</b>/14</span
       >
       <div
         class="lang-toggle"
@@ -713,18 +713,18 @@
             ¿Le sacas<br />partido a <em>Claude</em>?
           </h1>
           <p class="lx" lang="en">
-            Eleven quick challenges on the intermediate level: high-performance
+            Fourteen quick challenges on the intermediate level: high-performance
             prompting (examples, role and step-by-step thinking), projects in
             depth, and Artifacts. With an explanation for every answer.
           </p>
           <p class="lx" lang="es">
-            Once retos rápidos sobre el nivel intermedio: prompting que rinde
+            Catorce retos rápidos sobre el nivel intermedio: prompting que rinde
             (ejemplos, rol y pensar por pasos), proyectos a fondo y los
             Artifacts. Con explicación en cada respuesta.
           </p>
           <div class="hero-meta">
             <div>
-              <span class="n">11</span
+              <span class="n">14</span
               ><span class="l"
                 ><span class="lx" lang="en">Challenges</span
                 ><span class="lx" lang="es">Retos</span></span
@@ -782,7 +782,7 @@
           <div class="ring" id="ring">
             <div class="ring-inner">
               <div class="ring-pct" id="ringPct">0%</div>
-              <div class="ring-sub" id="ringSub">0 / 11</div>
+              <div class="ring-sub" id="ringSub">0 / 14</div>
             </div>
           </div>
           <h2 id="resTitle"></h2>
@@ -1026,6 +1026,36 @@
           },
         },
         {
+          type: "choice",
+          q: {
+            en: "A Project's files outgrow what fits in the context window. What happens?",
+            es: "Los archivos de un Proyecto superan lo que cabe en la ventana de contexto. ¿Qué pasa?",
+          },
+          options: [
+            {
+              en: "Claude stops reading the oldest files",
+              es: "Claude deja de leer los archivos más antiguos",
+            },
+            {
+              en: "The Project won't accept any more files",
+              es: "El Proyecto no admite más archivos",
+            },
+            {
+              en: "Claude searches them and brings back only the fragments relevant to each question",
+              es: "Claude busca en ellos y trae solo los fragmentos relevantes para cada pregunta",
+            },
+            {
+              en: "Every conversation gets slower and uses more",
+              es: "Cada conversación tarda más y gasta más",
+            },
+          ],
+          correct: 2,
+          explain: {
+            en: "As a project's files approach or exceed the context window limit, it switches on fragment search (RAG): instead of loading every file at once, Claude searches and retrieves only the information most relevant to each question. One thing worth asking for either way: have it cite the file and page.",
+            es: "Al acercarse o superar el límite de la ventana de contexto, el Proyecto activa la búsqueda por fragmentos (RAG): en vez de cargar todos los archivos a la vez, Claude busca y recupera solo la información más relevante para cada pregunta. Lo que sí conviene siempre: pedirle que cite archivo y página.",
+          },
+        },
+        {
           type: "classify",
           q: {
             en: "Do you stay in the same project or open a new one?",
@@ -1068,6 +1098,36 @@
           explain: {
             en: "If it shares context (same course, bibliography, tone), stay in the same project. If the context or rules change, open a new one: mixing worlds muddies the answers.",
             es: "Si comparte contexto (misma asignatura, bibliografía, tono), sigue en el mismo. Si cambian el contexto o las reglas, abre uno nuevo: mezclar mundos ensucia las respuestas.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "What is the fundamental difference between a Project and a skill?",
+            es: "¿Cuál es la diferencia de fondo entre un Proyecto y una skill?",
+          },
+          options: [
+            {
+              en: "The Project is paid and the skill is free",
+              es: "El Proyecto es de pago y la skill, gratuita",
+            },
+            {
+              en: "The Project stores context (files, rules) and the skill runs a procedure",
+              es: "El Proyecto guarda contexto (archivos, reglas) y la skill ejecuta un procedimiento",
+            },
+            {
+              en: "The skill stores files and the Project runs steps",
+              es: "La skill guarda archivos y el Proyecto ejecuta pasos",
+            },
+            {
+              en: "Neither: they are two names for the same thing",
+              es: "Ninguna: son dos nombres de lo mismo",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "Project: the with-what (syllabus, rubrics, instructions that persist). Skill: the how (steps that repeat the same way every time). They combine: the course's Project together with the quiz skill.",
+            es: "Proyecto: el con qué (guía docente, rúbricas, instrucciones que persisten). Skill: el cómo (pasos que se repiten igual cada vez). Se combinan: el Proyecto de la asignatura con la skill de cuestionarios.",
           },
         },
         {
@@ -1179,6 +1239,36 @@
           explain: {
             en: "The first Artifact is almost never the final one: you do not redo it, you correct it by talking. Request the specific change («make it score», «more visual», «fix the button») and do not start over.",
             es: "El primer Artifact casi nunca es el bueno: no se rehace, se corrige hablando. Pide el cambio concreto («que puntúe», «más visual», «arregla el botón») y no vuelvas a empezar.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "You want Claude to hand you the syllabus as a real Word file. What has to be switched on?",
+            es: "Quieres que Claude te entregue la guía docente como archivo Word de verdad. ¿Qué tiene que estar activado?",
+          },
+          options: [
+            {
+              en: "A Word skill you upload as a .zip",
+              es: "Una skill de Word que se sube en .zip",
+            },
+            {
+              en: "«Code execution and file creation», under Settings > Capabilities",
+              es: "«Ejecución de código y creación de archivos», en Configuración > Capacidades",
+            },
+            {
+              en: "The Team or Enterprise plan",
+              es: "El plan Team o Enterprise",
+            },
+            {
+              en: "Nothing: any Artifact downloads as a .docx",
+              es: "Nada: cualquier Artifact se descarga como .docx",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "One single switch, under Settings > Capabilities. The Word, PowerPoint, Excel and PDF skills are Anthropic's own and switch on by themselves when you ask for it «as a downloadable .docx file»: nothing to install. An Artifact is a different thing: it lives in the side panel.",
+            es: "Un solo interruptor, en Configuración > Capacidades. Las skills de Word, PowerPoint, Excel y PDF son de Anthropic y se activan solas cuando pides «como archivo .docx descargable»: no se instala nada. Un Artifact es otra cosa: vive en el panel lateral.",
           },
         },
         {

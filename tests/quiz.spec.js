@@ -3,11 +3,11 @@ const { test, expect } = require("@playwright/test");
 test("flujo completo hasta resultados y reinicio", async ({ page }) => {
   await page.goto("/repaso.html");
   await page.click("#startBtn");
-  await expect(page.locator("#qCounter")).toHaveText("Challenge 1 / 10");
+  await expect(page.locator("#qCounter")).toHaveText("Challenge 1 / 12");
   await expect(page.locator("#scoreNum")).toHaveText("0");
   expect(await page.locator("#barFill").evaluate((el) => el.style.width)).toBe("0%");
 
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 12; i++) {
     const citems = page.locator(".citem");
     const citemCount = await citems.count();
     if (citemCount > 0) {
@@ -24,7 +24,7 @@ test("flujo completo hasta resultados y reinicio", async ({ page }) => {
   await expect(page.locator("#resultScreen")).toBeVisible();
   await page.click("#replayBtn");
   await expect(page.locator("#quizScreen")).toBeVisible();
-  await expect(page.locator("#qCounter")).toHaveText("Challenge 1 / 10");
+  await expect(page.locator("#qCounter")).toHaveText("Challenge 1 / 12");
   await expect(page.locator("#scoreNum")).toHaveText("0");
   expect(await page.locator("#barFill").evaluate((el) => el.style.width)).toBe("0%");
 });
@@ -61,7 +61,7 @@ test("Enter con el foco en Siguiente no preselecciona la primera opción de la s
   await page.click("#checkBtn");
   await expect(page.locator("#nextBtn")).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#qCounter")).toHaveText("Challenge 2 / 10");
+  await expect(page.locator("#qCounter")).toHaveText("Challenge 2 / 12");
   await expect(page.locator(".sel")).toHaveCount(0);
   await expect(page.locator("#checkBtn")).toBeDisabled();
 });

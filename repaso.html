@@ -17,9 +17,9 @@
     </title>
     <meta
       name="description"
-      data-en="Interactive review of the basic Claude workshop. 10 challenges to test what you learned. CUNEF Universidad."
-      data-es="Repaso interactivo del taller básico de Claude. 10 retos para comprobar lo aprendido. CUNEF Universidad."
-      content="Repaso interactivo del taller básico de Claude. 10 retos para comprobar lo aprendido. CUNEF Universidad."
+      data-en="Interactive review of the basic Claude workshop. 12 challenges to test what you learned. CUNEF Universidad."
+      data-es="Repaso interactivo del taller básico de Claude. 12 retos para comprobar lo aprendido. CUNEF Universidad."
+      content="Repaso interactivo del taller básico de Claude. 12 retos para comprobar lo aprendido. CUNEF Universidad."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -685,7 +685,7 @@
       <span class="bar-score"
         ><span class="lx" lang="en">Correct</span
         ><span class="lx" lang="es">Aciertos</span>
-        <b id="scoreNum">0</b>/10</span
+        <b id="scoreNum">0</b>/12</span
       >
       <div
         class="lang-toggle"
@@ -709,18 +709,18 @@
           <h1 class="lx" lang="en">Do you speak<br /><em>Claude</em> yet?</h1>
           <h1 class="lx" lang="es">¿Hablas ya<br />con <em>Claude</em>?</h1>
           <p class="lx" lang="en">
-            Ten quick challenges to test what you take away from the session:
+            Twelve quick challenges to test what you take away from the session:
             what Claude is, the prompt recipe, use cases, files, projects and
             judgment. With an explanation for every answer.
           </p>
           <p class="lx" lang="es">
-            Diez retos rápidos para comprobar lo que te llevas de la sesión: qué
+            Doce retos rápidos para comprobar lo que te llevas de la sesión: qué
             es Claude, la receta del prompt, los casos de uso, los archivos, los
             proyectos y el criterio. Con explicación en cada respuesta.
           </p>
           <div class="hero-meta">
             <div>
-              <span class="n">10</span
+              <span class="n">12</span
               ><span class="l"
                 ><span class="lx" lang="en">Challenges</span
                 ><span class="lx" lang="es">Retos</span></span
@@ -778,7 +778,7 @@
           <div class="ring" id="ring">
             <div class="ring-inner">
               <div class="ring-pct" id="ringPct">0%</div>
-              <div class="ring-sub" id="ringSub">0 / 10</div>
+              <div class="ring-sub" id="ringSub">0 / 12</div>
             </div>
           </div>
           <h2 id="resTitle"></h2>
@@ -928,6 +928,48 @@
           explain: {
             en: "Cut-off date and hallucinations are real: that's why you supply the source and verify critical facts. The language limitation is false: it translates fluently.",
             es: "Fecha de corte y alucinaciones son reales: por eso le das tú la fuente y verificas lo crítico. Lo de los idiomas no: traduce con soltura.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "Of the course's four questions, which one is about deciding what the AI does and what you do?",
+            es: "De las cuatro preguntas del curso, ¿cuál es la de decidir qué hace la IA y qué haces tú?",
+          },
+          options: [
+            { en: "Describe", es: "Describir" },
+            { en: "Delegate", es: "Delegar" },
+            { en: "Discern", es: "Discernir" },
+            { en: "Diligence", es: "Diligencia" },
+          ],
+          correct: 1,
+          explain: {
+            en: "Delegate is splitting the work: what you hand over to it and what you keep for yourself (the draft for Claude, the journal entries for you). Describe is telling it clearly, discern is judging what it gives back, and diligence is using the result responsibly.",
+            es: "Delegar es repartir el trabajo: qué le encargas y qué te reservas (el borrador para Claude, los asientos para ti). Describir es decírselo bien, discernir es juzgar lo que devuelve y diligencia es usarlo con responsabilidad.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "Before writing your first prompt, what is it your job to be clear about?",
+            es: "Antes de escribir el primer prompt, ¿qué te toca tener claro a ti?",
+          },
+          options: [
+            {
+              en: "The exact model you're going to use",
+              es: "El modelo exacto que vas a usar",
+            },
+            {
+              en: "What you want to achieve and which part of the work is yours",
+              es: "Qué quieres conseguir y qué parte del trabajo es tuya",
+            },
+            { en: "How many tokens you have left", es: "Cuántos tokens te quedan" },
+            { en: "The output format", es: "El formato de salida" },
+          ],
+          correct: 1,
+          explain: {
+            en: "Delegating starts in your head, not in the chat: the goal and the split. Without that, the world's best prompt solves the wrong problem. Model, format and tokens come after.",
+            es: "Delegar empieza en tu cabeza, no en el chat: objetivo y reparto. Sin eso, el mejor prompt del mundo resuelve el problema equivocado. Modelo, formato y tokens vienen después.",
           },
         },
         {

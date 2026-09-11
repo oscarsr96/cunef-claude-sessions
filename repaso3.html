@@ -17,9 +17,9 @@
     </title>
     <meta
       name="description"
-      data-en="Interactive review of the advanced Claude workshop: custom skills, critical interlocutor and ethical workflows. 11 challenges to test what you learned. CUNEF Universidad."
-      data-es="Repaso interactivo del taller avanzado de Claude: skills propias, interlocutor crítico y flujos con ética. 11 retos para comprobar lo aprendido. CUNEF Universidad."
-      content="Repaso interactivo del taller avanzado de Claude: skills propias, interlocutor crítico y flujos con ética. 11 retos para comprobar lo aprendido. CUNEF Universidad."
+      data-en="Interactive review of the advanced Claude workshop: custom skills, critical interlocutor and ethical workflows. 16 challenges to test what you learned. CUNEF Universidad."
+      data-es="Repaso interactivo del taller avanzado de Claude: skills propias, interlocutor crítico y flujos con ética. 16 retos para comprobar lo aprendido. CUNEF Universidad."
+      content="Repaso interactivo del taller avanzado de Claude: skills propias, interlocutor crítico y flujos con ética. 16 retos para comprobar lo aprendido. CUNEF Universidad."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -685,7 +685,7 @@
       <span class="bar-score"
         ><span class="lx" lang="en">Correct</span
         ><span class="lx" lang="es">Aciertos</span>
-        <b id="scoreNum">0</b>/11</span
+        <b id="scoreNum">0</b>/16</span
       >
       <div
         class="lang-toggle"
@@ -709,18 +709,18 @@
           <h1 class="lx" lang="en">Did you<br />think with <em>Claude</em>?</h1>
           <h1 class="lx" lang="es">¿Pensaste<br />con <em>Claude</em>?</h1>
           <p class="lx" lang="en">
-            Eleven quick challenges on the advanced level: custom skills you
+            Sixteen quick challenges on the advanced level: custom skills you
             build from scratch, Claude as a critical interlocutor, and a
             teaching flow with ethics. With an explanation for every answer.
           </p>
           <p class="lx" lang="es">
-            Once retos rápidos sobre el nivel avanzado: skills propias que
+            Dieciséis retos rápidos sobre el nivel avanzado: skills propias que
             construyes desde cero, Claude como interlocutor crítico y un flujo
             docente con ética. Con explicación en cada respuesta.
           </p>
           <div class="hero-meta">
             <div>
-              <span class="n">11</span
+              <span class="n">16</span
               ><span class="l"
                 ><span class="lx" lang="en">Challenges</span
                 ><span class="lx" lang="es">Retos</span></span
@@ -778,7 +778,7 @@
           <div class="ring" id="ring">
             <div class="ring-inner">
               <div class="ring-pct" id="ringPct">0%</div>
-              <div class="ring-sub" id="ringSub">0 / 11</div>
+              <div class="ring-sub" id="ringSub">0 / 16</div>
             </div>
           </div>
           <h2 id="resTitle"></h2>
@@ -925,6 +925,36 @@
           explain: {
             en: "A minimal skill has three parts (header, instructions, examples), but it's the header's description that names the situation and lets Claude trigger it on its own. Instructions say what to do; examples fix the format.",
             es: "Una skill mínima tiene tres partes (cabecera, instrucciones, ejemplos), pero es la description de la cabecera la que nombra la situación y deja que Claude la dispare sola. Las instrucciones dicen qué hacer; los ejemplos fijan el formato.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "You have five skills in your account. Before you activate any of them, what does Claude know about them?",
+            es: "Tienes cinco skills en tu cuenta. Antes de activar ninguna, ¿qué sabe Claude de ellas?",
+          },
+          options: [
+            {
+              en: "The full content of their SKILL.md files",
+              es: "Todo el contenido de sus SKILL.md",
+            },
+            {
+              en: "Only the name and description of each one",
+              es: "Solo el nombre y la description de cada una",
+            },
+            {
+              en: "Nothing, until you name them with /",
+              es: "Nada hasta que las nombras con /",
+            },
+            {
+              en: "Only the ones you uploaded from Desktop",
+              es: "Solo las que subiste desde el Desktop",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "That's why the description matters so much: it's the only thing Claude reads to decide whether a skill applies. The rest of the SKILL.md and its supporting folders open only when the task calls for them, so a skill costs nothing in context while it isn't in use.",
+            es: "Por eso la description manda: es lo único que Claude lee para decidir si la skill toca. El resto del SKILL.md y las carpetas de apoyo se abren cuando la tarea lo pide, así una skill no gasta contexto mientras no se usa.",
           },
         },
         {
@@ -1182,6 +1212,96 @@
           },
         },
         {
+          type: "choice",
+          q: {
+            en: "What does the course recommend doing with your subject's AI policy?",
+            es: "¿Qué recomienda el curso hacer con la norma de IA de tu asignatura?",
+          },
+          options: [
+            {
+              en: "Ban it across every activity to avoid trouble",
+              es: "Prohibirla en todas las actividades para evitar problemas",
+            },
+            {
+              en: "Say nothing and judge each case as it comes",
+              es: "No decir nada y valorar caso por caso",
+            },
+            {
+              en: "Set it per activity (banned, declared or required), write it into the course guide and state it on day one",
+              es: "Fijarla por actividad (prohibida, con declaración o requerida), escribirla en la guía docente y decirla el primer día",
+            },
+            {
+              en: "Leave it to the university's general regulations",
+              es: "Delegarla en el reglamento general de la universidad",
+            },
+          ],
+          correct: 2,
+          explain: {
+            en: "Three legitimate stances depending on the activity: an in-person exam with no AI, coursework with a declared-use statement, an activity that consists of using it well. What matters isn't which one you pick: it's that the student knows before starting. The grey zone punishes the honest one.",
+            es: "Tres posturas legítimas según la actividad: examen presencial sin IA, trabajo con declaración de uso, actividad que consiste en usarla bien. Lo importante no es cuál eliges: es que el alumno lo sepa antes de empezar. La zona gris castiga al honesto.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "At the end of each submission you ask for three lines: what I delegated to AI, what I checked, what's mine. What does that assess?",
+            es: "Al final de cada entrega pides tres líneas: qué delegué a la IA, qué comprobé, qué es mío. ¿Qué evalúa eso?",
+          },
+          options: [
+            {
+              en: "The outcome: whether the final text is correct",
+              es: "El resultado: si el texto final es correcto",
+            },
+            {
+              en: "Reflection: whether the student knows what they did, why, and what they checked",
+              es: "La reflexión: si el alumno sabe qué hizo, por qué y qué comprobó",
+            },
+            {
+              en: "Spelling and formatting",
+              es: "La ortografía y el formato",
+            },
+            {
+              en: "How long it took",
+              es: "Cuánto tiempo tardó",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "This is the reflection lens: cheap to grade (thirty seconds) and it teaches more than a detector, because it forces the student to look at their own process. It pairs with the process lens (drafts) and the outcome lens.",
+            es: "Es la lente de reflexión: barata de corregir (30 segundos) y enseña más que un detector, porque obliga al alumno a mirar su propio proceso. Se combina con la de proceso (borradores) y la de resultado.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "A student submits work done with AI's help. What's the underlying test for whether the work is theirs?",
+            es: "Un alumno entrega un trabajo hecho con ayuda de IA. ¿Cuál es el criterio de fondo para saber si el trabajo es suyo?",
+          },
+          options: [
+            {
+              en: "That an AI detector flags it as human",
+              es: "Que un detector de IA lo dé por humano",
+            },
+            {
+              en: "That they can explain and defend it without checking anything",
+              es: "Que pueda explicarlo y defenderlo sin consultar nada",
+            },
+            {
+              en: "That they used a different tool instead of Claude",
+              es: "Que haya usado otra herramienta y no Claude",
+            },
+            {
+              en: "That they wrote it in the classroom",
+              es: "Que lo haya escrito en el aula",
+            },
+          ],
+          correct: 1,
+          explain: {
+            en: "Detectors fail in both directions. The test that doesn't fail: can they explain it to someone else and defend it? That's why an oral defence, even a three-minute one, outweighs any detector.",
+            es: "Los detectores fallan en los dos sentidos. La prueba que no falla: ¿puede explicarlo a otra persona y defenderlo? Por eso la defensa oral, aunque sea de tres minutos, pesa más que cualquier detector.",
+          },
+        },
+        {
           type: "classify",
           q: {
             en: "Your term flow is a trio. Which layer does each piece belong to?",
@@ -1231,6 +1351,36 @@
           explain: {
             en: "One course as a project, one recurring task as a skill, one assessment AI can't solve alone. With that trio set up, Claude handles the mechanics and you keep what only you can do: decide and sign off.",
             es: "Una asignatura como proyecto, una tarea recurrente como skill, una evaluación que la IA no resuelve sola. Con ese trío montado, la mecánica la lleva Claude y tú te quedas con lo que solo tú puedes hacer: decidir y firmar.",
+          },
+        },
+        {
+          type: "choice",
+          q: {
+            en: "Which of these tasks fits Cowork better than a chat?",
+            es: "¿Cuál de estas tareas encaja mejor en Cowork que en un chat?",
+          },
+          options: [
+            {
+              en: "Summarising an article you paste into the message",
+              es: "Resumir un artículo que pegas en el mensaje",
+            },
+            {
+              en: "Translating an assignment prompt into English",
+              es: "Traducir un enunciado al inglés",
+            },
+            {
+              en: "Reading a folder with twenty meeting minutes and spreadsheets and leaving a report saved as a Word file",
+              es: "Leer una carpeta con veinte actas y hojas de cálculo y dejar un informe guardado en Word",
+            },
+            {
+              en: "Asking which model to use for a task",
+              es: "Preguntar qué modelo usar para una tarea",
+            },
+          ],
+          correct: 2,
+          explain: {
+            en: "Multiple steps, real files and several sources: the three patterns of a Cowork task, and one is enough. Whatever fits in a single reply stays in the chat. And the day-one rule doesn't change: no student data in that folder.",
+            es: "Multipaso, archivos reales y varias fuentes: los tres patrones de una tarea de Cowork, y con uno basta. Lo que cabe en una respuesta sigue en el chat. Y la regla del primer día no cambia: nada de datos de alumnos en esa carpeta.",
           },
         },
       ];
