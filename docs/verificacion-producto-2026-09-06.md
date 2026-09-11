@@ -94,6 +94,22 @@ Impacto en el curso: `sesion3.html`, slide "Cómo se instala": paso 2 (ruta) y p
 
 ---
 
+## 6) Adenda ronda 2 (06-09-2026)
+
+Encargo: verificar dos afirmaciones nuevas que el curso quiere llevar a slide en la ronda 2 de ampliación (tarea V0 de `tasks/todo.md`). Todo consultado el 06-09-2026.
+
+**Veredicto:** (a) revelación progresiva de skills, VERIFICADO con cita literal en claude.com/docs. (b) capacidad y recuperación en Projects, resultado mixto: la recuperación por fragmentos al superar el contexto (RAG) está VERIFICADA; el panel con el porcentaje de capacidad no aparece en el texto de ninguna fuente oficial y queda NO CONCLUYENTE. Por la propia regla de este documento (una fuente que no lo dice con claridad no se da por buena), la afirmación conjunta de (b), tal como la plantea el curso, se trata como NO CONCLUYENTE a efectos de las tareas que dependen de ella.
+
+- **VERIF §6 · Revelación progresiva (VERIFICADO).** claude.com/docs/skills/overview: "Skills use progressive disclosure to manage context efficiently: 1. Metadata loading: Claude reads skill names and descriptions at startup (~100 tokens each). 2. Activation: When a task matches a skill's description, Claude loads the full SKILL.md content. 3. Resource loading: Additional files (scripts, references) are loaded only when needed." Coincide con la afirmación del curso: antes de que la skill se active, solo su nombre y su description ocupan contexto; el cuerpo de SKILL.md entra cuando la tarea encaja con la description; los ficheros enlazados (referencias, scripts) se cargan solo si la tarea los necesita. Fuente: claude.com/docs/skills/overview (06-09-2026).
+- **Confirmación cruzada, peso menor en la jerarquía (VERIFICADO).** platform.claude.com/docs/en/agents-and-tools/agent-skills/overview detalla los mismos tres niveles con nombre propio: "Level 1: Metadata (always loaded)", "Level 2: Instructions (loaded when triggered)", "Level 3: Resources and code (loaded as needed)", con tabla de coste en tokens (~100 tokens por skill; SKILL.md "Under 5k tokens"; recursos "None until accessed"). "Progressive disclosure ensures only relevant content occupies the context window at any given time." Fuente: platform.claude.com/docs/en/agents-and-tools/agent-skills/overview (06-09-2026).
+- **Help Center, más genérico, sin desglose de niveles (VERIFICADO).** support.claude.com/en/articles/12512176-what-are-skills (ya citado en §1): "Skills work through progressive disclosure, Claude determines which skills are relevant and loads the information it needs to complete that task, helping to prevent context window overload." No detalla metadatos / SKILL.md / recursos por separado, pero no contradice las dos fuentes anteriores.
+- **VERIF §6 · Proyectos: recuperación al superar el contexto (VERIFICADO).** support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects: "RAG automatically activates when your project approaches or exceeds the context window limits" e "Instead of loading all project content into memory at once, Claude intelligently searches and retrieves only the most relevant information needed to answer your questions." support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects: "If you are using a paid Claude plan, when your project knowledge approaches the context window limit, Claude will automatically enable RAG mode to expand your project's capacity." support.claude.com/en/articles/9517075-what-are-projects: "When your project knowledge approaches context limits, Claude seamlessly enables RAG mode to expand capacity by up to 10x while maintaining response quality." Esta cifra oficial de ampliación es "hasta 10 veces la capacidad" (no "diez veces" a secas ni referida a la calidad): si el curso quiere una cifra, es esta y con esta formulación, no la del libro.
+- **VERIF §6 · Proyectos: panel de porcentaje de capacidad (NO CONCLUYENTE).** Ninguno de los tres artículos anteriores (9517075, 9519177, 11473015) describe en su texto un indicador o barra de porcentaje en el panel de archivos del proyecto; hablan de "capacity" solo como concepto (el límite que RAG expande), no de cómo se representa en la interfaz. La afirmación de un indicador del tipo "X% of project capacity used" solo aparece en fuentes de terceros no oficiales (blogs, un issue de GitHub sobre Claude Code), que no entran en la jerarquía de fuentes de este documento. No he abierto la app para comprobarlo directamente (mismo límite que en §2, "interruptor individual por skill de Anthropic"). Queda sin verificar.
+
+Impacto en las tareas de `tasks/todo.md`: (a) VERIFICADO, A2 usa la frase marcada `[V0a]` tal cual. (b) NO CONCLUYENTE en conjunto según la regla de aceptación de V0: D1 no se ejecuta (ni su ficha 14) y E2 omite el reto 3 (repaso2 queda en 13, D2 e I1a usan 13). Si alguna tarea necesitara solo la mitad verificada de (b) (la recuperación por RAG al superar el contexto, sin mencionar ningún porcentaje en panel), esa mitad sí tiene respaldo oficial y puede citarse como VERIFICADO.
+
+---
+
 ## Fuentes consultadas (06-09-2026)
 
 Documentación de producto (Help Center y claude.com/docs):
@@ -114,9 +130,13 @@ Documentación de producto (Help Center y claude.com/docs):
 - privacy.claude.com/en/articles/12109829 (ajuste de mejora de modelos)
 - claude.com/docs/skills/overview; /docs/skills/how-to; /docs/cowork/overview; /docs/connectors/microsoft/365; /docs/office-agents/connectors-and-skills; /docs/government/desktop/skills
 - code.claude.com/docs/en/output-styles
+- support.claude.com/en/articles/9517075-what-are-projects (adenda ronda 2)
+- support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects (adenda ronda 2)
+- support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects (adenda ronda 2)
 
 Documentación de la API:
 - platform.claude.com/docs/en/about-claude/models/overview
+- platform.claude.com/docs/en/agents-and-tools/agent-skills/overview (adenda ronda 2)
 
 Marketing, blog y Academy (peso menor):
 - claude.com/blog/skills (16-10-2025); claude.com/blog/productivity-platforms (16-10-2025); anthropic.com/news/introducing-claude-for-education (02-04-2025); anthropic.com/news/claude-for-teachers (14-07-2026, K-12 EE. UU.)
