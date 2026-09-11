@@ -11,6 +11,14 @@ const PRACTICAS = [
   "coding-practica.html",
 ];
 
+// I2: los contadores de "challenges" del home deben coincidir con el #ringSub real de cada repaso.
+const REPASOS = [
+  "repaso.html",
+  "repaso2.html",
+  "repaso3.html",
+  "coding-repaso.html",
+];
+
 test.describe("home: contadores de slides", () => {
   for (const deck of DECKS) {
     test(`la tarjeta de ${deck} anuncia el mismo número de slides que el deck`, async ({
@@ -26,6 +34,27 @@ test.describe("home: contadores de slides", () => {
       await page.goto(`/${deck}`);
       const deckSlides = Number(await page.locator("#slideTotal").textContent());
       expect(cardSlides).toBe(deckSlides);
+    });
+  }
+});
+
+test.describe("home: contadores de retos", () => {
+  for (const repaso of REPASOS) {
+    test(`la tarjeta de ${repaso} anuncia el mismo número de retos que la página`, async ({
+      page,
+    }) => {
+      await page.goto("/index.html");
+      const card = page.locator(`a.card[href="./${repaso}"]`);
+      const cardChallenges = Number(
+        (await card.locator('.card-meta .lx[lang="en"]').first().textContent()).match(
+          /\d+/,
+        )[0],
+      );
+      await page.goto(`/${repaso}`);
+      const ringTotal = Number(
+        (await page.locator("#ringSub").textContent()).match(/\/\s*(\d+)/)[1],
+      );
+      expect(cardChallenges).toBe(ringTotal);
     });
   }
 });
