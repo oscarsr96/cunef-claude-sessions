@@ -265,10 +265,76 @@ function blurAfterPointerClick(e) {
   if (e.detail > 0) e.currentTarget.blur();
 }
 document
-  .querySelectorAll("#langToggle button, #prevBtn, #nextBtn, #pdfBtn")
+  .querySelectorAll("#langToggle button, #prevBtn, #nextBtn, #pdfBtn, .copy-btn")
   .forEach(function (btn) {
     btn.addEventListener("click", blurAfterPointerClick);
   });
+
+// ---------- Copiar el prompt de una caja de ejemplo ----------
+// El prompt vive duplicado en dos <p class="mini-ex-text lx"> (en/es): se copia
+// el del idioma activo. navigator.clipboard puede no existir (contexto no
+// seguro) o denegarse: por eso queda detras el camino del textarea.
+function copyToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    // Si el navegador deniega el permiso, queda el camino del textarea.
+    return navigator.clipboard.writeText(text).catch(function () {
+      return legacyCopy(text);
+    });
+  }
+  return legacyCopy(text);
+}
+
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch (e) {
+    ok = false; // algun navegador lanza en vez de devolver false
+  } finally {
+    document.body.removeChild(ta);
+  }
+  return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+}
+
+document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  let resetTimer = null;
+  btn.addEventListener("click", function () {
+    const box = btn.closest(".mini-ex");
+    const lang = document.documentElement.getAttribute("data-lang") || "en";
+    const source = box && box.querySelector('.mini-ex-text[lang="' + lang + '"]');
+    if (!source) return;
+    // El HTML parte el prompt en varias lineas: se normaliza antes de copiar.
+    const text = source.textContent.replace(/\s+/g, " ").trim();
+    copyToClipboard(text).then(
+      function () {
+        btn.classList.add("is-copied");
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          btn.classList.remove("is-copied");
+        }, 1800);
+      },
+      function () {
+        // Sin portapapeles no se miente al ponente: se limpia el "Copiado" que
+        // pudiera quedar de un clic anterior y se selecciona el prompt para que
+        // pueda copiarlo a mano.
+        clearTimeout(resetTimer);
+        btn.classList.remove("is-copied");
+        const sel = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      },
+    );
+  });
+});
 
 document.addEventListener("keydown", (e) => {
   // Ignorar si el evento no viene de un elemento o si el foco está en un input
