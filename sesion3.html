@@ -990,10 +990,9 @@
             together, package it, install it, and run it on a real topic.
           </p>
           <p class="lead lx" lang="es">
-            En directo y sin código: le describimos un procedimiento a Claude
-            («convierte un temario en un cuestionario»), redacta el SKILL.md, lo
-            leemos y ajustamos juntos, lo empaquetamos, lo instalamos y lo
-            probamos con un tema real.
+            En directo y sin código: describimos a Claude un procedimiento
+            («convierte un temario en un quiz»), redacta el SKILL.md y juntos lo
+            revisamos, empaquetamos, instalamos y probamos con un tema real.
           </p>
           <div class="vs-grid">
             <div class="vs-card vs-is">
@@ -1028,7 +1027,7 @@
                   Or a self-marking HTML page (the session-2 Artifact).
                 </li>
                 <li class="lx" lang="es">
-                  O una página HTML autocorregible (el Artifact de la sesión 2).
+                  O una web autocorregible (el Artifact de la sesión 2).
                 </li>
                 <li class="lx" lang="en">
                   The same format every time, without re-explaining.
@@ -1329,8 +1328,8 @@
       <section class="slide" data-title="Que te lleve la contraria">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker lx" lang="en">02 · Technique D</span
-            ><span class="kicker lx" lang="es">02 · Técnica D</span>
+            <span class="kicker lx" lang="en">02 · Technique B</span
+            ><span class="kicker lx" lang="es">02 · Técnica B</span>
             <h2 class="h2 lx" lang="en">
               Make it <em>disagree</em><br />with you.
             </h2>
@@ -1399,8 +1398,8 @@
       <section class="slide" data-title="Tribunal simulado">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker lx" lang="en">02 · Technique B</span
-            ><span class="kicker lx" lang="es">02 · Técnica B</span>
+            <span class="kicker lx" lang="en">02 · Technique C</span
+            ><span class="kicker lx" lang="es">02 · Técnica C</span>
             <h2 class="h2 lx" lang="en">
               The panel<br /><em>before</em> the panel.
             </h2>
@@ -1507,8 +1506,8 @@
       <section class="slide" data-title="Contrastar argumentos">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker lx" lang="en">02 · Technique C</span
-            ><span class="kicker lx" lang="es">02 · Técnica C</span>
+            <span class="kicker lx" lang="en">02 · Technique D</span
+            ><span class="kicker lx" lang="es">02 · Técnica D</span>
             <h2 class="h2 lx" lang="en">Two positions,<br />face to face.</h2>
             <h2 class="h2 lx" lang="es">Dos posturas,<br />cara a cara.</h2>
             <p class="lead lx" lang="en">
@@ -1619,17 +1618,15 @@
           </h2>
           <p class="lead lx" lang="en">
             Claude translates fluently, which is exactly why a wrong term reads
-            as confidently as a right one. Same skeptical stance as before, now
-            on its own output: four ways to measure quality before you rely on
-            it.
+            as confidently as a right one. Same skeptical stance, now on its own
+            output: four ways to measure before you rely on it.
           </p>
           <p class="lead lx" lang="es">
             Claude traduce con fluidez, y por eso un término equivocado suena
-            igual de seguro que uno correcto. La misma actitud escéptica de
-            antes, ahora sobre su propia salida: cuatro formas de medir la
-            calidad antes de fiarte.
+            igual de seguro que uno correcto. La misma actitud escéptica, ahora
+            sobre su propia salida: cuatro formas de medir antes de fiarte.
           </p>
-          <div class="files-grid">
+          <div class="limit-grid limit-grid-4">
             <div class="file-card">
               <span class="file-ico lx" lang="en">BACK</span
               ><span class="file-ico lx" lang="es">VUELTA</span>
@@ -1693,25 +1690,34 @@
             rápida, revisión humana para lo que se publica, métricas solo a gran
             escala.
           </p>
-          <div class="mini-ex">
-            <span class="mini-ex-label lx" lang="en">Example</span
-            ><span class="mini-ex-label lx" lang="es">Ejemplo</span>
-            <p class="lx" lang="en">
-              This very course is bilingual. Before publishing the Spanish
-              slides, the team back-translates a sample to English and has Claude
-              judge each pair against a three-point rubric: fidelity, fluency,
-              and whether the field's terminology is right. A finance term
-              rendered as a literal cognate instead of the established Spanish
-              one is caught here, not by a student in class.
+          <div class="mini-ex mini-ex-prompt">
+            <div class="mini-ex-head">
+              <span class="mini-ex-label lx" lang="en">Real prompt</span
+              ><span class="mini-ex-label lx" lang="es">Prompt real</span>
+              <span class="mini-ex-ctx lx" lang="en"
+                >With the original and the translation pasted below</span
+              ><span class="mini-ex-ctx lx" lang="es"
+                >Con el original y la traducción pegados debajo</span
+              >
+              <button class="copy-btn" type="button" aria-live="polite">
+                <span class="copy-btn-idle"
+                  ><span class="lx" lang="en">Copy</span
+                  ><span class="lx" lang="es">Copiar</span></span
+                ><span class="copy-btn-done"
+                  ><span class="lx" lang="en">Copied</span
+                  ><span class="lx" lang="es">Copiado</span></span
+                >
+              </button>
+            </div>
+            <p class="mini-ex-text lx" lang="en">
+              Judge this translation against the original on a 1-5 scale for
+              fidelity, fluency and field terminology. For each score below 4,
+              quote the segment and propose the correct term.
             </p>
-            <p class="lx" lang="es">
-              Este mismo curso es bilingüe. Antes de publicar las slides en
-              español, el equipo retrotraduce una muestra al inglés y pide a
-              Claude que juzgue cada par con una rúbrica de tres puntos:
-              fidelidad, fluidez y si la terminología del campo es la correcta.
-              Un término financiero traducido como calco literal en vez de por
-              el término asentado en español se detecta aquí, no por un alumno en
-              clase.
+            <p class="mini-ex-text lx" lang="es">
+              Juzga esta traducción frente al original con una escala de 1 a 5
+              en fidelidad, fluidez y terminología del campo. Por cada nota
+              inferior a 4, cita el segmento y propón el término correcto.
             </p>
           </div>
         </div>

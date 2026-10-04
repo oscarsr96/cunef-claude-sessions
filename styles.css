@@ -519,7 +519,12 @@ body::before {
 
 .vs-grid {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
+}
+/* Como columna derecha de una two-col ya va estrecha: tarjetas apiladas. */
+.two-col > .vs-grid {
+  grid-template-columns: 1fr;
 }
 
 .vs-card {
@@ -1776,7 +1781,8 @@ body::before {
   }
   .files-grid,
   .close-grid,
-  .close-cta-grid {
+  .close-cta-grid,
+  .vs-grid {
     grid-template-columns: 1fr;
   }
   .files-grid-3-2 > *,
