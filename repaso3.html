@@ -32,7 +32,7 @@
       :root {
         --ink: #1a1f6c;
         --ink-soft: #3b4080;
-        --ink-mute: #7c80a6;
+        --ink-mute: #5f6390;
         --paper: #ffffff;
         --paper-warm: #f0ebdd;
         --paper-deep: #101340;
@@ -181,7 +181,7 @@
         font-weight: 600;
         letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: var(--accent);
+        color: var(--accent-deep);
         display: inline-block;
         margin-bottom: 22px;
         padding-bottom: 6px;
@@ -653,7 +653,7 @@
         cursor: pointer;
       }
       .lang-toggle button.is-active {
-        background: var(--accent, #ff5700);
+        background: var(--accent-deep, #c8410f);
         color: #fff;
       }
       @media (pointer: coarse) {
@@ -665,6 +665,23 @@
       @media print {
         .lang-toggle {
           display: none !important;
+        }
+      }
+
+      /* ---------- Móvil: cuerpo a 16px, rótulos a 12px ---------- */
+      @media (max-width: 720px) {
+        .opt,
+        .otext,
+        .citem-text,
+        .qhint,
+        .feedback {
+          font-size: 16px;
+        }
+        .hero-kicker,
+        .hero-meta .l,
+        .qmeta,
+        .citem-text .res {
+          font-size: 12px;
         }
       }
     </style>
@@ -998,10 +1015,10 @@
             es: "Tu skill no va fina. Une cada fallo con el cambio que lo arregla.",
           },
           buckets: [
-            { en: "Sharpen the description", es: "Afina la description" },
+            { en: "Name the exact situation", es: "Nombra la situación exacta" },
             { en: "Add a worked example", es: "Añade un ejemplo resuelto" },
             { en: "Number the steps", es: "Numera los pasos" },
-            { en: "Narrow the 'when'", es: "Estrecha el «cuándo»" },
+            { en: "Rule out the cases it must not touch", es: "Excluye los casos que no le tocan" },
           ],
           items: [
             {
@@ -1034,8 +1051,8 @@
             },
           ],
           explain: {
-            en: "Four common failures, four one-line fixes. A skill rarely lands perfect on the first try: tighten the description, fix the format with one worked example, number the steps, and narrow the «when» to stop over-triggering.",
-            es: "Cuatro fallos típicos, cuatro arreglos de una línea. Una skill rara vez sale perfecta a la primera: aprieta la description, fija el formato con un ejemplo resuelto, numera los pasos y estrecha el «cuándo» para que no se dispare de más.",
+            en: "Four common failures, four one-line fixes. A skill rarely lands perfect on the first try: tighten the description so it names the exact situation, fix the format with one worked example, number the steps, and add the negative case to the description to stop over-triggering.",
+            es: "Cuatro fallos típicos, cuatro arreglos de una línea. Una skill rara vez sale perfecta a la primera: aprieta la description para que nombre la situación exacta, fija el formato con un ejemplo resuelto, numera los pasos y añade el caso negativo a la description para que no se dispare de más.",
           },
         },
         {

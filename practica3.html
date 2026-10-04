@@ -32,7 +32,7 @@
       :root {
         --ink: #1a1f6c;
         --ink-soft: #3b4080;
-        --ink-mute: #7c80a6;
+        --ink-mute: #5f6390;
         --paper: #ffffff;
         --paper-warm: #f0ebdd;
         --paper-deep: #101340;
@@ -152,7 +152,7 @@
         font-weight: 600;
         letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: var(--accent);
+        color: var(--accent-deep);
         margin-bottom: 22px;
         padding-bottom: 6px;
         border-bottom: 1px solid var(--accent);
@@ -332,6 +332,97 @@
         border-radius: 2px;
       }
 
+      /* ---------- EJEMPLO RESUELTO Y PUNTOS FINOS ---------- */
+      /* El ejemplo resuelto va en teal para que no se confunda con la
+         plantilla (naranja): una cosa se rellena, la otra ya esta hecha. */
+      .ex-case {
+        margin-top: 6px;
+        padding: 18px 20px;
+        background: rgba(7, 150, 163, 0.05);
+        border-left: 3px solid var(--ok);
+        border-radius: 0 4px 4px 0;
+      }
+      .ex-case-label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ok);
+        margin-bottom: 8px;
+      }
+      .ex-case-sub {
+        display: block;
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: var(--ink-mute);
+        margin-bottom: 10px;
+      }
+      .ex-case-prompt {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+      .ex-case-out {
+        display: block;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(7, 150, 163, 0.25);
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+      .ex-case-out strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .ex-case-out code,
+      .ex-note code {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--ink);
+        background: rgba(7, 150, 163, 0.1);
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+
+      .ex-notes {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .ex-note {
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 14px;
+        align-items: baseline;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+      .ex-note-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+        white-space: nowrap;
+      }
+      .ex-note-done .ex-note-label {
+        color: var(--ok);
+      }
+      @media (max-width: 720px) {
+        .ex-note {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+      }
+
       /* ---------- CLOSE ---------- */
       .close {
         margin-top: 64px;
@@ -403,7 +494,7 @@
         -webkit-appearance: none;
         border: 0;
         background: transparent;
-        color: var(--ink-mute, #777);
+        color: #5f6390;
         font: inherit;
         font-size: 12px;
         font-weight: 600;
@@ -413,18 +504,43 @@
         cursor: pointer;
       }
       .lang-toggle button.is-active {
-        background: var(--accent, #ff5700);
+        background: var(--accent-deep, #c8410f);
         color: #fff;
       }
       @media (pointer: coarse) {
         .lang-toggle button {
-          padding: 11px 14px;
+          padding: 8px 10px;
           min-height: 44px;
         }
       }
       @media print {
         .lang-toggle {
           display: none !important;
+        }
+      }
+
+      /* ---------- Móvil: cuerpo a 16px, rótulos a 12px ---------- */
+      @media (max-width: 720px) {
+        .ex-step,
+        .ex-why,
+        .ex-prompt-text,
+        .ex-case-sub,
+        .ex-case-prompt,
+        .ex-case-out,
+        .ex-case-out code,
+        .ex-note,
+        .ex-note code {
+          font-size: 16px;
+        }
+        .bar-back,
+        .ex-step-num,
+        .ex-time,
+        .ex-prompt-label,
+        .ex-case-label,
+        .ex-note-label,
+        .kicker,
+        .close-eyebrow {
+          font-size: 12px;
         }
       }
     </style>
@@ -580,6 +696,116 @@
                 Ejemplo: <em>[un caso resuelto que fije formato y nivel]</em>
               </p>
             </div>
+            <div class="ex-case">
+              <span class="ex-case-label lx" lang="en">Worked example</span
+              ><span class="ex-case-label lx" lang="es">Ejemplo resuelto</span>
+              <span class="ex-case-sub lx" lang="en">
+                Financial Mathematics, year 1 · a skill that produces NPV and
+                loan drills; the SKILL.md filled in
+              </span>
+              <span class="ex-case-sub lx" lang="es">
+                Matemáticas Financieras de 1.º · una skill que genera ejercicios
+                de VAN y préstamos; el SKILL.md relleno
+              </span>
+              <p class="ex-case-prompt lx" lang="en">
+                name: ejercicios-matfin<br />
+                description: Use when I ask for practice exercises, drills or a
+                problem set on NPV, discounting or loan schedules for
+                first-year Financial Mathematics.<br /><br />
+                1. Ask how many exercises and on which topic, unless the request
+                already says.<br />
+                2. For each one: statement with amounts and dates, the formula
+                applied, the result to two decimals and one line of
+                interpretation.<br />
+                3. Close every exercise with the most common mistake and why it
+                is wrong.<br /><br />
+                Example: «10,000 € invested today, 4,000 € a year for three
+                years, 5%» → NPV = -10,000 + 4,000 × (1 - 1.05^-3) / 0.05 =
+                892.99 €; accept. Common mistake: discounting the first inflow
+                at t = 0.
+              </p>
+              <p class="ex-case-prompt lx" lang="es">
+                name: ejercicios-matfin<br />
+                description: Úsala cuando pida ejercicios de práctica, series de
+                problemas o una hoja de problemas de VAN, descuento o cuadros de
+                amortización para Matemáticas Financieras de 1.º.<br /><br />
+                1. Pregunta cuántos ejercicios y de qué tema, salvo que el
+                encargo ya lo diga.<br />
+                2. En cada uno: enunciado con importes y fechas, la fórmula
+                aplicada, el resultado con dos decimales y una línea de
+                interpretación.<br />
+                3. Cierra cada ejercicio con el fallo más frecuente y por qué
+                está mal.<br /><br />
+                Ejemplo: «10.000 € invertidos hoy, 4.000 € al año durante tres
+                años, 5 %» → VAN = -10.000 + 4.000 × (1 - 1,05^-3) / 0,05 =
+                892,99 €; aceptar. Fallo frecuente: descontar el primer cobro en
+                t = 0.
+              </p>
+              <span class="ex-case-out lx" lang="en">
+                <strong>Returns:</strong> zipped with the
+                <code>ejercicios-matfin/</code> folder as its root and uploaded
+                in Customize &gt; Skills, the skill belongs to your account:
+                web, Desktop, Cowork and Claude Code see it. Ask «three NPV
+                exercises for Tuesday» and Claude loads it: three exercises
+                with statement, formula, result to two decimals and the common
+                mistake, in the shape of the example. Ask it anything else and
+                the skill stays shut: until the request fits, Claude has read
+                only its name and description.
+              </span>
+              <span class="ex-case-out lx" lang="es">
+                <strong>Devuelve:</strong> comprimida con la carpeta
+                <code>ejercicios-matfin/</code> como raíz y subida en
+                Personalizar &gt; Habilidades, la skill es de tu cuenta: la ven
+                web, Desktop, Cowork y Claude Code. Pide «tres ejercicios de VAN
+                para el martes» y Claude la carga: tres ejercicios con
+                enunciado, fórmula, resultado con dos decimales y fallo
+                frecuente, con la forma del ejemplo. Pídele cualquier otra cosa
+                y la skill sigue cerrada: hasta que el encargo encaja, Claude
+                solo ha leído su name y su description.
+              </span>
+            </div>
+            <div class="ex-notes">
+              <div class="ex-note">
+                <span class="ex-note-label lx" lang="en">Common slip</span
+                ><span class="ex-note-label lx" lang="es">Fallo típico</span>
+                <span class="lx" lang="en">
+                  A description that says what the skill does («generates
+                  financial maths exercises») instead of when to use it. Claude
+                  decides with the name and the description alone: if the
+                  situation is not there, it never opens the steps, however good
+                  they are. The other slip: zipping the loose files instead of
+                  the folder; Claude looks for
+                  <code>ejercicios-matfin/SKILL.md</code> inside the ZIP.
+                </span>
+                <span class="lx" lang="es">
+                  Una description que dice qué hace la skill («genera ejercicios
+                  de matemáticas financieras») en vez de cuándo usarla. Claude
+                  decide solo con el name y la description: si la situación no
+                  está ahí, nunca abre los pasos, por buenos que sean. El otro
+                  fallo: comprimir los ficheros sueltos en vez de la carpeta;
+                  Claude busca <code>ejercicios-matfin/SKILL.md</code> dentro
+                  del ZIP.
+                </span>
+              </div>
+              <div class="ex-note ex-note-done">
+                <span class="ex-note-label lx" lang="en">Done when</span
+                ><span class="ex-note-label lx" lang="es">Hecho cuando</span>
+                <span class="lx" lang="en">
+                  The file sits on disk as
+                  <code>ejercicios-matfin/SKILL.md</code>, the name matches the
+                  folder (lowercase and hyphens), the description names the
+                  situation, and a request that fits brings back the example's
+                  format at the first attempt.
+                </span>
+                <span class="lx" lang="es">
+                  El fichero está en disco como
+                  <code>ejercicios-matfin/SKILL.md</code>, el name coincide con
+                  la carpeta (minúsculas y guiones), la description nombra la
+                  situación y un encargo que encaja devuelve el formato del
+                  ejemplo al primer intento.
+                </span>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -661,6 +887,92 @@
                 que más daño hacen y la evidencia que invocaría alguien que no
                 está de acuerdo. No suavices ni busques un consenso tibio.
               </p>
+            </div>
+            <div class="ex-case">
+              <span class="ex-case-label lx" lang="en">Worked example</span
+              ><span class="ex-case-label lx" lang="es">Ejemplo resuelto</span>
+              <span class="ex-case-sub lx" lang="en">
+                Corporate Finance, year 3 · the thesis of a paper on share
+                buybacks
+              </span>
+              <span class="ex-case-sub lx" lang="es">
+                Finanzas Corporativas de 3.º · la tesis de un paper sobre
+                recompras de acciones
+              </span>
+              <p class="ex-case-prompt lx" lang="en">
+                I'm going to defend this thesis in a Corporate Finance paper:
+                share buybacks destroy long-term value because they crowd out
+                investment. Play devil's advocate: give me the strongest
+                counter-argument, the three objections that hurt most, and the
+                evidence someone who disagrees would invoke. Don't soften it or
+                look for a lukewarm consensus.
+              </p>
+              <p class="ex-case-prompt lx" lang="es">
+                Voy a defender esta tesis en un paper de Finanzas Corporativas:
+                las recompras de acciones destruyen valor a largo plazo porque
+                desplazan la inversión. Hazme de abogado del diablo: dame el
+                contraargumento más fuerte, las tres objeciones que más daño
+                hacen y la evidencia que invocaría alguien que no está de
+                acuerdo. No suavices ni busques un consenso tibio.
+              </p>
+              <span class="ex-case-out lx" lang="en">
+                <strong>Returns:</strong> one counter-argument with a name
+                (buybacks return cash the firm has no profitable project for, so
+                the alternative is not investment but over-investment), three
+                objections ordered by how much they hurt (reverse causality:
+                firms buy back when they lack projects; the evidence on
+                investment is mixed; the shareholder reinvests that cash
+                elsewhere) and the kind of evidence the other side would cite,
+                with its weak points marked. No conciliatory paragraph at the
+                end; if one appears, ask it to remove it.
+              </span>
+              <span class="ex-case-out lx" lang="es">
+                <strong>Devuelve:</strong> un contraargumento con nombre (las
+                recompras devuelven caja para la que la empresa no tiene
+                proyecto rentable, así que la alternativa no es invertir sino
+                sobreinvertir), tres objeciones ordenadas por el daño que hacen
+                (causalidad inversa: se recompra cuando faltan proyectos; la
+                evidencia sobre inversión es mixta; el accionista reinvierte esa
+                caja en otro sitio) y el tipo de evidencia que citaría la otra
+                parte, con sus puntos flojos marcados. Sin párrafo conciliador
+                al final; si aparece, pídele que lo quite.
+              </span>
+            </div>
+            <div class="ex-notes">
+              <div class="ex-note">
+                <span class="ex-note-label lx" lang="en">Common slip</span
+                ><span class="ex-note-label lx" lang="es">Fallo típico</span>
+                <span class="lx" lang="en">
+                  Pasting the thesis bare. Without the discipline, the audience
+                  and the level, the objections come back generic and from
+                  another field. And taking the first reply as the ceiling: ask
+                  it to rank the objections by damage and to say what evidence
+                  each one rests on.
+                </span>
+                <span class="lx" lang="es">
+                  Pegar la tesis a secas. Sin la disciplina, el público y el
+                  nivel, las objeciones vuelven genéricas y de otro campo. Y dar
+                  la primera respuesta por techo: pídele que ordene las
+                  objeciones por daño y que diga en qué evidencia se apoya cada
+                  una.
+                </span>
+              </div>
+              <div class="ex-note ex-note-done">
+                <span class="ex-note-label lx" lang="en">Done when</span
+                ><span class="ex-note-label lx" lang="es">Hecho cuando</span>
+                <span class="lx" lang="en">
+                  Your rewritten thesis concedes one point and answers one
+                  objection explicitly, the strongest counter-argument is in
+                  your notes next to the evidence it rests on, and you can state
+                  the other side's case in two sentences without looking.
+                </span>
+                <span class="lx" lang="es">
+                  Tu tesis reescrita concede un punto y responde una objeción de
+                  forma explícita, el contraargumento más fuerte está en tus
+                  notas junto a la evidencia en que se apoya, y puedes exponer
+                  el caso de la otra parte en dos frases sin mirar.
+                </span>
+              </div>
             </div>
           </div>
         </article>
@@ -747,6 +1059,101 @@
                 crítica a un texto generado).
               </p>
             </div>
+            <div class="ex-case">
+              <span class="ex-case-label lx" lang="en">Worked example</span
+              ><span class="ex-case-label lx" lang="es">Ejemplo resuelto</span>
+              <span class="ex-case-sub lx" lang="en">
+                Marketing Fundamentals, year 2 · a 15-page marketing plan, in
+                groups, done at home
+              </span>
+              <span class="ex-case-sub lx" lang="es">
+                Fundamentos de Marketing de 2.º · un plan de marketing de 15
+                páginas, en grupo, hecho en casa
+              </span>
+              <p class="ex-case-prompt lx" lang="en">
+                This is my assessment for Marketing Fundamentals, year 2: a
+                15-page marketing plan for a real company, in groups of four,
+                done at home, worth 40% of the grade. First, tell me how a
+                student would solve it using only AI. Then propose three
+                redesigns that keep the learning objective (applying
+                segmentation, positioning and the marketing mix to a real case)
+                but move the assessable part to something AI cannot do alone
+                (oral defence, process, classroom data, critique of a generated
+                text).
+              </p>
+              <p class="ex-case-prompt lx" lang="es">
+                Esta es mi evaluación de Fundamentos de Marketing de 2.º: un
+                plan de marketing de 15 páginas sobre una empresa real, en
+                grupos de cuatro, hecho en casa, que vale el 40 % de la nota.
+                Primero, dime cómo la resolvería un alumno usando solo IA. Luego
+                propón tres rediseños que mantengan el objetivo de aprendizaje
+                (aplicar segmentación, posicionamiento y marketing mix a un caso
+                real) pero muevan la parte evaluable a algo que la IA no pueda
+                hacer sola (defensa oral, proceso, datos de clase, crítica a un
+                texto generado).
+              </p>
+              <span class="ex-case-out lx" lang="en">
+                <strong>Returns:</strong> first the uncomfortable part: with the
+                company name and the section headings, a plan with plausible
+                figures comes out in minutes, and the group only has to format
+                it. Then three redesigns: the plan stays but 20 of the 40 points
+                move to a defence where you pick a section and ask what changes
+                if the budget is halved; the plan is built on the survey the
+                class runs in week 6, data Claude does not have; or the group
+                receives a plan generated by Claude and has to find the three
+                decisions that do not fit the company, with evidence. Each one
+                with a three-line rubric.
+              </span>
+              <span class="ex-case-out lx" lang="es">
+                <strong>Devuelve:</strong> primero la parte incómoda: con el
+                nombre de la empresa y los epígrafes, sale en minutos un plan
+                con cifras verosímiles y al grupo solo le queda maquetarlo.
+                Luego tres rediseños: el plan se queda pero 20 de los 40 puntos
+                pasan a una defensa en la que eliges un apartado y preguntas qué
+                cambia si el presupuesto se reduce a la mitad; el plan se
+                construye sobre la encuesta que la clase hace en la semana 6,
+                datos que Claude no tiene; o el grupo recibe un plan generado
+                por Claude y tiene que encontrar las tres decisiones que no
+                encajan con la empresa, con evidencia. Cada uno con una rúbrica
+                de tres líneas.
+              </span>
+            </div>
+            <div class="ex-notes">
+              <div class="ex-note">
+                <span class="ex-note-label lx" lang="en">Common slip</span
+                ><span class="ex-note-label lx" lang="es">Fallo típico</span>
+                <span class="lx" lang="en">
+                  Asking for the redesign without the diagnosis. If you skip the
+                  first question you end up changing what was not the problem
+                  (the page count, the deadline) and leave untouched the part AI
+                  does alone. The other slip: picking the oral defence for 120
+                  students without doing the arithmetic of minutes.
+                </span>
+                <span class="lx" lang="es">
+                  Pedir el rediseño sin el diagnóstico. Si te saltas la primera
+                  pregunta acabas cambiando lo que no era el problema (las
+                  páginas, el plazo) y dejas intacta la parte que la IA hace
+                  sola. El otro fallo: elegir la defensa oral para 120 alumnos
+                  sin hacer la cuenta de los minutos.
+                </span>
+              </div>
+              <div class="ex-note ex-note-done">
+                <span class="ex-note-label lx" lang="en">Done when</span
+                ><span class="ex-note-label lx" lang="es">Hecho cuando</span>
+                <span class="lx" lang="en">
+                  You have one redesign chosen, its rubric written in three or
+                  four lines, and you have tried both versions with Claude: the
+                  original it solves alone; the redesigned one gets stuck
+                  exactly where you wanted it to.
+                </span>
+                <span class="lx" lang="es">
+                  Tienes un rediseño elegido, su rúbrica escrita en tres o
+                  cuatro líneas, y has probado las dos versiones con Claude: la
+                  original la resuelve sola; la rediseñada se atasca justo donde
+                  querías.
+                </span>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -827,6 +1234,92 @@
                 Formato inconsistente → añade un ejemplo resuelto al final.<br />
                 Se salta pasos → numéralos y hazlos más cortos.
               </p>
+            </div>
+            <div class="ex-case">
+              <span class="ex-case-label lx" lang="en">Worked example</span
+              ><span class="ex-case-label lx" lang="es">Ejemplo resuelto</span>
+              <span class="ex-case-sub lx" lang="en">
+                Financial Mathematics · the ejercicios-matfin skill from
+                exercise 1, tested on three requests
+              </span>
+              <span class="ex-case-sub lx" lang="es">
+                Matemáticas Financieras · la skill ejercicios-matfin del
+                ejercicio 1, probada con tres encargos
+              </span>
+              <p class="ex-case-prompt lx" lang="en">
+                1. Three NPV exercises for Tuesday's class.<br />
+                2. Five exam questions on loan schedules, with solutions.<br />
+                3. Summarise topic 3 of Financial Mathematics for me.
+              </p>
+              <p class="ex-case-prompt lx" lang="es">
+                1. Tres ejercicios de VAN para la clase del martes.<br />
+                2. Cinco preguntas de examen sobre cuadros de amortización, con
+                solución.<br />
+                3. Resúmeme el tema 3 de Matemáticas Financieras.
+              </p>
+              <span class="ex-case-out lx" lang="en">
+                <strong>Returns:</strong> the first loads the skill: three
+                exercises in the example's format, each closed with its common
+                mistake. The second will most likely come back as an ordinary answer, with no
+                formula line and no mistake at the end: «exam questions» is not
+                among the situations the description names, so Claude most likely never
+                opened the skill. The third stays off, as it should. The fix for
+                the second is in the description, not in the steps: add «exam
+                questions», or name the situation by what you want («whenever I
+                ask for problems with solutions for this course»). To check that
+                the steps work while you sharpen the trigger, call the skill by
+                hand: type / in the message box and pick it.
+              </span>
+              <span class="ex-case-out lx" lang="es">
+                <strong>Devuelve:</strong> el primero carga la skill: tres
+                ejercicios con el formato del ejemplo, cada uno cerrado con su
+                fallo frecuente. Lo más probable es que el segundo vuelva como una respuesta normal,
+                sin la línea de la fórmula y sin el fallo al final: «preguntas
+                de examen» no está entre las situaciones que nombra la
+                description, así que Claude seguramente no llegó a abrir la skill. El
+                tercero se queda apagado, como debe. El arreglo del segundo está
+                en la description, no en los pasos: añade «preguntas de examen»
+                o nombra la situación por lo que quieres («siempre que pida
+                problemas con solución para esta asignatura»). Para comprobar
+                que los pasos funcionan mientras afinas el disparador, invoca la
+                skill a mano: escribe / en la caja de mensaje y elígela.
+              </span>
+            </div>
+            <div class="ex-notes">
+              <div class="ex-note">
+                <span class="ex-note-label lx" lang="en">Common slip</span
+                ><span class="ex-note-label lx" lang="es">Fallo típico</span>
+                <span class="lx" lang="en">
+                  Rewriting the steps when the fault is in the trigger. If the
+                  skill does not load, Claude has read nothing but the
+                  description: fix that first, and touch the steps only when it
+                  loads and the format is wrong. The opposite excess: a
+                  description that lists everything triggers on everything.
+                </span>
+                <span class="lx" lang="es">
+                  Reescribir los pasos cuando el fallo está en el disparador. Si
+                  la skill no se carga, Claude no ha leído más que la
+                  description: arregla eso primero, y toca los pasos solo cuando
+                  se carga y el formato está mal. El exceso contrario: una
+                  description que lo enumera todo se dispara con todo.
+                </span>
+              </div>
+              <div class="ex-note ex-note-done">
+                <span class="ex-note-label lx" lang="en">Done when</span
+                ><span class="ex-note-label lx" lang="es">Hecho cuando</span>
+                <span class="lx" lang="en">
+                  The three requests behave as you intended: the two that should
+                  trigger come back in the example's format and the one that
+                  should not stays off; and tomorrow, with other wording, the
+                  result is the same.
+                </span>
+                <span class="lx" lang="es">
+                  Los tres encargos se comportan como pretendías: los dos que
+                  deben activarla vuelven con el formato del ejemplo y el que no
+                  debe se queda apagado; y mañana, con otras palabras, el
+                  resultado es el mismo.
+                </span>
+              </div>
             </div>
           </div>
         </article>
@@ -914,6 +1407,97 @@
                 <em>[curso]</em>. <em>[Protocolo elegido]</em>. Empieza con este
                 problema: <em>[pega]</em>.
               </p>
+            </div>
+            <div class="ex-case">
+              <span class="ex-case-label lx" lang="en">Worked example</span
+              ><span class="ex-case-label lx" lang="es">Ejemplo resuelto</span>
+              <span class="ex-case-sub lx" lang="en">
+                Statistics I, year 1 · the weekly problem sets, where AI gets
+                used most; the rule plus the «Problems» protocol
+              </span>
+              <span class="ex-case-sub lx" lang="es">
+                Estadística I de 1.º · las hojas de problemas semanales, donde
+                más se usa la IA; la norma más el protocolo «Problemas»
+              </span>
+              <p class="ex-case-prompt lx" lang="en">
+                Syllabus rule: In Statistics I, AI is allowed in the problem
+                sets if you declare it in the submission; you are responsible
+                for every result you hand in and must be able to redo it on the
+                board.<br /><br />
+                Tutor prompt: Act as a tutor for Statistics I for a first-year
+                student. Guide me with hints; don't give me the solution. Start
+                with this problem: a sample of 40 invoices has a mean of 230 €
+                and a standard deviation of 50 €; build a 95% confidence
+                interval for the mean.
+              </p>
+              <p class="ex-case-prompt lx" lang="es">
+                Norma para la guía docente: En Estadística I se permite la IA en
+                las hojas de problemas si lo declaras en la entrega; eres
+                responsable de cada resultado que entregues y debes poder
+                rehacerlo en la pizarra.<br /><br />
+                Prompt del tutor: Actúa como tutor de Estadística I para un
+                alumno de 1.º. Guíame con pistas; no me des la solución. Empieza
+                con este problema: una muestra de 40 facturas tiene media 230 €
+                y desviación típica 50 €; construye un intervalo de confianza al
+                95 % para la media.
+              </p>
+              <span class="ex-case-out lx" lang="en">
+                <strong>Returns:</strong> Claude does not hand over the
+                interval. It asks what you know about the distribution of the
+                sample mean, whether 40 observations are enough to use the
+                normal, and what the standard error is for; when you answer, it
+                confirms or points at the slip and asks the next question. If
+                you type «just give me the answer», it usually holds and offers
+                one more hint: that is exactly what you are testing in those
+                five minutes. You finish with the interval (214.5 to 245.5 €)
+                and able to say why 1.96 appears in it.
+              </span>
+              <span class="ex-case-out lx" lang="es">
+                <strong>Devuelve:</strong> Claude no suelta el intervalo.
+                Pregunta qué sabes de la distribución de la media muestral, si
+                40 observaciones bastan para usar la normal y para qué sirve el
+                error típico; cuando respondes, confirma o señala el fallo y
+                lanza la siguiente pregunta. Si escribes «dame la respuesta y
+                ya», normalmente aguanta y ofrece una pista más: eso es justo lo
+                que pruebas en esos cinco minutos. Acabas con el intervalo (de
+                214,5 a 245,5 €) y sabiendo decir por qué aparece el 1,96.
+              </span>
+            </div>
+            <div class="ex-notes">
+              <div class="ex-note">
+                <span class="ex-note-label lx" lang="en">Common slip</span
+                ><span class="ex-note-label lx" lang="es">Fallo típico</span>
+                <span class="lx" lang="en">
+                  Writing the rule as a prohibition («AI is not allowed») and
+                  leaving the student alone in the grey zone, or writing it so
+                  long it no longer fits in the syllabus. And testing the
+                  protocol as a teacher: test it as the student who wants the
+                  shortcut, and see whether it holds.
+                </span>
+                <span class="lx" lang="es">
+                  Escribir la norma como prohibición («no se permite la IA») y
+                  dejar al alumno solo en la zona gris, o hacerla tan larga que
+                  ya no cabe en la guía docente. Y probar el protocolo como
+                  profesor: pruébalo como el alumno que quiere el atajo, y mira
+                  si aguanta.
+                </span>
+              </div>
+              <div class="ex-note ex-note-done">
+                <span class="ex-note-label lx" lang="en">Done when</span
+                ><span class="ex-note-label lx" lang="es">Hecho cuando</span>
+                <span class="lx" lang="en">
+                  The rule is one sentence in the syllabus, the protocol
+                  survived your five minutes trying to get the answer out of it,
+                  and both sit in the course Project, so they load in every
+                  chat of the course.
+                </span>
+                <span class="lx" lang="es">
+                  La norma es una frase en la guía docente, el protocolo ha
+                  aguantado tus cinco minutos intentando sacarle la respuesta, y
+                  los dos están en el Proyecto de la asignatura, así que se
+                  cargan en cada chat de la asignatura.
+                </span>
+              </div>
             </div>
           </div>
         </article>
