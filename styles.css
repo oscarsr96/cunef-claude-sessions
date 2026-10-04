@@ -1096,6 +1096,11 @@ body::before {
   margin-top: 16px;
 }
 
+/* 5 tarjetas en 3 + 2: la segunda fila ocupa todo el ancho y gana altura */
+.files-grid-3-2 { grid-template-columns: repeat(6, 1fr); }
+.files-grid-3-2 > * { grid-column: span 2; }
+.files-grid-3-2 > :nth-child(n + 4) { grid-column: span 3; }
+
 .file-card {
   padding: 22px 24px;
   background: rgba(248, 245, 236, 0.6);
@@ -1773,6 +1778,10 @@ body::before {
   .close-grid,
   .close-cta-grid {
     grid-template-columns: 1fr;
+  }
+  .files-grid-3-2 > *,
+  .files-grid-3-2 > :nth-child(n + 4) {
+    grid-column: auto;
   }
   .agenda li {
     grid-template-columns: 50px 60px 1fr;
