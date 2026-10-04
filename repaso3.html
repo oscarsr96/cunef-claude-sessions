@@ -727,7 +727,7 @@
               >
             </div>
             <div>
-              <span class="n">~4′</span
+              <span class="n">~6′</span
               ><span class="l"
                 ><span class="lx" lang="en">Minutes</span
                 ><span class="lx" lang="es">Minutos</span></span
@@ -943,8 +943,8 @@
               es: "Solo el nombre y la description de cada una",
             },
             {
-              en: "Nothing, until you name them with /",
-              es: "Nada hasta que las nombras con /",
+              en: "Only the ones you've already used in that chat",
+              es: "Solo las que ya has usado en ese chat",
             },
             {
               en: "Only the ones you uploaded from Desktop",
@@ -953,8 +953,8 @@
           ],
           correct: 1,
           explain: {
-            en: "That's why the description matters so much: it's the only thing Claude reads to decide whether a skill applies. The rest of the SKILL.md and its supporting folders open only when the task calls for them, so a skill costs nothing in context while it isn't in use.",
-            es: "Por eso la description manda: es lo único que Claude lee para decidir si la skill toca. El resto del SKILL.md y las carpetas de apoyo se abren cuando la tarea lo pide, así una skill no gasta contexto mientras no se usa.",
+            en: "That's why the description matters so much: it's the only thing Claude reads to decide whether a skill applies. The rest of the SKILL.md and its supporting folders open only when the task calls for them, so a skill barely costs context while it isn't in use.",
+            es: "Por eso la description manda: es lo único que Claude lee para decidir si la skill toca. El resto del SKILL.md y las carpetas de apoyo se abren cuando la tarea lo pide, así una skill apenas gasta contexto mientras no se usa.",
           },
         },
         {
@@ -1356,8 +1356,8 @@
         {
           type: "choice",
           q: {
-            en: "Which of these tasks fits Cowork better than a chat?",
-            es: "¿Cuál de estas tareas encaja mejor en Cowork que en un chat?",
+            en: "Which of these is a task for Cowork, not a question for the chat?",
+            es: "¿Cuál de estas es una tarea para Cowork, no una pregunta de chat?",
           },
           options: [
             {
@@ -1379,8 +1379,8 @@
           ],
           correct: 2,
           explain: {
-            en: "Multiple steps, real files and several sources: the three patterns of a Cowork task, and one is enough. Whatever fits in a single reply stays in the chat. And the day-one rule doesn't change: no student data in that folder.",
-            es: "Multipaso, archivos reales y varias fuentes: los tres patrones de una tarea de Cowork, y con uno basta. Lo que cabe en una respuesta sigue en el chat. Y la regla del primer día no cambia: nada de datos de alumnos en esa carpeta.",
+            en: "Multiple steps, real files and several sources: the three patterns of a Cowork task, and one is enough. What fits in a single reply is a question; on Pro and Max you don't even pick a mode, the same box takes both. And the day-one rule doesn't change: no student data in that folder.",
+            es: "Multipaso, archivos reales y varias fuentes: los tres patrones de una tarea de Cowork, y con uno basta. Lo que cabe en una respuesta es una pregunta; en Pro y Max ni siquiera eliges modo, la misma caja sirve para las dos. Y la regla del primer día no cambia: nada de datos de alumnos en esa carpeta.",
           },
         },
       ];
