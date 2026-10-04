@@ -573,126 +573,6 @@
         }
       }
 
-      /* ---------- BIBLIOTECA DE SKILLS ---------- */
-      .skills-intro {
-        font-size: 15px;
-        line-height: 1.55;
-        color: var(--ink-soft);
-        max-width: 64ch;
-        margin: -4px 0 22px;
-      }
-      .skills-intro code {
-        font-family: var(--mono);
-        font-size: 13px;
-      }
-      .skill-card {
-        padding: 28px 28px 24px;
-        gap: 10px;
-      }
-      .skill-card h2 {
-        font-family: var(--mono);
-        font-size: 19px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        overflow-wrap: anywhere;
-      }
-      .skill-card p {
-        display: -webkit-box;
-        -webkit-line-clamp: 4;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .skill-card .card-go {
-        text-decoration: none;
-      }
-      .skill-card .card-go:hover .arrow {
-        transform: translateY(3px);
-      }
-      .skill-del {
-        position: absolute;
-        top: 14px;
-        right: 14px;
-        border: 1px solid var(--line);
-        background: var(--paper);
-        color: var(--ink-mute);
-        border-radius: 999px;
-        font: 600 12px var(--sans);
-        padding: 4px 10px;
-        cursor: pointer;
-      }
-      .skill-del:hover {
-        color: var(--accent-deep);
-        border-color: var(--accent-deep);
-      }
-      .skills-status {
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--ink-mute);
-        padding: 18px 0;
-      }
-      .level-band button.rec-link {
-        font: inherit;
-        cursor: pointer;
-        background: transparent;
-      }
-      .skills-admin {
-        border: 1.5px dashed var(--line);
-        border-radius: 14px;
-        padding: 22px 24px;
-        margin-bottom: 24px;
-        background: #fbfaf6;
-      }
-      .skills-admin form {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        align-items: center;
-      }
-      .skills-admin input {
-        font: 14px var(--sans);
-        color: var(--ink);
-        padding: 9px 12px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--paper);
-        min-width: 0;
-      }
-      .skills-admin input[type="password"] {
-        flex: 0 1 220px;
-      }
-      .skills-admin input[type="file"] {
-        flex: 1 1 260px;
-      }
-      .skills-admin button[type="submit"] {
-        font: 600 14px var(--sans);
-        color: #fff;
-        background: var(--accent);
-        border: 0;
-        border-radius: 8px;
-        padding: 10px 18px;
-        cursor: pointer;
-      }
-      .skills-admin button[type="submit"]:disabled {
-        opacity: 0.5;
-        cursor: wait;
-      }
-      .skills-admin .hint {
-        margin-top: 10px;
-        font-size: 13px;
-        color: var(--ink-mute);
-      }
-      .skills-admin .msg {
-        margin-top: 10px;
-        font-size: 14px;
-        font-weight: 600;
-      }
-      .skills-admin .msg.ok {
-        color: var(--ok);
-      }
-      .skills-admin .msg.err {
-        color: var(--accent-deep);
-      }
-
       /* ---------- i18n: ocultar idioma inactivo ---------- */
       html[data-lang="en"] .lx[lang="es"] {
         display: none !important;
@@ -884,6 +764,45 @@
             >Open the reference <span class="arrow">→</span></span
           ><span class="lx" lang="es"
             >Abrir la referencia <span class="arrow">→</span></span
+          ></span
+        >
+      </a>
+
+      <!-- ===== BIBLIOTECA DE SKILLS ===== -->
+      <div class="level-band">
+        <span class="level-name lx" lang="en">Library · Skills</span
+        ><span class="level-name lx" lang="es">Biblioteca · Skills</span>
+        <span class="level-rule" aria-hidden="true"></span>
+      </div>
+      <h2 class="level-title lx" lang="en">Skills ready to <em>install</em>.</h2>
+      <h2 class="level-title lx" lang="es">Skills listas para <em>instalar</em>.</h2>
+
+      <a class="card card-practica" href="./skills">
+        <span class="card-tag lx" lang="en">The library</span
+        ><span class="card-tag lx" lang="es">La biblioteca</span>
+        <h2 class="lx" lang="en">Download the course <em>skills</em></h2>
+        <h2 class="lx" lang="es">Descarga las <em>skills</em> del curso</h2>
+        <p class="lx" lang="en">
+          Ready-made skills from the sessions, packaged as .zip: download one,
+          upload it to Claude and it will use it on its own whenever your
+          request matches.
+        </p>
+        <p class="lx" lang="es">
+          Skills ya hechas de las sesiones, empaquetadas en .zip: descarga una,
+          súbela a Claude y la usará sola cuando tu petición encaje.
+        </p>
+        <div class="card-meta">
+          <span class="lx" lang="en">.zip downloads</span
+          ><span class="lx" lang="es">Descargas .zip</span>
+          <span class="sep">·</span>
+          <span class="lx" lang="en">updated regularly</span
+          ><span class="lx" lang="es">se van ampliando</span>
+        </div>
+        <span class="card-go"
+          ><span class="lx" lang="en"
+            >Open the library <span class="arrow">→</span></span
+          ><span class="lx" lang="es"
+            >Abrir la biblioteca <span class="arrow">→</span></span
           ></span
         >
       </a>
@@ -1709,283 +1628,8 @@
           ></span
         >
       </a>
-
-      <!-- ===== BIBLIOTECA DE SKILLS ===== -->
-      <div class="level-band" id="skills">
-        <span class="level-name lx" lang="en">Library · Skills</span
-        ><span class="level-name lx" lang="es">Biblioteca · Skills</span>
-        <span class="level-rule" aria-hidden="true"></span>
-        <button
-          type="button"
-          class="rec-link"
-          id="skillsAdminToggle"
-          aria-expanded="false"
-          aria-controls="skillsAdmin"
-        >
-          <span class="rec-ico" aria-hidden="true">↑</span>
-          <span class="lx" lang="en">Upload skill</span
-          ><span class="lx" lang="es">Subir skill</span>
-        </button>
-      </div>
-      <h2 class="level-title lx" lang="en">
-        Skills ready to <em>install</em>.
-      </h2>
-      <h2 class="level-title lx" lang="es">
-        Skills listas para <em>instalar</em>.
-      </h2>
-      <p class="skills-intro lx" lang="en">
-        Download the <code>.zip</code> and upload it in Claude under
-        <strong>Customize › Skills</strong>. Claude will use it
-        automatically whenever your request matches.
-      </p>
-      <p class="skills-intro lx" lang="es">
-        Descarga el <code>.zip</code> y súbelo en Claude desde
-        <strong>Personalizar › Habilidades</strong>. Claude la usará sola
-        cuando tu petición encaje.
-      </p>
-
-      <div class="skills-admin" id="skillsAdmin" hidden>
-        <form id="skillsForm">
-          <input
-            type="password"
-            id="skillsKey"
-            autocomplete="current-password"
-            required
-            placeholder="Admin key"
-            data-en-placeholder="Admin key"
-            data-es-placeholder="Clave de admin"
-            aria-label="Admin key"
-            data-en-aria-label="Admin key"
-            data-es-aria-label="Clave de admin"
-          />
-          <input
-            type="file"
-            id="skillsFile"
-            accept=".zip,.skill,application/zip"
-            required
-            aria-label="Skill .zip"
-          />
-          <button type="submit">
-            <span class="lx" lang="en">Upload</span
-            ><span class="lx" lang="es">Subir</span>
-          </button>
-        </form>
-        <p class="hint lx" lang="en">
-          A .zip (max 4 MB) with a <code>SKILL.md</code> inside. Name and
-          description are read from its frontmatter; uploading the same name
-          again replaces it.
-        </p>
-        <p class="hint lx" lang="es">
-          Un .zip (máx. 4 MB) con un <code>SKILL.md</code> dentro. El nombre y
-          la descripción se leen de su frontmatter; subir el mismo nombre la
-          reemplaza.
-        </p>
-        <p class="msg" id="skillsMsg" role="status" aria-live="polite"></p>
-      </div>
-
-      <div class="picker picker-three" id="skillsList" aria-live="polite"></div>
-      <p class="skills-status" id="skillsStatus">
-        <span class="lx" lang="en">Loading skills…</span
-        ><span class="lx" lang="es">Cargando skills…</span>
-      </p>
     </main>
 
     <footer>CUNEF Universidad · cunef.edu</footer>
-
-    <script>
-      // Biblioteca de skills: lista desde /api/skills (Vercel Blob) y subida con clave.
-      (function () {
-        var API = "/api/skills";
-        var KEY_STORE = "cunef-skills-key";
-        var list = document.getElementById("skillsList");
-        var status = document.getElementById("skillsStatus");
-        var admin = document.getElementById("skillsAdmin");
-        var toggle = document.getElementById("skillsAdminToggle");
-        var form = document.getElementById("skillsForm");
-        var keyInput = document.getElementById("skillsKey");
-        var fileInput = document.getElementById("skillsFile");
-        var msg = document.getElementById("skillsMsg");
-        var skills = [];
-
-        function el(tag, cls, text) {
-          var n = document.createElement(tag);
-          if (cls) n.className = cls;
-          if (text != null) n.textContent = text;
-          return n;
-        }
-        // Par de spans EN/ES gestionado por i18n.js (.lx[lang]).
-        function bi(en, es) {
-          var f = document.createDocumentFragment();
-          [["en", en], ["es", es]].forEach(function (p) {
-            var s = el("span", "lx", p[1]);
-            s.lang = p[0];
-            f.appendChild(s);
-          });
-          return f;
-        }
-        function setStatus(en, es) {
-          status.textContent = "";
-          if (en == null) return (status.hidden = true);
-          status.hidden = false;
-          status.appendChild(bi(en, es));
-        }
-        function getKey() {
-          try {
-            return sessionStorage.getItem(KEY_STORE) || "";
-          } catch (e) {
-            return "";
-          }
-        }
-        function setKey(v) {
-          try {
-            v ? sessionStorage.setItem(KEY_STORE, v) : sessionStorage.removeItem(KEY_STORE);
-          } catch (e) {}
-        }
-        function fmtSize(b) {
-          return b < 1024 * 1024
-            ? Math.max(1, Math.round(b / 1024)) + " KB"
-            : (b / 1024 / 1024).toFixed(1) + " MB";
-        }
-        function fmtDate(iso, lang) {
-          return new Date(iso).toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-          });
-        }
-
-        function render() {
-          list.textContent = "";
-          if (!skills.length) return setStatus("No skills yet.", "Todavía no hay skills.");
-          setStatus(null);
-          var isAdmin = !admin.hidden && !!getKey();
-          skills.forEach(function (s) {
-            var card = el("article", "card skill-card");
-            card.appendChild(el("span", "card-tag", "Skill"));
-            card.appendChild(el("h2", null, s.name));
-            card.appendChild(el("p", null, s.description));
-            var meta = el("div", "card-meta");
-            meta.appendChild(el("span", null, fmtSize(s.size)));
-            meta.appendChild(el("span", "sep", "·"));
-            meta.appendChild(bi(fmtDate(s.uploadedAt, "en"), fmtDate(s.uploadedAt, "es")));
-            card.appendChild(meta);
-            var go = el("a", "card-go");
-            go.href = s.downloadUrl;
-            go.setAttribute("download", s.slug + ".zip");
-            go.appendChild(bi("Download .zip ", "Descargar .zip "));
-            go.appendChild(el("span", "arrow", "↓"));
-            card.appendChild(go);
-            if (isAdmin) {
-              var del = el("button", "skill-del");
-              del.type = "button";
-              del.appendChild(bi("Delete", "Borrar"));
-              del.addEventListener("click", function () {
-                remove(s);
-              });
-              card.appendChild(del);
-            }
-            list.appendChild(card);
-          });
-        }
-
-        function load() {
-          return fetch(API)
-            .then(function (r) {
-              if (!r.ok) throw new Error(r.status);
-              return r.json();
-            })
-            .then(function (d) {
-              skills = d.skills || [];
-              render();
-            })
-            .catch(function () {
-              list.textContent = "";
-              setStatus("Couldn't load the skills.", "No se han podido cargar las skills.");
-            });
-        }
-
-        function say(text, ok) {
-          msg.textContent = text;
-          msg.className = "msg " + (ok ? "ok" : "err");
-        }
-        function lang() {
-          return document.documentElement.getAttribute("data-lang") === "es" ? "es" : "en";
-        }
-        function t(en, es) {
-          return lang() === "es" ? es : en;
-        }
-
-        toggle.addEventListener("click", function () {
-          admin.hidden = !admin.hidden;
-          toggle.setAttribute("aria-expanded", String(!admin.hidden));
-          if (!admin.hidden) (keyInput.value ? fileInput : keyInput).focus();
-          render();
-        });
-        keyInput.value = getKey();
-
-        form.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var file = fileInput.files[0];
-          if (!file) return;
-          if (file.size > 4 * 1024 * 1024)
-            return say(t("The zip is over 4 MB.", "El zip supera los 4 MB."), false);
-          var btn = form.querySelector("button[type=submit]");
-          btn.disabled = true;
-          say(t("Uploading…", "Subiendo…"), true);
-          fetch(API, {
-            method: "POST",
-            headers: { "x-admin-key": keyInput.value, "content-type": "application/octet-stream" },
-            body: file,
-          })
-            .then(function (r) {
-              return r.json().then(function (d) {
-                return { ok: r.ok, status: r.status, d: d };
-              });
-            })
-            .then(function (res) {
-              if (res.status === 401) setKey("");
-              if (!res.ok) throw new Error(res.d.error || "Error " + res.status);
-              setKey(keyInput.value);
-              say(t("Uploaded: ", "Subida: ") + res.d.skill.name, true);
-              form.reset();
-              keyInput.value = getKey();
-              skills = [res.d.skill].concat(
-                skills.filter(function (s) {
-                  return s.slug !== res.d.skill.slug;
-                }),
-              );
-              render();
-            })
-            .catch(function (err) {
-              say(err.message, false);
-            })
-            .finally(function () {
-              btn.disabled = false;
-            });
-        });
-
-        function remove(s) {
-          if (!confirm(t('Delete "' + s.name + '"?', '¿Borrar "' + s.name + '"?'))) return;
-          fetch(API + "?slug=" + encodeURIComponent(s.slug), {
-            method: "DELETE",
-            headers: { "x-admin-key": getKey() },
-          })
-            .then(function (r) {
-              if (r.status === 401) setKey("");
-              if (!r.ok) throw new Error("Error " + r.status);
-              skills = skills.filter(function (x) {
-                return x.slug !== s.slug;
-              });
-              say(t("Deleted: ", "Borrada: ") + s.name, true);
-              render();
-            })
-            .catch(function (err) {
-              say(err.message, false);
-            });
-        }
-
-        load();
-      })();
-    </script>
   </body>
 </html>
