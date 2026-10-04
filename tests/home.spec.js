@@ -102,11 +102,11 @@ test.describe("home: contadores de duración", () => {
 });
 
 test.describe("home: .picker-three a 1280px", () => {
-  test("las 4 rejillas .picker-three renderizan 3 columnas", async ({ page }) => {
+  test("las 5 rejillas .picker-three (incl. skills) renderizan 3 columnas", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/index.html");
     const grids = page.locator(".picker-three");
-    await expect(grids).toHaveCount(4);
+    await expect(grids).toHaveCount(5);
     const count = await grids.count();
     for (let i = 0; i < count; i++) {
       const columns = await grids.nth(i).evaluate(
