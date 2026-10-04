@@ -116,3 +116,25 @@ test.describe("home: .picker-three a 1280px", () => {
     }
   });
 });
+
+// S3-04: los minutos de cada repaso en el home deben coincidir con los de la propia página.
+test.describe("home: duración de los repasos", () => {
+  for (const repaso of REPASOS) {
+    test(`la tarjeta de ${repaso} anuncia la misma duración que la página`, async ({
+      page,
+    }) => {
+      await page.goto("/index.html");
+      const card = page.locator(`a.card[href="./${repaso}"]`);
+      const cardMinutes = Number(
+        (await card.locator('.card-meta .lx[lang="en"]').nth(1).textContent()).match(
+          /\d+/,
+        )[0],
+      );
+      await page.goto(`/${repaso}`);
+      const realMinutes = Number(
+        (await page.locator(".hero-meta .n").nth(1).textContent()).match(/\d+/)[0],
+      );
+      expect(cardMinutes).toBe(realMinutes);
+    });
+  }
+});
