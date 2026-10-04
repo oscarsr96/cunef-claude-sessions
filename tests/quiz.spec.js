@@ -1,6 +1,8 @@
 const { test, expect } = require("@playwright/test");
 
 test("flujo completo hasta resultados y reinicio", async ({ page }) => {
+  // recorre los 12 retos: con la suite en paralelo tarda de 20 a 30 s
+  test.setTimeout(60000);
   await page.goto("/repaso.html");
   await page.click("#startBtn");
   await expect(page.locator("#qCounter")).toHaveText("Challenge 1 / 12");
