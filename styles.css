@@ -2151,6 +2151,61 @@ body::before {
 .mini-ex-head .copy-btn {
   align-self: center;
 }
+/* Descarga del material que necesita el prompt (sesion3, slides 13, 15, 17 y 19):
+   mismo aspecto que Copiar, al que acompana en la cabecera. */
+.dl-btn {
+  flex: none;
+  align-self: center;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 999px;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.dl-btn:hover,
+.dl-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+/* Caja en media columna con los dos botones (slide 19 de sesion3): el contexto baja
+   a su propia fila. En la fila de los botones se partia en 3 lineas, y en 7 a 1024. */
+.mini-ex-head-stack {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.mini-ex-head-stack .mini-ex-ctx {
+  order: 3;
+  flex-basis: 100%;
+}
+.mini-ex-head-stack .dl-btn {
+  margin-left: auto;
+}
+/* Movil: lo mismo en las cuatro cajas con descarga; en la fila de los botones
+   el contexto se queda en 60-77 px y Copiar se sale de la caja (390 px). */
+@media screen and (max-width: 720px) {
+  .mini-ex-head:has(.dl-btn) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 4px;
+  }
+  .mini-ex-head:has(.dl-btn) .mini-ex-ctx {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .mini-ex-head:has(.dl-btn) .dl-btn {
+    margin-left: auto;
+  }
+}
 .mini-ex-text {
   font-family: var(--mono) !important;
   font-size: 14px !important;
@@ -2204,7 +2259,8 @@ body::before {
 }
 
 @media print {
-  .copy-btn {
+  .copy-btn,
+  .dl-btn {
     display: none !important;
   }
 }

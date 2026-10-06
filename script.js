@@ -265,7 +265,7 @@ function blurAfterPointerClick(e) {
   if (e.detail > 0) e.currentTarget.blur();
 }
 document
-  .querySelectorAll("#langToggle button, #prevBtn, #nextBtn, #pdfBtn, .copy-btn")
+  .querySelectorAll("#langToggle button, #prevBtn, #nextBtn, #pdfBtn, .copy-btn, .dl-btn")
   .forEach(function (btn) {
     btn.addEventListener("click", blurAfterPointerClick);
   });

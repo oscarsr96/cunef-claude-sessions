@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 4. Commission Fees and Market Power in Food-Delivery Platforms</title>
+<style>
+@page { size: A4; margin: 2.5cm 2.3cm; }
+html { font-size: 11pt; }
+body { font-family: "Cambria", "Georgia", serif; line-height: 1.45; color: #111; margin: 0; text-align: justify; hyphens: auto; }
+.note { font-style: italic; font-size: 8.5pt; color: #444; margin: 0 0 14pt 0; text-align: left; }
+h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 6pt 0; text-align: left; }
+.sub { font-size: 11pt; color: #333; margin: 0 0 18pt 0; text-align: left; }
+h2 { font-size: 13pt; margin: 18pt 0 6pt 0; break-after: avoid; text-align: left; }
+h3 { font-size: 11pt; font-style: italic; margin: 10pt 0 4pt 0; break-after: avoid; text-align: left; }
+p { margin: 0 0 6pt 0; orphans: 3; widows: 3; }
+.eq { display: flex; justify-content: space-between; align-items: baseline; margin: 8pt 1cm 10pt 1cm; break-inside: avoid; page-break-inside: avoid; }
+.eq span.n { margin-left: 1cm; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 4pt 0 10pt 0; break-inside: avoid; page-break-inside: avoid; }
+th, td { hyphens: none; border: 0.6pt solid #555; padding: 2.5pt 5pt; text-align: right; }
+th { background: #eee; }
+td.l, th.l { text-align: left; white-space: nowrap; }
+tr.city td { font-weight: bold; background: #f6f6f6; }
+tr.tot td { font-weight: bold; border-top: 1.4pt solid #333; }
+.tbl { break-inside: avoid; page-break-inside: avoid; margin: 8pt 0; }
+caption { caption-side: top; text-align: left; font-weight: bold; font-size: 9.5pt; padding-bottom: 3pt; }
+.tn { font-size: 8.5pt; margin: 0 0 8pt 0; text-align: left; }
+ol.refs { padding-left: 1.2em; font-size: 10pt; text-align: left; }
+ol.refs li { margin-bottom: 3pt; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<p class="note">Fictional document created for a teaching demo (CUNEF, session 3). Data, platforms and results are invented.</p>
+
+<h1>Chapter 4. Commission Fees and Market Power in Food-Delivery Platforms: Evidence from Three Spanish Cities</h1>
+<p class="sub">Draft for the thesis monitoring committee</p>
+
+<h2>4.1 Introduction</h2>
+
+<p>Food-delivery platforms have become a central intermediary between restaurants and consumers in Spanish cities. They charge restaurants a commission on each order, and these commissions have been the subject of repeated complaints from restaurant associations, which argue that platforms with large consumer bases are able to extract rents from the restaurants that depend on them. This chapter asks a simple question: <i>do platforms with a larger share of the local market charge restaurants higher commissions?</i></p>
+
+<p>The question matters for competition policy. If commissions rise with market share, then market power in these markets does not merely reflect the intensity of price competition on the consumer side, but also the capacity of a platform to control access to its own users. In that case, standard tools that look only at consumer prices would miss the main source of harm.</p>
+
+<p>The chapter makes three contributions. First, it develops a two-sided model in which a platform's market share raises the commission it can charge restaurants, an implication of the competitive bottleneck logic. Second, it assembles a new panel of platform listings for three Spanish cities (Madrid, Valencia and Seville) and combines it with interviews with restaurant owners. Third, it draws the policy implications of the estimated relationship, and discusses a cap on commissions and a ban on exclusivity clauses. The three platforms are anonymised as Platform A, Platform B and Platform C.</p>
+
+<h2>4.2 Related literature</h2>
+
+<p>The chapter builds on the literature on competition between platforms in two-sided markets. Rochet and Tirole (2003) show that the price structure, and not only the price level, determines participation and profits when a platform must attract two groups of users who value each other's presence. Armstrong (2006) studies three environments: a monopoly platform, competing platforms where all agents join a single platform, and the case of competitive bottlenecks, in which one side joins a single platform while the other side joins all of them. In the last case, each platform holds a monopoly over access to its own single-homing users, and this is the origin of the high prices charged to the multi-homing side. Our model follows this tradition and adapts it to the delivery setting, where the commission plays the role of the price charged to the restaurant side.</p>
+
+<p>On the regulatory side, the Digital Markets Act (Regulation (EU) 2022/1925) has opened a debate about whether intermediation platforms should be subject to ex ante obligations. Our policy discussion in Section 4.6 is placed in that debate.</p>
+
+<h2>4.3 Model</h2>
+
+<p>There are three platforms, <i>i</i> ∈ {A, B, C}, a unit mass of consumers and a mass of restaurants. Platforms are symmetric: they share the same marginal cost <i>c</i> per order and offer the same quality. Each consumer and each restaurant joins exactly one platform. A consumer of type <i>η</i> obtains from platform <i>i</i> the utility</p>
+
+<div class="eq"><span><i>u</i><sub><i>i</i></sub><sup>C</sup> = α <i>n</i><sub><i>i</i></sub><sup>R</sup> − <i>p</i><sub><i>i</i></sub> + <i>η</i><sub><i>i</i></sub></span><span class="n">(1a)</span></div>
+<div class="eq"><span><i>u</i><sub><i>i</i></sub><sup>R</sup> = β <i>n</i><sub><i>i</i></sub><sup>C</sup> − <i>f</i><sub><i>i</i></sub> + <i>ε</i><sub><i>i</i></sub></span><span class="n">(1b)</span></div>
+
+<p>where <i>n</i><sub><i>i</i></sub><sup>R</sup> and <i>n</i><sub><i>i</i></sub><sup>C</sup> are the numbers of restaurants and consumers on platform <i>i</i>, <i>p</i><sub><i>i</i></sub> is the consumer fee, <i>f</i><sub><i>i</i></sub> is the commission paid by the restaurant, and <i>η</i><sub><i>i</i></sub>, <i>ε</i><sub><i>i</i></sub> are idiosyncratic preference shocks. The parameters α and β measure the strength of the cross-side network effects. Platform <i>i</i> chooses (<i>p</i><sub><i>i</i></sub>, <i>f</i><sub><i>i</i></sub>) to maximise profit,</p>
+
+<div class="eq"><span>π<sub><i>i</i></sub> = (<i>f</i><sub><i>i</i></sub> − <i>c</i>) <i>n</i><sub><i>i</i></sub><sup>R</sup> + <i>p</i><sub><i>i</i></sub> <i>n</i><sub><i>i</i></sub><sup>C</sup></span><span class="n">(2)</span></div>
+
+<p>Because every consumer joins one platform only, a restaurant that wants to reach the consumers of platform <i>i</i> must be listed on platform <i>i</i>. Each platform is therefore a bottleneck for access to its own consumers, and the commission it can charge reflects the size of that consumer base, σ<sub><i>i</i></sub> = <i>n</i><sub><i>i</i></sub><sup>C</sup>.</p>
+
+<p><b>Proposition 1.</b> In the symmetric equilibrium the commission charged by platform <i>i</i> is increasing in its consumer market share: ∂<i>f</i><sub><i>i</i></sub><sup>*</sup>/∂σ<sub><i>i</i></sub> &gt; 0.</p>
+
+<p>The intuition is the one in Armstrong (2006): a larger consumer base raises the value that a restaurant derives from the platform, and the platform appropriates part of that value through the commission. The proof follows from the standard first-order conditions. Proposition 1 delivers the testable prediction on which the rest of the chapter rests.</p>
+
+<h2>4.4 Data</h2>
+
+<p>We use three sources. The first is a panel of platform listings obtained by automated collection (scraping) of the public apps of Platforms A, B and C, over six months, from October 2025 to March 2026. For each city we record, every week, which restaurants appear in each app. We aggregate the weekly observations to monthly platform-city cells. A restaurant is classified as active on a platform when it appears in that platform's app in the collection week.</p>
+
+<p>The second source is a set of 14 semi-structured interviews with restaurant owners in the three cities, conducted in March 2026, in which owners reported the commission rate they pay to each platform on which they are listed. Commission rates are not public, so they cannot be scraped. For the restaurants that were not interviewed, we assign the average commission reported by the interviewed owners of the same platform. The third source is the municipal register of food-service establishments, used to check the coverage of the scraped listings.</p>
+
+<p>Table 1 reports descriptive statistics for the last month of the panel. The scraped sample covers 3,530 distinct restaurants and 6,180 restaurant-platform listings. Table 1 also shows that a sizeable share of restaurants appear on more than one platform, particularly in Madrid. Platform A is the largest in all three cities, although its advantage over Platforms B and C is smaller in Valencia and Seville than in Madrid. Average commissions are 27.8% for Platform A, 23.8% for Platform B and 20.6% for Platform C.</p>
+
+<div class="tbl">
+<table>
+<caption>Table 1. Descriptive statistics by city and platform (month 6 of the panel)</caption>
+<thead>
+<tr><th class="l">City</th><th class="l">Platform</th><th>Listings</th><th>Share of listings (%)</th><th>Commission (%)</th><th>Interviews</th><th>Distinct restaurants</th><th>On 2+ platforms (%)</th></tr>
+</thead>
+<tbody>
+<tr class="city"><td class="l">Madrid</td><td class="l">All</td><td>3,500</td><td>100.0</td><td></td><td>6</td><td>2,000</td><td>60.0</td></tr>
+<tr><td class="l"></td><td class="l">A</td><td>1,460</td><td>41.7</td><td>27.8</td><td>2</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">B</td><td>1,160</td><td>33.1</td><td>23.8</td><td>2</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">C</td><td>880</td><td>25.1</td><td>20.6</td><td>2</td><td></td><td></td></tr>
+<tr class="city"><td class="l">Valencia</td><td class="l">All</td><td>1,485</td><td>100.0</td><td></td><td>4</td><td>850</td><td>58.8</td></tr>
+<tr><td class="l"></td><td class="l">A</td><td>545</td><td>36.7</td><td>27.7</td><td>1</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">B</td><td>500</td><td>33.7</td><td>23.8</td><td>2</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">C</td><td>440</td><td>29.6</td><td>20.6</td><td>1</td><td></td><td></td></tr>
+<tr class="city"><td class="l">Seville</td><td class="l">All</td><td>1,195</td><td>100.0</td><td></td><td>4</td><td>680</td><td>59.6</td></tr>
+<tr><td class="l"></td><td class="l">A</td><td>405</td><td>33.9</td><td>27.7</td><td>1</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">B</td><td>395</td><td>33.1</td><td>23.8</td><td>1</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">C</td><td>395</td><td>33.1</td><td>20.6</td><td>2</td><td></td><td></td></tr>
+<tr class="tot"><td class="l">Total</td><td class="l">All</td><td>6,180</td><td>100.0</td><td></td><td>14</td><td>3,530</td><td>59.6</td></tr>
+</tbody>
+</table>
+<p class="tn">Notes: Listings are restaurant-platform pairs visible in the app. Commission is the city-platform average, combining the rates reported in the interviews with the platform average imputed to all non-interviewed restaurants. "Distinct restaurants" counts each restaurant once, whatever the number of platforms on which it is listed.</p>
+</div>
+
+<h2>4.5 Empirical strategy and results</h2>
+
+<p style="break-after: avoid;">The unit of observation is the platform-city-month. The 3 platforms, 3 cities and 6 months give N = 54. We estimate by ordinary least squares</p>
+
+<div class="eq"><span><i>f</i><sub><i>ict</i></sub> = <i>a</i> + <i>b</i> σ<sub><i>ict</i></sub> + <i>X</i><sub><i>ct</i></sub>′<i>γ</i> + <i>u</i><sub><i>ict</i></sub></span><span class="n">(3)</span></div>
+
+<p>where <i>f</i><sub><i>ict</i></sub> is the average commission of platform <i>i</i> in city <i>c</i> and month <i>t</i>, σ<sub><i>ict</i></sub> is its market share, measured as the platform's share of the listings in the city in that month, and <i>X</i><sub><i>ct</i></sub> collects a linear time trend and city indicators. Proposition 1 predicts <i>b</i> &gt; 0.</p>
+
+<p>Table 2 reports the results. In the baseline specification, a one percentage point increase in market share is associated with an increase of 0.535 percentage points in the commission, significant at the 1% level. The estimate is unchanged when we add the time trend and city indicators (column 2), and none of the additional controls is individually significant. The share of the variance explained is 0.62. In economic terms, moving a platform from a 25% to a 40% market share is associated with an increase of about 8 percentage points in its commission.</p>
+
+<div class="tbl">
+<table>
+<caption>Table 2. OLS regressions of the commission rate on market share</caption>
+<thead>
+<tr><th class="l">Dependent variable: commission (%)</th><th>(1)</th><th>(2)</th></tr>
+</thead>
+<tbody>
+<tr><td class="l">Market share (%)</td><td>0.535***</td><td>0.535***</td></tr>
+<tr><td class="l"></td><td>(0.058)</td><td>(0.060)</td></tr>
+<tr><td class="l">Time trend (months)</td><td></td><td>−0.010</td></tr>
+<tr><td class="l"></td><td></td><td>(0.153)</td></tr>
+<tr><td class="l">Valencia</td><td></td><td>−0.057</td></tr>
+<tr><td class="l"></td><td></td><td>(0.642)</td></tr>
+<tr><td class="l">Seville</td><td></td><td>−0.013</td></tr>
+<tr><td class="l"></td><td></td><td>(0.642)</td></tr>
+<tr><td class="l">Constant</td><td>6.202***</td><td>6.261***</td></tr>
+<tr><td class="l"></td><td>(1.961)</td><td>(2.123)</td></tr>
+<tr class="tot"><td class="l">Observations</td><td>54</td><td>54</td></tr>
+<tr><td class="l">R<sup>2</sup></td><td>0.618</td><td>0.618</td></tr>
+</tbody>
+</table>
+<p class="tn">Notes: Standard errors in parentheses. *** p &lt; 0.01. The unit of observation is the platform-city-month. Madrid is the omitted city.</p>
+</div>
+
+<p>These results support Proposition 1: platforms with a larger consumer base charge restaurants substantially higher commissions. They are also consistent with the account given by restaurant associations, according to which the largest platform is able to impose its conditions. We interpret <i>b</i> as the effect of market share on the commission, and the evidence is robust to the inclusion of city-level and time controls.</p>
+
+<h2>4.6 Policy implications</h2>
+
+<p>The estimates have direct implications for competition policy in food delivery. Since a larger market share is associated with higher commissions, the competitive bottleneck that the model describes appears to be at work in the three cities, and this indicates that platforms are using their position to extract rents from restaurants. We therefore propose two measures.</p>
+
+<p><b>A cap on commissions.</b> Commissions should not exceed 15% of the order value. Given that the average commission observed is 24.0% in the panel, and that the estimated relationship implies a markup that grows with share, a cap of 15% would remove the rents that the largest platforms obtain from their market position and would place commissions well below the level of even the smallest platform in the panel (20.6%).</p>
+
+<p><b>A ban on exclusivity clauses.</b> Platforms should be prohibited from requiring restaurants to list exclusively with them. Exclusivity reinforces the bottleneck, since it prevents restaurants from reaching the consumers of other platforms, and its prohibition would reduce the market power that the regression identifies.</p>
+
+<p>These measures would fit within the logic of the Digital Markets Act (Regulation (EU) 2022/1925), which imposes obligations on large intermediation platforms to ensure contestable and fair markets. The platforms studied here operate as intermediaries between business users and consumers, and the commission practices documented above are of the kind that the Regulation seeks to address. We suggest that the national competition authority, or the European Commission, consider extending to these platforms the obligations that the Regulation establishes for gatekeepers. Because the mechanism is structural and does not depend on local conditions, we expect the conclusions to apply to the rest of Spain and, with the appropriate adjustments, to other Member States of the European Union.</p>
+
+<h2>4.7 Conclusions</h2>
+
+<p>This chapter has shown, theoretically and empirically, that in food-delivery markets a platform's market share increases the commission it charges restaurants. The model delivers the prediction from the competitive bottleneck logic, and a panel of listings from Madrid, Valencia and Seville supports it: one additional point of market share is associated with an increase of about half a point in the commission. The result is robust to the inclusion of city indicators and a time trend.</p>
+
+<p>The findings suggest that policies aimed at consumer prices alone are insufficient, and they motivate a cap on commissions and a ban on exclusivity clauses. The conclusions extend naturally to the Spanish market as a whole and to the European Union. Future work will extend the panel to more months and cities, and will explore the effect of commission changes on restaurant exit and on consumer prices.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Armstrong, M. (2006). Competition in two-sided markets. <i>The RAND Journal of Economics</i>, 37(3), 668-691.</li>
+<li>Regulation (EU) 2022/1925 of the European Parliament and of the Council of 14 September 2022 on contestable and fair markets in the digital sector (Digital Markets Act). <i>Official Journal of the European Union</i>, L 265, 12.10.2022, pp. 1-66.</li>
+<li>Rochet, J.-C. and Tirole, J. (2003). Platform competition in two-sided markets. <i>Journal of the European Economic Association</i>, 1(4), 990-1029.</li>
+</ol>
+
+</body>
+</html>

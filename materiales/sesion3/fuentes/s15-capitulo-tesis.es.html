@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Capítulo 4. Comisiones y poder de mercado en las plataformas de reparto de comida</title>
+<style>
+@page { size: A4; margin: 2.5cm 2.3cm; }
+html { font-size: 11pt; }
+body { font-family: "Cambria", "Georgia", serif; line-height: 1.45; color: #111; margin: 0; text-align: justify; hyphens: auto; }
+.note { font-style: italic; font-size: 8.5pt; color: #444; margin: 0 0 14pt 0; text-align: left; }
+h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 6pt 0; text-align: left; }
+.sub { font-size: 11pt; color: #333; margin: 0 0 18pt 0; text-align: left; }
+h2 { font-size: 13pt; margin: 18pt 0 6pt 0; break-after: avoid; text-align: left; }
+h3 { font-size: 11pt; font-style: italic; margin: 10pt 0 4pt 0; break-after: avoid; text-align: left; }
+p { margin: 0 0 6pt 0; orphans: 3; widows: 3; }
+.eq { display: flex; justify-content: space-between; align-items: baseline; margin: 8pt 1cm 10pt 1cm; break-inside: avoid; page-break-inside: avoid; }
+.eq span.n { margin-left: 1cm; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 4pt 0 10pt 0; break-inside: avoid; page-break-inside: avoid; }
+th, td { hyphens: none; border: 0.6pt solid #555; padding: 2.5pt 5pt; text-align: right; }
+th { background: #eee; }
+td.l, th.l { text-align: left; white-space: nowrap; }
+tr.city td { font-weight: bold; background: #f6f6f6; }
+tr.tot td { font-weight: bold; border-top: 1.4pt solid #333; }
+.tbl { break-inside: avoid; page-break-inside: avoid; margin: 8pt 0; }
+caption { caption-side: top; text-align: left; font-weight: bold; font-size: 9.5pt; padding-bottom: 3pt; }
+.tn { font-size: 8.5pt; margin: 0 0 8pt 0; text-align: left; }
+ol.refs { padding-left: 1.2em; font-size: 10pt; text-align: left; }
+ol.refs li { margin-bottom: 3pt; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<p class="note">Documento ficticio creado para una demostración docente (CUNEF, sesión 3). Los datos, las plataformas y los resultados son inventados.</p>
+
+<h1>Capítulo 4. Comisiones y poder de mercado en las plataformas de reparto de comida: evidencia de tres ciudades españolas</h1>
+<p class="sub">Borrador para la comisión de seguimiento de la tesis</p>
+
+<h2>4.1 Introducción</h2>
+
+<p>Las plataformas de reparto de comida se han convertido en un intermediario central entre restaurantes y consumidores en las ciudades españolas. Cobran a los restaurantes una comisión por cada pedido, y esas comisiones han sido objeto de quejas reiteradas por parte de las asociaciones de hostelería, que sostienen que las plataformas con una gran base de consumidores pueden extraer rentas de los restaurantes que dependen de ellas. Este capítulo plantea una pregunta sencilla: <i>¿cobran comisiones más altas a los restaurantes las plataformas con mayor cuota del mercado local?</i></p>
+
+<p>La pregunta importa para la política de competencia. Si las comisiones aumentan con la cuota de mercado, el poder de mercado en estos sectores no refleja solo la intensidad de la competencia en precios del lado de los consumidores, sino también la capacidad de una plataforma para controlar el acceso a sus propios usuarios. En ese caso, las herramientas habituales, que miran únicamente los precios al consumidor, pasarían por alto la principal fuente de daño.</p>
+
+<p>El capítulo realiza tres aportaciones. En primer lugar, desarrolla un modelo bilateral en el que la cuota de mercado de una plataforma eleva la comisión que puede cobrar a los restaurantes, una implicación de la lógica del cuello de botella competitivo. En segundo lugar, construye un panel nuevo de listados de plataformas para tres ciudades españolas (Madrid, Valencia y Sevilla) y lo combina con entrevistas a propietarios de restaurantes. En tercer lugar, extrae las implicaciones para la política de la relación estimada y discute un límite a las comisiones y la prohibición de las cláusulas de exclusividad. Las tres plataformas se anonimizan como Plataforma A, Plataforma B y Plataforma C.</p>
+
+<h2>4.2 Revisión de la literatura</h2>
+
+<p>El capítulo se apoya en la literatura sobre competencia entre plataformas en mercados bilaterales. Rochet y Tirole (2003) muestran que la estructura de precios, y no solo su nivel, determina la participación y los beneficios cuando una plataforma debe atraer a dos grupos de usuarios que valoran la presencia del otro. Armstrong (2006) estudia tres entornos: una plataforma monopolista, plataformas que compiten cuando todos los agentes se unen a una sola de ellas, y el caso de los cuellos de botella competitivos, en el que un lado se une a una única plataforma mientras que el otro se une a todas. En este último caso, cada plataforma tiene un monopolio sobre el acceso a sus propios usuarios exclusivos, y de ahí proceden los precios elevados que se cobran al lado que utiliza varias plataformas. Nuestro modelo sigue esta tradición y la adapta al reparto de comida, donde la comisión desempeña el papel del precio cobrado al lado de los restaurantes.</p>
+
+<p>En el plano regulatorio, el Reglamento de Mercados Digitales (Reglamento (UE) 2022/1925) ha abierto un debate sobre si las plataformas de intermediación deben estar sujetas a obligaciones ex ante. Nuestra discusión de política de la sección 4.6 se sitúa en ese debate.</p>
+
+<h2>4.3 Modelo</h2>
+
+<p>Hay tres plataformas, <i>i</i> ∈ {A, B, C}, una masa unitaria de consumidores y una masa de restaurantes. Las plataformas son simétricas: tienen el mismo coste marginal <i>c</i> por pedido y ofrecen la misma calidad. Cada consumidor y cada restaurante se une exactamente a una plataforma. Un consumidor de tipo <i>η</i> obtiene de la plataforma <i>i</i> la utilidad</p>
+
+<div class="eq"><span><i>u</i><sub><i>i</i></sub><sup>C</sup> = α <i>n</i><sub><i>i</i></sub><sup>R</sup> − <i>p</i><sub><i>i</i></sub> + <i>η</i><sub><i>i</i></sub></span><span class="n">(1a)</span></div>
+<div class="eq"><span><i>u</i><sub><i>i</i></sub><sup>R</sup> = β <i>n</i><sub><i>i</i></sub><sup>C</sup> − <i>f</i><sub><i>i</i></sub> + <i>ε</i><sub><i>i</i></sub></span><span class="n">(1b)</span></div>
+
+<p>donde <i>n</i><sub><i>i</i></sub><sup>R</sup> y <i>n</i><sub><i>i</i></sub><sup>C</sup> son los números de restaurantes y de consumidores de la plataforma <i>i</i>, <i>p</i><sub><i>i</i></sub> es la tarifa al consumidor, <i>f</i><sub><i>i</i></sub> es la comisión que paga el restaurante, y <i>η</i><sub><i>i</i></sub>, <i>ε</i><sub><i>i</i></sub> son perturbaciones idiosincrásicas de preferencias. Los parámetros α y β miden la intensidad de los efectos de red entre lados. La plataforma <i>i</i> elige (<i>p</i><sub><i>i</i></sub>, <i>f</i><sub><i>i</i></sub>) para maximizar su beneficio,</p>
+
+<div class="eq"><span>π<sub><i>i</i></sub> = (<i>f</i><sub><i>i</i></sub> − <i>c</i>) <i>n</i><sub><i>i</i></sub><sup>R</sup> + <i>p</i><sub><i>i</i></sub> <i>n</i><sub><i>i</i></sub><sup>C</sup></span><span class="n">(2)</span></div>
+
+<p>Como todo consumidor se une a una sola plataforma, un restaurante que quiera llegar a los consumidores de la plataforma <i>i</i> debe estar listado en ella. Cada plataforma es, por tanto, un cuello de botella para acceder a sus propios consumidores, y la comisión que puede cobrar refleja el tamaño de esa base, σ<sub><i>i</i></sub> = <i>n</i><sub><i>i</i></sub><sup>C</sup>.</p>
+
+<p><b>Proposición 1.</b> En el equilibrio simétrico, la comisión que cobra la plataforma <i>i</i> es creciente en su cuota de mercado de consumidores: ∂<i>f</i><sub><i>i</i></sub><sup>*</sup>/∂σ<sub><i>i</i></sub> &gt; 0.</p>
+
+<p>La intuición es la de Armstrong (2006): una base de consumidores mayor eleva el valor que un restaurante obtiene de la plataforma, y esta se apropia de parte de ese valor mediante la comisión. La demostración se sigue de las condiciones de primer orden habituales. La Proposición 1 proporciona la predicción contrastable sobre la que descansa el resto del capítulo.</p>
+
+<h2>4.4 Datos</h2>
+
+<p>Utilizamos tres fuentes. La primera es un panel de listados de plataformas obtenido mediante recogida automática (<i>scraping</i>) de las aplicaciones públicas de las Plataformas A, B y C durante seis meses, de octubre de 2025 a marzo de 2026. Para cada ciudad registramos, cada semana, qué restaurantes aparecen en cada aplicación. Agregamos las observaciones semanales en celdas mensuales de plataforma y ciudad. Un restaurante se clasifica como activo en una plataforma cuando aparece en la aplicación de esa plataforma en la semana de recogida.</p>
+
+<p>La segunda fuente es un conjunto de 14 entrevistas semiestructuradas a propietarios de restaurantes de las tres ciudades, realizadas en marzo de 2026, en las que los propietarios declararon la comisión que pagan a cada plataforma en la que están listados. Las comisiones no son públicas, por lo que no pueden obtenerse mediante <i>scraping</i>. Para los restaurantes que no fueron entrevistados asignamos la comisión media declarada por los propietarios entrevistados de la misma plataforma. La tercera fuente es el registro municipal de establecimientos de hostelería, que usamos para comprobar la cobertura de los listados recogidos.</p>
+
+<p>La Tabla 1 recoge los estadísticos descriptivos del último mes del panel. La muestra recogida abarca 3530 restaurantes distintos y 6180 listados restaurante-plataforma. La Tabla 1 muestra también que una parte considerable de los restaurantes aparece en más de una plataforma, en particular en Madrid. La Plataforma A es la mayor en las tres ciudades, aunque su ventaja sobre las Plataformas B y C es menor en Valencia y Sevilla que en Madrid. Las comisiones medias son del 27,8 % para la Plataforma A, del 23,8 % para la B y del 20,6 % para la C.</p>
+
+<div class="tbl">
+<table>
+<caption>Tabla 1. Estadísticos descriptivos por ciudad y plataforma (mes 6 del panel)</caption>
+<thead>
+<tr><th class="l">Ciudad</th><th class="l">Plataforma</th><th>Listados</th><th>Cuota de listados (%)</th><th>Comisión (%)</th><th>Entrevistas</th><th>Restaurantes distintos</th><th>En 2 o más plataformas (%)</th></tr>
+</thead>
+<tbody>
+<tr class="city"><td class="l">Madrid</td><td class="l">Todas</td><td>3500</td><td>100,0</td><td></td><td>6</td><td>2000</td><td>60,0</td></tr>
+<tr><td class="l"></td><td class="l">A</td><td>1460</td><td>41,7</td><td>27,8</td><td>2</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">B</td><td>1160</td><td>33,1</td><td>23,8</td><td>2</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">C</td><td>880</td><td>25,1</td><td>20,6</td><td>2</td><td></td><td></td></tr>
+<tr class="city"><td class="l">Valencia</td><td class="l">Todas</td><td>1485</td><td>100,0</td><td></td><td>4</td><td>850</td><td>58,8</td></tr>
+<tr><td class="l"></td><td class="l">A</td><td>545</td><td>36,7</td><td>27,7</td><td>1</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">B</td><td>500</td><td>33,7</td><td>23,8</td><td>2</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">C</td><td>440</td><td>29,6</td><td>20,6</td><td>1</td><td></td><td></td></tr>
+<tr class="city"><td class="l">Sevilla</td><td class="l">Todas</td><td>1195</td><td>100,0</td><td></td><td>4</td><td>680</td><td>59,6</td></tr>
+<tr><td class="l"></td><td class="l">A</td><td>405</td><td>33,9</td><td>27,7</td><td>1</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">B</td><td>395</td><td>33,1</td><td>23,8</td><td>1</td><td></td><td></td></tr>
+<tr><td class="l"></td><td class="l">C</td><td>395</td><td>33,1</td><td>20,6</td><td>2</td><td></td><td></td></tr>
+<tr class="tot"><td class="l">Total</td><td class="l">Todas</td><td>6180</td><td>100,0</td><td></td><td>14</td><td>3530</td><td>59,6</td></tr>
+</tbody>
+</table>
+<p class="tn">Notas: los listados son pares restaurante-plataforma visibles en la aplicación. La comisión es la media por ciudad y plataforma, que combina las tasas declaradas en las entrevistas con la media de la plataforma imputada a todos los restaurantes no entrevistados. «Restaurantes distintos» cuenta cada restaurante una sola vez, con independencia del número de plataformas en las que está listado.</p>
+</div>
+
+<h2>4.5 Estrategia empírica y resultados</h2>
+
+<p style="break-after: avoid;">La unidad de observación es la plataforma-ciudad-mes. Las 3 plataformas, 3 ciudades y 6 meses dan N = 54. Estimamos por mínimos cuadrados ordinarios</p>
+
+<div class="eq"><span><i>f</i><sub><i>ict</i></sub> = <i>a</i> + <i>b</i> σ<sub><i>ict</i></sub> + <i>X</i><sub><i>ct</i></sub>′<i>γ</i> + <i>u</i><sub><i>ict</i></sub></span><span class="n">(3)</span></div>
+
+<p>donde <i>f</i><sub><i>ict</i></sub> es la comisión media de la plataforma <i>i</i> en la ciudad <i>c</i> y el mes <i>t</i>, σ<sub><i>ict</i></sub> es su cuota de mercado, medida como la proporción de los listados de la ciudad que corresponde a la plataforma ese mes, y <i>X</i><sub><i>ct</i></sub> recoge una tendencia temporal lineal e indicadores de ciudad. La Proposición 1 predice <i>b</i> &gt; 0.</p>
+
+<p>La Tabla 2 presenta los resultados. En la especificación base, un aumento de un punto porcentual en la cuota de mercado se asocia con un aumento de 0,535 puntos porcentuales en la comisión, significativo al 1 %. La estimación no cambia al añadir la tendencia temporal y los indicadores de ciudad (columna 2), y ninguno de los controles adicionales es significativo por sí solo. La proporción de varianza explicada es 0,62. En términos económicos, pasar de una cuota del 25 % a una del 40 % se asocia con un aumento de unos 8 puntos porcentuales en la comisión.</p>
+
+<div class="tbl">
+<table>
+<caption>Tabla 2. Regresiones MCO de la comisión sobre la cuota de mercado</caption>
+<thead>
+<tr><th class="l">Variable dependiente: comisión (%)</th><th>(1)</th><th>(2)</th></tr>
+</thead>
+<tbody>
+<tr><td class="l">Cuota de mercado (%)</td><td>0,535***</td><td>0,535***</td></tr>
+<tr><td class="l"></td><td>(0,058)</td><td>(0,060)</td></tr>
+<tr><td class="l">Tendencia temporal (meses)</td><td></td><td>−0,010</td></tr>
+<tr><td class="l"></td><td></td><td>(0,153)</td></tr>
+<tr><td class="l">Valencia</td><td></td><td>−0,057</td></tr>
+<tr><td class="l"></td><td></td><td>(0,642)</td></tr>
+<tr><td class="l">Sevilla</td><td></td><td>−0,013</td></tr>
+<tr><td class="l"></td><td></td><td>(0,642)</td></tr>
+<tr><td class="l">Constante</td><td>6,202***</td><td>6,261***</td></tr>
+<tr><td class="l"></td><td>(1,961)</td><td>(2,123)</td></tr>
+<tr class="tot"><td class="l">Observaciones</td><td>54</td><td>54</td></tr>
+<tr><td class="l">R<sup>2</sup></td><td>0,618</td><td>0,618</td></tr>
+</tbody>
+</table>
+<p class="tn">Notas: errores estándar entre paréntesis. *** p &lt; 0,01. La unidad de observación es la plataforma-ciudad-mes. Madrid es la ciudad omitida.</p>
+</div>
+
+<p>Estos resultados respaldan la Proposición 1: las plataformas con una base de consumidores mayor cobran a los restaurantes comisiones sustancialmente más altas. Son también coherentes con el relato de las asociaciones de hostelería, según el cual la mayor plataforma puede imponer sus condiciones. Interpretamos <i>b</i> como el efecto de la cuota de mercado sobre la comisión, y la evidencia es robusta a la inclusión de controles de ciudad y de tiempo.</p>
+
+<h2>4.6 Implicaciones para la política</h2>
+
+<p>Las estimaciones tienen implicaciones directas para la política de competencia en el reparto de comida. Dado que una mayor cuota de mercado se asocia con comisiones más altas, el cuello de botella competitivo que describe el modelo parece operar en las tres ciudades, lo que indica que las plataformas utilizan su posición para extraer rentas de los restaurantes. Proponemos por ello dos medidas.</p>
+
+<p><b>Un límite a las comisiones.</b> Las comisiones no deberían superar el 15 % del importe del pedido. Dado que la comisión media observada en el panel es del 24,0 %, y que la relación estimada implica un margen que crece con la cuota, un límite del 15 % eliminaría las rentas que las mayores plataformas obtienen de su posición de mercado y situaría las comisiones muy por debajo del nivel incluso de la plataforma más pequeña del panel (20,6 %).</p>
+
+<p><b>La prohibición de las cláusulas de exclusividad.</b> Debería prohibirse a las plataformas exigir a los restaurantes que se listen en exclusiva con ellas. La exclusividad refuerza el cuello de botella, pues impide que los restaurantes lleguen a los consumidores de otras plataformas, y su prohibición reduciría el poder de mercado que identifica la regresión.</p>
+
+<p>Estas medidas encajarían en la lógica del Reglamento de Mercados Digitales (Reglamento (UE) 2022/1925), que impone obligaciones a las grandes plataformas de intermediación para garantizar mercados disputables y equitativos. Las plataformas estudiadas operan como intermediarias entre usuarios profesionales y consumidores, y las prácticas de comisión documentadas son del tipo que el Reglamento pretende abordar. Sugerimos que la autoridad nacional de competencia, o la Comisión Europea, considere extender a estas plataformas las obligaciones que el Reglamento establece para los guardianes de acceso. Como el mecanismo es estructural y no depende de las condiciones locales, esperamos que las conclusiones sean aplicables al resto de España y, con los ajustes pertinentes, a otros Estados miembros de la Unión Europea.</p>
+
+<h2>4.7 Conclusiones</h2>
+
+<p>Este capítulo ha mostrado, en el plano teórico y en el empírico, que en los mercados de reparto de comida la cuota de mercado de una plataforma incrementa la comisión que cobra a los restaurantes. El modelo proporciona la predicción a partir de la lógica del cuello de botella competitivo, y un panel de listados de Madrid, Valencia y Sevilla la respalda: un punto adicional de cuota de mercado se asocia con un aumento de aproximadamente medio punto en la comisión. El resultado es robusto a la inclusión de indicadores de ciudad y de una tendencia temporal.</p>
+
+<p>Los hallazgos sugieren que las políticas centradas solo en los precios al consumidor son insuficientes, y motivan un límite a las comisiones y la prohibición de las cláusulas de exclusividad. Las conclusiones se extienden de forma natural al conjunto del mercado español y a la Unión Europea. Trabajo futuro ampliará el panel a más meses y ciudades, y explorará el efecto de los cambios de comisión sobre la salida de restaurantes y sobre los precios al consumidor.</p>
+
+<h2>Referencias</h2>
+<ol class="refs">
+<li>Armstrong, M. (2006). Competition in two-sided markets. <i>The RAND Journal of Economics</i>, 37(3), 668-691.</li>
+<li>Reglamento (UE) 2022/1925 del Parlamento Europeo y del Consejo, de 14 de septiembre de 2022, sobre mercados disputables y equitativos en el sector digital (Reglamento de Mercados Digitales). <i>Diario Oficial de la Unión Europea</i>, L 265, 12.10.2022, pp. 1-66.</li>
+<li>Rochet, J.-C. y Tirole, J. (2003). Platform competition in two-sided markets. <i>Journal of the European Economic Association</i>, 1(4), 990-1029.</li>
+</ol>
+
+</body>
+</html>
