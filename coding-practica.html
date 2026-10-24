@@ -17,9 +17,9 @@
     </title>
     <meta
       name="description"
-      data-en="Ten hands-on exercises to practise coding with Claude: ask, read, build and debug, plus a guided project in Google Colab. CUNEF Universidad."
-      data-es="Diez ejercicios prácticos para programar con Claude: pedir, leer, construir y depurar, más un proyecto guiado en Google Colab. CUNEF Universidad."
-      content="Diez ejercicios prácticos para programar con Claude: pedir, leer, construir y depurar, más un proyecto guiado en Google Colab. CUNEF Universidad."
+      data-en="Ten hands-on exercises to practise coding with Claude: ask, read, build and debug, plus a guided project in VS Code. CUNEF Universidad."
+      data-es="Diez ejercicios prácticos para programar con Claude: pedir, leer, construir y depurar, más un proyecto guiado en VS Code. CUNEF Universidad."
+      content="Diez ejercicios prácticos para programar con Claude: pedir, leer, construir y depurar, más un proyecto guiado en VS Code. CUNEF Universidad."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -388,6 +388,38 @@
         border-radius: 2px;
       }
 
+      /* ---------- ANTES DE LA SESIÓN (mismo aspecto que el cierre) ---------- */
+      .prep {
+        margin: -24px 0 48px;
+        padding: 28px 32px;
+        border: 1px dashed var(--accent);
+        border-radius: 10px;
+        background: rgba(255, 87, 0, 0.04);
+      }
+      .prep .ex-steps {
+        margin: 6px 0 16px;
+      }
+      .prep code {
+        font-family: var(--mono);
+        font-size: 0.92em;
+      }
+      .prep-dl {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--accent-deep);
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 8px 16px;
+        text-decoration: none;
+      }
+      .prep-dl:hover,
+      .prep-dl:focus-visible {
+        background: rgba(255, 87, 0, 0.08);
+      }
+
       /* ---------- CLOSE ---------- */
       .close {
         margin-top: 64px;
@@ -533,13 +565,13 @@
       <p class="intro lx" lang="en">
         Ten hands-on exercises to practise using Claude as a coding tutor. Warm
         up the four moves, sharpen your prompts in a quick arena, and finish by
-        building real programs in Google Colab. No coding experience assumed.
+        building real programs in VS Code. No coding experience assumed.
       </p>
       <p class="intro lx" lang="es">
         Diez ejercicios prácticos para usar Claude como tutor de programación.
         Calienta los cuatro movimientos, afina tus prompts en una arena rápida y
-        termina construyendo programas de verdad en Google Colab. Sin
-        experiencia previa.
+        termina construyendo programas de verdad en VS Code. Sin experiencia
+        previa.
       </p>
       <div class="meta-row">
         <span class="lx" lang="en">10 exercises</span
@@ -548,9 +580,103 @@
         <span class="lx" lang="en">~90 minutes total</span
         ><span class="lx" lang="es">~90 minutos en total</span>
         <span class="sep">·</span>
-        <span class="lx" lang="en">Claude + a Google account</span
-        ><span class="lx" lang="es">Claude + una cuenta de Google</span>
+        <span class="lx" lang="en">Claude + VS Code</span
+        ><span class="lx" lang="es">Claude + VS Code</span>
       </div>
+
+      <!-- ============================================================ -->
+      <!-- ANTES DE LA SESIÓN · se enlaza en el correo como #preparar -->
+      <!-- ============================================================ -->
+      <section class="prep" id="preparar">
+        <span class="close-eyebrow lx" lang="en"
+          >Before the session · 15 minutes</span
+        ><span class="close-eyebrow lx" lang="es"
+          >Antes de la sesión · 15 minutos</span
+        >
+        <div class="ex-steps">
+          <div class="ex-step">
+            <span class="ex-step-num">01</span>
+            <span class="lx" lang="en"
+              >Install <strong>VS Code</strong> 1.98 or later
+              (code.visualstudio.com).</span
+            ><span class="lx" lang="es"
+              >Instala <strong>VS Code</strong> 1.98 o posterior
+              (code.visualstudio.com).</span
+            >
+          </div>
+          <div class="ex-step">
+            <span class="ex-step-num">02</span>
+            <span class="lx" lang="en"
+              >In VS Code press <code>Ctrl+Shift+X</code> (macOS:
+              <code>Cmd+Shift+X</code>), search for "Claude Code", the one by
+              Anthropic, and install it.</span
+            ><span class="lx" lang="es"
+              >En VS Code pulsa <code>Ctrl+Mayús+X</code> (macOS:
+              <code>Cmd+Mayús+X</code>), busca «Claude Code», la de Anthropic, e
+              instálala.</span
+            >
+          </div>
+          <div class="ex-step">
+            <span class="ex-step-num">03</span>
+            <span class="lx" lang="en"
+              >Install <strong>Python 3</strong> (python.org) and check that
+              <code>python --version</code> answers in a terminal (macOS:
+              <code>python3</code>). For the chart:
+              <code>python -m pip install matplotlib</code> (macOS:
+              <code>python3 -m pip</code>). R is optional
+              (cran.r-project.org).</span
+            ><span class="lx" lang="es"
+              >Instala <strong>Python 3</strong> (python.org) y comprueba que
+              <code>python --version</code> responde en una terminal (macOS:
+              <code>python3</code>). Para el gráfico:
+              <code>python -m pip install matplotlib</code> (macOS:
+              <code>python3 -m pip</code>). R es opcional
+              (cran.r-project.org).</span
+            >
+          </div>
+          <div class="ex-step">
+            <span class="ex-step-num">04</span>
+            <span class="lx" lang="en"
+              >Download the workshop project, unzip it and open the folder in VS
+              Code (File &gt; Open Folder). When it asks whether you trust the
+              authors, say yes.</span
+            ><span class="lx" lang="es"
+              >Descarga el proyecto del taller, descomprímelo y abre la carpeta
+              en VS Code (Archivo &gt; Abrir carpeta, o File &gt; Open Folder).
+              Cuando pregunte si confías en los autores, responde que sí.</span
+            >
+          </div>
+          <div class="ex-step">
+            <span class="ex-step-num">05</span>
+            <span class="lx" lang="en"
+              >Open any file, click the spark at the top right of the editor and
+              sign in with your CUNEF Claude account. In the mode indicator,
+              under the prompt box, choose <strong>Manual</strong>, and when it
+              asks for permission never pick the <em>auto mode</em>
+              option.</span
+            ><span class="lx" lang="es"
+              >Abre cualquier archivo, pulsa la chispa arriba a la derecha del
+              editor e inicia sesión con tu cuenta de Claude de CUNEF. En el
+              indicador de modo, bajo la caja, elige <strong>Manual</strong>, y
+              cuando pida permiso nunca elijas la opción de
+              <em>auto mode</em>.</span
+            >
+          </div>
+        </div>
+        <a
+          class="prep-dl lx"
+          lang="en"
+          href="./materiales/sesion4/claude-vscode-workshop.en.zip"
+          download
+          >↓ Workshop project (.zip)</a
+        ><a
+          class="prep-dl lx"
+          lang="es"
+          href="./materiales/sesion4/taller-claude-vscode.es.zip"
+          download
+          >↓ Proyecto del taller (.zip)</a
+        >
+      </section>
 
       <!-- ============================================================ -->
       <!-- BLOQUE 1 · REPASO -->
@@ -1214,13 +1340,13 @@ media([2, 4, 6])
       </div>
 
       <!-- ============================================================ -->
-      <!-- BLOQUE 3 · CONSTRUYE EN COLAB -->
+      <!-- BLOQUE 3 · CONSTRUYE EN VS CODE -->
       <!-- ============================================================ -->
       <div class="ex-band">
         <span class="ex-band-name lx" lang="en"
-          >Block 3 · Build it in Colab</span
+          >Block 3 · Build it in VS Code</span
         ><span class="ex-band-name lx" lang="es"
-          >Bloque 3 · Constrúyelo en Colab</span
+          >Bloque 3 · Constrúyelo en VS Code</span
         >
         <span class="ex-band-rule" aria-hidden="true"></span>
       </div>
@@ -1242,12 +1368,15 @@ media([2, 4, 6])
             <p class="ex-why lx" lang="en">
               The capstone: one real program, built across four phases that each
               use one move. The game picks a secret 1–100, you guess, it
-              replies higher or lower, and it ends when you get it right.
+              replies higher or lower, and it ends when you get it right. Work
+              in a new file, <code>guess.py</code>, in the workshop folder.
             </p>
             <p class="ex-why lx" lang="es">
               El reto final: un programa de verdad, construido en cuatro fases
               que usan cada una un movimiento. El juego elige un secreto 1–100, tú
-              adivinas, responde mayor o menor y acaba cuando aciertas.
+              adivinas, responde mayor o menor y acaba cuando aciertas. Trabaja
+              en un archivo nuevo, <code>adivina.py</code>, en la carpeta del
+              taller.
             </p>
             <div class="ex-steps">
               <div class="ex-step">
@@ -1266,12 +1395,12 @@ media([2, 4, 6])
                 <span class="ex-step-num">02</span>
                 <span class="lx" lang="en"
                   ><strong>Build (ASK).</strong> Ask for step 1 only (pick a
-                  secret 1–100), with each line explained. Run it in a cell
-                  before the next.</span
+                  secret 1–100), with each line explained. Read the diff and run
+                  it before the next.</span
                 ><span class="lx" lang="es"
                   ><strong>Construye (ASK).</strong> Pide solo el paso 1 (elegir
-                  un secreto 1–100), con cada línea explicada. Ejecútalo en una
-                  celda antes del siguiente.</span
+                  un secreto 1–100), con cada línea explicada. Lee el diff y
+                  ejecútalo antes del siguiente.</span
                 >
               </div>
               <div class="ex-step">
@@ -1279,11 +1408,17 @@ media([2, 4, 6])
                 <span class="lx" lang="en"
                   ><strong>Read (READ).</strong> Add the input + higher/lower
                   loop. Predict what it does before running, and explain the
-                  loop back to Claude in your words.</span
+                  loop back to Claude in your words. Since the game asks you for
+                  data, run it yourself in VS Code's terminal (Terminal &gt; New
+                  Terminal): <code>python guess.py</code> (macOS:
+                  <code>python3</code>).</span
                 ><span class="lx" lang="es"
                   ><strong>Lee (READ).</strong> Añade la entrada + el bucle de
                   mayor/menor. Predice qué hace antes de ejecutar y explícale el
-                  bucle a Claude con tus palabras.</span
+                  bucle a Claude con tus palabras. Como el juego te pide datos,
+                  ejecútalo tú en la terminal de VS Code (Terminal &gt; Nueva
+                  terminal, o New Terminal): <code>python adivina.py</code>
+                  (macOS: <code>python3</code>).</span
                 >
               </div>
               <div class="ex-step">
@@ -1336,31 +1471,30 @@ media([2, 4, 6])
               <span class="ex-time">15 min</span>
             </div>
             <p class="ex-why lx" lang="en">
-              The move here is <em>iterating in the chat</em>. Don't aim for
-              the perfect calculator in one prompt: ask Claude for a basic
-              interactive one, then keep asking for a single improvement at a
-              time (reading each change) until it's genuinely nice. When
-              you're happy with it, paste it into a Google Colab cell and run
-              it.
+              The move here is <em>iterating</em>. Don't aim for the perfect
+              calculator in one prompt: ask Claude for a basic interactive one
+              in a new file, <code>calculator.py</code>, then keep asking for a
+              single improvement at a time (reading each diff) until it's
+              genuinely nice.
             </p>
             <p class="ex-why lx" lang="es">
-              El movimiento de hoy es <em>iterar en el chat</em>. No busques la
-              calculadora perfecta en un solo prompt: pídele a Claude una básica
-              e interactiva y luego ve pidiendo una mejora cada vez (leyendo
-              cada cambio) hasta que quede chula. Cuando te guste, pégala en
-              una celda de Google Colab y ejecútala.
+              El movimiento de hoy es <em>iterar</em>. No busques la calculadora
+              perfecta en un solo prompt: pídele a Claude una básica e
+              interactiva en un archivo nuevo, <code>calculadora.py</code>, y
+              luego ve pidiendo una mejora cada vez (leyendo cada diff) hasta
+              que quede chula.
             </p>
             <div class="ex-steps">
               <div class="ex-step">
                 <span class="ex-step-num">01</span>
                 <span class="lx" lang="en"
-                  >In Claude, ask for a <strong>basic</strong> interactive
-                  calculator: two numbers and an operation, prints the result.
-                  Read what it gives you.</span
+                  >In Claude's panel, ask for a <strong>basic</strong>
+                  interactive calculator: two numbers and an operation, prints
+                  the result. Read the diff before accepting it.</span
                 ><span class="lx" lang="es"
-                  >En Claude, pide una calculadora interactiva
+                  >En el panel de Claude, pide una calculadora interactiva
                   <strong>básica</strong>: dos números y una operación, que
-                  imprima el resultado. Lee lo que te da.</span
+                  imprima el resultado. Lee el diff antes de aceptarlo.</span
                 >
               </div>
               <div class="ex-step">
@@ -1390,14 +1524,15 @@ media([2, 4, 6])
               <div class="ex-step">
                 <span class="ex-step-num">04</span>
                 <span class="lx" lang="en"
-                  >Happy with it? Open
-                  <strong>colab.research.google.com</strong> → "New notebook",
-                  paste your calculator into a cell and run it with
-                  <strong>Shift+Enter</strong>.</span
+                  >Happy with it? Since it asks you for data, run it yourself in
+                  VS Code's terminal (Terminal &gt; New Terminal):
+                  <code>python calculator.py</code> (macOS:
+                  <code>python3</code>).</span
                 ><span class="lx" lang="es"
-                  >¿Te gusta? Abre <strong>colab.research.google.com</strong> →
-                  "Nuevo cuaderno", pega tu calculadora en una celda y ejecútala
-                  con <strong>Mayús+Intro</strong>.</span
+                  >¿Te gusta? Como te pide datos, ejecútala tú en la terminal de
+                  VS Code (Terminal &gt; Nueva terminal, o New Terminal):
+                  <code>python calculadora.py</code> (macOS:
+                  <code>python3</code>).</span
                 >
               </div>
               <div class="ex-step">
@@ -1413,7 +1548,7 @@ media([2, 4, 6])
             </div>
             <pre
               class="ex-code"
-            ><span class="cm"># After a few rounds with Claude, paste this into Colab and run:</span>
+            ><span class="cm"># After a few rounds with Claude, run it in VS Code's terminal:</span>
 === Calculator ===   (type q to quit)
 &gt; 10 / 0
    can't divide by zero, try again
@@ -1430,18 +1565,18 @@ media([2, 4, 6])
                 >Prompt de partida, y sigue iterando</span
               >
               <p class="ex-prompt-text lx" lang="en">
-                Build me a simple interactive calculator in Python: ask for two
-                numbers and an operation, then print the result. Keep it short
-                and explain it.<br />
+                Build me a simple interactive calculator in Python, in a new
+                file called calculator.py: ask for two numbers and an operation,
+                then print the result. Keep it short and explain it.<br />
                 Then iterate, one change at a time:
                 <em>«make it loop until I type q»</em> ·
                 <em>«handle dividing by zero»</em> ·
                 <em>«let me type 8 + 5 directly»</em> · <em>«add ** and %»</em>.
               </p>
               <p class="ex-prompt-text lx" lang="es">
-                Hazme una calculadora interactiva sencilla en Python: que pida
-                dos números y una operación, y luego imprima el resultado. Corta
-                y explícamela.<br />
+                Hazme una calculadora interactiva sencilla en Python, en un
+                archivo nuevo llamado calculadora.py: que pida dos números y una
+                operación, y luego imprima el resultado. Corta y explícamela.<br />
                 Luego itera, un cambio cada vez:
                 <em>«haz que repita hasta que escriba q»</em> ·
                 <em>«controla la división entre cero»</em> ·

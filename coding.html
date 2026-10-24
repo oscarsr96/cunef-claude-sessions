@@ -17,9 +17,9 @@
     </title>
     <meta
       name="description"
-      data-en="Learn to use Claude as a coding tutor, not an autocomplete · CUNEF Universidad. Five moves: ask, read, build, debug, verify."
-      data-es="Aprende a usar Claude como tutor de programación, no como autocompletar · CUNEF Universidad. Cinco movimientos: pedir, leer, construir, depurar, verificar."
-      content="Aprende a usar Claude como tutor de programación, no como autocompletar · CUNEF Universidad. Cinco movimientos: pedir, leer, construir, depurar, verificar."
+      data-en="Learn to use Claude as a coding tutor in VS Code, not an autocomplete · CUNEF Universidad. Five moves with real Python and R: ask, read, build, debug, verify."
+      data-es="Aprende a usar Claude como tutor de programación en VS Code, no como autocompletar · CUNEF Universidad. Cinco movimientos con Python y R reales: pedir, leer, construir, depurar, verificar."
+      content="Aprende a usar Claude como tutor de programación en VS Code, no como autocompletar · CUNEF Universidad. Cinco movimientos con Python y R reales: pedir, leer, construir, depurar, verificar."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,7 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20260614c" />
+    <link rel="stylesheet" href="./styles.css?v=20260615a" />
     <style>
       /* ---- Coding deck: code-lesson components, in the house style ---- */
       .code-block {
@@ -45,6 +45,9 @@
         border: 1px solid rgba(255, 255, 255, 0.08);
         margin: 10px 0 0;
         overflow-x: auto;
+        /* Sin ligaduras: JetBrains Mono pinta <- como una flecha y >= como ≥,
+           y quien empieza teclea lo que ve. */
+        font-variant-ligatures: none;
       }
       .code-block .cm {
         color: #8d92c4;
@@ -238,13 +241,13 @@
             Use Claude as a tutor, not an autocomplete. Five moves you carry
             into every program: ask to learn, read code, build in steps, debug
             with method, and verify what you accept. No coding experience
-            assumed, nothing to install.
+            assumed, in VS Code.
           </p>
           <p class="cover-sub lx" lang="es">
             Usa Claude como tutor, no como autocompletar. Cinco movimientos que
             te llevas a cada programa: pedir para aprender, leer código,
             construir por pasos, depurar con método y verificar lo que aceptas.
-            Sin experiencia previa, sin instalar nada.
+            Sin experiencia previa, en VS Code.
           </p>
           <div class="cover-foot">
             <span class="lx" lang="en">→ Use the arrow keys to navigate</span
@@ -332,10 +335,10 @@
               ><span class="vs-tag lx" lang="es">Sí haremos</span>
               <ul>
                 <li class="lx" lang="en">
-                  Use Claude as a coding assistant, in the browser.
+                  Use Claude as a coding tutor inside VS Code.
                 </li>
                 <li class="lx" lang="es">
-                  Usar Claude como ayudante de programación, en el navegador.
+                  Usar Claude como tutor de programación dentro de VS Code.
                 </li>
                 <li class="lx" lang="en">
                   Write small programs you read line by line.
@@ -343,9 +346,9 @@
                 <li class="lx" lang="es">
                   Escribir programas pequeños que lees línea a línea.
                 </li>
-                <li class="lx" lang="en">Run Python in Colab, nothing to install.</li>
+                <li class="lx" lang="en">Run Python and R on your own computer.</li>
                 <li class="lx" lang="es">
-                  Ejecutar Python en Colab, sin instalar nada.
+                  Ejecutar Python y R en tu propio ordenador.
                 </li>
                 <li class="lx" lang="en">
                   Keep a method: ask, read, build, debug, verify.
@@ -360,12 +363,10 @@
               ><span class="vs-tag lx" lang="es">No haremos</span>
               <ul>
                 <li class="lx" lang="en">
-                  Use Claude Code (Claude editing and running code on your own
-                  computer). Doesn't apply here.
+                  Let Claude edit on its own: in Manual mode, you approve.
                 </li>
                 <li class="lx" lang="es">
-                  Usar Claude Code (Claude editando y ejecutando código en tu
-                  propio ordenador). Aquí no aplica.
+                  Dejar que Claude edite solo: en modo Manual apruebas tú.
                 </li>
                 <li class="lx" lang="en">"Vibe code": accept code we haven't read.</li>
                 <li class="lx" lang="es">
@@ -423,16 +424,16 @@
               <span class="agenda-time">SET UP</span>
               <div>
                 <span class="agenda-title lx" lang="en"
-                  >Your notebook in Colab</span
+                  >Your workshop in VS Code</span
                 ><span class="agenda-title lx" lang="es"
-                  >Tu cuaderno en Colab</span
+                  >Tu taller en VS Code</span
                 >
                 <span class="agenda-desc lx" lang="en"
-                  >Python in the browser, nothing to install: variables, loops,
-                  functions.</span
+                  >VS Code in Manual mode: variables, loops and functions in
+                  Python and R.</span
                 ><span class="agenda-desc lx" lang="es"
-                  >Python en el navegador, sin instalar nada: variables, bucles,
-                  funciones.</span
+                  >VS Code en modo Manual: variables, bucles y funciones en
+                  Python y R.</span
                 >
               </div>
             </li>
@@ -535,14 +536,15 @@
               Qué es <em>de verdad</em><br />un asistente de código.
             </h2>
             <p class="lead lx" lang="en">
-              It predicts likely code from patterns it saw in training. It is
-              not running or testing your program. Confident does not mean
-              correct.
+              It predicts likely code from patterns it saw in training. In VS
+              Code it can also run your program, if you let it, but code that
+              runs isn't code that's right. Confident does not mean correct.
             </p>
             <p class="lead lx" lang="es">
               Predice código probable a partir de patrones que vio en su
-              entrenamiento. No ejecuta ni prueba tu programa. Que suene seguro
-              no significa que acierte.
+              entrenamiento. En VS Code además puede ejecutar tu programa, si le
+              dejas, pero que se ejecute no significa que esté bien. Que suene
+              seguro no significa que acierte.
             </p>
           </div>
           <div class="vs-grid">
@@ -591,56 +593,95 @@
       </section>
 
       <!-- ============================================================== -->
-      <!-- PRIMEROS PASOS · PYTHON EN COLAB -->
+      <!-- PRIMEROS PASOS · VS CODE CON LA EXTENSIÓN DE CLAUDE -->
       <!-- ============================================================== -->
 
-      <!-- P1 — Google Colab -->
-      <section class="slide" data-title="Tu cuaderno · Colab">
+      <!-- P1 — VS Code -->
+      <section class="slide" data-title="Tu taller · VS Code">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker lx" lang="en">First steps · Your notebook</span
+            <span class="kicker lx" lang="en">First steps · Your workshop</span
             ><span class="kicker lx" lang="es"
-              >Primeros pasos · Tu cuaderno</span
+              >Primeros pasos · Tu taller</span
             >
-            <h2 class="h2 lx" lang="en">Where the code runs: <em>Colab</em>.</h2>
-            <h2 class="h2 lx" lang="es">Dónde corre el código: <em>Colab</em>.</h2>
+            <h2 class="h2 lx" lang="en">Where the code runs: <em>VS Code</em>.</h2>
+            <h2 class="h2 lx" lang="es">Dónde corre el código: <em>VS Code</em>.</h2>
             <p class="lead lx" lang="en">
-              A free notebook that runs Python in your browser, nothing to
-              install. You write code in cells and run them one at a time.
+              A free code editor with Claude beside your code. Claude sees the
+              file you have open, shows each change as a diff and, in Manual
+              mode, asks before editing a file or running a program.
             </p>
             <p class="lead lx" lang="es">
-              Un cuaderno gratuito que ejecuta Python en el navegador, sin
-              instalar nada. Escribes el código en celdas y las ejecutas de una
-              en una.
+              Un editor de código gratuito con Claude al lado de tu código.
+              Claude ve el archivo que tienes abierto, te enseña cada cambio en
+              un diff y, en modo Manual, te pide permiso antes de editar un
+              archivo o ejecutar un programa.
             </p>
           </div>
           <div>
             <ul class="tips">
               <li class="lx" lang="en">
-                Open <strong>colab.research.google.com</strong> → "New
-                notebook".
+                Open the workshop folder (File &gt; Open Folder) and trust it.
               </li>
               <li class="lx" lang="es">
-                Abre <strong>colab.research.google.com</strong> → "Nuevo
-                cuaderno".
+                Abre la carpeta del taller (Archivo &gt; Abrir carpeta, o File
+                &gt; Open Folder) y confía en ella.
               </li>
               <li class="lx" lang="en">
-                Press <strong>Shift+Enter</strong> to run a cell; the output
-                appears below.
+                With a file open, click the <strong>spark</strong> at the top
+                right of the editor to open Claude.
               </li>
               <li class="lx" lang="es">
-                Pulsa <strong>Mayús+Intro</strong> para ejecutar una celda; la
-                salida aparece debajo.
+                Con un archivo abierto, pulsa la <strong>chispa</strong>, arriba
+                a la derecha del editor, para abrir Claude.
               </li>
               <li class="lx" lang="en">
-                Two tabs: Claude on one side, your notebook on the other.
+                In the mode indicator, under the prompt box, choose
+                <strong>Manual</strong>. When it asks, say Yes, never the
+                <em>auto mode</em> option.
               </li>
               <li class="lx" lang="es">
-                Dos pestañas: Claude en un lado, tu cuaderno en el otro.
+                En el indicador de modo, bajo la caja, elige
+                <strong>Manual</strong>. Cuando pida permiso, Yes; nunca la
+                opción de <em>auto mode</em>.
+              </li>
+              <li class="lx" lang="en">
+                To undo, hover over your message, click rewind and choose
+                <strong>Rewind code to here</strong>.
+              </li>
+              <li class="lx" lang="es">
+                Para deshacer, pasa el ratón por tu mensaje, pulsa rewind y elige
+                <strong>Rewind code to here</strong>.
               </li>
             </ul>
-            <div class="code-block lx" lang="en">print('Hello, Colab') <span class="cm"># → Hello, Colab</span></div>
-            <div class="code-block lx" lang="es">print('Hola, Colab') <span class="cm"># → Hola, Colab</span></div>
+          </div>
+          <div class="mini-ex">
+            <div class="mini-ex-head">
+              <span class="mini-ex-label lx" lang="en">Workshop project</span
+              ><span class="mini-ex-label lx" lang="es">Proyecto del taller</span>
+              <span class="mini-ex-ctx lx" lang="en"
+                >One file per move, in Python and in R · the README explains the
+                15-minute setup</span
+              ><span class="mini-ex-ctx lx" lang="es"
+                >Un archivo por movimiento, en Python y en R · el LÉEME explica la
+                instalación en 15 minutos</span
+              >
+              <a
+                class="dl-btn lx"
+                lang="en"
+                href="./materiales/sesion4/claude-vscode-workshop.en.zip"
+                download
+                aria-label="Download the workshop project (.zip)"
+                >↓ .zip</a
+              ><a
+                class="dl-btn lx"
+                lang="es"
+                href="./materiales/sesion4/taller-claude-vscode.es.zip"
+                download
+                aria-label="Descargar el proyecto del taller (.zip)"
+                >↓ .zip</a
+              >
+            </div>
           </div>
         </div>
       </section>
@@ -657,20 +698,33 @@
             <h2 class="h2 lx" lang="es">Una <em>variable</em> guarda un valor.</h2>
             <p class="lead lx" lang="en">
               Think of a labelled box: you put a value in with a name, then use
-              that name later instead of the value.
+              that name later instead of the value. R's arrow
+              <code>&lt;-</code> does what Python's <code>=</code> does.
             </p>
             <p class="lead lx" lang="es">
               Piensa en una caja con etiqueta: metes un valor con un nombre y
-              luego usas ese nombre en vez del valor.
+              luego usas ese nombre en vez del valor. La flecha
+              <code>&lt;-</code> de R hace lo mismo que el <code>=</code> de
+              Python.
             </p>
           </div>
           <div>
-            <div class="code-block lx" lang="en">name = "Ana"      <span class="cm"># store a text</span>
+            <div class="code-block lx" lang="en"><span class="cm"># Python</span>
+name = "Ana"      <span class="cm"># store a text</span>
 age = 30          <span class="cm"># store a number</span>
 print(name, age)  <span class="cm"># → Ana 30</span></div>
-            <div class="code-block lx" lang="es">nombre = "Ana"       <span class="cm"># guarda un texto</span>
+            <div class="code-block lx" lang="es"><span class="cm"># Python</span>
+nombre = "Ana"       <span class="cm"># guarda un texto</span>
 edad = 30            <span class="cm"># guarda un número</span>
 print(nombre, edad)  <span class="cm"># → Ana 30</span></div>
+            <div class="code-block lx" lang="en"><span class="cm"># R</span>
+name &lt;- "Ana"     <span class="cm"># store a text</span>
+age &lt;- 30         <span class="cm"># store a number</span>
+cat(name, age)    <span class="cm"># → Ana 30</span></div>
+            <div class="code-block lx" lang="es"><span class="cm"># R</span>
+nombre &lt;- "Ana"      <span class="cm"># guarda un texto</span>
+edad &lt;- 30           <span class="cm"># guarda un número</span>
+cat(nombre, edad)    <span class="cm"># → Ana 30</span></div>
           </div>
         </div>
       </section>
@@ -687,24 +741,36 @@ print(nombre, edad)  <span class="cm"># → Ana 30</span></div>
             <h2 class="h2 lx" lang="es">Un <em>bucle</em> repite un paso.</h2>
             <p class="lead lx" lang="en">
               Instead of writing the same line for each item, a loop runs it
-              once per item. You'll predict the output of one like this in a
-              minute.
+              once per item.
             </p>
             <p class="lead lx" lang="es">
               En vez de escribir la misma línea para cada elemento, un bucle la
-              ejecuta una vez por elemento. En un momento predecirás la salida
-              de uno así.
+              ejecuta una vez por elemento.
             </p>
           </div>
           <div>
-            <div class="code-block lx" lang="en">total = 0
+            <div class="code-block lx" lang="en"><span class="cm"># Python</span>
+total = 0
 for n in [2, 4, 6]:    <span class="cm"># once per number</span>
     total += n         <span class="cm"># add it to the total</span>
 print(total)           <span class="cm"># → 12</span></div>
-            <div class="code-block lx" lang="es">total = 0
+            <div class="code-block lx" lang="es"><span class="cm"># Python</span>
+total = 0
 for n in [2, 4, 6]:    <span class="cm"># una vez por número</span>
     total += n         <span class="cm"># súmalo al total</span>
 print(total)           <span class="cm"># → 12</span></div>
+            <div class="code-block lx" lang="en"><span class="cm"># R</span>
+total &lt;- 0
+for (n in c(2, 4, 6)) {    <span class="cm"># once per number</span>
+  total &lt;- total + n       <span class="cm"># add it to the total</span>
+}
+print(total)               <span class="cm"># → [1] 12</span></div>
+            <div class="code-block lx" lang="es"><span class="cm"># R</span>
+total &lt;- 0
+for (n in c(2, 4, 6)) {    <span class="cm"># una vez por número</span>
+  total &lt;- total + n       <span class="cm"># súmalo al total</span>
+}
+print(total)               <span class="cm"># → [1] 12</span></div>
           </div>
         </div>
       </section>
@@ -729,12 +795,24 @@ print(total)           <span class="cm"># → 12</span></div>
             </p>
           </div>
           <div>
-            <div class="code-block lx" lang="en">def greet(name):           <span class="cm"># define the recipe</span>
+            <div class="code-block lx" lang="en"><span class="cm"># Python</span>
+def greet(name):           <span class="cm"># define the recipe</span>
     return "Hello " + name
 print(greet("Ana"))        <span class="cm"># → Hello Ana</span></div>
-            <div class="code-block lx" lang="es">def saluda(nombre):           <span class="cm"># define la receta</span>
+            <div class="code-block lx" lang="es"><span class="cm"># Python</span>
+def saluda(nombre):           <span class="cm"># define la receta</span>
     return "Hola " + nombre
 print(saluda("Ana"))          <span class="cm"># → Hola Ana</span></div>
+            <div class="code-block lx" lang="en"><span class="cm"># R</span>
+greet &lt;- function(name) {  <span class="cm"># define the recipe</span>
+  paste("Hello", name)
+}
+print(greet("Ana"))        <span class="cm"># → [1] "Hello Ana"</span></div>
+            <div class="code-block lx" lang="es"><span class="cm"># R</span>
+saluda &lt;- function(nombre) {  <span class="cm"># define la receta</span>
+  paste("Hola", nombre)
+}
+print(saluda("Ana"))          <span class="cm"># → [1] "Hola Ana"</span></div>
           </div>
         </div>
       </section>
@@ -909,65 +987,101 @@ print(saluda("Ana"))          <span class="cm"># → Hola Ana</span></div>
         </div>
       </section>
 
-      <!-- 1.4 — Ejercicio -->
-      <section class="slide" data-title="Ejercicio · pregunta que enseña">
-        <div class="slide-inner">
-          <span class="kicker lx" lang="en">01 · Your turn</span
-          ><span class="kicker lx" lang="es">01 · Te toca</span>
-          <h2 class="h2 lx" lang="en">
-            Ask a question that <em>teaches</em> you.
-          </h2>
-          <h2 class="h2 lx" lang="es">
-            Haz una pregunta que te <em>enseñe</em>.
-          </h2>
-          <div class="prompt-box prompt-good prompt-mini">
-            <div class="prompt-head">
-              <span class="prompt-dot prompt-dot-good"></span
-              ><span class="prompt-label lx" lang="en">Starter prompt</span
-              ><span class="prompt-label lx" lang="es">Prompt de partida</span>
-            </div>
-            <p class="prompt-text-mono lx" lang="en">
-              I'm learning &lt;topic&gt;. Don't give me the full answer. Explain
-              the idea in a few steps, then let me try and I'll paste my
-              attempt.
-            </p>
-            <p class="prompt-text-mono lx" lang="es">
-              Estoy aprendiendo &lt;tema&gt;. No me des la respuesta completa.
-              Explícame la idea en unos pasos y luego déjame intentarlo y te
-              pego mi intento.
-            </p>
+      <!-- 1.4 — En VS Code: estilo Learning -->
+      <section class="slide" data-title="En VS Code · que te deje el hueco">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">01 · In VS Code</span
+            ><span class="kicker lx" lang="es">01 · En VS Code</span>
+            <h2 class="h2 lx" lang="en">Let it leave you <em>the gap</em>.</h2>
+            <h2 class="h2 lx" lang="es">Que te deje <em>el hueco</em>.</h2>
+            <ol class="ex-steps">
+              <li class="lx" lang="en">
+                Open <code>1_ask_prime.py</code> (or the R one). Type
+                <code>/</code> and choose Output styles &gt;
+                <strong>Learning</strong>.
+              </li>
+              <li class="lx" lang="es">
+                Abre <code>1_pide_primo.py</code> (o el de R). Escribe
+                <code>/</code> y elige Output styles &gt;
+                <strong>Learning</strong>.
+              </li>
+              <li class="lx" lang="en">
+                Send the prompt. Claude explains, leaves a
+                <code>TODO(human)</code> in the file and waits.
+              </li>
+              <li class="lx" lang="es">
+                Envía el prompt. Claude explica, deja un
+                <code>TODO(human)</code> en el archivo y espera.
+              </li>
+              <li class="lx" lang="en">
+                Write that part yourself and tell it. Allow the run when it
+                asks.
+              </li>
+              <li class="lx" lang="es">
+                Escribe tú esa parte y avísale. Permite la ejecución cuando te
+                lo pida.
+              </li>
+              <li class="lx" lang="en">
+                Got the whole function anyway? Reject the diff: "leave the gap
+                to me".
+              </li>
+              <li class="lx" lang="es">
+                ¿Te da la función entera? Rechaza el diff: «déjame el hueco a
+                mí».
+              </li>
+            </ol>
+            <span class="timer-chip lx" lang="en">⏱ 10 minutes</span>
+            <span class="timer-chip lx" lang="es">⏱ 10 minutos</span>
           </div>
-          <ol class="ex-steps">
-            <li class="lx" lang="en">
-              Pick something you don't fully get (a loop, a function, an error
-              you saw).
-            </li>
-            <li class="lx" lang="es">
-              Elige algo que no entiendas del todo (un bucle, una función, un
-              error que viste).
-            </li>
-            <li class="lx" lang="en">
-              Fill the starter with your topic and send it to Claude.
-            </li>
-            <li class="lx" lang="es">
-              Rellena el prompt con tu tema y envíaselo a Claude.
-            </li>
-            <li class="lx" lang="en">
-              Try the steps yourself before asking for the solution.
-            </li>
-            <li class="lx" lang="es">
-              Intenta los pasos tú antes de pedir la solución.
-            </li>
-            <li class="lx" lang="en">
-              Stuck? Ask "why" about the exact line that confuses you.
-            </li>
-            <li class="lx" lang="es">
-              ¿Atascado? Pregunta "por qué" sobre la línea exacta que te
-              confunde.
-            </li>
-          </ol>
-          <span class="timer-chip lx" lang="en">⏱ 5 minutes</span>
-          <span class="timer-chip lx" lang="es">⏱ 5 minutos</span>
+          <div>
+            <div class="mini-ex mini-ex-prompt">
+              <div class="mini-ex-head mini-ex-head-stack">
+                <span class="mini-ex-label lx" lang="en">Real prompt</span
+                ><span class="mini-ex-label lx" lang="es">Prompt real</span>
+                <span class="mini-ex-ctx lx" lang="en"
+                  >python/1_ask_prime.py · r/1_ask_variance.R · Learning style</span
+                ><span class="mini-ex-ctx lx" lang="es"
+                  >python/1_pide_primo.py · r/1_pide_varianza.R · estilo Learning</span
+                >
+                <a
+                  class="dl-btn lx"
+                  lang="en"
+                  href="./materiales/sesion4/claude-vscode-workshop.en.zip"
+                  download
+                  aria-label="Download the workshop project (.zip)"
+                  >↓ .zip</a
+                ><a
+                  class="dl-btn lx"
+                  lang="es"
+                  href="./materiales/sesion4/taller-claude-vscode.es.zip"
+                  download
+                  aria-label="Descargar el proyecto del taller (.zip)"
+                  >↓ .zip</a
+                ><button class="copy-btn" type="button" aria-live="polite">
+                  <span class="copy-btn-idle"
+                    ><span class="lx" lang="en">Copy</span
+                    ><span class="lx" lang="es">Copiar</span></span
+                  ><span class="copy-btn-done"
+                    ><span class="lx" lang="en">Copied</span
+                    ><span class="lx" lang="es">Copiado</span></span
+                  >
+                </button>
+              </div>
+              <p class="mini-ex-text lx" lang="en">
+                I'm learning to code and I want to write the function in this
+                file myself. Don't hand it to me: explain the idea in three
+                steps and leave the key part to me. When I've written it, run
+                the file and tell me whether I got it right and why.
+              </p>
+              <p class="mini-ex-text lx" lang="es">
+                Estoy aprendiendo a programar y quiero escribir yo la función de
+                este archivo. No me la des hecha: explícame la idea en tres
+                pasos y déjame a mí la parte clave. Cuando la escriba, ejecuta
+                el archivo y dime si acerté y por qué.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1210,64 +1324,102 @@ print(nums[::-1][:2])</pre
         </div>
       </section>
 
-      <!-- 2.4 — Ejercicio: predice la salida -->
-      <section class="slide" data-title="Ejercicio · predice la salida">
+      <!-- 2.4 — En VS Code: predice, selecciona, pregunta -->
+      <section class="slide" data-title="En VS Code · predice la salida">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker lx" lang="en">02 · Your turn</span
-            ><span class="kicker lx" lang="es">02 · Te toca</span>
+            <span class="kicker lx" lang="en">02 · In VS Code</span
+            ><span class="kicker lx" lang="es">02 · En VS Code</span>
             <h2 class="h2 lx" lang="en">Predict the <em>output</em>.</h2>
             <h2 class="h2 lx" lang="es">Predice la <em>salida</em>.</h2>
-            <pre class="code-block">
-total = 0
-for n in [2, 4, 6]:
-    if n &gt; 3:
-        total += n
-print(total)</pre
+            <pre class="code-block lx" lang="en">
+grades = [7, 4, 9, 5, 10, 3]
+passed = [g for g in grades if g &gt;= 5]
+print(passed[::-1][:2])            <span class="cm"># line A</span>
+print(len(grades) - len(passed))   <span class="cm"># line B</span></pre
             >
-            <span class="timer-chip lx" lang="en">⏱ 5 minutes</span>
-            <span class="timer-chip lx" lang="es">⏱ 5 minutos</span>
-          </div>
-          <div>
-            <div class="prompt-box prompt-good prompt-mini">
-              <div class="prompt-head">
-                <span class="prompt-dot prompt-dot-good"></span
-                ><span class="prompt-label lx" lang="en">Starter prompt</span
-                ><span class="prompt-label lx" lang="es"
-                  >Prompt de partida</span
-                >
-              </div>
-              <p class="prompt-text-mono lx" lang="en">
-                Don't tell me the output yet. My prediction: &lt;your
-                prediction&gt;. Did I get it right? Explain why.
-              </p>
-              <p class="prompt-text-mono lx" lang="es">
-                No me digas la salida todavía. Mi predicción: &lt;tu
-                predicción&gt;. ¿Acerté? Explícame por qué.
-              </p>
-            </div>
+            <pre class="code-block lx" lang="es">
+notas = [7, 4, 9, 5, 10, 3]
+aprobados = [n for n in notas if n &gt;= 5]
+print(aprobados[::-1][:2])            <span class="cm"># línea A</span>
+print(len(notas) - len(aprobados))    <span class="cm"># línea B</span></pre
+            >
             <ol class="ex-steps">
               <li class="lx" lang="en">
-                Write down your prediction before asking anything.
+                Back to the Default style (<code>/</code> &gt; Output styles).
+                Open <code>2_read_grades.py</code> (or the R one) and write your
+                prediction in the comments.
               </li>
               <li class="lx" lang="es">
-                Escribe tu predicción antes de preguntar nada.
+                Vuelve al estilo Default (<code>/</code> &gt; Output styles).
+                Abre <code>2_lee_notas.py</code> (o el de R) y escribe tu
+                predicción en los comentarios.
               </li>
               <li class="lx" lang="en">
-                If you missed, ask line by line until you find where your model
-                broke.
+                Select the lines you don't get: Claude sees your selection.
               </li>
               <li class="lx" lang="es">
-                Si fallaste, pregunta línea a línea hasta ver dónde se rompió tu
-                modelo.
+                Selecciona las líneas que no entiendas: Claude ve tu selección.
               </li>
               <li class="lx" lang="en">
-                If you got it, change the 3 into a 5 and predict again.
+                Send the prompt and allow the run. Did your prediction hold?
               </li>
               <li class="lx" lang="es">
-                Si acertaste, cambia el 3 por un 5 y predice otra vez.
+                Envía el prompt y permite la ejecución. ¿Acertaste?
               </li>
             </ol>
+            <span class="timer-chip lx" lang="en">⏱ 8 minutes</span>
+            <span class="timer-chip lx" lang="es">⏱ 8 minutos</span>
+          </div>
+          <div>
+            <div class="mini-ex mini-ex-prompt">
+              <div class="mini-ex-head mini-ex-head-stack">
+                <span class="mini-ex-label lx" lang="en">Real prompt</span
+                ><span class="mini-ex-label lx" lang="es">Prompt real</span>
+                <span class="mini-ex-ctx lx" lang="en"
+                  >python/2_read_grades.py · r/2_read_grades.R · lines selected</span
+                ><span class="mini-ex-ctx lx" lang="es"
+                  >python/2_lee_notas.py · r/2_lee_notas.R · líneas seleccionadas</span
+                >
+                <a
+                  class="dl-btn lx"
+                  lang="en"
+                  href="./materiales/sesion4/claude-vscode-workshop.en.zip"
+                  download
+                  aria-label="Download the workshop project (.zip)"
+                  >↓ .zip</a
+                ><a
+                  class="dl-btn lx"
+                  lang="es"
+                  href="./materiales/sesion4/taller-claude-vscode.es.zip"
+                  download
+                  aria-label="Descargar el proyecto del taller (.zip)"
+                  >↓ .zip</a
+                ><button class="copy-btn" type="button" aria-live="polite">
+                  <span class="copy-btn-idle"
+                    ><span class="lx" lang="en">Copy</span
+                    ><span class="lx" lang="es">Copiar</span></span
+                  ><span class="copy-btn-done"
+                    ><span class="lx" lang="en">Copied</span
+                    ><span class="lx" lang="es">Copiado</span></span
+                  >
+                </button>
+              </div>
+              <p class="mini-ex-text lx" lang="en">
+                I'm a beginner. Don't tell me what it prints yet: my prediction
+                is in the file's comments. Explain the selected lines one by one
+                with no jargon; if you use a technical term, define it in one
+                sentence. Then run the file and compare the output with my
+                prediction.
+              </p>
+              <p class="mini-ex-text lx" lang="es">
+                Soy principiante. No me digas todavía qué imprime: mi predicción
+                está en los comentarios del archivo. Explícame las líneas
+                seleccionadas una a una y sin jerga; si usas un término técnico,
+                defínelo en una frase. Después ejecuta el archivo y compara la
+                salida con mi predicción.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -1513,65 +1665,100 @@ class App:
         </div>
       </section>
 
-      <!-- 3.4 — Ejercicio: construye el quiz -->
-      <section class="slide" data-title="Ejercicio · construye el quiz">
-        <div class="slide-inner">
-          <span class="kicker lx" lang="en">03 · Your turn</span
-          ><span class="kicker lx" lang="es">03 · Te toca</span>
-          <h2 class="h2 lx" lang="en">
-            Build your quiz, <em>one step</em> at a time.
-          </h2>
-          <h2 class="h2 lx" lang="es">
-            Construye tu quiz, <em>paso a paso</em>.
-          </h2>
-          <div class="prompt-box prompt-good prompt-mini">
-            <div class="prompt-head">
-              <span class="prompt-dot prompt-dot-good"></span
-              ><span class="prompt-label lx" lang="en">Starter prompt</span
-              ><span class="prompt-label lx" lang="es">Prompt de partida</span>
-            </div>
-            <p class="prompt-text-mono lx" lang="en">
-              I want a program that asks me '&lt;your question&gt;' and tells me
-              if I got it right by comparing with '&lt;the correct answer&gt;'.
-              Write only that first question working, nothing else.
-            </p>
-            <p class="prompt-text-mono lx" lang="es">
-              Quiero un programa que me haga '&lt;tu pregunta&gt;' y me diga si
-              acerté comparándola con '&lt;la respuesta correcta&gt;'. Escríbeme
-              solo esa primera pregunta funcionando, nada más.
-            </p>
+      <!-- 3.4 — En VS Code: modo Plan y un paso cada vez -->
+      <section class="slide" data-title="En VS Code · plan y un paso">
+        <div class="slide-inner two-col">
+          <div>
+            <span class="kicker lx" lang="en">03 · In VS Code</span
+            ><span class="kicker lx" lang="es">03 · En VS Code</span>
+            <h2 class="h2 lx" lang="en">Plan first, then <em>one step</em>.</h2>
+            <h2 class="h2 lx" lang="es">
+              Primero el plan, luego <em>un paso</em>.
+            </h2>
+            <ol class="ex-steps">
+              <li class="lx" lang="en">
+                Open <code>3_step_montecarlo.py</code> (or the R one): the spec
+                is in the comments.
+              </li>
+              <li class="lx" lang="es">
+                Abre <code>3_paso_montecarlo.py</code> (o el de R): la spec está
+                en los comentarios.
+              </li>
+              <li class="lx" lang="en">
+                Switch the mode indicator to <strong>Plan</strong> (or type
+                <code>/plan</code>) and send the prompt. Approve the plan with
+                <strong>Yes, manually approve edits</strong>, not auto mode.
+              </li>
+              <li class="lx" lang="es">
+                Cambia el indicador de modo a <strong>Plan</strong> (o escribe
+                <code>/plan</code>) y envía el prompt. Aprueba el plan con
+                <strong>Yes, manually approve edits</strong>, no con auto mode.
+              </li>
+              <li class="lx" lang="en">
+                Read every diff: "Now ONLY step 2", then "ONLY step 3".
+              </li>
+              <li class="lx" lang="es">
+                Lee cada diff: «Ahora SOLO el paso 2» y luego «SOLO el paso 3».
+              </li>
+              <li class="lx" lang="en">
+                Done when pi is close to 3.14 and <code>montecarlo.png</code>
+                opens in VS Code.
+              </li>
+              <li class="lx" lang="es">
+                Hecho cuando pi se acerca a 3,14 y <code>montecarlo.png</code>
+                se abre en VS Code.
+              </li>
+            </ol>
+            <span class="timer-chip lx" lang="en">⏱ 12 minutes</span>
+            <span class="timer-chip lx" lang="es">⏱ 12 minutos</span>
           </div>
-          <ol class="ex-steps">
-            <li class="lx" lang="en">
-              Write one line describing what your quiz does (your spec) first.
-            </li>
-            <li class="lx" lang="es">
-              Escribe en una línea qué hace tu quiz (tu spec) primero.
-            </li>
-            <li class="lx" lang="en">
-              Ask for ONLY the first question. Predict what it prints if you're
-              right and if you're wrong.
-            </li>
-            <li class="lx" lang="es">
-              Pide SOLO la primera pregunta. Predice qué imprime si aciertas y
-              si fallas.
-            </li>
-            <li class="lx" lang="en">
-              Add ONLY the second question. Check the first still works.
-            </li>
-            <li class="lx" lang="es">
-              Añade SOLO la segunda pregunta. Comprueba que la primera sigue
-              yendo.
-            </li>
-            <li class="lx" lang="en">
-              Got more than you asked for? Stop: can you follow every line?
-            </li>
-            <li class="lx" lang="es">
-              ¿Te dan más de lo que pediste? Párate: ¿puedes seguir cada línea?
-            </li>
-          </ol>
-          <span class="timer-chip lx" lang="en">⏱ 6 minutes</span>
-          <span class="timer-chip lx" lang="es">⏱ 6 minutos</span>
+          <div>
+            <div class="mini-ex mini-ex-prompt">
+              <div class="mini-ex-head mini-ex-head-stack">
+                <span class="mini-ex-label lx" lang="en">Real prompt</span
+                ><span class="mini-ex-label lx" lang="es">Prompt real</span>
+                <span class="mini-ex-ctx lx" lang="en"
+                  >python/3_step_montecarlo.py · r/3_step_montecarlo.R · Plan mode</span
+                ><span class="mini-ex-ctx lx" lang="es"
+                  >python/3_paso_montecarlo.py · r/3_paso_montecarlo.R · modo Plan</span
+                >
+                <a
+                  class="dl-btn lx"
+                  lang="en"
+                  href="./materiales/sesion4/claude-vscode-workshop.en.zip"
+                  download
+                  aria-label="Download the workshop project (.zip)"
+                  >↓ .zip</a
+                ><a
+                  class="dl-btn lx"
+                  lang="es"
+                  href="./materiales/sesion4/taller-claude-vscode.es.zip"
+                  download
+                  aria-label="Descargar el proyecto del taller (.zip)"
+                  >↓ .zip</a
+                ><button class="copy-btn" type="button" aria-live="polite">
+                  <span class="copy-btn-idle"
+                    ><span class="lx" lang="en">Copy</span
+                    ><span class="lx" lang="es">Copiar</span></span
+                  ><span class="copy-btn-done"
+                    ><span class="lx" lang="en">Copied</span
+                    ><span class="lx" lang="es">Copiado</span></span
+                  >
+                </button>
+              </div>
+              <p class="mini-ex-text lx" lang="en">
+                Read the spec in this file. Before writing any code, propose a
+                three-step plan, one per step in the spec. Once I approve it, do
+                ONLY step 1, run it and tell me which lines you added.
+              </p>
+              <p class="mini-ex-text lx" lang="es">
+                Lee la spec de este archivo. Antes de escribir código, propón un
+                plan en tres pasos, uno por cada paso de la spec. Cuando lo
+                apruebe, haz SOLO el paso 1, ejecútalo y dime qué líneas has
+                añadido.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1796,85 +1983,112 @@ class App:
               <p class="prompt-text-mono lx" lang="en">
                 <em>Don't fix it yet</em
                 ><span class="kbadge">CAUSE FIRST</span>. <em>Why</em
-                ><span class="kbadge">WHY</span> doesn't 'Paris' match? Explain
-                the cause first.
+                ><span class="kbadge">WHY</span> doesn't 'paris' match 'Paris'?
+                Explain the cause first.
               </p>
               <p class="prompt-text-mono lx" lang="es">
                 <em>No lo arregles aún</em
                 ><span class="kbadge">CAUSA PRIMERO</span>. <em>¿Por qué</em
-                ><span class="kbadge">POR QUÉ</span> 'Paris' no coincide?
-                Explícame la causa primero.
+                ><span class="kbadge">POR QUÉ</span> 'paris' no coincide con
+                'Paris'? Explícame la causa primero.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 4.4 — Ejercicio: depura el quiz -->
-      <section class="slide" data-title="Ejercicio · depura el quiz">
+      <!-- 4.4 — En VS Code: reproduce, causa, arreglo de una línea, rewind -->
+      <section class="slide" data-title="En VS Code · haz que falle">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker lx" lang="en">04 · Your turn</span
-            ><span class="kicker lx" lang="es">04 · Te toca</span>
-            <h2 class="h2 lx" lang="en">
-              Debug the quiz<br />that scores 0/3.
-            </h2>
-            <h2 class="h2 lx" lang="es">Depura el quiz<br />que saca 0/3.</h2>
-            <pre class="code-block">
-quiz = [("Capital of France?", "Paris"),
-        ("Capital of Spain?", "Madrid"),
-        ("Capital of Italy?", "Rome")]
-score = 0
-for question, correct in quiz:
-    if input(question + " ") == correct:
-        score += 1
-print(f"You got {score} out of {len(quiz)}")</pre
-            >
-            <span class="timer-chip lx" lang="en">⏱ 6 minutes</span>
-            <span class="timer-chip lx" lang="es">⏱ 6 minutos</span>
-          </div>
-          <div>
-            <div class="prompt-box prompt-good prompt-mini">
-              <div class="prompt-head">
-                <span class="prompt-dot prompt-dot-good"></span
-                ><span class="prompt-label lx" lang="en">Starter prompt</span
-                ><span class="prompt-label lx" lang="es"
-                  >Prompt de partida</span
-                >
-              </div>
-              <p class="prompt-text-mono lx" lang="en">
-                This quiz prints 0/3 even when I answer right. Don't fix it yet.
-                First tell me why a right answer can count as wrong.
-              </p>
-              <p class="prompt-text-mono lx" lang="es">
-                Este quiz imprime 0/3 aunque respondo bien. No lo arregles aún.
-                Primero dime por qué una respuesta correcta puede contar como
-                mal.
-              </p>
-            </div>
+            <span class="kicker lx" lang="en">04 · In VS Code</span
+            ><span class="kicker lx" lang="es">04 · En VS Code</span>
+            <h2 class="h2 lx" lang="en">Make it fail <em>on demand</em>.</h2>
+            <h2 class="h2 lx" lang="es">Haz que falle <em>a demanda</em>.</h2>
             <ol class="ex-steps">
               <li class="lx" lang="en">
-                Reproduce it: run it, type <em>paris</em> (lowercase), note what
-                it prints.
+                Open <code>4_debug_search.py</code> (or
+                <code>4_debug_sum.R</code>). What it should print is in the last
+                comment.
               </li>
               <li class="lx" lang="es">
-                Reprodúcelo: ejecútalo, escribe <em>paris</em> (en minúscula),
-                anota qué imprime.
+                Abre <code>4_depura_busqueda.py</code> (o
+                <code>4_depura_suma.R</code>). Lo que debería imprimir está en
+                el último comentario.
               </li>
               <li class="lx" lang="en">
-                Ask for the cause, predict the one-line fix, apply ONLY that.
+                Send the prompt and allow the run: you'll see the bug happen.
               </li>
               <li class="lx" lang="es">
-                Pide la causa, predice el arreglo de una línea, aplica SOLO ese.
+                Envía el prompt y permite la ejecución: verás el fallo ocurrir.
               </li>
               <li class="lx" lang="en">
-                Verify: re-run with a right answer and a wrong one.
+                Cause first, then a one-line fix in the diff. Accept it only if
+                you understand it.
               </li>
               <li class="lx" lang="es">
-                Verifica: re-ejecuta con una respuesta correcta y una
-                incorrecta.
+                Primero la causa, luego el arreglo de una línea en el diff.
+                Acéptalo solo si lo entiendes.
+              </li>
+              <li class="lx" lang="en">
+                Try <strong>Rewind code to here</strong> on your first message:
+                back to the broken code, and now fix it yourself.
+              </li>
+              <li class="lx" lang="es">
+                Prueba <strong>Rewind code to here</strong> en tu primer
+                mensaje: vuelve al código roto y arréglalo tú.
               </li>
             </ol>
+            <span class="timer-chip lx" lang="en">⏱ 10 minutes</span>
+            <span class="timer-chip lx" lang="es">⏱ 10 minutos</span>
+          </div>
+          <div>
+            <div class="mini-ex mini-ex-prompt">
+              <div class="mini-ex-head mini-ex-head-stack">
+                <span class="mini-ex-label lx" lang="en">Real prompt</span
+                ><span class="mini-ex-label lx" lang="es">Prompt real</span>
+                <span class="mini-ex-ctx lx" lang="en"
+                  >python/4_debug_search.py · r/4_debug_sum.R · planted bug</span
+                ><span class="mini-ex-ctx lx" lang="es"
+                  >python/4_depura_busqueda.py · r/4_depura_suma.R · fallo sembrado</span
+                >
+                <a
+                  class="dl-btn lx"
+                  lang="en"
+                  href="./materiales/sesion4/claude-vscode-workshop.en.zip"
+                  download
+                  aria-label="Download the workshop project (.zip)"
+                  >↓ .zip</a
+                ><a
+                  class="dl-btn lx"
+                  lang="es"
+                  href="./materiales/sesion4/taller-claude-vscode.es.zip"
+                  download
+                  aria-label="Descargar el proyecto del taller (.zip)"
+                  >↓ .zip</a
+                ><button class="copy-btn" type="button" aria-live="polite">
+                  <span class="copy-btn-idle"
+                    ><span class="lx" lang="en">Copy</span
+                    ><span class="lx" lang="es">Copiar</span></span
+                  ><span class="copy-btn-done"
+                    ><span class="lx" lang="en">Copied</span
+                    ><span class="lx" lang="es">Copiado</span></span
+                  >
+                </button>
+              </div>
+              <p class="mini-ex-text lx" lang="en">
+                This file doesn't return what's expected (it's in the comment).
+                Don't fix it yet. First run it to reproduce the bug and explain
+                the cause to me. Then propose the smallest possible fix, one
+                line.
+              </p>
+              <p class="mini-ex-text lx" lang="es">
+                Este archivo no devuelve lo esperado (está en el comentario). No
+                lo arregles todavía. Primero ejecútalo para reproducir el fallo
+                y explícame la causa. Después propón el arreglo más pequeño
+                posible, de una línea.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -2114,69 +2328,102 @@ print(f"You got {score} out of {len(quiz)}")</pre
         </div>
       </section>
 
-      <!-- 5.4 — Ejercicio: rompe la media -->
-      <section class="slide" data-title="Ejercicio · rompe la media">
+      <!-- 5.4 — En VS Code: que liste los casos, escriba las pruebas y las ejecute -->
+      <section class="slide" data-title="En VS Code · rompe la media">
         <div class="slide-inner two-col">
           <div>
-            <span class="kicker lx" lang="en">05 · Your turn</span
-            ><span class="kicker lx" lang="es">05 · Te toca</span>
+            <span class="kicker lx" lang="en">05 · In VS Code</span
+            ><span class="kicker lx" lang="es">05 · En VS Code</span>
             <h2 class="h2 lx" lang="en">Break the <em>average</em>.</h2>
             <h2 class="h2 lx" lang="es">Rompe la <em>media</em>.</h2>
-            <div class="code-block lx" lang="en">def average(nums):
-    return sum(nums) / len(nums)
+            <div class="code-block lx" lang="en">def average(grades):
+    return sum(grades) / len(grades)
 
-print(average([4, 6]))   <span class="cm"># → 5.0</span>
-print(average([]))       <span class="cm"># → ?</span></div>
-            <div class="code-block lx" lang="es">def media(nums):
-    return sum(nums) / len(nums)
+print(average([4, 6]))   <span class="cm"># → 5.0</span></div>
+            <div class="code-block lx" lang="es">def media(notas):
+    return sum(notas) / len(notas)
 
-print(media([4, 6]))     <span class="cm"># → 5.0</span>
-print(media([]))         <span class="cm"># → ?</span></div>
-            <span class="timer-chip lx" lang="en">⏱ 5 minutes</span>
-            <span class="timer-chip lx" lang="es">⏱ 5 minutos</span>
-          </div>
-          <div>
-            <div class="prompt-box prompt-good prompt-mini">
-              <div class="prompt-head">
-                <span class="prompt-dot prompt-dot-good"></span
-                ><span class="prompt-label lx" lang="en">Starter prompt</span
-                ><span class="prompt-label lx" lang="es"
-                  >Prompt de partida</span
-                >
-              </div>
-              <p class="prompt-text-mono lx" lang="en">
-                Don't tell me if it's right. First list the inputs where this
-                could break, then run it on an empty list and show the output.
-              </p>
-              <p class="prompt-text-mono lx" lang="es">
-                No me digas si está bien. Primero lista las entradas en las que
-                podría fallar, luego ejecútalo con una lista vacía y enséñame la
-                salida.
-              </p>
-            </div>
+print(media([4, 6]))     <span class="cm"># → 5.0</span></div>
             <ol class="ex-steps">
               <li class="lx" lang="en">
-                Predict it yourself: what happens when the list is empty?
+                Open <code>5_verify_average.py</code> (or the R one). The spec
+                says the mark sheet has "NS" (NA in R) for no-shows.
               </li>
               <li class="lx" lang="es">
-                Predícelo tú: ¿qué pasa cuando la lista está vacía?
+                Abre <code>5_verifica_media.py</code> (o el de R). La spec dice
+                que el acta trae «NP» (NA en R) para quien no se presentó.
               </li>
               <li class="lx" lang="en">
-                Run both lines in Colab. Did the output match your prediction?
+                Predict it yourself first: which inputs break it?
               </li>
               <li class="lx" lang="es">
-                Ejecuta las dos líneas en Colab. ¿La salida coincidió con tu
-                predicción?
+                Predícelo tú primero: ¿qué entradas la rompen?
               </li>
               <li class="lx" lang="en">
-                Ask for a one-line guard, apply ONLY that, and re-run both
-                cases.
+                Send the prompt and allow the run: see every case fail.
               </li>
               <li class="lx" lang="es">
-                Pide una guarda de una línea, aplica SOLO esa y re-ejecuta los
-                dos casos.
+                Envía el prompt y permite la ejecución: mira fallar cada caso.
+              </li>
+              <li class="lx" lang="en">
+                The spec doesn't say what to do with no-shows: decide, ask for
+                the smallest fix and run the tests again.
+              </li>
+              <li class="lx" lang="es">
+                La spec no dice qué hacer con quien no se presentó: decídelo, pide
+                el arreglo más pequeño y vuelve a pasar las pruebas.
               </li>
             </ol>
+            <span class="timer-chip lx" lang="en">⏱ 10 minutes</span>
+            <span class="timer-chip lx" lang="es">⏱ 10 minutos</span>
+          </div>
+          <div>
+            <div class="mini-ex mini-ex-prompt">
+              <div class="mini-ex-head mini-ex-head-stack">
+                <span class="mini-ex-label lx" lang="en">Real prompt</span
+                ><span class="mini-ex-label lx" lang="es">Prompt real</span>
+                <span class="mini-ex-ctx lx" lang="en"
+                  >python/5_verify_average.py · r/5_verify_average.R · spec in the comment</span
+                ><span class="mini-ex-ctx lx" lang="es"
+                  >python/5_verifica_media.py · r/5_verifica_media.R · spec en el comentario</span
+                >
+                <a
+                  class="dl-btn lx"
+                  lang="en"
+                  href="./materiales/sesion4/claude-vscode-workshop.en.zip"
+                  download
+                  aria-label="Download the workshop project (.zip)"
+                  >↓ .zip</a
+                ><a
+                  class="dl-btn lx"
+                  lang="es"
+                  href="./materiales/sesion4/taller-claude-vscode.es.zip"
+                  download
+                  aria-label="Descargar el proyecto del taller (.zip)"
+                  >↓ .zip</a
+                ><button class="copy-btn" type="button" aria-live="polite">
+                  <span class="copy-btn-idle"
+                    ><span class="lx" lang="en">Copy</span
+                    ><span class="lx" lang="es">Copiar</span></span
+                  ><span class="copy-btn-done"
+                    ><span class="lx" lang="en">Copied</span
+                    ><span class="lx" lang="es">Copiado</span></span
+                  >
+                </button>
+              </div>
+              <p class="mini-ex-text lx" lang="en">
+                Don't tell me whether it's right. List the inputs that could
+                break this function, keeping in mind the spec in the comment.
+                Add those tests at the end of the file, run it and show me the
+                output. Don't fix anything yet.
+              </p>
+              <p class="mini-ex-text lx" lang="es">
+                No me digas si está bien. Lista las entradas con las que esta
+                función puede fallar, teniendo en cuenta la spec del comentario.
+                Añade esas pruebas al final del archivo, ejecútalo y enséñame la
+                salida. No arregles nada todavía.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -2326,9 +2573,10 @@ print(media([]))         <span class="cm"># → ?</span></div>
                 <span class="close-cta-arrow">→</span></span
               >
               <span class="close-cta-note lx" lang="en"
-                >Warm-up drills · a guided Colab project · a prompt arena</span
+                >Warm-up drills · a guided project in VS Code · a prompt
+                arena</span
               ><span class="close-cta-note lx" lang="es"
-                >Calentamiento · un proyecto guiado en Colab · una arena de
+                >Calentamiento · un proyecto guiado en VS Code · una arena de
                 prompts</span
               >
             </a>

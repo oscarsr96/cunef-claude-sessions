@@ -831,14 +831,14 @@
           },
           options: [
             { en: "Predicting likely code from patterns it learned in training", es: "Predice código probable a partir de patrones que aprendió" },
-            { en: "Running and testing your program to be sure", es: "Ejecuta y prueba tu programa para asegurarse" },
+            { en: "Running and testing each line before writing it", es: "Ejecuta y prueba cada línea antes de escribirla" },
             { en: "Looking it up in a database of correct programs", es: "Lo busca en una base de datos de programas correctos" },
             { en: "Proving the code is mathematically correct", es: "Demuestra que el código es matemáticamente correcto" },
           ],
           correct: 0,
           explain: {
-            en: "It predicts likely code from training patterns; it doesn't run or test your program. Confident does not mean correct.",
-            es: "Predice código probable a partir de su entrenamiento; no ejecuta ni prueba tu programa. Que suene seguro no significa que acierte.",
+            en: "It predicts likely code from training patterns. In VS Code it can run the program afterwards if you let it, but writing is predicting, not testing. Confident does not mean correct.",
+            es: "Predice código probable a partir de su entrenamiento. En VS Code puede ejecutarlo después si le dejas, pero escribir es predecir, no probar. Que suene seguro no significa que acierte.",
           },
         },
         {
@@ -867,15 +867,15 @@
           },
           hint: { en: "Select all that apply.", es: "Marca todas las que apliquen." },
           options: [
-            { en: "Using Claude as a coding assistant, in the browser", es: "Usar Claude como ayudante de programación, en el navegador" },
-            { en: "Running Python in Google Colab, with nothing to install", es: "Ejecutar Python en Google Colab, sin instalar nada" },
+            { en: "Using Claude as a coding tutor inside VS Code", es: "Usar Claude como tutor de programación dentro de VS Code" },
+            { en: "Working in Manual mode, approving every change Claude proposes", es: "Trabajar en modo Manual, aprobando cada cambio que propone Claude" },
             { en: "Building a 3,000-line app with a fleet of autonomous agents", es: "Construir una app de 3000 líneas con un ejército de agentes autónomos" },
             { en: "Reading and understanding the code you accept", es: "Leer y entender el código que aceptas" },
           ],
           correct: [0, 1, 3],
           explain: {
-            en: "This session is a method, with Claude as a tutor in Colab. No Claude Code, no autonomous agents, no 3,000-line product.",
-            es: "Esta sesión es un método, con Claude como tutor en Colab. Nada de Claude Code, ni agentes autónomos, ni un producto de 3000 líneas.",
+            en: "This session is a method, with Claude as a tutor in VS Code and in Manual mode: you read and approve every change. No autonomous agents, no 3,000-line product.",
+            es: "Esta sesión es un método, con Claude como tutor en VS Code y en modo Manual: lees y apruebas cada cambio. Nada de agentes autónomos ni de un producto de 3000 líneas.",
           },
         },
         {
@@ -979,15 +979,15 @@
             es: "Claude es bueno en unas tareas de código y flojo en otras. ¿En cuál es fiable?",
           },
           options: [
-            { en: "Knowing your exact setup and which files you have", es: "Conocer tu configuración exacta y qué archivos tienes" },
+            { en: "Knowing your exact setup without checking it", es: "Conocer tu configuración exacta sin comprobarla" },
             { en: "Explaining unfamiliar code and suggesting an approach", es: "Explicar código ajeno y sugerir un enfoque" },
             { en: "Guaranteeing the code it writes is correct", es: "Garantizar que el código que escribe es correcto" },
             { en: "Telling you, on its own, when it has got something wrong", es: "Avisarte, por su cuenta, cuando se ha equivocado" },
           ],
           correct: 1,
           explain: {
-            en: "Claude is strong at explaining code and suggesting approaches; it can't know your exact setup, guarantee correctness, or flag its own mistakes. That's why you read and verify.",
-            es: "Claude es bueno explicando código y sugiriendo enfoques; no conoce tu configuración exacta, ni garantiza que acierta, ni avisa de sus propios fallos. Por eso lees y verificas.",
+            en: "Claude is strong at explaining code and suggesting approaches; it can't know your exact setup without checking it, guarantee correctness, or flag its own mistakes. That's why you read and verify.",
+            es: "Claude es bueno explicando código y sugiriendo enfoques; no conoce tu configuración exacta sin comprobarla, ni garantiza que acierta, ni avisa de sus propios fallos. Por eso lees y verificas.",
           },
         },
         {
