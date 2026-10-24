@@ -319,14 +319,14 @@
               Qué <em>es</em> esta sesión, y qué no.
             </h2>
             <p class="lead lx" lang="en">
-              Two hours to learn a method, not to ship a product. You'll write
-              small programs you fully understand, with Claude as a tutor at your
-              side.
+              Two hours to learn a method, not to ship a product. You'll build a
+              small quiz for your subject from your own notes, with Claude as a
+              tutor at your side.
             </p>
             <p class="lead lx" lang="es">
               Dos horas para aprender un método, no para lanzar un producto.
-              Escribirás programas pequeños que entiendes del todo, con Claude
-              como tutor a tu lado.
+              Construirás un quiz pequeño de tu asignatura a partir de tus
+              apuntes, con Claude como tutor a tu lado.
             </p>
           </div>
           <div class="vs-grid">
@@ -346,9 +346,9 @@
                 <li class="lx" lang="es">
                   Escribir programas pequeños que lees línea a línea.
                 </li>
-                <li class="lx" lang="en">Run Python and R on your own computer.</li>
+                <li class="lx" lang="en">Test each step in your browser, on your own computer.</li>
                 <li class="lx" lang="es">
-                  Ejecutar Python y R en tu propio ordenador.
+                  Probar cada paso en tu navegador, en tu ordenador.
                 </li>
                 <li class="lx" lang="en">
                   Keep a method: ask, read, build, debug, verify.
@@ -421,7 +421,8 @@
           <ol class="agenda">
             <li>
               <span class="agenda-num">00</span>
-              <span class="agenda-time">SET UP</span>
+              <span class="agenda-time lx" lang="en">SET UP</span
+              ><span class="agenda-time lx" lang="es">PREPARA</span>
               <div>
                 <span class="agenda-title lx" lang="en"
                   >Your workshop in VS Code</span
@@ -439,7 +440,8 @@
             </li>
             <li>
               <span class="agenda-num">01</span>
-              <span class="agenda-time">ASK</span>
+              <span class="agenda-time lx" lang="en">ASK</span
+              ><span class="agenda-time lx" lang="es">PIDE</span>
               <div>
                 <span class="agenda-title lx" lang="en"
                   >Coding with an AI tutor</span
@@ -456,7 +458,8 @@
             </li>
             <li>
               <span class="agenda-num">02</span>
-              <span class="agenda-time">READ</span>
+              <span class="agenda-time lx" lang="en">READ</span
+              ><span class="agenda-time lx" lang="es">LEER</span>
               <div>
                 <span class="agenda-title lx" lang="en"
                   >Reading &amp; understanding code</span
@@ -472,7 +475,8 @@
             </li>
             <li>
               <span class="agenda-num">03</span>
-              <span class="agenda-time">BUILD</span>
+              <span class="agenda-time lx" lang="en">BUILD</span
+              ><span class="agenda-time lx" lang="es">CONSTRUYE</span>
               <div>
                 <span class="agenda-title lx" lang="en"
                   >From idea to first program</span
@@ -488,7 +492,8 @@
             </li>
             <li>
               <span class="agenda-num">04</span>
-              <span class="agenda-time">DEBUG</span>
+              <span class="agenda-time lx" lang="en">DEBUG</span
+              ><span class="agenda-time lx" lang="es">DEPURA</span>
               <div>
                 <span class="agenda-title lx" lang="en">Debugging with AI</span
                 ><span class="agenda-title lx" lang="es">Depurar con IA</span>
@@ -501,7 +506,8 @@
             </li>
             <li>
               <span class="agenda-num">05</span>
-              <span class="agenda-time">VERIFY</span>
+              <span class="agenda-time lx" lang="en">VERIFY</span
+              ><span class="agenda-time lx" lang="es">VERIFICA</span>
               <div>
                 <span class="agenda-title lx" lang="en"
                   >Verify what you accept</span
@@ -608,24 +614,29 @@
             <h2 class="h2 lx" lang="es">Dónde corre el código: <em>VS Code</em>.</h2>
             <p class="lead lx" lang="en">
               A free code editor with Claude beside your code. Claude sees the
-              file you have open, shows each change as a diff and, in Manual
-              mode, asks before editing a file or running a program.
+              file you have open, shows each change as a diff (before and after,
+              side by side) and, in Manual mode, asks before editing a file or
+              running a program.
             </p>
             <p class="lead lx" lang="es">
               Un editor de código gratuito con Claude al lado de tu código.
               Claude ve el archivo que tienes abierto, te enseña cada cambio en
-              un diff y, en modo Manual, te pide permiso antes de editar un
-              archivo o ejecutar un programa.
+              un diff (el antes y el después, lado a lado) y, en modo Manual, te
+              pide permiso antes de editar un archivo o ejecutar un programa.
             </p>
           </div>
           <div>
             <ul class="tips">
               <li class="lx" lang="en">
                 Open the workshop folder (File &gt; Open Folder) and trust it.
+                Its <code>CLAUDE.md</code> holds the instructions Claude keeps
+                in mind every time: its tutor role and your rules.
               </li>
               <li class="lx" lang="es">
                 Abre la carpeta del taller (Archivo &gt; Abrir carpeta, o File
-                &gt; Open Folder) y confía en ella.
+                &gt; Open Folder) y confía en ella. Su <code>CLAUDE.md</code>
+                guarda las instrucciones que Claude tiene presentes siempre: su
+                papel de tutor y tus reglas.
               </li>
               <li class="lx" lang="en">
                 With a file open, click the <strong>spark</strong> at the top
@@ -956,10 +967,10 @@ print(saluda("Ana"))          <span class="cm"># → [1] "Hola Ana"</span></div>
                 ><span class="prompt-label lx" lang="es">Evita</span>
               </div>
               <p class="prompt-text-mono lx" lang="en">
-                Write the code to reverse a linked list.
+                Write the code that marks my quiz answers.
               </p>
               <p class="prompt-text-mono lx" lang="es">
-                Escribe el código para invertir una lista enlazada.
+                Escribe el código que corrige las respuestas de mi quiz.
               </p>
             </div>
             <div class="prompt-box prompt-good prompt-mini">
@@ -969,17 +980,18 @@ print(saluda("Ana"))          <span class="cm"># → [1] "Hola Ana"</span></div>
                 ><span class="prompt-label lx" lang="es">Mejor</span>
               </div>
               <p class="prompt-text-mono lx" lang="en">
-                I'm learning linked lists.
+                I'm learning to code.
                 <em>Don't write the full solution yet</em
-                ><span class="kbadge">BOUNDARY</span>. Explain the approach to
-                reverse one in 3 steps, then <em>let me try</em
-                ><span class="kbadge">PRACTICE</span>.
+                ><span class="kbadge">BOUNDARY</span>. Explain in 3 steps how to
+                check whether the chosen answer in a quiz is correct, then
+                <em>let me try</em><span class="kbadge">PRACTICE</span>.
               </p>
               <p class="prompt-text-mono lx" lang="es">
-                Estoy aprendiendo listas enlazadas.
+                Estoy aprendiendo a programar.
                 <em>No escribas la solución completa todavía</em
-                ><span class="kbadge">LÍMITE</span>. Explícame el enfoque para
-                invertir una en 3 pasos y luego <em>déjame intentarlo</em
+                ><span class="kbadge">LÍMITE</span>. Explícame en 3 pasos cómo
+                comprobar si la respuesta elegida en un quiz es la correcta y
+                luego <em>déjame intentarlo</em
                 ><span class="kbadge">PRÁCTICA</span>.
               </p>
             </div>
@@ -1525,18 +1537,19 @@ print(len(notas) - len(aprobados))    <span class="cm"># línea B</span></pre
       <section class="slide" data-title="Una idea vaga no es un plan">
         <div class="slide-inner">
           <span class="kicker lx" lang="en">03 · Spec first</span
-          ><span class="kicker lx" lang="es">03 · Primero la spec</span>
+          ><span class="kicker lx" lang="es">03 · Primero, qué debe hacer</span>
           <h2 class="h2 lx" lang="en">A vague idea is <em>not</em> a plan.</h2>
           <h2 class="h2 lx" lang="es">Una idea vaga <em>no</em> es un plan.</h2>
           <p class="lead lx" lang="en">
             Before asking for code, decide what goes in, what comes out, and the
-            edge cases. A small, concrete spec is something you can check the
-            code against.
+            edge cases (the odd ones: empty, zero, huge). A small, concrete spec
+            (a short description of what the program must do) is something you
+            can check the code against.
           </p>
           <p class="lead lx" lang="es">
             Antes de pedir código, decide qué entra, qué sale y los casos
-            límite. Una spec pequeña y concreta es algo contra lo que puedes
-            comprobar el código.
+            límite (los raros: el vacío, el cero, el enorme). Una especificación
+            pequeña y concreta es algo contra lo que puedes comprobar el código.
           </p>
           <ul class="tips">
             <li class="lx" lang="en">
@@ -1551,7 +1564,7 @@ print(len(notas) - len(aprobados))    <span class="cm"># línea B</span></pre
               A spec doesn't have to be long, it has to be <em>checkable</em>.
             </li>
             <li class="lx" lang="es">
-              Una spec no tiene que ser larga, tiene que ser
+              Una especificación no tiene que ser larga, tiene que ser
               <em>comprobable</em>.
             </li>
           </ul>
@@ -1803,8 +1816,8 @@ class App:
             <div class="recipe-step">
               <span class="recipe-letter">P</span>
               <div>
-                <h3>Precisa la spec</h3>
-                <p>Convierte la idea vaga en una spec pequeña y comprobable.</p>
+                <h3>Precisa qué debe hacer</h3>
+                <p>Convierte la idea vaga en una especificación pequeña y comprobable.</p>
               </div>
             </div>
             <div class="recipe-step">
@@ -2219,7 +2232,16 @@ class App:
             </li>
             <li class="lx" lang="en">Check it against your spec, not your gut.</li>
             <li class="lx" lang="es">
-              Compruébalo contra tu spec, no contra tu intuición.
+              Compruébalo contra tu especificación, no contra tu intuición.
+            </li>
+            <li class="lx" lang="en">
+              If it's content, ask for the exact sentence and page in the
+              source. If it says something isn't there, make it search the whole
+              document.
+            </li>
+            <li class="lx" lang="es">
+              Si es contenido, pide la frase exacta y la página de la fuente. Si
+              dice que algo no está, que lo busque en todo el documento.
             </li>
           </ul>
         </div>
