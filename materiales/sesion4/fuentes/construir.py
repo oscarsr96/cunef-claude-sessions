@@ -4,17 +4,25 @@
 - Ejecuta cada archivo con Python y R y comprueba la salida que citan el LÉEME
   y el deck: los fallos sembrados se reproducen y el arreglo de una línea los
   quita. Si una salida cambia, el script falla antes de publicar nada.
+- «Construye tu quiz» (ES y EN): carpeta de partida con apuntes/ vacía y logo.
+- «Paso a paso»: la demo ya hecha de los 5 hitos (ES y EN), montada por
+  paso_a_paso.py en paso-a-paso/ y quiz-paso-a-paso.zip. Valida el banco al
+  acabar los hitos 1 y 5 (4 apartados × 2/2/1, correcta entera 0-3).
 - Sin em dash en ningún fichero. Finales de línea LF. ZIP deterministas.
 Uso (desde la raíz del repo): PYTHONIOENCODING=utf-8 python materiales/sesion4/fuentes/construir.py
+Necesita Python con el paquete mistune, R y node.
 """
 import glob
 import io
+import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import zipfile
+
+sys.dont_write_bytecode = True  # sin __pycache__ al importar paso_a_paso
 
 FUENTES = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.dirname(FUENTES)
@@ -24,6 +32,18 @@ PROYECTOS = [
     # (zip publicado, carpeta raíz, fuentes)
     ("taller-claude-vscode.es.zip", "taller-claude-vscode", "taller.es"),
     ("claude-vscode-workshop.en.zip", "claude-vscode-workshop", "taller.en"),
+]
+
+LOGO = os.path.join(SALIDA, "..", "..", "assets", "cunef-logo.png")
+QUIZ = [
+    dict(lang="es", zip="construye-tu-quiz.es.zip", raiz="construye-tu-quiz", fuentes="quiz.es", leeme="LEEME.md",
+         apuntes="apuntes", marca="marca", banco="preguntas.js", var="PREGUNTAS",
+         tema="tema", dif="dificultad", opciones="opciones", buena="correcta", fuente="fuente",
+         difs=("fácil", "media", "difícil")),
+    dict(lang="en", zip="build-your-quiz.en.zip", raiz="build-your-quiz", fuentes="quiz.en", leeme="README.md",
+         apuntes="notes", marca="brand", banco="questions.js", var="QUESTIONS",
+         tema="topic", dif="difficulty", opciones="options", buena="correct", fuente="source",
+         difs=("easy", "medium", "hard")),
 ]
 
 PRIMO = """
@@ -135,7 +155,7 @@ def comprobar(carpeta):
 def sin_em_dash():
     malos = [os.path.relpath(os.path.join(r, f), SALIDA)
              for r, _, fs in os.walk(FUENTES) for f in fs
-             if f.endswith((".md", ".py", ".R")) and chr(0x2014) in leer(os.path.join(r, f)).decode("utf-8")]
+             if f.endswith((".md", ".py", ".R", ".js", ".html")) and chr(0x2014) in leer(os.path.join(r, f)).decode("utf-8")]
     assert not malos, f"em dash en: {malos}"
     print("em dash: 0")
 
@@ -146,7 +166,8 @@ def zip_determinista(entradas):
         for ruta, datos in sorted(entradas):
             info = zipfile.ZipInfo(ruta, FECHA)
             info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
+            # Una ruta acabada en / es una carpeta vacía (la de los apuntes).
+            info.external_attr = (0o40755 << 16) | 0x10 if ruta.endswith("/") else 0o644 << 16
             z.writestr(info, datos)
     return buf.getvalue()
 
@@ -166,9 +187,87 @@ def construir(destino, raiz, carpeta):
     print(f"{destino}: {len(nombres)} ficheros")
 
 
+def banco(q, ruta):
+    codigo = f"eval(require('fs').readFileSync({ruta!r}, 'utf8') + ';console.log(JSON.stringify({q['var']}))')"
+    r = subprocess.run(["node", "-e", codigo], capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, f"{ruta}: no se puede leer el banco\n{r.stderr}"
+    return json.loads(r.stdout)
+
+
+def comprobar_banco(q, preguntas, nombre):
+    temas = sorted({p[q["tema"]] for p in preguntas})
+    assert len(preguntas) == 20 and len(temas) == 4, f"{nombre}: {len(preguntas)} preguntas en {len(temas)} apartados"
+    for t in temas:
+        reparto = [sum(1 for p in preguntas if p[q["tema"]] == t and p[q["dif"]] == d) for d in q["difs"]]
+        assert reparto == [2, 2, 1], f"{nombre}: {t} tiene {reparto}"
+    for p in preguntas:
+        assert type(p[q["buena"]]) is int and 0 <= p[q["buena"]] <= 3, f"{nombre}: correcta {p[q['buena']]!r}"
+        assert len(p[q["opciones"]]) == 4 and len(set(p[q["opciones"]])) == 4 and p[q["fuente"]].strip(), f"{nombre}: {p}"
+    posiciones = [sum(1 for p in preguntas if p[q["buena"]] == i) for i in range(4)]
+    assert min(posiciones) >= 3, f"{nombre}: la correcta no se reparte {posiciones}"
+
+
+def construir_quiz(q):
+    raiz, base = q["raiz"], os.path.join(FUENTES, q["fuentes"])
+    with open(LOGO, "rb") as f:
+        logo = f.read()
+    entradas = [(f"{raiz}/CLAUDE.md", leer(os.path.join(base, "CLAUDE.md"))), (f"{raiz}/{q['marca']}/cunef-logo.png", logo),
+                (f"{raiz}/{q['leeme']}", leer(os.path.join(base, q["leeme"]))), (f"{raiz}/{q['apuntes']}/", b"")]
+    datos = zip_determinista(entradas)
+    nombres = zipfile.ZipFile(io.BytesIO(datos)).namelist()
+    assert all(n.startswith(f"{raiz}/") for n in nombres) and f"{raiz}/{q['apuntes']}/" in nombres, nombres
+    with open(os.path.join(SALIDA, q["zip"]), "wb") as f:
+        f.write(datos)
+    print(f"{q['zip']}: {len(nombres)} entradas")
+
+
+def construir_paso_a_paso():
+    """La demo ya hecha (ES y EN): carpeta paso-a-paso/ que se abre sin internet y su ZIP."""
+    import paso_a_paso
+    with open(LOGO, "rb") as f:
+        logo = f.read()
+    pagina, pasos = paso_a_paso.pagina(FUENTES)
+    assert chr(0x2014) not in pagina, "em dash en la página paso a paso"
+    entradas = [("index.html", pagina.encode("utf-8")), ("logo/cunef-logo.png", logo)]
+    for q in QUIZ:
+        lang = q["lang"]
+        ultimos = paso_a_paso.ultimo_de_cada_hito(pasos[lang])
+        for p in pasos[lang]:
+            for f, texto in p["ficheros"].items():
+                entradas.append((f"{lang}/{p['n']}/{f}", texto.encode("utf-8")))
+            if "index.html" in p["ficheros"]:
+                entradas.append((f"{lang}/{p['n']}/{q['marca']}/cunef-logo.png", logo))
+        # El banco al acabar los hitos 1 y 5 cumple CLAUDE.md; el del hito 4 lleva la de prueba arreglada.
+        with tempfile.TemporaryDirectory() as tmp:
+            def banco_del_paso(n):
+                ruta = os.path.join(tmp, f"{n}.js")
+                with open(ruta, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(next(p for p in pasos[lang] if p["n"] == n)["ficheros"][q["banco"]])
+                return banco(q, ruta)
+            for h in (1, 5):
+                comprobar_banco(q, banco_del_paso(ultimos[h]), f"{lang} paso {ultimos[h]} (fin del hito {h})")
+            con_prueba = banco_del_paso(ultimos[4])
+            assert len(con_prueba) == 21 and con_prueba[-1][q["buena"]] == 2, f"{lang}: hito 4 sin la de prueba arreglada"
+        print(f"  paso a paso {lang}: {len(pasos[lang])} pasos, fin de hito en {ultimos}")
+    destino = os.path.join(SALIDA, "paso-a-paso")
+    shutil.rmtree(destino, ignore_errors=True)
+    for ruta, datos in entradas:
+        completa = os.path.join(destino, *ruta.split("/"))
+        os.makedirs(os.path.dirname(completa), exist_ok=True)
+        with open(completa, "wb") as f:
+            f.write(datos)
+    datos = zip_determinista([(f"quiz-paso-a-paso/{r}", d) for r, d in entradas])
+    with open(os.path.join(SALIDA, "quiz-paso-a-paso.zip"), "wb") as f:
+        f.write(datos)
+    print(f"paso-a-paso/ y quiz-paso-a-paso.zip: {len(entradas)} ficheros")
+
+
 if __name__ == "__main__":
     sin_em_dash()
     for _, _, carpeta in PROYECTOS:
         comprobar(carpeta)
     for proyecto in PROYECTOS:
         construir(*proyecto)
+    for q in QUIZ:
+        construir_quiz(q)
+    construir_paso_a_paso()

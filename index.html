@@ -322,6 +322,31 @@
         color: var(--ink-mute);
         margin: 0 0 18px;
       }
+      .guide-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 0 22px;
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--accent-deep);
+        text-decoration: none;
+        padding: 8px 16px;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        background: rgba(255, 87, 0, 0.04);
+        transition:
+          color 0.2s ease,
+          background 0.2s ease;
+      }
+      .guide-link:hover {
+        background: #fff;
+        color: var(--accent);
+      }
       .level-title em {
         font-style: italic;
         color: var(--accent);
@@ -1413,6 +1438,13 @@
           >Profesores: Javier Sánchez Rueda y Óscar Sánchez Rueda</span
         >
       </p>
+      <a class="guide-link" href="./coding-quiz.html"
+        ><span class="lx" lang="en"
+          >Session guide: build your quiz from your notes</span
+        ><span class="lx" lang="es"
+          >Guía de la sesión: construye tu quiz con tus apuntes</span
+        ><span aria-hidden="true">→</span></a
+      >
 
       <div class="picker picker-three">
         <!-- LA TEORÍA -->

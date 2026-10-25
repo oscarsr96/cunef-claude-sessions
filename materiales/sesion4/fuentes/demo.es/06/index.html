@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz de repaso · CUNEF Universidad</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      color: #000;
+      background: #fff;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .pagina {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .cabecera {
+      padding: 8px 0 16px;
+      border-bottom: 3px solid #ff5700;
+      margin-bottom: 24px;
+    }
+    .cabecera img {
+      display: block;
+      width: 160px;
+      height: auto;
+    }
+    h1 {
+      color: #1a1f6c;
+      font-size: 1.5rem;
+      margin: 0 0 16px;
+    }
+    .tarjeta {
+      background: #f0ece8;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    #pregunta {
+      font-size: 1.1rem;
+      line-height: 1.4;
+      margin: 0 0 16px;
+    }
+    #opciones button {
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+      text-align: left;
+      color: #fff;
+      background: #1a1f6c;
+      border: 3px solid #1a1f6c;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #opciones button:hover:enabled {
+      border-color: #ff5700;
+    }
+    #opciones button:disabled {
+      cursor: default;
+    }
+    #opciones button.acierto {
+      background: #cfe8d5;
+      border-color: #7fbf8e;
+      color: #000;
+    }
+    #opciones button.fallo {
+      background: #f4cccc;
+      border-color: #d98a8a;
+      color: #000;
+    }
+    #resultado {
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+    #resultado .veredicto {
+      font-weight: bold;
+      color: #1a1f6c;
+    }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <div class="cabecera">
+      <img src="marca/cunef-logo.png" alt="CUNEF Universidad">
+    </div>
+
+    <h1>Quiz de repaso</h1>
+
+    <div class="tarjeta">
+      <p id="pregunta"></p>
+      <div id="opciones"></div>
+      <div id="resultado"></div>
+    </div>
+  </div>
+
+  <script src="preguntas.js"></script>
+  <script>
+    const pregunta = PREGUNTAS[0];
+
+    const textoPregunta = document.getElementById("pregunta");
+    const contenedorOpciones = document.getElementById("opciones");
+    const resultado = document.getElementById("resultado");
+
+    textoPregunta.textContent = pregunta.enunciado;
+
+    pregunta.opciones.forEach(function (texto, posicion) {
+      const boton = document.createElement("button");
+      boton.textContent = texto;
+      boton.addEventListener("click", function () {
+        comprobarRespuesta(posicion);
+      });
+      contenedorOpciones.appendChild(boton);
+    });
+
+    function comprobarRespuesta(elegida) {
+      const botones = contenedorOpciones.querySelectorAll("button");
+      let veredicto = "Incorrecto.";
+
+      botones.forEach(function (boton, posicion) {
+        boton.disabled = true;
+        if (posicion === pregunta.correcta) {
+          boton.classList.add("acierto");
+        }
+      });
+
+      if (elegida === pregunta.correcta) {
+        veredicto = "¡Correcto!";
+      } else {
+        botones[elegida].classList.add("fallo");
+      }
+
+      resultado.innerHTML = "";
+      const linea1 = document.createElement("div");
+      linea1.className = "veredicto";
+      linea1.textContent = veredicto;
+      const linea2 = document.createElement("div");
+      linea2.textContent = pregunta.explicacion;
+      const linea3 = document.createElement("div");
+      linea3.textContent = "Dónde comprobarlo: " + pregunta.fuente;
+      resultado.appendChild(linea1);
+      resultado.appendChild(linea2);
+      resultado.appendChild(linea3);
+    }
+  </script>
+</body>
+</html>

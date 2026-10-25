@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 1 quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #000000;
+      background: #ffffff;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .page {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    header {
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 3px solid #ff5700;
+    }
+    .logo {
+      display: block;
+      width: 160px;
+      height: auto;
+    }
+    .card {
+      background: #f0ece8;
+      padding: 24px;
+      border-radius: 8px;
+    }
+    .topic {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #1a1f6c;
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-size: 22px;
+      color: #1a1f6c;
+    }
+    .option {
+      display: block;
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 12px 16px;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      text-align: left;
+      color: #ffffff;
+      background: #1a1f6c;
+      border: 3px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .option:hover:enabled {
+      border-color: #ff5700;
+    }
+    .option:disabled {
+      cursor: default;
+      color: #000000;
+      background: #ffffff;
+    }
+    .option.right {
+      background: #cfe8d5;
+    }
+    .option.wrong {
+      background: #f5c6cb;
+    }
+    .feedback {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #1a1f6c;
+    }
+    .result {
+      margin: 0 0 8px;
+      font-weight: bold;
+      color: #1a1f6c;
+    }
+    .feedback p {
+      margin: 0 0 8px;
+    }
+    .chooser {
+      margin-bottom: 24px;
+    }
+    .chooser label {
+      display: block;
+      margin: 0 0 4px;
+      font-weight: bold;
+      color: #1a1f6c;
+    }
+    .chooser select {
+      display: block;
+      width: 100%;
+      margin: 0 0 16px;
+      padding: 10px 12px;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      color: #000000;
+      background: #ffffff;
+      border: 2px solid #1a1f6c;
+      border-radius: 6px;
+    }
+    .start,
+    .next {
+      padding: 12px 24px;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      color: #ffffff;
+      background: #1a1f6c;
+      border: 3px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .start:hover,
+    .next:hover {
+      border-color: #ff5700;
+    }
+    .next {
+      margin-top: 16px;
+    }
+    .progress {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #1a1f6c;
+    }
+    .count {
+      margin: 16px 0 0;
+      font-weight: bold;
+      color: #1a1f6c;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <img class="logo" src="brand/cunef-logo.png" alt="CUNEF Universidad">
+    </header>
+
+    <section class="card chooser" id="chooser">
+      <label for="section">Section</label>
+      <select id="section"></select>
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty"></select>
+      <button type="button" class="start" id="start">Start</button>
+      <p class="count" id="count" aria-live="polite"></p>
+    </section>
+
+    <main class="card" id="quiz" hidden>
+      <p class="progress" id="progress"></p>
+      <p class="topic" id="topic"></p>
+      <h1 id="question"></h1>
+      <div id="options"></div>
+      <div class="feedback" id="feedback" hidden aria-live="polite">
+        <p class="result" id="result"></p>
+        <p id="explanation"></p>
+        <p id="source"></p>
+      </div>
+      <button type="button" class="next" id="next" hidden>Next</button>
+    </main>
+
+    <section class="card" id="end" hidden>
+      <p class="result">The round is over.</p>
+    </section>
+  </div>
+
+  <script src="questions.js"></script>
+  <script>
+    let question;
+    let round = [];
+    let currentIndex = 0;
+
+    const topicEl = document.getElementById("topic");
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const feedbackEl = document.getElementById("feedback");
+    const resultEl = document.getElementById("result");
+    const explanationEl = document.getElementById("explanation");
+    const sourceEl = document.getElementById("source");
+
+    let answered = false;
+
+    function showQuestion() {
+      question = round[currentIndex];
+      answered = false;
+
+      optionsEl.textContent = "";
+      feedbackEl.hidden = true;
+      nextEl.hidden = true;
+
+      progressEl.textContent = "Question " + (currentIndex + 1) + " of " + round.length;
+      topicEl.textContent = question.topic;
+      questionEl.textContent = question.question;
+
+      question.options.forEach(function (optionText, position) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.textContent = optionText;
+        button.addEventListener("click", function () {
+          checkAnswer(position);
+        });
+        optionsEl.appendChild(button);
+      });
+    }
+
+    function checkAnswer(chosen) {
+      if (answered) {
+        return;
+      }
+      answered = true;
+
+      const buttons = optionsEl.querySelectorAll("button");
+      buttons.forEach(function (button, position) {
+        button.disabled = true;
+        if (position === question.correct) {
+          button.classList.add("right");
+        }
+      });
+
+      if (chosen === question.correct) {
+        resultEl.textContent = "Correct!";
+      } else {
+        buttons[chosen].classList.add("wrong");
+        resultEl.textContent = "Incorrect";
+      }
+
+      explanationEl.textContent = question.explanation;
+      sourceEl.textContent = "Check it in the notes: " + question.source;
+      feedbackEl.hidden = false;
+      nextEl.hidden = false;
+    }
+
+    const sectionEl = document.getElementById("section");
+    const difficultyEl = document.getElementById("difficulty");
+    const startEl = document.getElementById("start");
+    const countEl = document.getElementById("count");
+    const chooserEl = document.getElementById("chooser");
+    const quizEl = document.getElementById("quiz");
+    const progressEl = document.getElementById("progress");
+    const nextEl = document.getElementById("next");
+    const endEl = document.getElementById("end");
+
+    function fillList(selectEl, allLabel, values) {
+      const allOption = document.createElement("option");
+      allOption.value = "all";
+      allOption.textContent = allLabel;
+      selectEl.appendChild(allOption);
+
+      values.forEach(function (value) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        selectEl.appendChild(option);
+      });
+    }
+
+    const sections = [];
+    QUESTIONS.forEach(function (item) {
+      if (!sections.includes(item.topic)) {
+        sections.push(item.topic);
+      }
+    });
+
+    fillList(sectionEl, "All sections", sections);
+    fillList(difficultyEl, "All difficulties", ["easy", "medium", "hard"]);
+
+    function findMatching() {
+      return QUESTIONS.filter(function (item) {
+        const sectionFits = sectionEl.value === "all" || item.topic === sectionEl.value;
+        const difficultyFits = difficultyEl.value === "all" || item.difficulty === difficultyEl.value;
+        return sectionFits && difficultyFits;
+      });
+    }
+
+    startEl.addEventListener("click", function () {
+      const matching = findMatching();
+      if (matching.length === 0) {
+        countEl.textContent = "No questions match this choice. Try another one.";
+      } else {
+        round = matching;
+        currentIndex = 0;
+        chooserEl.hidden = true;
+        quizEl.hidden = false;
+        showQuestion();
+      }
+    });
+
+    nextEl.addEventListener("click", function () {
+      currentIndex = currentIndex + 1;
+      if (currentIndex < round.length) {
+        showQuestion();
+      } else {
+        quizEl.hidden = true;
+        endEl.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

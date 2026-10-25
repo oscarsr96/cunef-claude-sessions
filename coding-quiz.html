@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-lang",
+        localStorage.getItem("cunef-lang") || "en",
+      );
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title
+      data-en="CUNEF · Code with AI · Build your quiz"
+      data-es="CUNEF · Programar con IA · Construye tu quiz"
+    >
+      CUNEF · Programar con IA · Construye tu quiz
+    </title>
+    <meta
+      name="description"
+      data-en="Step-by-step guide for session 4: build a quiz for your students from your own notes, with Claude Code in VS Code. Five milestones with prompts to copy, plus the whole demo already done, step by step. CUNEF Universidad."
+      data-es="Guía paso a paso de la sesión 4: construye un quiz para tus alumnos con tus propios apuntes, con Claude Code en VS Code. Cinco hitos con prompts para copiar y la demo entera ya hecha, paso a paso. CUNEF Universidad."
+      content="Guía paso a paso de la sesión 4: construye un quiz para tus alumnos con tus propios apuntes, con Claude Code en VS Code. Cinco hitos con prompts para copiar y la demo entera ya hecha, paso a paso. CUNEF Universidad."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1f6c;
+        --ink-soft: #3b4080;
+        --ink-mute: #7c80a6;
+        --paper: #ffffff;
+        --paper-warm: #f0ebdd;
+        --paper-deep: #101340;
+        --accent: #ff5700;
+        --accent-deep: #c8410f;
+        --gold: #fe961f;
+        --line: #e2ded0;
+        --ok: #0796a3;
+        --serif: "Taviraj", Georgia, serif;
+        --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+        --mono: "JetBrains Mono", Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scrollbar-gutter: stable;
+      }
+
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        background-image:
+          radial-gradient(
+            ellipse at 18% 12%,
+            rgba(26, 31, 108, 0.05) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 85% 88%,
+            rgba(255, 87, 0, 0.045) 0%,
+            transparent 55%
+          );
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- TOPBAR ---------- */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 28px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .bar a.bar-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .bar-logo {
+        height: 26px;
+        width: auto;
+        display: block;
+      }
+      .bar-sep {
+        color: var(--ink-mute);
+        opacity: 0.5;
+      }
+      .bar-context {
+        color: var(--ink-soft);
+      }
+      .bar-spacer {
+        flex: 1;
+      }
+      .bar-back {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        text-decoration: none;
+        padding: 6px 11px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          background 0.2s ease;
+      }
+      .bar-back:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: rgba(255, 87, 0, 0.05);
+      }
+
+      /* ---------- HERO ---------- */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 60px 28px 80px;
+      }
+
+      .kicker {
+        display: inline-block;
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 22px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--accent);
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(38px, 6vw, 76px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin-bottom: 22px;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .intro {
+        font-size: clamp(16px, 1.7vw, 19px);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 60ch;
+        margin-bottom: 12px;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin: 22px 0 56px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-mute);
+        letter-spacing: 0.05em;
+      }
+      .meta-row .sep {
+        color: var(--line);
+      }
+
+      /* ---------- SECTION LABEL ---------- */
+      .ex-band {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 44px 0 4px;
+      }
+      .ex-band:first-of-type {
+        margin-top: 0;
+      }
+      .ex-band-name {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        white-space: nowrap;
+      }
+      .ex-band-rule {
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      /* ---------- CARDS ---------- */
+      .exercises {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .ex {
+        position: relative;
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 28px;
+        padding: 34px 36px;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        background: #fbfaf6;
+        transition:
+          border-color 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+      .ex:hover {
+        border-color: var(--accent);
+        box-shadow: 0 14px 36px rgba(26, 31, 108, 0.08);
+      }
+
+      .ex-num {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 64px;
+        line-height: 0.85;
+        color: var(--accent);
+        letter-spacing: -0.02em;
+      }
+
+      .ex-body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .ex-head {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .ex-title {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(22px, 2.6vw, 30px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .ex-title em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .ex-time {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+        background: rgba(255, 87, 0, 0.08);
+        padding: 4px 10px;
+        border-radius: 3px;
+      }
+      .ex-skill {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--paper);
+        background: var(--ink);
+        padding: 4px 10px;
+        border-radius: 3px;
+      }
+
+      .ex-why {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 64ch;
+      }
+      .ex-why em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .ex-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .ex-step {
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 14.5px;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+      .ex-step-num {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+      .ex-step strong {
+        font-weight: 600;
+      }
+
+      /* ---------- CODE BLOCK ---------- */
+      .ex-code {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        line-height: 1.6;
+        text-align: left;
+        background: var(--paper-deep);
+        color: #e9eaf6;
+        border-radius: 8px;
+        padding: 13px 15px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin: 2px 0 0;
+        overflow-x: auto;
+      }
+      .ex-code .cm {
+        color: #8d92c4;
+      }
+
+      .ex-prompt {
+        margin-top: 6px;
+        padding: 18px 20px;
+        background: rgba(26, 31, 108, 0.04);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 4px 4px 0;
+      }
+      .ex-prompt-label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        margin-bottom: 8px;
+      }
+      .ex-prompt-text {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+      .ex-prompt-text em {
+        font-style: italic;
+        color: var(--accent);
+        background: rgba(255, 87, 0, 0.08);
+        padding: 1px 4px;
+        border-radius: 2px;
+      }
+
+      /* ---------- ANTES DE LA SESIÓN (mismo aspecto que el cierre) ---------- */
+      .prep {
+        margin: -24px 0 48px;
+        padding: 28px 32px;
+        border: 1px dashed var(--accent);
+        border-radius: 10px;
+        background: rgba(255, 87, 0, 0.04);
+      }
+      .prep .ex-steps {
+        margin: 6px 0 16px;
+      }
+      .prep code {
+        font-family: var(--mono);
+        font-size: 0.92em;
+      }
+      .prep-dl {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--accent-deep);
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 8px 16px;
+        text-decoration: none;
+      }
+      .prep-dl:hover,
+      .prep-dl:focus-visible {
+        background: rgba(255, 87, 0, 0.08);
+      }
+
+      /* ---------- CLOSE ---------- */
+      .close {
+        margin-top: 64px;
+        padding: 28px 32px;
+        border: 1px dashed var(--accent);
+        border-radius: 10px;
+        background: rgba(255, 87, 0, 0.04);
+      }
+      .close-eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+        display: block;
+      }
+      .close-text {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 19px;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+
+      footer {
+        text-align: center;
+        padding: 0 28px 32px;
+        font-size: 12px;
+        color: var(--ink-mute);
+        font-family: var(--mono);
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 720px) {
+        .ex {
+          grid-template-columns: 1fr;
+          gap: 14px;
+          padding: 28px 22px;
+        }
+        .ex-num {
+          font-size: 48px;
+        }
+        main {
+          padding: 36px 22px 64px;
+        }
+      }
+
+      /* ---------- i18n: ocultar idioma inactivo ---------- */
+      html[data-lang="en"] .lx[lang="es"] {
+        display: none !important;
+      }
+      html[data-lang="es"] .lx[lang="en"] {
+        display: none !important;
+      }
+
+      /* ---------- Selector de idioma ---------- */
+      .lang-toggle {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1px solid var(--line, #d8d8d8);
+        border-radius: 999px;
+        overflow: hidden;
+        font-family: var(--sans, system-ui, sans-serif);
+      }
+      .lang-toggle button {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-mute, #777);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 5px 12px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .lang-toggle button.is-active {
+        background: var(--accent, #ff5700);
+        color: #fff;
+      }
+      @media print {
+        .lang-toggle {
+          display: none !important;
+        }
+      }
+      @media (pointer: coarse) {
+        .lang-toggle button {
+          padding: 11px 14px;
+          min-height: 44px;
+        }
+      }
+
+      /* ---------- GUÍA DEL QUIZ ---------- */
+      main code {
+        font-family: var(--mono);
+        font-size: 0.9em;
+        font-variant-ligatures: none;
+      }
+      .ex-why,
+      .ex-step,
+      .ex-facts {
+        font-size: 16px;
+      }
+      .prompt-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .prompt-head .ex-prompt-label {
+        margin-bottom: 0;
+      }
+      .ex-prompt-text {
+        font-size: 16px;
+      }
+      .ex-prompt .ex-code {
+        font-size: 14px;
+        font-variant-ligatures: none;
+      }
+      .copy-btn {
+        flex: none;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--accent-deep);
+        background: #fff;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 5px 12px;
+        cursor: pointer;
+      }
+      .copy-btn:hover,
+      .copy-btn:focus-visible {
+        background: rgba(255, 87, 0, 0.08);
+      }
+      .copy-btn .c-done,
+      .copy-btn.is-copied .c-idle {
+        display: none;
+      }
+      .copy-btn.is-copied .c-done {
+        display: inline;
+      }
+      .ex-facts {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 10px 18px;
+        margin-top: 6px;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+      .ex-facts dt {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        padding-top: 4px;
+      }
+      .ex-facts dt.done {
+        color: var(--ok);
+      }
+      .plan-b {
+        margin: -30px 0 48px;
+      }
+      .plan-b a {
+        display: block;
+        padding: 16px 20px;
+        border-radius: 10px;
+        background: var(--ink);
+        color: #fff;
+        text-decoration: none;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .plan-b a:hover,
+      .plan-b a:focus-visible {
+        background: var(--paper-deep);
+      }
+      .prep .prep-dl {
+        margin: 4px 8px 4px 0;
+      }
+      .prep-note {
+        margin-top: 14px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--ink-soft);
+      }
+      .close-text code {
+        font-style: normal;
+      }
+      @media (max-width: 720px) {
+        .ex-facts {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+        .ex-facts dd {
+          margin-bottom: 10px;
+        }
+      }
+      @media (max-width: 520px) {
+        .bar-sep,
+        .bar-context {
+          display: none;
+        }
+      }
+      @media (pointer: coarse) {
+        .copy-btn {
+          padding: 11px 14px;
+          min-height: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <a
+        class="bar-brand"
+        href="./index.html"
+        data-en-title="Back to home"
+        data-es-title="Volver al inicio"
+        title="Volver al inicio"
+      >
+        <img class="bar-logo" src="./assets/cunef-logo.png" alt="CUNEF" />
+        <span class="bar-sep">·</span>
+        <span class="bar-context lx" lang="en">Session 4 · Build your quiz</span
+        ><span class="bar-context lx" lang="es"
+          >Sesión 4 · Construye tu quiz</span
+        >
+      </a>
+      <div class="bar-spacer"></div>
+      <a class="bar-back" href="./index.html"
+        ><span class="lx" lang="en">Back to menu</span
+        ><span class="lx" lang="es">Volver al menú</span></a
+      >
+      <div
+        class="lang-toggle"
+        id="langToggle"
+        role="group"
+        aria-label="Language / Idioma"
+      >
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </header>
+
+    <main>
+      <span class="kicker lx" lang="en">CUNEF Universidad · Code with AI</span
+      ><span class="kicker lx" lang="es"
+        >CUNEF Universidad · Programar con IA</span
+      >
+      <h1 class="lx" lang="en">
+        Build your<br />
+        <em>quiz</em>.
+      </h1>
+      <h1 class="lx" lang="es">
+        Construye tu<br />
+        <em>quiz</em>.
+      </h1>
+      <p class="intro lx" lang="en">
+        In this session you build, with Claude Code in VS Code, a quiz your
+        students can use to revise your subject, made from your own notes. Five
+        milestones, one per move, and each one ends with something that works.
+        If you get stuck or the connection fails, the finished demo is in the step by step.
+      </p>
+      <p class="intro lx" lang="es">
+        En esta sesión construyes, con Claude Code en VS Code, un quiz para que
+        tus alumnos repasen tu asignatura, hecho con tus propios apuntes. Cinco
+        hitos, uno por movimiento, y cada uno acaba con algo que funciona. Si te atascas o falla la conexión, la demo ya hecha está en el paso a paso.
+      </p>
+      <div class="meta-row">
+        <span class="lx" lang="en">5 milestones</span
+        ><span class="lx" lang="es">5 hitos</span>
+        <span class="sep">·</span>
+        <span class="lx" lang="en">20 questions from your notes</span
+        ><span class="lx" lang="es">20 preguntas de tus apuntes</span>
+        <span class="sep">·</span>
+        <span class="lx" lang="en">Claude Code + VS Code</span
+        ><span class="lx" lang="es">Claude Code + VS Code</span>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- ANTES DE EMPEZAR -->
+      <p class="plan-b">
+        <a class="lx" lang="en" href="./materiales/sesion4/paso-a-paso/index.html#en-01"
+          ><strong>Step by step, already done.</strong> Every prompt, what Claude
+          replies and the quiz at each step, ready to show without a
+          connection. →</a
+        ><a class="lx" lang="es" href="./materiales/sesion4/paso-a-paso/index.html#es-01"
+          ><strong>Paso a paso, ya hecho.</strong> Cada prompt, lo que responde
+          Claude y el quiz en cada paso, listo para enseñarlo sin conexión. →</a
+        >
+      </p>
+      <!-- ============================================================ -->
+      <section class="prep" id="preparar">
+        <span class="close-eyebrow lx" lang="en">Before you start</span
+        ><span class="close-eyebrow lx" lang="es">Antes de empezar</span>
+        <div class="ex-steps">
+          <div class="ex-step">
+            <span class="ex-step-num">01</span>
+            <span class="lx" lang="en"
+              >Bring your notes as a <strong>PDF of 10 pages at most</strong>
+              (one section of a unit). Claude Code reads a short PDF whole; a
+              longer one needs a tool (poppler) that Windows doesn't
+              include.</span
+            ><span class="lx" lang="es"
+              >Trae tus apuntes en un <strong>PDF de 10 páginas como
+              máximo</strong> (un apartado de un tema). Claude Code lee entero
+              un PDF corto; uno más largo necesita una herramienta (poppler)
+              que Windows no trae.</span
+            >
+          </div>
+          <div class="ex-step">
+            <span class="ex-step-num">02</span>
+            <span class="lx" lang="en"
+              >Download the starting folder, unzip it (on the Desktop, for
+              example) and copy your PDF into <code>notes/</code>.</span
+            ><span class="lx" lang="es"
+              >Descarga la carpeta de partida, descomprímela (por ejemplo, en el
+              Escritorio) y copia tu PDF en <code>apuntes/</code>.</span
+            >
+          </div>
+          <div class="ex-step">
+            <span class="ex-step-num">03</span>
+            <span class="lx" lang="en"
+              >Open the <code>build-your-quiz</code> folder in VS Code (File &gt;
+              Open Folder): the one with <code>CLAUDE.md</code>,
+              <code>notes/</code> and <code>brand/</code> inside. When it asks
+              whether you trust the authors, say yes. Its
+              <code>CLAUDE.md</code> holds the instructions Claude keeps in mind
+              every time: the bank format, the CUNEF look and its tutor
+              role.</span
+            ><span class="lx" lang="es"
+              >Abre en VS Code la carpeta <code>construye-tu-quiz</code>
+              (Archivo &gt; Abrir carpeta, o File &gt; Open Folder): la que
+              tiene dentro <code>CLAUDE.md</code>, <code>apuntes/</code> y
+              <code>marca/</code>. Cuando pregunte si confías en los autores,
+              responde que sí. Su <code>CLAUDE.md</code> guarda las
+              instrucciones que Claude tiene presentes siempre: el formato del
+              banco, la imagen de CUNEF y su papel de tutor.</span
+            >
+          </div>
+          <div class="ex-step">
+            <span class="ex-step-num">04</span>
+            <span class="lx" lang="en"
+              >Open any file, click the spark at the top right of the editor and
+              sign in with your CUNEF Claude account.</span
+            ><span class="lx" lang="es"
+              >Abre cualquier archivo, pulsa la chispa arriba a la derecha del
+              editor e inicia sesión con tu cuenta de Claude de CUNEF.</span
+            >
+          </div>
+          <div class="ex-step">
+            <span class="ex-step-num">05</span>
+            <span class="lx" lang="en"
+              >In the mode indicator, under the prompt box, choose
+              <strong>Manual</strong>: Claude will ask before editing a file and
+              before most commands.
+              When it asks for permission, never pick an option that says
+              <em>auto mode</em>.</span
+            ><span class="lx" lang="es"
+              >En el indicador de modo, bajo la caja, elige
+              <strong>Manual</strong>: Claude te pedirá permiso antes de editar
+              un archivo y antes de la mayoría de comandos. Cuando lo pida, nunca elijas una opción que diga
+              <em>auto mode</em>.</span
+            >
+          </div>
+        </div>
+        <a
+          class="prep-dl lx"
+          lang="en"
+          href="./materiales/sesion4/build-your-quiz.en.zip"
+          download
+          >↓ Starting folder (.zip)</a
+        ><a
+          class="prep-dl lx"
+          lang="en"
+          href="./materiales/sesion4/quiz-paso-a-paso.zip"
+          download
+          >↓ Step by step (.zip)</a
+        ><a
+          class="prep-dl lx"
+          lang="es"
+          href="./materiales/sesion4/construye-tu-quiz.es.zip"
+          download
+          >↓ Carpeta de partida (.zip)</a
+        ><a
+          class="prep-dl lx"
+          lang="es"
+          href="./materiales/sesion4/quiz-paso-a-paso.zip"
+          download
+          >↓ Paso a paso (.zip)</a
+        >
+        <p class="prep-note lx" lang="en">
+          The starting folder holds <code>CLAUDE.md</code>, <code>notes/</code>
+          (empty, for your PDF) and <code>brand/</code> (the CUNEF logo). The
+          step by step ZIP holds the finished demo, built with sample notes
+          (Relational Databases): one folder per step, such as
+          <code>en/05</code>, with the <code>index.html</code> and
+          <code>questions.js</code> of that step. Unzip it outside the starting
+          folder: Claude reads everything in the folder you open.
+        </p>
+        <p class="prep-note lx" lang="es">
+          La carpeta de partida trae <code>CLAUDE.md</code>,
+          <code>apuntes/</code> (vacía, para tu PDF) y <code>marca/</code> (el
+          logo de CUNEF). El ZIP del paso a paso trae la demo ya hecha, con unos
+          apuntes de ejemplo (Bases de Datos Relacionales): una carpeta por
+          paso, como <code>es/05</code>, con el <code>index.html</code> y el
+          <code>preguntas.js</code> de ese paso. Descomprímelo fuera de la
+          carpeta de partida: Claude lee todo lo que hay en la carpeta que
+          abres.
+        </p>
+      </section>
+
+      <div class="ex-band">
+        <span class="ex-band-name lx" lang="en">The five milestones</span
+        ><span class="ex-band-name lx" lang="es">Los cinco hitos</span>
+        <span class="ex-band-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="exercises">
+        <!-- ======================= HITO 1 · PIDE ======================= -->
+        <article class="ex" id="hito-1">
+          <div class="ex-num">01</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">Ask for your <em>bank</em>.</h2>
+              <h2 class="ex-title lx" lang="es">Pide tu <em>banco</em>.</h2>
+              <span class="ex-skill lx" lang="en">ASK</span
+              ><span class="ex-skill lx" lang="es">PIDE</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Claude explains the bank format, lets you write the first question
+              yourself and generates the rest from your notes. You understand
+              what is inside before there is any code.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Claude te explica el formato del banco, te deja escribir a ti la
+              primera pregunta y genera el resto desde tus apuntes. Entiendes lo
+              que hay dentro antes de que haya código.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Switch on the <strong>Learning</strong> style: type
+                  <code>/</code> in the prompt box, choose
+                  <strong>Output styles</strong> and then Learning. With it,
+                  Claude leaves gaps marked <code>TODO(human)</code> for you to
+                  fill in.</span
+                ><span class="lx" lang="es"
+                  >Activa el estilo <strong>Learning</strong>: escribe
+                  <code>/</code> en la caja, elige
+                  <strong>Output styles</strong> y luego Learning. Con él,
+                  Claude deja huecos marcados con <code>TODO(human)</code> para
+                  que los escribas tú.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en">Send this prompt:</span
+                ><span class="lx" lang="es">Envía este prompt:</span>
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <div class="prompt-head">
+                <span class="ex-prompt-label lx" lang="en">Prompt</span
+                ><span class="ex-prompt-label lx" lang="es">Prompt</span>
+                <button type="button" class="copy-btn">
+                  <span class="lx" lang="en"><span class="c-idle">Copy</span><span class="c-done">Copied</span></span
+                  ><span class="lx" lang="es"><span class="c-idle">Copiar</span><span class="c-done">Copiado</span></span>
+                </button>
+              </div>
+              <p class="ex-prompt-text lx" lang="en" data-copy="prompt">
+                I want to build a quiz so my students can revise the unit in my
+                notes (the PDF in the notes folder). Before writing anything,
+                explain in a few sentences the bank format that CLAUDE.md asks
+                for and what each field is for. Then let me write the first
+                question myself in questions.js (mark the gap for me) and, once
+                you have reviewed it, complete the bank that CLAUDE.md asks for:
+                20 questions, 5 per section, each with its page.
+              </p>
+              <p class="ex-prompt-text lx" lang="es" data-copy="prompt">
+                Quiero hacer un quiz para que mis alumnos repasen el tema de mis
+                apuntes (el PDF de la carpeta apuntes). Antes de escribir nada,
+                explícame en pocas frases el formato del banco que pide
+                CLAUDE.md y para qué sirve cada campo. Después déjame escribir a
+                mí la primera pregunta en preguntas.js (márcame el hueco) y,
+                cuando la revises, completa el banco que pide CLAUDE.md: 20
+                preguntas, 5 por apartado, cada una con su página.
+              </p>
+            </div>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Write your question in the <code>TODO(human)</code> gap in
+                  <code>questions.js</code>, in the same format, with the correct
+                  answer in third place (<code>correct: 2</code>; you'll see why
+                  in milestone 2), and save.</span
+                ><span class="lx" lang="es"
+                  >Escribe tu pregunta en el hueco <code>TODO(human)</code> de
+                  <code>preguntas.js</code>, con el mismo formato y la correcta en
+                  tercer lugar (<code>correcta: 2</code>; en el hito 2 verás por
+                  qué), y guarda.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en">Then send:</span
+                ><span class="lx" lang="es">Después envía:</span>
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <div class="prompt-head">
+                <span class="ex-prompt-label lx" lang="en">Prompt</span
+                ><span class="ex-prompt-label lx" lang="es">Prompt</span>
+                <button type="button" class="copy-btn">
+                  <span class="lx" lang="en"><span class="c-idle">Copy</span><span class="c-done">Copied</span></span
+                  ><span class="lx" lang="es"><span class="c-idle">Copiar</span><span class="c-done">Copiado</span></span>
+                </button>
+              </div>
+              <p class="ex-prompt-text lx" lang="en" data-copy="prompt">
+                I've written my question in questions.js. Check it against the
+                PDF and then generate the 19 that are missing: 4 sections with 5
+                questions each, as CLAUDE.md asks.
+              </p>
+              <p class="ex-prompt-text lx" lang="es" data-copy="prompt">
+                Ya he escrito mi pregunta en preguntas.js. Revísala contra el PDF
+                y luego genera las 19 que faltan: 4 apartados con 5 preguntas
+                cada uno, como pide CLAUDE.md.
+              </p>
+            </div>
+            <dl class="ex-facts">
+              <dt><span class="lx" lang="en">What should happen</span><span class="lx" lang="es">Qué debería pasar</span></dt>
+              <dd class="lx" lang="en">Claude reads your notes, checks your question without changing it and adds 19 more, each with its page. When it asks for permission to edit the file, accept it.</dd>
+              <dd class="lx" lang="es">Claude lee tus apuntes, revisa tu pregunta sin cambiarla y añade 19 más, cada una con su página. Cuando pida permiso para editar el fichero, acéptalo.</dd>
+              <dt><span class="lx" lang="en">Typical slip</span><span class="lx" lang="es">Fallo típico</span></dt>
+              <dd class="lx" lang="en">Taking its count on trust. Ask it how many questions there are per section and difficulty, and check the file yourself.</dd>
+              <dd class="lx" lang="es">Dar por bueno su recuento. Pregúntale cuántas hay por apartado y dificultad, y compruébalo tú en el fichero.</dd>
+              <dt class="done"><span class="lx" lang="en">Done when</span><span class="lx" lang="es">Hecho cuando</span></dt>
+              <dd class="lx" lang="en"><code>questions.js</code> has 20 questions, 5 per section (2 easy, 2 medium, 1 hard), and your question is untouched.</dd>
+              <dd class="lx" lang="es"><code>preguntas.js</code> tiene 20 preguntas, 5 por apartado (2 fáciles, 2 medias y 1 difícil), y tu pregunta sigue intacta.</dd>
+              <dt><span class="lx" lang="en">If you get stuck</span><span class="lx" lang="es">Si te atascas</span></dt>
+              <dd class="lx" lang="en">From the step by step, copy <code>en/03/questions.js</code> (a sample Relational Databases bank) into your folder and go on to milestone 2.</dd>
+              <dd class="lx" lang="es">Del paso a paso, copia <code>es/03/preguntas.js</code> (un banco de ejemplo de Bases de Datos Relacionales) a tu carpeta y sigue en el hito 2.</dd>
+            </dl>
+          </div>
+        </article>
+
+        <!-- ======================= HITO 2 · LEER ======================= -->
+        <article class="ex" id="hito-2">
+          <div class="ex-num">02</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">Read before you <em>open</em>.</h2>
+              <h2 class="ex-title lx" lang="es">Lee antes de <em>abrir</em>.</h2>
+              <span class="ex-skill lx" lang="en">READ</span
+              ><span class="ex-skill lx" lang="es">LEER</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Claude writes the page that shows the first question. Before you
+              open it in the browser, you predict what it will do and ask Claude
+              to explain the code line by line.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Claude escribe la página que enseña la primera pregunta. Antes de
+              abrirla en el navegador, predices qué hará y le pides que te
+              explique el código línea a línea.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >Go back to the <strong>Default</strong> style:
+                  <code>/</code>, Output styles, Default. Then send:</span
+                ><span class="lx" lang="es"
+                  >Vuelve al estilo <strong>Default</strong>: <code>/</code>,
+                  Output styles, Default. Después envía:</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <div class="prompt-head">
+                <span class="ex-prompt-label lx" lang="en">Prompt</span
+                ><span class="ex-prompt-label lx" lang="es">Prompt</span>
+                <button type="button" class="copy-btn">
+                  <span class="lx" lang="en"><span class="c-idle">Copy</span><span class="c-done">Copied</span></span
+                  ><span class="lx" lang="es"><span class="c-idle">Copiar</span><span class="c-done">Copiado</span></span>
+                </button>
+              </div>
+              <p class="ex-prompt-text lx" lang="en" data-copy="prompt">
+                Now create index.html that loads questions.js and shows the first
+                question with its 4 options. When I click an option, it should
+                say whether I got it right and show the explanation and the page.
+                Nothing else: only the first question. Don't explain the code to
+                me yet.
+              </p>
+              <p class="ex-prompt-text lx" lang="es" data-copy="prompt">
+                Ahora crea index.html que cargue preguntas.js y enseñe la primera
+                pregunta con sus 4 opciones. Al pulsar una opción, que diga si he
+                acertado y muestre la explicación y la página. Nada más: solo la
+                primera pregunta. Todavía no me expliques el código.
+              </p>
+            </div>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Open <code>index.html</code> in VS Code (click it in the
+                  Explorer on the left), press Ctrl+F (macOS: Cmd+F), search for
+                  <code>correct</code> and select the function where it appears:
+                  Claude sees whatever you have selected. Then send:</span
+                ><span class="lx" lang="es"
+                  >Abre <code>index.html</code> en VS Code (clic en el
+                  Explorador de la izquierda), pulsa Ctrl+F (macOS: Cmd+F), busca
+                  <code>correcta</code> y selecciona la función donde aparece:
+                  Claude ve lo que tengas seleccionado. Después envía:</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <div class="prompt-head">
+                <span class="ex-prompt-label lx" lang="en">Prompt</span
+                ><span class="ex-prompt-label lx" lang="es">Prompt</span>
+                <button type="button" class="copy-btn">
+                  <span class="lx" lang="en"><span class="c-idle">Copy</span><span class="c-done">Copied</span></span
+                  ><span class="lx" lang="es"><span class="c-idle">Copiar</span><span class="c-done">Copiado</span></span>
+                </button>
+              </div>
+              <p class="ex-prompt-text lx" lang="en" data-copy="prompt">
+                I'm a beginner and I don't know JavaScript. I haven't opened it in
+                the browser yet. My prediction: if I click the second option, the
+                program counts it as number 2. Explain the selected lines one by
+                one, without jargon, and tell me whether my prediction is right
+                and why.
+              </p>
+              <p class="ex-prompt-text lx" lang="es" data-copy="prompt">
+                Soy principiante y no sé JavaScript. Todavía no lo he abierto en
+                el navegador. Mi predicción: si pulso la segunda opción, el
+                programa la cuenta como la número 2. Explícame las líneas
+                seleccionadas una a una, sin jerga, y dime si mi predicción es
+                correcta y por qué.
+              </p>
+            </div>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Now open <code>index.html</code> with a double click from your
+                  file explorer (or Finder), not from VS Code, click the second
+                  option and test your prediction.</span
+                ><span class="lx" lang="es"
+                  >Ahora abre <code>index.html</code> con doble clic desde el
+                  Explorador de archivos (o el Finder), no desde VS Code, pulsa la
+                  segunda opción y comprueba tu predicción.</span
+                >
+              </div>
+            </div>
+            <dl class="ex-facts">
+              <dt><span class="lx" lang="en">What should happen</span><span class="lx" lang="es">Qué debería pasar</span></dt>
+              <dd class="lx" lang="en">The page already carries the CUNEF logo and colours (CLAUDE.md asks for them). The prediction is wrong on purpose: the program counts from 0, so the second option is number 1.</dd>
+              <dd class="lx" lang="es">La página sale ya con el logo y los colores de CUNEF (los pide CLAUDE.md). La predicción falla a propósito: el programa cuenta desde 0, así que la segunda opción es la número 1.</dd>
+              <dt><span class="lx" lang="en">Typical slip</span><span class="lx" lang="es">Fallo típico</span></dt>
+              <dd class="lx" lang="en">Opening it before predicting. Without a prediction you can't tell whether you understand it. If it comes out without the CUNEF look, ask: "Apply the CUNEF Universidad look that CLAUDE.md asks for."</dd>
+              <dd class="lx" lang="es">Abrirlo antes de predecir: sin predicción no sabes si lo entiendes. Si sale sin la imagen de CUNEF, pide: «Aplica la imagen de CUNEF Universidad que pide CLAUDE.md.»</dd>
+              <dt class="done"><span class="lx" lang="en">Done when</span><span class="lx" lang="es">Hecho cuando</span></dt>
+              <dd class="lx" lang="en">You can explain the line that compares your answer with the correct one, and why your prediction failed.</dd>
+              <dd class="lx" lang="es">Sabes explicar la línea que compara tu respuesta con la correcta y por qué falló tu predicción.</dd>
+              <dt><span class="lx" lang="en">If you get stuck</span><span class="lx" lang="es">Si te atascas</span></dt>
+              <dd class="lx" lang="en">From the step by step, copy <code>en/05/index.html</code> into your folder: it works with your <code>questions.js</code>.</dd>
+              <dd class="lx" lang="es">Del paso a paso, copia <code>es/05/index.html</code> a tu carpeta: funciona con tu <code>preguntas.js</code>.</dd>
+            </dl>
+          </div>
+        </article>
+
+        <!-- ===================== HITO 3 · CONSTRUYE ===================== -->
+        <article class="ex" id="hito-3">
+          <div class="ex-num">03</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">Build it in <em>steps</em>.</h2>
+              <h2 class="ex-title lx" lang="es">Constrúyelo por <em>pasos</em>.</h2>
+              <span class="ex-skill lx" lang="en">BUILD</span
+              ><span class="ex-skill lx" lang="es">CONSTRUYE</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              You ask for the whole quiz, but in Plan mode: Claude proposes small
+              steps and touches nothing until you approve. You do one step, look
+              at it in the browser and carry on.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Pides el quiz entero, pero en modo Plan: Claude propone pasos
+              pequeños y no toca nada hasta que apruebes. Haces un paso, lo miras
+              en el navegador y sigues.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >In the mode indicator, choose <strong>Plan</strong>. Then
+                  send:</span
+                ><span class="lx" lang="es"
+                  >En el indicador de modo, elige <strong>Plan</strong>. Después
+                  envía:</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <div class="prompt-head">
+                <span class="ex-prompt-label lx" lang="en">Prompt</span
+                ><span class="ex-prompt-label lx" lang="es">Prompt</span>
+                <button type="button" class="copy-btn">
+                  <span class="lx" lang="en"><span class="c-idle">Copy</span><span class="c-done">Copied</span></span
+                  ><span class="lx" lang="es"><span class="c-idle">Copiar</span><span class="c-done">Copiado</span></span>
+                </button>
+              </div>
+              <p class="ex-prompt-text lx" lang="en" data-copy="prompt">
+                I want the quiz to let me choose a section and a difficulty, ask
+                the questions one after another with a "Next" button and, at the
+                end, show the score and the list of questions I got wrong, with
+                their page. Propose a plan in small steps, each one something I
+                can check in the browser. Don't touch anything until I approve
+                it.
+              </p>
+              <p class="ex-prompt-text lx" lang="es" data-copy="prompt">
+                Quiero que el quiz deje elegir apartado y dificultad, haga las
+                preguntas una detrás de otra con un botón "Siguiente" y al final
+                enseñe la puntuación y la lista de las que he fallado, con su
+                página. Propón un plan en pasos pequeños, cada uno que se pueda
+                comprobar en el navegador. No toques nada hasta que lo apruebe.
+              </p>
+            </div>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Read the plan and answer any question it asks you (for
+                  example, what order the questions go in). Approve it with the
+                  option that approves edits by hand (<em>Yes, manually approve
+                  edits</em>), never with the one that says <em>auto
+                  mode</em>.</span
+                ><span class="lx" lang="es"
+                  >Lee el plan y contesta lo que te pregunte (por ejemplo, en qué
+                  orden van las preguntas). Apruébalo con la opción que aprueba
+                  los cambios a mano (<em>Yes, manually approve edits</em>),
+                  nunca con la que dice <em>auto mode</em>.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Do one step at a time:</span
+                ><span class="lx" lang="es">Haz un paso cada vez:</span>
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <div class="prompt-head">
+                <span class="ex-prompt-label lx" lang="en">Prompt</span
+                ><span class="ex-prompt-label lx" lang="es">Prompt</span>
+                <button type="button" class="copy-btn">
+                  <span class="lx" lang="en"><span class="c-idle">Copy</span><span class="c-done">Copied</span></span
+                  ><span class="lx" lang="es"><span class="c-idle">Copiar</span><span class="c-done">Copiado</span></span>
+                </button>
+              </div>
+              <p class="ex-prompt-text lx" lang="en" data-copy="prompt">
+                Do ONLY step 1 and tell me which lines you changed.
+              </p>
+              <p class="ex-prompt-text lx" lang="es" data-copy="prompt">
+                Haz SOLO el paso 1 y dime qué líneas has cambiado.
+              </p>
+            </div>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >Reload the page, check it, and only then: "I've checked it
+                  and it works. Go on with step 2." And so on.</span
+                ><span class="lx" lang="es"
+                  >Recarga la página, compruébalo y solo entonces: «Lo he
+                  comprobado y funciona. Sigue con el paso 2.» Y así con los
+                  demás.</span
+                >
+              </div>
+            </div>
+            <dl class="ex-facts">
+              <dt><span class="lx" lang="en">What should happen</span><span class="lx" lang="es">Qué debería pasar</span></dt>
+              <dd class="lx" lang="en">A plan of several small steps. In the session we do one or two live; you finish the rest at your own pace.</dd>
+              <dd class="lx" lang="es">Un plan de varios pasos pequeños. En la sesión hacemos uno o dos en directo; el resto lo terminas a tu ritmo.</dd>
+              <dt><span class="lx" lang="en">Typical slip</span><span class="lx" lang="es">Fallo típico</span></dt>
+              <dd class="lx" lang="en">Asking for every step at once. If something breaks, you won't know which step did it.</dd>
+              <dd class="lx" lang="es">Pedir todos los pasos de golpe. Si algo se rompe, no sabrás en cuál.</dd>
+              <dt class="done"><span class="lx" lang="en">Done when</span><span class="lx" lang="es">Hecho cuando</span></dt>
+              <dd class="lx" lang="en">The quiz plays from start to finish: you choose a section, answer its 5 questions and see your score and the ones you missed, with their page.</dd>
+              <dd class="lx" lang="es">El quiz se juega de principio a fin: eliges apartado, respondes sus 5 preguntas y ves tu puntuación y las falladas, con su página.</dd>
+              <dt><span class="lx" lang="en">If you get stuck</span><span class="lx" lang="es">Si te atascas</span></dt>
+              <dd class="lx" lang="en">From the step by step, copy <code>en/12/index.html</code> into your folder.</dd>
+              <dd class="lx" lang="es">Del paso a paso, copia <code>es/11/index.html</code> a tu carpeta.</dd>
+            </dl>
+          </div>
+        </article>
+
+        <!-- ====================== HITO 4 · DEPURA ====================== -->
+        <article class="ex" id="hito-4">
+          <div class="ex-num">04</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">Debug a real <em>bug</em>.</h2>
+              <h2 class="ex-title lx" lang="es">Depura un fallo <em>real</em>.</h2>
+              <span class="ex-skill lx" lang="en">DEBUG</span
+              ><span class="ex-skill lx" lang="es">DEPURA</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              A colleague sends you a question and the quiz marks it wrong.
+              Before asking for the fix, you make the bug show and understand
+              its cause.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Un compañero te pasa una pregunta y el quiz la corrige mal. Antes
+              de pedir el arreglo, haces que el fallo se vea y entiendes la
+              causa.
+            </p>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >You need the milestone 3 quiz working. If you didn't finish
+                  it, copy <code>en/12/index.html</code> from the step by step
+                  into your folder.</span
+                ><span class="lx" lang="es"
+                  >Necesitas el quiz del hito 3 funcionando. Si no lo terminaste,
+                  copia <code>es/11/index.html</code> del paso a paso a tu
+                  carpeta.</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en"
+                  >Open <code>questions.js</code>, put a comma after the last
+                  <code>}</code> and paste this just before the
+                  <code>];</code> at the end:</span
+                ><span class="lx" lang="es"
+                  >Abre <code>preguntas.js</code>, pon una coma tras la última
+                  <code>}</code> y pega esto justo antes del <code>];</code>
+                  final:</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <div class="prompt-head">
+                <span class="ex-prompt-label lx" lang="en">The colleague's question</span
+                ><span class="ex-prompt-label lx" lang="es">La pregunta del compañero</span>
+                <button type="button" class="copy-btn">
+                  <span class="lx" lang="en"><span class="c-idle">Copy</span><span class="c-done">Copied</span></span
+                  ><span class="lx" lang="es"><span class="c-idle">Copiar</span><span class="c-done">Copiado</span></span>
+                </button>
+              </div>
+<pre class="ex-code lx" lang="en" data-copy="code">  {
+    topic: "Test question",
+    difficulty: "easy",
+    question: "Which move asks you to reproduce a failure before touching the code?",
+    options: ["ASK", "READ", "DEBUG", "VERIFY"],
+    correct: "2",
+    explanation: "DEBUG: first make the failure visible; only then ask for the cause and the fix.",
+    source: "Session 4 · DEBUG block"
+  }</pre>
+<pre class="ex-code lx" lang="es" data-copy="code">  {
+    tema: "Pregunta de prueba",
+    dificultad: "fácil",
+    enunciado: "¿Qué movimiento te pide reproducir un fallo antes de tocar el código?",
+    opciones: ["PIDE", "LEER", "DEPURA", "VERIFICA"],
+    correcta: "2",
+    explicacion: "DEPURA: primero haz que el fallo se vea; solo entonces pide la causa y el arreglo.",
+    fuente: "Sesión 4 · bloque DEPURA"
+  }</pre>
+            </div>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >Save, reload the quiz, choose the section "Test question" and
+                  click DEBUG: it says "Incorrect." and nothing turns green.
+                  Then send:</span
+                ><span class="lx" lang="es"
+                  >Guarda, recarga el quiz, elige el apartado «Pregunta de
+                  prueba» y pulsa DEPURA: dice «Incorrecto.» y nada sale en
+                  verde. Después envía:</span
+                >
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <div class="prompt-head">
+                <span class="ex-prompt-label lx" lang="en">Prompt</span
+                ><span class="ex-prompt-label lx" lang="es">Prompt</span>
+                <button type="button" class="copy-btn">
+                  <span class="lx" lang="en"><span class="c-idle">Copy</span><span class="c-done">Copied</span></span
+                  ><span class="lx" lang="es"><span class="c-idle">Copiar</span><span class="c-done">Copiado</span></span>
+                </button>
+              </div>
+              <p class="ex-prompt-text lx" lang="en" data-copy="prompt">
+                I've pasted at the end of questions.js a question a colleague sent
+                me. When I play that question and click the right answer, it says
+                "Incorrect" and no button turns green. Don't fix it yet. First
+                tell me how to reproduce it step by step in the browser and
+                explain the cause. Then propose the smallest possible fix.
+              </p>
+              <p class="ex-prompt-text lx" lang="es" data-copy="prompt">
+                He pegado al final de preguntas.js una pregunta que me ha pasado
+                un compañero. Cuando juego esa pregunta y pulso la respuesta
+                correcta, me dice "Incorrecto" y ningún botón sale en verde. No lo
+                arregles todavía. Primero dime cómo reproducirlo paso a paso en el
+                navegador y explícame la causa. Después propón el arreglo más
+                pequeño posible.
+              </p>
+            </div>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">04</span>
+                <span class="lx" lang="en"
+                  >Reproduce it the way it tells you and answer: "That's what I
+                  get. Apply the fix."</span
+                ><span class="lx" lang="es"
+                  >Reprodúcelo como te diga y responde: «Me sale así. Aplica el
+                  arreglo.»</span
+                >
+              </div>
+            </div>
+            <dl class="ex-facts">
+              <dt><span class="lx" lang="en">What should happen</span><span class="lx" lang="es">Qué debería pasar</span></dt>
+              <dd class="lx" lang="en">The cause: <code>"2"</code> is in quotes, so it is text and not a number, and the comparison also requires the same type. The fix is to remove the quotes. It ties back to milestone 2.</dd>
+              <dd class="lx" lang="es">La causa: <code>"2"</code> va entre comillas, así que es texto y no un número, y la comparación exige también el mismo tipo. El arreglo es quitar las comillas. Enlaza con el hito 2.</dd>
+              <dt><span class="lx" lang="en">Typical slip</span><span class="lx" lang="es">Fallo típico</span></dt>
+              <dd class="lx" lang="en">Forgetting the comma when pasting: the page goes blank. That is a bug to debug too (F12, Console tab).</dd>
+              <dd class="lx" lang="es">Olvidar la coma al pegar: la página sale en blanco. También es un fallo que depurar (F12, pestaña Consola).</dd>
+              <dt class="done"><span class="lx" lang="en">Done when</span><span class="lx" lang="es">Hecho cuando</span></dt>
+              <dd class="lx" lang="en">DEBUG turns green and you know why it was failing.</dd>
+              <dd class="lx" lang="es">DEPURA sale en verde y sabes por qué fallaba.</dd>
+              <dt><span class="lx" lang="en">If you get stuck</span><span class="lx" lang="es">Si te atascas</span></dt>
+              <dd class="lx" lang="en">Remove the quotes around the <code>"2"</code> yourself. If the page goes blank, check the comma after the last <code>}</code>, or delete the pasted question and paste it again.</dd>
+              <dd class="lx" lang="es">Quita tú las comillas del <code>"2"</code>. Si la página sale en blanco, revisa la coma tras la última <code>}</code>, o borra la pregunta pegada y vuelve a pegarla.</dd>
+            </dl>
+          </div>
+        </article>
+
+        <!-- ===================== HITO 5 · VERIFICA ===================== -->
+        <article class="ex" id="hito-5">
+          <div class="ex-num">05</div>
+          <div class="ex-body">
+            <div class="ex-head">
+              <h2 class="ex-title lx" lang="en">Check it against your <em>notes</em>.</h2>
+              <h2 class="ex-title lx" lang="es">Contrástalo con tus <em>apuntes</em>.</h2>
+              <span class="ex-skill lx" lang="en">VERIFY</span
+              ><span class="ex-skill lx" lang="es">VERIFICA</span>
+            </div>
+            <p class="ex-why lx" lang="en">
+              Claude wrote the questions and they sound good, but sounding good
+              is not being right. You check three against your notes and review
+              the whole bank against the rules.
+            </p>
+            <p class="ex-why lx" lang="es">
+              Las preguntas las escribió Claude y suenan bien, pero sonar bien no
+              es estar bien. Contrastas tres con tus apuntes y repasas el banco
+              entero contra las reglas.
+            </p>
+            <div class="ex-prompt">
+              <div class="prompt-head">
+                <span class="ex-prompt-label lx" lang="en">Prompt</span
+                ><span class="ex-prompt-label lx" lang="es">Prompt</span>
+                <button type="button" class="copy-btn">
+                  <span class="lx" lang="en"><span class="c-idle">Copy</span><span class="c-done">Copied</span></span
+                  ><span class="lx" lang="es"><span class="c-idle">Copiar</span><span class="c-done">Copiado</span></span>
+                </button>
+              </div>
+              <p class="ex-prompt-text lx" lang="en" data-copy="prompt">
+                Claude wrote the questions in the bank and they sound very good,
+                but sounding good is not being right. Choose 3 questions from the
+                notes (not the test one), look up in the PDF in the notes folder
+                the page each one cites and tell me whether it holds up: copy the exact
+                sentence from the notes that supports it. If any of them doesn't
+                fully hold up, tell me and don't change it yet.
+              </p>
+              <p class="ex-prompt-text lx" lang="es" data-copy="prompt">
+                Las preguntas del banco las escribió Claude y suenan muy bien,
+                pero sonar bien no es estar bien. Elige 3 preguntas de los
+                apuntes (no la de prueba), busca en el PDF de la carpeta apuntes la
+                página que cita cada una y dime si se sostiene: copia la frase
+                exacta de los apuntes que la respalda. Si alguna no se sostiene
+                del todo, dímelo y no la cambies todavía.
+              </p>
+            </div>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">01</span>
+                <span class="lx" lang="en"
+                  >If it says something is not on the page: "Before changing
+                  anything: not being on the cited page doesn't mean it isn't in
+                  the notes. Search the rest of the PDF for what you say is
+                  missing and tell me which pages it is on. Then decide what
+                  change is really needed."</span
+                ><span class="lx" lang="es"
+                  >Si dice que algo no está en la página: «Antes de cambiar nada:
+                  que no esté en la página citada no quiere decir que no esté en
+                  los apuntes. Busca en el resto del PDF lo que dices que falta y
+                  dime en qué páginas sale. Luego decide qué retoque hace falta
+                  de verdad.»</span
+                >
+              </div>
+              <div class="ex-step">
+                <span class="ex-step-num">02</span>
+                <span class="lx" lang="en">Then review the whole bank:</span
+                ><span class="lx" lang="es">Después, repasa el banco entero:</span>
+              </div>
+            </div>
+            <div class="ex-prompt">
+              <div class="prompt-head">
+                <span class="ex-prompt-label lx" lang="en">Prompt</span
+                ><span class="ex-prompt-label lx" lang="es">Prompt</span>
+                <button type="button" class="copy-btn">
+                  <span class="lx" lang="en"><span class="c-idle">Copy</span><span class="c-done">Copied</span></span
+                  ><span class="lx" lang="es"><span class="c-idle">Copiar</span><span class="c-done">Copiado</span></span>
+                </button>
+              </div>
+              <p class="ex-prompt-text lx" lang="en" data-copy="prompt">
+                Now review the whole bank against the rules in CLAUDE.md:
+                sections, how many questions there are of each difficulty and
+                whether every source is a page of the notes. Tell me what doesn't
+                meet them and why. Don't change anything yet.
+              </p>
+              <p class="ex-prompt-text lx" lang="es" data-copy="prompt">
+                Ahora repasa el banco entero contra las reglas de CLAUDE.md:
+                apartados, cuántas preguntas hay de cada dificultad y que cada
+                fuente sea una página de los apuntes. Dime qué no las cumple y por
+                qué. No cambies nada todavía.
+              </p>
+            </div>
+            <div class="ex-steps">
+              <div class="ex-step">
+                <span class="ex-step-num">03</span>
+                <span class="lx" lang="en"
+                  >When it points out the test question: "Remove it from the
+                  bank."</span
+                ><span class="lx" lang="es"
+                  >Cuando señale la pregunta de prueba: «Quítala del
+                  banco.»</span
+                >
+              </div>
+            </div>
+            <dl class="ex-facts">
+              <dt><span class="lx" lang="en">What should happen</span><span class="lx" lang="es">Qué debería pasar</span></dt>
+              <dd class="lx" lang="en">It backs up the 3 questions with an exact sentence each, and in the review it points out the test question: its source is not your notes and it doesn't belong to any of the 4 sections.</dd>
+              <dd class="lx" lang="es">Respalda las 3 preguntas con una frase exacta cada una y, en el repaso, señala la pregunta de prueba: su fuente no son tus apuntes y no es de ninguno de los 4 apartados.</dd>
+              <dt><span class="lx" lang="en">Typical slip</span><span class="lx" lang="es">Fallo típico</span></dt>
+              <dd class="lx" lang="en">Trusting the checker. Whoever checks can be wrong too: in our rehearsal Claude declared missing two facts that were on other pages of the notes.</dd>
+              <dd class="lx" lang="es">Fiarte del verificador. Quien verifica también se equivoca: en nuestro ensayo, Claude dio por ausentes dos datos que estaban en otras páginas de los apuntes.</dd>
+              <dt class="done"><span class="lx" lang="en">Done when</span><span class="lx" lang="es">Hecho cuando</span></dt>
+              <dd class="lx" lang="en">3 questions checked with their sentence, no change without support, and the bank back to 20 questions without the test one.</dd>
+              <dd class="lx" lang="es">3 preguntas comprobadas con su frase, ningún cambio sin respaldo y el banco otra vez en 20, sin la de prueba.</dd>
+              <dt><span class="lx" lang="en">Extra</span><span class="lx" lang="es">Extra</span></dt>
+              <dd class="lx" lang="en">Ask it to add a check that, when the page opens, warns you on screen about any badly written question (a <code>correct</code> that isn't 0, 1, 2 or 3, not 4 options, a missing field). The last step of the step by step (<code>en/19/index.html</code>) already has one.</dd>
+              <dd class="lx" lang="es">Pídele una comprobación que, al abrir la página, te avise en pantalla de cualquier pregunta mal escrita (una <code>correcta</code> que no sea 0, 1, 2 o 3, sin 4 opciones, un campo que falte). El último paso del paso a paso (<code>es/20/index.html</code>) ya la trae.</dd>
+              <dt><span class="lx" lang="en">If you get stuck</span><span class="lx" lang="es">Si te atascas</span></dt>
+              <dd class="lx" lang="en"><code>en/19</code>, in the step by step, has the sample bank already checked (without the test question) and an <code>index.html</code> that warns about badly written questions.</dd>
+              <dd class="lx" lang="es"><code>es/20</code>, en el paso a paso, trae el banco de ejemplo ya revisado (sin la pregunta de prueba) y un <code>index.html</code> que avisa de las preguntas mal escritas.</dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+
+      <div class="close">
+        <span class="close-eyebrow lx" lang="en">And afterwards</span
+        ><span class="close-eyebrow lx" lang="es">Y después</span>
+        <p class="close-text lx" lang="en">
+          Your quiz is the folder: <code>index.html</code>,
+          <code>questions.js</code> and <code>brand/</code>. Zip it and share it
+          with your students; it opens with a double click, with no internet and
+          nothing to install. For another unit, replace the PDF in
+          <code>notes/</code> and ask for a new bank with the milestone 1
+          prompts.
+        </p>
+        <p class="close-text lx" lang="es">
+          Tu quiz es la carpeta: <code>index.html</code>,
+          <code>preguntas.js</code> y <code>marca/</code>. Comprímela y
+          compártela con tus alumnos; se abre con doble clic, sin internet ni
+          instalaciones. Para otro tema, cambia el PDF de <code>apuntes/</code> y
+          pide un banco nuevo con los prompts del hito 1.
+        </p>
+      </div>
+    </main>
+
+    <footer>CUNEF Universidad · cunef.edu</footer>
+    <script src="./i18n.js" defer></script>
+    <script>
+      // Copiar: el prompt del idioma activo en una sola línea (el HTML lo parte
+      // en varias); el bloque de código, tal cual, con sus saltos de línea.
+      // Sin portapapeles se selecciona el texto para copiarlo a mano.
+      (function () {
+        function copiar(texto) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(texto).catch(function () {
+              return copiarAMano(texto);
+            });
+          }
+          return copiarAMano(texto);
+        }
+
+        function copiarAMano(texto) {
+          var ta = document.createElement("textarea");
+          ta.value = texto;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch (e) {
+            ok = false;
+          } finally {
+            document.body.removeChild(ta);
+          }
+          return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+        }
+
+        document.querySelectorAll(".copy-btn").forEach(function (btn) {
+          var reset = null;
+          btn.addEventListener("click", function () {
+            var caja = btn.closest(".ex-prompt");
+            var lang = document.documentElement.getAttribute("data-lang") || "en";
+            var fuente = caja.querySelector('[data-copy][lang="' + lang + '"]');
+            if (!fuente) return;
+            var texto =
+              fuente.getAttribute("data-copy") === "code"
+                ? fuente.textContent.replace(/\s+$/, "")
+                : fuente.textContent.replace(/\s+/g, " ").trim();
+            copiar(texto).then(
+              function () {
+                btn.classList.add("is-copied");
+                clearTimeout(reset);
+                reset = setTimeout(function () {
+                  btn.classList.remove("is-copied");
+                }, 1800);
+              },
+              function () {
+                clearTimeout(reset);
+                btn.classList.remove("is-copied");
+                var sel = window.getSelection();
+                var rango = document.createRange();
+                rango.selectNodeContents(fuente);
+                sel.removeAllRanges();
+                sel.addRange(rango);
+              },
+            );
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
