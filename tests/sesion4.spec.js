@@ -103,3 +103,56 @@ test.describe("móvil a 390 px", () => {
     }
   });
 });
+
+// Vídeo de cada movimiento en su slide divisoria (materiales/sesion4/videos/),
+// uno por idioma; al pasar de slide o cambiar de idioma no sigue sonando.
+const CON_VIDEO = [9, 15, 21, 27, 33];
+
+test("cada divisoria de bloque lleva el vídeo de su movimiento en los dos idiomas", async ({ page, request }) => {
+  await page.goto("/coding.html");
+  const videos = await page.evaluate(() =>
+    Array.from(document.querySelectorAll(".slide")).flatMap((s, i) =>
+      Array.from(s.querySelectorAll("video")).map((v) => ({
+        n: i + 1,
+        divider: s.classList.contains("slide-divider"),
+        lang: v.getAttribute("lang"),
+        src: v.getAttribute("src"),
+        poster: v.getAttribute("poster"),
+      })),
+    ),
+  );
+  expect([...new Set(videos.map((v) => v.n))]).toEqual(CON_VIDEO);
+  for (const v of videos) {
+    expect(v.divider).toBe(true);
+    expect(v.src).toMatch(new RegExp(`-${v.lang}\.mp4$`));
+    for (const url of [v.src, v.poster]) {
+      expect((await request.get(url)).status(), url).toBe(200);
+    }
+  }
+  expect(videos.filter((v) => v.lang === "es")).toHaveLength(5);
+  expect(videos.filter((v) => v.lang === "en")).toHaveLength(5);
+});
+
+test("el vídeo se pausa al pasar de slide y al cambiar de idioma", async ({ page }) => {
+  const playVisible = () =>
+    page.evaluate(async () => {
+      const v = Array.from(document.querySelectorAll(".slide.active video")).find(
+        (x) => getComputedStyle(x).display !== "none",
+      );
+      v.muted = true;
+      await v.play();
+      return !v.paused;
+    });
+  const allPaused = () => page.evaluate(() => Array.from(document.querySelectorAll("video")).every((v) => v.paused));
+
+  await page.goto(`/coding.html#${CON_VIDEO[0]}`);
+  expect(await playVisible()).toBe(true);
+  await page.keyboard.press("ArrowRight");
+  expect(await allPaused()).toBe(true);
+
+  await page.keyboard.press("ArrowLeft");
+  expect(await playVisible()).toBe(true);
+  const otro = await page.evaluate(() => (document.documentElement.getAttribute("data-lang") === "es" ? "en" : "es"));
+  await page.click(`#langToggle [data-lang="${otro}"]`);
+  expect(await allPaused()).toBe(true);
+});

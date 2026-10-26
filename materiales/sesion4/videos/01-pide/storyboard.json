@@ -1,0 +1,303 @@
+{
+  "id": "s4-01-pide",
+  "profile": "cc",
+  "poster": "title",
+  "kicker": {
+    "es": "Coding · Movimiento 1",
+    "en": "Coding · Move 1"
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "type": "title",
+      "data": {
+        "title": {
+          "es": "PIDE",
+          "en": "ASK"
+        },
+        "subtitle": {
+          "es": "Pide a Claude que te enseñe, en vez de pedirle que se salte el aprendizaje por ti.",
+          "en": "Ask Claude to teach you, instead of asking it to skip the learning for you."
+        },
+        "chips": [
+          {
+            "es": "Mentalidad de tutor",
+            "en": "Tutor mindset"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s1-1",
+          "es": "PIDE. Pide a Claude que te enseñe, en vez de pedirle que se salte el aprendizaje por ti.",
+          "en": "ASK. Ask Claude to teach you, instead of asking it to skip the learning for you."
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "cc/ide",
+      "heading": {
+        "es": "La trampa",
+        "en": "The trap"
+      },
+      "data": {
+        "file": {
+          "es": "ordenar_lista.py",
+          "en": "sort_list.py"
+        },
+        "mode": "Manual",
+        "code": [
+          {
+            "text": {
+              "es": "def ordenar_lista(items):",
+              "en": "def sort_list(items):"
+            },
+            "at": "s2-2"
+          },
+          {
+            "text": "    return sorted(items)",
+            "at": "s2-2",
+            "d": 0.4
+          },
+          {
+            "text": {
+              "es": "# Correcto.",
+              "en": "# Correct."
+            },
+            "at": "s2-2",
+            "d": 1.0,
+            "tone": "ok"
+          }
+        ],
+        "chat": [
+          {
+            "who": "you",
+            "text": {
+              "es": "Escríbeme un programa que ordene una lista.",
+              "en": "Write me a program that sorts a list."
+            },
+            "at": "s2-1"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Hecho. Aquí tienes la función completa.",
+              "en": "Done. Here is the complete function."
+            },
+            "at": "s2-2"
+          }
+        ],
+        "stamps": [
+          {
+            "text": {
+              "es": "No has aprendido nada",
+              "en": "You learned nothing"
+            },
+            "tone": "bad",
+            "at": "s2-3"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s2-1",
+          "es": "Imagina que escribes: escríbeme un programa que ordene una lista.",
+          "en": "Say you type: write me a program that sorts a list."
+        },
+        {
+          "id": "s2-2",
+          "es": "Claude te devuelve el código entero, sin explicar nada, y además es correcto.",
+          "en": "Claude hands back the whole code, explains nothing, and it is correct."
+        },
+        {
+          "id": "s2-3",
+          "es": "Lo copias, funciona, y no has aprendido absolutamente nada.",
+          "en": "You copy it, it works, and you learned absolutely nothing."
+        },
+        {
+          "id": "s2-4",
+          "es": "Una respuesta generada que no puedes razonar es una trampa.",
+          "en": "A generated answer you can't reason about is a trap."
+        }
+      ]
+    },
+    {
+      "id": "technique",
+      "type": "cc/ide",
+      "heading": {
+        "es": "La técnica",
+        "en": "The technique"
+      },
+      "data": {
+        "file": {
+          "es": "1_pide_primo.py",
+          "en": "1_ask_prime.py"
+        },
+        "mode": "Manual",
+        "code": [
+          {
+            "text": {
+              "es": "def es_primo(n):",
+              "en": "def is_prime(n):"
+            },
+            "at": "s3-1"
+          },
+          {
+            "text": "    # TODO(human)",
+            "at": "s3-3",
+            "tone": "accent"
+          }
+        ],
+        "marks": [
+          {
+            "line": 1,
+            "at": "s3-3",
+            "tone": "accent"
+          }
+        ],
+        "chat": [
+          {
+            "who": "you",
+            "text": "/ > Output styles > Learning",
+            "at": "s3-2"
+          },
+          {
+            "who": "you",
+            "text": {
+              "es": "Quiero escribirla yo. No me la des hecha: explícame la idea en tres pasos y déjame la parte clave.",
+              "en": "I want to write it myself. Don't hand it over: explain the idea in three steps and leave me the key part."
+            },
+            "at": "s3-2",
+            "d": 1.8
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Te explico la idea en tres pasos.",
+              "en": "I'll explain the idea in three steps."
+            },
+            "at": "s3-3"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Te dejo un TODO(human). Tu turno.",
+              "en": "I left a TODO(human). Your turn."
+            },
+            "at": "s3-3",
+            "d": 1.5
+          },
+          {
+            "who": "you",
+            "text": {
+              "es": "Ya la escribí. Ejecuta y dime si acerté.",
+              "en": "Done. Run it and tell me if I got it right."
+            },
+            "at": "s3-4"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Acertaste. Te explico por qué.",
+              "en": "You got it. Here is why."
+            },
+            "at": "s3-4",
+            "d": 3.5,
+            "tone": "ok"
+          }
+        ],
+        "stamps": [
+          {
+            "text": {
+              "es": "Lo escribiste tú",
+              "en": "You wrote it"
+            },
+            "tone": "ok",
+            "at": "s3-4",
+            "d": 3.5
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s3-1",
+          "es": "Cambia «hazlo por mí» por «enséñame a pensarlo», y pon un límite.",
+          "en": "Swap \"do it for me\" for \"show me how to think about it\", and set a boundary."
+        },
+        {
+          "id": "s3-2",
+          "es": "Elige el estilo Learning y pide: explícame la idea en tres pasos y déjame la parte clave.",
+          "en": "Pick the Learning style and ask: explain the idea in three steps and leave me the key part."
+        },
+        {
+          "id": "s3-3",
+          "es": "Claude explica la idea, deja un TODO(human) en el archivo y se queda esperando.",
+          "en": "Claude explains the idea, leaves a TODO(human) in the file and waits."
+        },
+        {
+          "id": "s3-4",
+          "es": "Escribes tú esa parte, permites la ejecución y Claude te dice si acertaste y por qué.",
+          "en": "You write that part, allow the run, and Claude tells you whether you got it right and why."
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "data": {
+        "items": [
+          {
+            "title": {
+              "es": "Di qué quieres aprender",
+              "en": "Say what you want to learn"
+            },
+            "text": {
+              "es": "No solo qué quieres construir.",
+              "en": "Not just what you want built."
+            },
+            "at": "s4-1",
+            "tone": "accent"
+          },
+          {
+            "title": {
+              "es": "Inténtalo tú primero",
+              "en": "Try it yourself first"
+            },
+            "text": {
+              "es": "Y compara con su enfoque.",
+              "en": "Then compare with its approach."
+            },
+            "at": "s4-2",
+            "tone": "ok"
+          },
+          {
+            "title": {
+              "es": "Pide el porqué",
+              "en": "Ask why"
+            },
+            "text": {
+              "es": "Así el conocimiento se queda contigo.",
+              "en": "So the knowledge stays with you."
+            },
+            "at": "s4-2",
+            "d": 1.2,
+            "tone": "ok"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s4-1",
+          "es": "Di qué quieres aprender, no solo qué quieres construir.",
+          "en": "Say what you want to learn, not just what you want built."
+        },
+        {
+          "id": "s4-2",
+          "es": "Inténtalo tú primero, y haz que Claude te explique el porqué.",
+          "en": "Try it yourself first, and make Claude explain the why."
+        }
+      ]
+    }
+  ]
+}

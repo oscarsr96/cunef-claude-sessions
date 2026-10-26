@@ -1,0 +1,415 @@
+{
+  "id": "s4-03-construye",
+  "profile": "cc",
+  "poster": "title",
+  "kicker": {
+    "es": "Coding · Movimiento 3",
+    "en": "Coding · Move 3"
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "type": "title",
+      "data": {
+        "title": {
+          "es": "CONSTRUYE",
+          "en": "BUILD"
+        },
+        "subtitle": {
+          "es": "De la idea al primer programa, en pasos pequeños",
+          "en": "From idea to first program, in small steps"
+        },
+        "chips": [
+          {
+            "es": "Plan",
+            "en": "Plan"
+          },
+          {
+            "es": "Un paso",
+            "en": "One step"
+          },
+          {
+            "es": "Comprueba",
+            "en": "Check"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s1-1",
+          "es": "Una idea vaga no es un plan. Pasa de la idea al programa en pasos que puedas seguir.",
+          "en": "A vague idea is not a plan. Go from idea to program in steps you can follow."
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "cc/ide",
+      "heading": {
+        "es": "La trampa",
+        "en": "The trap"
+      },
+      "data": {
+        "file": "app.py",
+        "mode": "Manual",
+        "code": [
+          {
+            "text": "import json, csv",
+            "at": "s2-3",
+            "d": 0.0
+          },
+          {
+            "text": {
+              "es": "class Pregunta: ...",
+              "en": "class Question: ..."
+            },
+            "at": "s2-3",
+            "d": 0.2
+          },
+          {
+            "text": {
+              "es": "class Cuestionario: ...",
+              "en": "class Quiz: ..."
+            },
+            "at": "s2-3",
+            "d": 0.4
+          },
+          {
+            "text": "class App:",
+            "at": "s2-3",
+            "d": 0.6
+          },
+          {
+            "text": {
+              "es": "    def ejecutar(self): ...",
+              "en": "    def run(self): ..."
+            },
+            "at": "s2-3",
+            "d": 0.8
+          },
+          {
+            "text": {
+              "es": "# (+82 líneas que no puedes leer)",
+              "en": "# (+82 more lines you can't read)"
+            },
+            "at": "s2-3",
+            "d": 1.0,
+            "tone": "bad"
+          }
+        ],
+        "chat": [
+          {
+            "who": "you",
+            "at": "s2-1",
+            "text": {
+              "es": "Hazme una app de cuestionarios completa: puntuación, categorías, temporizador, ranking y guardar resultados.",
+              "en": "Build me a complete quiz app: scoring, categories, a timer, a leaderboard, and save results to a file."
+            }
+          },
+          {
+            "who": "claude",
+            "at": "s2-3",
+            "tone": "bad",
+            "text": {
+              "es": "Hecho. Aquí tienes la app completa.",
+              "en": "Done. Here is the complete app."
+            }
+          }
+        ],
+        "stamps": [
+          {
+            "text": {
+              "es": "¿y ahora qué?",
+              "en": "now what?"
+            },
+            "at": "s2-4",
+            "tone": "bad"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s2-1",
+          "es": "Imagina que pides una app de cuestionarios completa, de golpe.",
+          "en": "Imagine you ask for a complete quiz app, all at once."
+        },
+        {
+          "id": "s2-2",
+          "es": "Puntuación, categorías, temporizador, ranking y un fichero para guardar.",
+          "en": "Scoring, categories, a timer, a leaderboard and a file to save."
+        },
+        {
+          "id": "s2-3",
+          "es": "Aparece un muro de código, decenas de líneas que no puedes seguir.",
+          "en": "A wall of code appears, dozens of lines you can't follow."
+        },
+        {
+          "id": "s2-4",
+          "es": "Aceptas líneas que no entiendes. Si algo falla, ¿por dónde empiezas?",
+          "en": "You accept lines you don't understand. If it breaks, where do you start?"
+        }
+      ]
+    },
+    {
+      "id": "technique",
+      "type": "cc/ide",
+      "heading": {
+        "es": "La técnica",
+        "en": "The technique"
+      },
+      "data": {
+        "file": {
+          "es": "3_paso_montecarlo.py",
+          "en": "3_step_montecarlo.py"
+        },
+        "mode": "Plan → Manual",
+        "code": [
+          {
+            "text": {
+              "es": "# Spec: estimar pi con el método de Montecarlo.",
+              "en": "# Spec: estimate pi with the Monte Carlo method."
+            },
+            "at": "start",
+            "tone": "dim"
+          },
+          {
+            "text": {
+              "es": "# 1) generar los puntos e imprimir los 3 primeros",
+              "en": "# 1) generate the points and print the first 3"
+            },
+            "at": "start",
+            "tone": "dim"
+          },
+          {
+            "text": {
+              "es": "# 2) estimar pi  3) el gráfico",
+              "en": "# 2) estimate pi  3) the chart"
+            },
+            "at": "start",
+            "tone": "dim"
+          },
+          {
+            "text": "import random",
+            "at": "s3-3",
+            "d": 0.8
+          },
+          {
+            "text": "random.seed(42)",
+            "at": "s3-3",
+            "d": 1.0
+          },
+          {
+            "text": {
+              "es": "puntos = [(random.random(), random.random())",
+              "en": "points = [(random.random(), random.random())"
+            },
+            "at": "s3-3",
+            "d": 1.2
+          },
+          {
+            "text": "          for _ in range(1000)]",
+            "at": "s3-3",
+            "d": 1.2
+          },
+          {
+            "text": {
+              "es": "for p in puntos[:3]: print(p)",
+              "en": "for p in points[:3]: print(p)"
+            },
+            "at": "s3-3",
+            "d": 1.4
+          }
+        ],
+        "marks": [
+          {
+            "line": 3,
+            "at": "s3-3",
+            "d": 1.6,
+            "tone": "ok"
+          },
+          {
+            "line": 4,
+            "at": "s3-3",
+            "d": 1.6,
+            "tone": "ok"
+          },
+          {
+            "line": 5,
+            "at": "s3-3",
+            "d": 1.6,
+            "tone": "ok"
+          },
+          {
+            "line": 6,
+            "at": "s3-3",
+            "d": 1.6,
+            "tone": "ok"
+          },
+          {
+            "line": 7,
+            "at": "s3-3",
+            "d": 1.6,
+            "tone": "ok"
+          }
+        ],
+        "term": [
+          {
+            "text": {
+              "es": "$ python 3_paso_montecarlo.py",
+              "en": "$ python 3_step_montecarlo.py"
+            },
+            "at": "s3-4"
+          },
+          {
+            "text": "(0.6394267984578837, 0.025010755222666936)",
+            "at": "s3-4",
+            "d": 0.6
+          },
+          {
+            "text": "(0.27502931836911926, 0.22321073814882275)",
+            "at": "s3-4",
+            "d": 0.8
+          },
+          {
+            "text": "(0.7364712141640124, 0.6766994874229113)",
+            "at": "s3-4",
+            "d": 1.0
+          }
+        ],
+        "chat": [
+          {
+            "who": "you",
+            "at": "s3-2",
+            "text": {
+              "es": "Lee la spec del archivo. Antes de escribir código, propón un plan de tres pasos, uno por paso de la spec.",
+              "en": "Read the spec in this file. Before writing any code, propose a three-step plan, one per step in the spec."
+            }
+          },
+          {
+            "who": "claude",
+            "at": "s3-2",
+            "d": 2.6,
+            "text": {
+              "es": "Plan en tres pasos listo. ¿Lo apruebas?",
+              "en": "Three-step plan ready. Do you approve it?"
+            }
+          },
+          {
+            "who": "you",
+            "text": "Yes, manually approve edits",
+            "at": "s3-3"
+          },
+          {
+            "who": "you",
+            "at": "s3-3",
+            "text": {
+              "es": "Haz SOLO el paso 1, ejecútalo y dime qué líneas has añadido.",
+              "en": "Do ONLY step 1, run it and tell me which lines you added."
+            },
+            "d": 1.5
+          },
+          {
+            "who": "claude",
+            "at": "s3-4",
+            "tone": "ok",
+            "text": {
+              "es": "Paso 1 hecho. Líneas añadidas: 4 a 8.",
+              "en": "Step 1 done. Lines added: 4 to 8."
+            }
+          }
+        ],
+        "stamps": [
+          {
+            "text": {
+              "es": "Un paso y compruebas",
+              "en": "One step, then check"
+            },
+            "at": "s3-4",
+            "d": 1.5,
+            "tone": "ok",
+            "y": 452
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s3-1",
+          "es": "Ahora, la técnica. Abre el archivo, donde la especificación está en los comentarios, y cambia a modo Plan.",
+          "en": "Now the technique. Open the file, where the spec is in the comments, and switch to Plan mode."
+        },
+        {
+          "id": "s3-2",
+          "es": "Pide un plan de tres pasos, uno por paso de la spec, antes de escribir código.",
+          "en": "Ask for a three-step plan, one per step in the spec, before any code."
+        },
+        {
+          "id": "s3-3",
+          "es": "Apruébalo a mano, no en automático. Haz solo el paso 1.",
+          "en": "Approve it manually, not in auto mode. Do only step 1."
+        },
+        {
+          "id": "s3-4",
+          "es": "Ejecútalo, lee qué líneas cambian y comprueba. Solo entonces, el paso 2.",
+          "en": "Run it, read which lines changed, and check. Only then, step 2."
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "data": {
+        "items": [
+          {
+            "title": {
+              "es": "Precisa qué debe hacer",
+              "en": "Spec it first"
+            },
+            "text": {
+              "es": "Una especificación pequeña y comprobable.",
+              "en": "A small, checkable spec."
+            },
+            "tone": "accent",
+            "at": "s4-1"
+          },
+          {
+            "title": {
+              "es": "Pide una pieza cada vez",
+              "en": "Ask for one piece at a time"
+            },
+            "text": {
+              "es": "Lee y ejecuta cada paso antes del siguiente.",
+              "en": "Read and run every step before the next."
+            },
+            "tone": "ok",
+            "at": "s4-1",
+            "d": 0.6
+          },
+          {
+            "title": {
+              "es": "Tú decides qué viene después",
+              "en": "You pick the next change"
+            },
+            "text": {
+              "es": "No la IA.",
+              "en": "Not the AI."
+            },
+            "tone": "ink",
+            "at": "s4-2"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s4-1",
+          "es": "Precisa qué debe hacer, de forma que puedas comprobarlo. Pide una pieza cada vez y ejecútala.",
+          "en": "Spec what it must do, so you can check it. Ask for one piece at a time and run it."
+        },
+        {
+          "id": "s4-2",
+          "es": "Tú decides qué viene después, no la IA. Plan primero, un paso, y comprueba.",
+          "en": "You decide what comes next, not the AI. Plan first, one step, then check."
+        }
+      ]
+    }
+  ]
+}

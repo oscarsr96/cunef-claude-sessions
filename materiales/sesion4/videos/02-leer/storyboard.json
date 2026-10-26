@@ -1,0 +1,329 @@
+{
+  "id": "s4-02-leer",
+  "profile": "cc",
+  "poster": "title",
+  "kicker": {
+    "es": "Coding · Movimiento 2",
+    "en": "Coding · Move 2"
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "type": "title",
+      "data": {
+        "title": {
+          "es": "LEER",
+          "en": "READ"
+        },
+        "subtitle": {
+          "es": "Mirar código no es leerlo: predice, luego comprueba.",
+          "en": "Looking at code is not reading it: predict, then check."
+        },
+        "chips": [
+          {
+            "es": "Predice",
+            "en": "Predict"
+          },
+          {
+            "es": "Tu nivel",
+            "en": "Your level"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s1-1",
+          "es": "Mirar código no es leerlo. Verificas tu comprensión, no tu sensación de haber entendido.",
+          "en": "Looking at code is not reading it. You verify your understanding, not your feeling of having understood."
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "cc/ide",
+      "heading": {
+        "es": "La trampa",
+        "en": "The trap"
+      },
+      "data": {
+        "file": "slicing.py",
+        "mode": "Manual",
+        "code": [
+          {
+            "text": "nums = [3, 1, 4, 1, 5]",
+            "at": "s2-1"
+          },
+          {
+            "text": "print(nums[::-1][:2])",
+            "at": "s2-1",
+            "d": 0.2
+          }
+        ],
+        "chat": [
+          {
+            "who": "you",
+            "text": {
+              "es": "¿Qué hace este código?",
+              "en": "What does this code do?"
+            },
+            "at": "s2-1",
+            "d": 0.5
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Aplica slicing extendido con paso negativo para invertir la lista…",
+              "en": "It applies extended slicing with a negative step to reverse the list…"
+            },
+            "at": "s2-2"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "…y luego toma un slice del iterable resultante…",
+              "en": "…then takes a slice of the resulting iterable…"
+            },
+            "at": "s2-3"
+          }
+        ],
+        "stamps": [
+          {
+            "text": {
+              "es": "Te quedaste igual",
+              "en": "None the wiser"
+            },
+            "at": "s2-4",
+            "tone": "bad"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s2-1",
+          "es": "Dos líneas de Python que no entiendes. Le pides: ¿qué hace este código?",
+          "en": "Two lines of Python you don't get. You ask: what does this code do?"
+        },
+        {
+          "id": "s2-2",
+          "es": "Claude responde: aplica slicing extendido con paso negativo para invertir la lista.",
+          "en": "Claude answers: it applies extended slicing with a negative step to reverse the list."
+        },
+        {
+          "id": "s2-3",
+          "es": "Luego toma un slice del iterable resultante. Una explicación que no puedes seguir.",
+          "en": "Then it takes a slice of the resulting iterable. An explanation you can't follow."
+        },
+        {
+          "id": "s2-4",
+          "es": "Y al final te quedaste igual que al principio.",
+          "en": "And you are none the wiser."
+        }
+      ]
+    },
+    {
+      "id": "technique",
+      "type": "cc/ide",
+      "heading": {
+        "es": "La técnica",
+        "en": "The technique"
+      },
+      "data": {
+        "file": {
+          "es": "2_lee_notas.py",
+          "en": "2_read_grades.py"
+        },
+        "mode": "Manual",
+        "code": [
+          {
+            "text": {
+              "es": "notas = [7, 4, 9, 5, 10, 3]",
+              "en": "grades = [7, 4, 9, 5, 10, 3]"
+            },
+            "at": "start"
+          },
+          {
+            "text": {
+              "es": "aprobados = [n for n in notas if n >= 5]",
+              "en": "passed = [g for g in grades if g >= 5]"
+            },
+            "at": "start"
+          },
+          {
+            "text": {
+              "es": "print(aprobados[::-1][:2])  # línea A",
+              "en": "print(passed[::-1][:2])  # line A"
+            },
+            "at": "start"
+          },
+          {
+            "text": {
+              "es": "print(len(notas) - len(aprobados))  # línea B",
+              "en": "print(len(grades) - len(passed))  # line B"
+            },
+            "at": "start"
+          },
+          {
+            "text": {
+              "es": "# mi predicción A: [10, 5]",
+              "en": "# my prediction A: [10, 5]"
+            },
+            "at": "s3-1",
+            "tone": "accent",
+            "type": true,
+            "d": 2.4
+          },
+          {
+            "text": {
+              "es": "# mi predicción B: 2",
+              "en": "# my prediction B: 2"
+            },
+            "at": "s3-1",
+            "d": 3.3,
+            "tone": "accent",
+            "type": true
+          }
+        ],
+        "marks": [
+          {
+            "line": 2,
+            "at": "s3-2",
+            "tone": "accent"
+          },
+          {
+            "line": 3,
+            "at": "s3-2",
+            "d": 0.4,
+            "tone": "accent"
+          }
+        ],
+        "chat": [
+          {
+            "who": "you",
+            "text": {
+              "es": "Soy principiante. No me digas qué imprime: explícame las líneas una a una, sin jerga. Luego ejecuta y compara.",
+              "en": "I'm a beginner. Don't tell me what it prints: explain the lines one by one, no jargon. Then run and compare."
+            },
+            "at": "s3-3"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Ejecuto el archivo y comparo con tu predicción.",
+              "en": "Running the file and comparing with your prediction."
+            },
+            "at": "s3-4",
+            "tone": "ok"
+          }
+        ],
+        "term": [
+          {
+            "text": {
+              "es": "$ python 2_lee_notas.py",
+              "en": "$ python 2_read_grades.py"
+            },
+            "at": "s3-4"
+          },
+          {
+            "text": "[10, 5]",
+            "at": "s3-4",
+            "d": 0.8,
+            "tone": "ok"
+          },
+          {
+            "text": "2",
+            "at": "s3-4",
+            "d": 1.2,
+            "tone": "ok"
+          }
+        ],
+        "stamps": [
+          {
+            "text": {
+              "es": "Predice, luego comprueba",
+              "en": "Predict, then check"
+            },
+            "at": "s3-4",
+            "d": 1.6,
+            "tone": "ok",
+            "y": 430
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s3-1",
+          "es": "Ahora al revés. Primero, predice la salida: escríbela en los comentarios, antes de ejecutar nada.",
+          "en": "Now the other way round. First, predict the output: write it in the comments, before running anything."
+        },
+        {
+          "id": "s3-2",
+          "es": "Selecciona las líneas que no entiendas: Claude ve tu selección.",
+          "en": "Select the lines you don't get: Claude sees your selection."
+        },
+        {
+          "id": "s3-3",
+          "es": "Declara tu nivel y dicta el formato: soy principiante, una a una, sin jerga.",
+          "en": "State your level and dictate the format: beginner, one by one, no jargon."
+        },
+        {
+          "id": "s3-4",
+          "es": "Permite la ejecución y compara la salida con tu predicción. ¿Acertaste?",
+          "en": "Allow the run and compare the output with your prediction. Did you get it right?"
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "data": {
+        "items": [
+          {
+            "title": {
+              "es": "Predice, luego comprueba",
+              "en": "Predict, then check"
+            },
+            "text": {
+              "es": "Lee prediciendo qué hace.",
+              "en": "Read by predicting what it does."
+            },
+            "at": "s4-1",
+            "tone": "ok"
+          },
+          {
+            "title": {
+              "es": "Exige tu nivel",
+              "en": "Demand your level"
+            },
+            "text": {
+              "es": "Línea a línea y sin jerga.",
+              "en": "Line by line, no jargon."
+            },
+            "at": "s4-2",
+            "tone": "accent"
+          },
+          {
+            "title": {
+              "es": "\"Me suena\" no es \"lo entiendo\"",
+              "en": "\"It rings a bell\" is not \"I understand it\""
+            },
+            "at": "s4-2",
+            "d": 2.5,
+            "tone": "bad"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s4-1",
+          "es": "Lee prediciendo qué hace el código, y luego comprueba.",
+          "en": "Read by predicting what it does, then check."
+        },
+        {
+          "id": "s4-2",
+          "es": "Una explicación que no entiendes no es una explicación: tienes derecho a una a tu nivel.",
+          "en": "An explanation you don't understand is not an explanation: you are entitled to one at your level."
+        }
+      ]
+    }
+  ]
+}

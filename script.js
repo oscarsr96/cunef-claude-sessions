@@ -209,6 +209,8 @@ function showSlide(idx, fragMode) {
   current = Math.max(0, Math.min(total - 1, idx));
   slides.forEach((s, i) => {
     s.classList.toggle("active", i === current);
+    // Un vídeo no sigue sonando al cambiar de slide
+    if (i !== current) s.querySelectorAll("video").forEach((v) => v.pause());
   });
   slideNumEl.textContent = String(current + 1);
   const pct = ((current + 1) / total) * 100;
@@ -224,6 +226,11 @@ function showSlide(idx, fragMode) {
 
   fitSlide(slides[current]);
 }
+
+// Al cambiar de idioma, el vídeo que se oculta no sigue sonando
+document.addEventListener("langchange", () => {
+  document.querySelectorAll("video").forEach((v) => v.pause());
+});
 
 // Reajustar al cambiar el tamaño de la ventana
 let resizeRaf;

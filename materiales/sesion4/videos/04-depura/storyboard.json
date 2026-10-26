@@ -1,0 +1,458 @@
+{
+  "id": "s4-04-depura",
+  "profile": "cc",
+  "poster": "title",
+  "kicker": {
+    "es": "Coding · Movimiento 4",
+    "en": "Coding · Move 4"
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "type": "title",
+      "data": {
+        "title": {
+          "es": "DEPURA",
+          "en": "DEBUG"
+        },
+        "subtitle": {
+          "es": "Reprodúcelo antes de tocarlo",
+          "en": "Reproduce it before you touch it"
+        },
+        "chips": [
+          {
+            "es": "Reproduce",
+            "en": "Reproduce"
+          },
+          {
+            "es": "Causa",
+            "en": "Cause"
+          },
+          {
+            "es": "Una línea",
+            "en": "One line"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s1-1",
+          "es": "Todo acaba rompiéndose: arréglalo con calma y método, en vez de pegar el programa y rezar.",
+          "en": "Everything breaks eventually: fix it calmly and with method, instead of pasting your program and praying."
+        }
+      ]
+    },
+    {
+      "id": "trampa",
+      "type": "cc/ide",
+      "heading": {
+        "es": "La trampa: pegar y rezar",
+        "en": "The trap: paste and pray"
+      },
+      "data": {
+        "file": {
+          "es": "4_depura_busqueda.py",
+          "en": "4_debug_search.py"
+        },
+        "mode": "Manual",
+        "code": [
+          {
+            "text": {
+              "es": "def busqueda_binaria(lista, objetivo):",
+              "en": "def binary_search(items, target):"
+            },
+            "at": "s2-1"
+          },
+          {
+            "text": {
+              "es": "    izq, der = 0, len(lista) - 1",
+              "en": "    low, high = 0, len(items) - 1"
+            },
+            "at": "s2-1"
+          },
+          {
+            "text": {
+              "es": "    while izq < der:",
+              "en": "    while low < high:"
+            },
+            "at": "s2-1",
+            "strike": "s2-3",
+            "sd": 0.8
+          },
+          {
+            "text": {
+              "es": "        medio = (izq + der) // 2",
+              "en": "        mid = (low + high) // 2"
+            },
+            "at": "s2-1",
+            "strike": "s2-3",
+            "sd": 0.8
+          },
+          {
+            "text": {
+              "es": "        if lista[medio] == objetivo: return medio",
+              "en": "        if items[mid] == target: return mid"
+            },
+            "at": "s2-1",
+            "strike": "s2-3",
+            "sd": 0.8
+          },
+          {
+            "text": {
+              "es": "        elif lista[medio] < objetivo: izq = medio + 1",
+              "en": "        elif items[mid] < target: low = mid + 1"
+            },
+            "at": "s2-1",
+            "strike": "s2-3",
+            "sd": 0.8
+          },
+          {
+            "text": {
+              "es": "        else: der = medio - 1",
+              "en": "        else: high = mid - 1"
+            },
+            "at": "s2-1",
+            "strike": "s2-3",
+            "sd": 0.8
+          },
+          {
+            "text": {
+              "es": "    return -1",
+              "en": "    return -1"
+            },
+            "at": "s2-1"
+          }
+        ],
+        "chat": [
+          {
+            "who": "you",
+            "text": {
+              "es": "Este archivo no devuelve lo esperado. Aquí está todo mi código. Arréglalo sin más.",
+              "en": "This file doesn't return what's expected. Here's all my code. Just fix it."
+            },
+            "at": "s2-2"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Aquí tienes una versión reescrita con estructura más limpia… (archivo entero cambiado)",
+              "en": "Here's a rewritten version with cleaner structure… (whole file changed)"
+            },
+            "at": "s2-3",
+            "tone": "bad"
+          }
+        ],
+        "stamps": [
+          {
+            "text": {
+              "es": "¿ARREGLADO?",
+              "en": "FIXED?"
+            },
+            "at": "s2-4",
+            "tone": "bad"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s2-1",
+          "es": "Tu programa da un resultado que no esperabas, y lo pegas entero en el chat sin más.",
+          "en": "Your program gives a result you didn't expect, and you paste all of it into the chat."
+        },
+        {
+          "id": "s2-2",
+          "es": "Pides lo de siempre: arréglalo sin más.",
+          "en": "You ask the usual: just fix it."
+        },
+        {
+          "id": "s2-3",
+          "es": "Vuelve una versión reescrita, con estructura más limpia y el archivo entero cambiado.",
+          "en": "Back comes a rewritten version, with cleaner structure and the whole file changed."
+        },
+        {
+          "id": "s2-4",
+          "es": "¿Está arreglado? Ni idea. Eso es pegar y rezar.",
+          "en": "Is it fixed? No idea. That is paste and pray."
+        }
+      ]
+    },
+    {
+      "id": "tecnica",
+      "type": "cc/ide",
+      "heading": {
+        "es": "La técnica: pide la causa",
+        "en": "The technique: ask for the cause"
+      },
+      "data": {
+        "file": {
+          "es": "4_depura_busqueda.py",
+          "en": "4_debug_search.py"
+        },
+        "mode": "Manual",
+        "code": [
+          {
+            "text": {
+              "es": "def busqueda_binaria(lista, objetivo):",
+              "en": "def binary_search(items, target):"
+            },
+            "at": "s3-1"
+          },
+          {
+            "text": {
+              "es": "    izq, der = 0, len(lista) - 1",
+              "en": "    low, high = 0, len(items) - 1"
+            },
+            "at": "s3-1"
+          },
+          {
+            "text": {
+              "es": "    while izq < der:",
+              "en": "    while low < high:"
+            },
+            "at": "s3-1",
+            "strike": "s3-4"
+          },
+          {
+            "text": {
+              "es": "    while izq <= der:",
+              "en": "    while low <= high:"
+            },
+            "at": "s3-4",
+            "d": 0.5
+          },
+          {
+            "text": {
+              "es": "        medio = (izq + der) // 2",
+              "en": "        mid = (low + high) // 2"
+            },
+            "at": "s3-1"
+          },
+          {
+            "text": {
+              "es": "        if lista[medio] == objetivo: return medio",
+              "en": "        if items[mid] == target: return mid"
+            },
+            "at": "s3-1"
+          },
+          {
+            "text": {
+              "es": "        elif lista[medio] < objetivo: izq = medio + 1",
+              "en": "        elif items[mid] < target: low = mid + 1"
+            },
+            "at": "s3-1"
+          },
+          {
+            "text": {
+              "es": "        else: der = medio - 1",
+              "en": "        else: high = mid - 1"
+            },
+            "at": "s3-1"
+          },
+          {
+            "text": {
+              "es": "    return -1",
+              "en": "    return -1"
+            },
+            "at": "s3-1"
+          }
+        ],
+        "marks": [
+          {
+            "line": 2,
+            "at": "s3-3",
+            "tone": "bad",
+            "off": "s3-4"
+          },
+          {
+            "line": 3,
+            "at": "s3-4",
+            "d": 0.5,
+            "tone": "ok"
+          }
+        ],
+        "chat": [
+          {
+            "who": "you",
+            "text": {
+              "es": "No lo arregles todavía. Primero ejecútalo y explícame la causa. Después, el arreglo más pequeño: una línea.",
+              "en": "Don't fix it yet. First run it and explain the cause. Then the smallest fix: one line."
+            },
+            "at": "s3-1"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Voy a ejecutarlo primero para reproducir el fallo.",
+              "en": "I'll run it first to reproduce the bug."
+            },
+            "at": "s3-2"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Causa: con izq < der el bucle se para antes de mirar el último candidato.",
+              "en": "Cause: with low < high the loop stops before checking the last candidate."
+            },
+            "at": "s3-3",
+            "tone": "bad"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Arreglo de una línea: cambia < por <= en el while.",
+              "en": "One-line fix: change < to <= in the while."
+            },
+            "at": "s3-4",
+            "tone": "ok"
+          }
+        ],
+        "term": [
+          {
+            "text": {
+              "es": "$ python 4_depura_busqueda.py",
+              "en": "$ python 4_debug_search.py"
+            },
+            "at": "s3-2",
+            "tone": "dim"
+          },
+          {
+            "text": "2 -> -1",
+            "at": "s3-2",
+            "d": 0.8,
+            "tone": "bad"
+          },
+          {
+            "text": "38 -> -1",
+            "at": "s3-2",
+            "d": 0.8,
+            "tone": "bad"
+          },
+          {
+            "text": "7 -> -1",
+            "at": "s3-2",
+            "d": 0.8,
+            "tone": "dim"
+          },
+          {
+            "text": {
+              "es": "$ python 4_depura_busqueda.py",
+              "en": "$ python 4_debug_search.py"
+            },
+            "at": "s3-4",
+            "d": 1.0,
+            "tone": "dim"
+          },
+          {
+            "text": "2 -> 0",
+            "at": "s3-4",
+            "d": 1.5,
+            "tone": "ok"
+          },
+          {
+            "text": "38 -> 6",
+            "at": "s3-4",
+            "d": 1.5,
+            "tone": "ok"
+          },
+          {
+            "text": "7 -> -1",
+            "at": "s3-4",
+            "d": 1.5,
+            "tone": "ok"
+          }
+        ],
+        "stamps": [
+          {
+            "text": {
+              "es": "ARREGLADO Y COMPROBADO",
+              "en": "FIXED AND CHECKED"
+            },
+            "at": "s3-4",
+            "d": 2.0,
+            "tone": "ok",
+            "x": 650,
+            "y": 605
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s3-1",
+          "es": "Haz lo contrario: no lo arregles aún, ejecútalo primero y pide la causa.",
+          "en": "Do the opposite: don't fix it yet, run it first and ask for the cause."
+        },
+        {
+          "id": "s3-2",
+          "es": "Permite la ejecución, y ahí está el fallo, en el terminal, a demanda.",
+          "en": "Allow the run, and there is the bug, in the terminal, on demand."
+        },
+        {
+          "id": "s3-3",
+          "es": "Después llega la causa: el porqué antes que el parche.",
+          "en": "Then comes the cause: the why before the patch."
+        },
+        {
+          "id": "s3-4",
+          "es": "Y por último un arreglo de una línea. Acéptalo solo si lo entiendes, y vuelve a ejecutar.",
+          "en": "Last, a one-line fix. Accept it only if you understand it, then run it again."
+        }
+      ]
+    },
+    {
+      "id": "resumen",
+      "type": "summary",
+      "data": {
+        "items": [
+          {
+            "title": {
+              "es": "Reproduce el fallo",
+              "en": "Reproduce the bug"
+            },
+            "text": {
+              "es": "Hazlo ocurrir a demanda con la entrada más pequeña.",
+              "en": "Make it happen on demand with the smallest input."
+            },
+            "at": "s4-1"
+          },
+          {
+            "title": {
+              "es": "Pide la causa",
+              "en": "Ask for the cause"
+            },
+            "text": {
+              "es": "Pregunta por qué se rompió antes de arreglar.",
+              "en": "Ask why it broke before any fix."
+            },
+            "at": "s4-1",
+            "d": 2.0,
+            "tone": "accent"
+          },
+          {
+            "title": {
+              "es": "Toca una sola cosa",
+              "en": "Touch one thing"
+            },
+            "text": {
+              "es": "El arreglo más pequeño, y vuelve a ejecutar.",
+              "en": "The smallest fix, then run it again."
+            },
+            "at": "s4-2",
+            "tone": "ok"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "s4-1",
+          "es": "Reproduce el fallo, pide la causa y toca una sola cosa.",
+          "en": "Reproduce the bug, ask for the cause, touch one thing only."
+        },
+        {
+          "id": "s4-2",
+          "es": "Después vuelve a ejecutar: si no lo reproduces primero, nunca sabrás si lo has arreglado.",
+          "en": "Then run it again: if you don't reproduce it first, you'll never know whether you fixed it."
+        }
+      ]
+    }
+  ]
+}

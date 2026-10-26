@@ -1,0 +1,391 @@
+{
+  "id": "s4-05-verifica",
+  "profile": "cc",
+  "poster": "title",
+  "kicker": {
+    "es": "Coding · Movimiento 5",
+    "en": "Coding · Move 5"
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "type": "title",
+      "data": {
+        "title": {
+          "es": "VERIFICA",
+          "en": "VERIFY"
+        },
+        "subtitle": {
+          "es": "Comprueba lo que aceptas",
+          "en": "Check what you accept"
+        },
+        "chips": [
+          {
+            "es": "Seguro no es correcto",
+            "en": "Confident is not correct"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "t1",
+          "es": "Verifica. Claude suena seguro incluso cuando se equivoca. Antes de quedarte una respuesta, haz que se gane tu confianza.",
+          "en": "Verify. Claude sounds sure even when it is wrong. Before you keep an answer, make it earn your trust."
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "cc/ide",
+      "heading": {
+        "es": "La trampa",
+        "en": "The trap"
+      },
+      "data": {
+        "file": {
+          "es": "5_verifica_media.py",
+          "en": "5_verify_average.py"
+        },
+        "mode": "Manual",
+        "code": [
+          {
+            "text": {
+              "es": "def media(notas):",
+              "en": "def average(grades):"
+            },
+            "at": "a1"
+          },
+          {
+            "text": {
+              "es": "    return sum(notas) / len(notas)",
+              "en": "    return sum(grades) / len(grades)"
+            },
+            "at": "a1",
+            "d": 0.4
+          }
+        ],
+        "marks": [
+          {
+            "line": 1,
+            "at": "a4",
+            "tone": "bad"
+          }
+        ],
+        "chat": [
+          {
+            "who": "you",
+            "text": {
+              "es": "¿Está bien esta función que hace la media?",
+              "en": "Is this average function correct?"
+            },
+            "at": "a2"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Sí, es correcta.",
+              "en": "Yes, that's correct."
+            },
+            "at": "a3"
+          }
+        ],
+        "stamps": [
+          {
+            "text": {
+              "es": "Peta con lista vacía",
+              "en": "Crashes on an empty list"
+            },
+            "at": "a4",
+            "d": 1.2,
+            "tone": "bad"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "a1",
+          "es": "Tienes una función que calcula la media de unas notas.",
+          "en": "You have a function that averages some grades."
+        },
+        {
+          "id": "a2",
+          "es": "Le preguntas a Claude: ¿está bien esta función?",
+          "en": "You ask Claude: is this function correct?"
+        },
+        {
+          "id": "a3",
+          "es": "Responde: sí, es correcta. Suena segurísimo.",
+          "en": "It answers: yes, that's correct. It sounds certain."
+        },
+        {
+          "id": "a4",
+          "es": "Tiene buena pinta, así que sigues. Pero con una lista vacía, peta.",
+          "en": "Looks right, so you move on. But with an empty list, it crashes."
+        }
+      ]
+    },
+    {
+      "id": "technique",
+      "type": "cc/ide",
+      "heading": {
+        "es": "La técnica",
+        "en": "The technique"
+      },
+      "data": {
+        "file": {
+          "es": "5_verifica_media.py",
+          "en": "5_verify_average.py"
+        },
+        "mode": "Manual",
+        "code": [
+          {
+            "text": {
+              "es": "def media(notas):",
+              "en": "def average(grades):"
+            },
+            "at": "b1"
+          },
+          {
+            "text": {
+              "es": "    return sum(notas) / len(notas)",
+              "en": "    return sum(grades) / len(grades)"
+            },
+            "at": "b1",
+            "strike": "b4",
+            "sd": 2.6
+          },
+          {
+            "text": {
+              "es": "    v = [n for n in notas if n != \"NP\"]",
+              "en": "    v = [g for g in grades if g != \"NS\"]"
+            },
+            "at": "b4",
+            "d": 2.8
+          },
+          {
+            "text": "    return sum(v) / len(v) if v else None",
+            "at": "b4",
+            "d": 2.8
+          },
+          {
+            "text": "",
+            "at": "b1"
+          },
+          {
+            "text": {
+              "es": "print(media([4, 6]))",
+              "en": "print(average([4, 6]))"
+            },
+            "at": "b1"
+          },
+          {
+            "text": {
+              "es": "for datos in ([], [4, \"NP\"]):",
+              "en": "for data in ([], [4, \"NS\"]):"
+            },
+            "at": "b2",
+            "d": 1.5,
+            "type": true
+          },
+          {
+            "text": {
+              "es": "    try: print(media(datos))",
+              "en": "    try: print(average(data))"
+            },
+            "at": "b2",
+            "d": 2.5
+          },
+          {
+            "text": "    except Exception as e: print(type(e).__name__)",
+            "at": "b2",
+            "d": 2.5
+          }
+        ],
+        "marks": [
+          {
+            "line": 6,
+            "at": "b3",
+            "tone": "bad",
+            "off": "b4"
+          }
+        ],
+        "chat": [
+          {
+            "who": "you",
+            "text": {
+              "es": "Lista las entradas que la rompen. Añade esas pruebas, ejecútalo y enséñame la salida. No arregles nada.",
+              "en": "List the inputs that break it. Add those tests, run it and show me the output. Don't fix anything."
+            },
+            "at": "b2"
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Fallan la lista vacía y el «NP». Aquí está la salida.",
+              "en": "The empty list and \"NS\" fail. Here is the output."
+            },
+            "at": "b3",
+            "tone": "bad"
+          },
+          {
+            "who": "you",
+            "text": {
+              "es": "Ignora «NP» y devuelve None sin notas. Arreglo mínimo.",
+              "en": "Skip \"NS\" and return None if no grades. Smallest fix."
+            },
+            "at": "b4",
+            "d": 1.0
+          },
+          {
+            "who": "claude",
+            "text": {
+              "es": "Hecho. Pruebas ejecutadas.",
+              "en": "Done. Tests run."
+            },
+            "at": "b4",
+            "d": 3.2,
+            "tone": "ok"
+          }
+        ],
+        "term": [
+          {
+            "text": {
+              "es": "$ python 5_verifica_media.py",
+              "en": "$ python 5_verify_average.py"
+            },
+            "at": "b3",
+            "tone": "dim"
+          },
+          {
+            "text": "5.0",
+            "at": "b3",
+            "d": 0.4
+          },
+          {
+            "text": "ZeroDivisionError",
+            "at": "b3",
+            "d": 1.0,
+            "tone": "bad"
+          },
+          {
+            "text": "TypeError",
+            "at": "b3",
+            "d": 1.6,
+            "tone": "bad"
+          },
+          {
+            "text": {
+              "es": "$ python 5_verifica_media.py",
+              "en": "$ python 5_verify_average.py"
+            },
+            "at": "b4",
+            "d": 3.3,
+            "tone": "dim"
+          },
+          {
+            "text": "5.0",
+            "at": "b4",
+            "d": 3.4,
+            "tone": "ok"
+          },
+          {
+            "text": "None",
+            "at": "b4",
+            "d": 3.8,
+            "tone": "ok"
+          },
+          {
+            "text": "4.0",
+            "at": "b4",
+            "d": 4.2,
+            "tone": "ok"
+          }
+        ],
+        "stamps": [
+          {
+            "text": {
+              "es": "Verificado",
+              "en": "Verified"
+            },
+            "at": "b4",
+            "d": 4.4,
+            "tone": "ok",
+            "x": 760,
+            "y": 605
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "b1",
+          "es": "Ahora cambia la pregunta. No pidas un sí; pregunta dónde falla.",
+          "en": "Now change the question. Don't ask for a yes; ask where it breaks."
+        },
+        {
+          "id": "b2",
+          "es": "Pide que liste las entradas que la rompen, añada esas pruebas, las ejecute y te enseñe la salida, sin arreglar nada todavía.",
+          "en": "Ask it to list the inputs that break it, add those tests, run them and show the output, without fixing anything yet."
+        },
+        {
+          "id": "b3",
+          "es": "Y míralo romperse: la lista vacía da error, y quien no se presentó también.",
+          "en": "Then watch it break: the empty list errors, and so does a no-show."
+        },
+        {
+          "id": "b4",
+          "es": "Una salida que ves es una prueba. Decide tú qué hacer con quien no se presentó, pide el arreglo más pequeño y repite las pruebas.",
+          "en": "An output you can see is evidence. Decide what to do with no-shows, ask for the smallest fix and run the tests again."
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "data": {
+        "items": [
+          {
+            "title": {
+              "es": "Verifica el resultado, no el tono",
+              "en": "Verify the result, not the tone"
+            },
+            "at": "c1",
+            "tone": "accent"
+          },
+          {
+            "title": {
+              "es": "Pide el caso que lo rompe",
+              "en": "Ask for the case that breaks it"
+            },
+            "text": {
+              "es": "Vacío, cero, enorme",
+              "en": "The empty, the zero, the huge"
+            },
+            "at": "c2",
+            "tone": "ok"
+          },
+          {
+            "title": {
+              "es": "Ejecútalo y mira la salida",
+              "en": "Run it and read the output"
+            },
+            "at": "c2",
+            "d": 1.5,
+            "tone": "ok"
+          }
+        ]
+      },
+      "segments": [
+        {
+          "id": "c1",
+          "es": "Seguro no es correcto: verificas el resultado, no el tono.",
+          "en": "Confident is not correct: you verify the result, not the tone."
+        },
+        {
+          "id": "c2",
+          "es": "Antes de fiarte, pide el caso que lo rompe, ejecútalo y mira la salida.",
+          "en": "Before you trust it, ask for the case that breaks it, run it and read the output."
+        }
+      ]
+    }
+  ]
+}

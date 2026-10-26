@@ -1,0 +1,10 @@
+# Trabajo del motor de vídeo (generar-video-concepto): solo se publican
+# storyboard.json, el MP4 y el póster JPG de cada idioma.
+*/audio/
+*/.cache/
+*/stills/
+*/subs/
+*/said.*.json
+*/timing.*.json
+*/cunef-logo.png
+hoja-*.png
