@@ -45,4 +45,8 @@ Desde el primer `index.html`, el quiz lleva la imagen de la universidad:
 
 ## Cómo leer los apuntes
 - Si el PDF tiene 10 páginas o menos, léelo siempre entero, también para comprobar una página concreta: pedir páginas sueltas necesita poppler, que en Windows no viene.
-- Un PDF de más de 10 páginas se lee por tramos de 20 y necesita poppler. Si la lectura falla con `pdftoppm is not installed`, dilo con esas palabras y pide un PDF de 10 páginas como máximo: no intentes instalar nada.
+- Un PDF de más de 10 páginas se lee por tramos de 20 y necesita poppler. Si la lectura falla con `pdftoppm is not installed`, dilo con esas palabras, explica en una frase qué es poppler (un programa gratuito que convierte las páginas del PDF en imágenes) y pregunta si quiere que lo instales. Si dice que sí:
+  - En Windows: `winget install --id oschwartz10612.Poppler -e --accept-source-agreements --accept-package-agreements`.
+  - En Mac: `brew install poppler`. Si no tiene Homebrew, no lo instales.
+  - Al terminar, avisa de que hay que cerrar VS Code del todo y volver a abrirlo: hasta entonces la lectura seguirá fallando igual. Si winget dice que ya está instalado, es que falta ese reinicio.
+  - Si el comando no existe o falla, no busques otra vía: pide un PDF de 10 páginas como máximo.

@@ -45,4 +45,8 @@ From the very first `index.html`, the quiz carries the university's look:
 
 ## How to read the notes
 - If the PDF has 10 pages or fewer, always read it whole, also to check a specific page: asking for single pages needs poppler, which Windows does not include.
-- A PDF longer than 10 pages is read in ranges of 20 pages and needs poppler. If reading fails with `pdftoppm is not installed`, say so in those words and ask for a PDF of 10 pages at most: don't try to install anything.
+- A PDF longer than 10 pages is read in ranges of 20 pages and needs poppler. If reading fails with `pdftoppm is not installed`, say so in those words, explain in one sentence what poppler is (a free tool that turns the pages of the PDF into images) and ask whether they want you to install it. If they say yes:
+  - On Windows: `winget install --id oschwartz10612.Poppler -e --accept-source-agreements --accept-package-agreements`.
+  - On a Mac: `brew install poppler`. If they don't have Homebrew, don't install it.
+  - When it finishes, tell them to quit VS Code completely and open it again: until then, reading will keep failing the same way. If winget says it is already installed, that restart is what's missing.
+  - If the command doesn't exist or fails, don't look for another way: ask for a PDF of 10 pages at most.

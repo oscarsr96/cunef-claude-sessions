@@ -5,9 +5,10 @@
   y el deck: los fallos sembrados se reproducen y el arreglo de una línea los
   quita. Si una salida cambia, el script falla antes de publicar nada.
 - «Construye tu quiz» (ES y EN): carpeta de partida con apuntes/ vacía y logo.
-- «Paso a paso»: la demo ya hecha de los 5 hitos (ES y EN), montada por
-  paso_a_paso.py en paso-a-paso/ y quiz-paso-a-paso.zip. Valida el banco al
-  acabar los hitos 1 y 5 (4 apartados × 2/2/1, correcta entera 0-3).
+- La guía (coding-quiz.html, en la raíz de la web) es la demo ya hecha de los
+  5 hitos (ES y EN), montada por paso_a_paso.py; los ficheros de cada paso van
+  en paso-a-paso/es|en/NN/. Valida el banco al acabar los hitos 1 y 5
+  (4 apartados × 2/2/1, correcta entera 0-3).
 - Sin em dash en ningún fichero. Finales de línea LF. ZIP deterministas.
 Uso (desde la raíz del repo): PYTHONIOENCODING=utf-8 python materiales/sesion4/fuentes/construir.py
 Necesita Python con el paquete mistune, R y node.
@@ -222,13 +223,14 @@ def construir_quiz(q):
 
 
 def construir_paso_a_paso():
-    """La demo ya hecha (ES y EN): carpeta paso-a-paso/ que se abre sin internet y su ZIP."""
+    """La guía coding-quiz.html (ES y EN) y los ficheros de cada paso en paso-a-paso/."""
     import paso_a_paso
     with open(LOGO, "rb") as f:
         logo = f.read()
     pagina, pasos = paso_a_paso.pagina(FUENTES)
-    assert chr(0x2014) not in pagina, "em dash en la página paso a paso"
-    entradas = [("index.html", pagina.encode("utf-8")), ("logo/cunef-logo.png", logo)]
+    assert chr(0x2014) not in pagina, "em dash en coding-quiz.html"
+    # La URL vieja del paso a paso redirige a la guía.
+    entradas = [("index.html", paso_a_paso.REDIRECCION.encode("utf-8"))]
     for q in QUIZ:
         lang = q["lang"]
         ultimos = paso_a_paso.ultimo_de_cada_hito(pasos[lang])
@@ -256,10 +258,9 @@ def construir_paso_a_paso():
         os.makedirs(os.path.dirname(completa), exist_ok=True)
         with open(completa, "wb") as f:
             f.write(datos)
-    datos = zip_determinista([(f"quiz-paso-a-paso/{r}", d) for r, d in entradas])
-    with open(os.path.join(SALIDA, "quiz-paso-a-paso.zip"), "wb") as f:
-        f.write(datos)
-    print(f"paso-a-paso/ y quiz-paso-a-paso.zip: {len(entradas)} ficheros")
+    with open(os.path.join(SALIDA, "..", "..", "coding-quiz.html"), "wb") as f:
+        f.write(pagina.encode("utf-8"))
+    print(f"coding-quiz.html y paso-a-paso/: {len(entradas)} ficheros")
 
 
 if __name__ == "__main__":
